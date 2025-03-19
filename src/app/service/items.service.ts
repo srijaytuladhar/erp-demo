@@ -13,4 +13,8 @@ export class ItemsService {
   fetchAllItems() {
     return this._http.get<ItemsDto[]>('http://localhost:8090/items');
   }
+
+  updateItem() {
+    
+  }
 }
