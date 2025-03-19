@@ -1,0 +1,31 @@
+<h2>Items</h2>
+
+<button class="btn btn-success" (click)="routeToCreatePage()">Create</button>
+
+<div *ngIf="itemList.length > 0">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">First</th>
+        <th scope="col">Stocks</th>
+        <th scope="col">Created Date</th>
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+      <tr *ngFor="let item of itemList">
+        <td>{{item.id}}</td>
+        <td>{{item.name}}</td>
+        <td>
+          <label class="{{item.stock > 0 ? '': 'bg-danger text-white outofstock'}}">
+            {{item.stock > 0 ? item.stock : 'Out of Stock'}}
+          </label>
+        </td>
+        <td>{{item.createDate}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div *ngIf="itemList.length == 0">
+  No Data Found
+</div>
