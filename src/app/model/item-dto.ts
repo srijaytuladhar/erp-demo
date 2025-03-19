@@ -1,6 +1,6 @@
 export class ItemsDto {
     id: number;
     name: string;
-    createDate: string;
+    createdDate: string;
     stock: number;
 }
