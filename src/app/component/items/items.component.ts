@@ -4,16 +4,19 @@ import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { ItemsDto } from '../../model/item-dto';
 import { Router } from '@angular/router';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faCoffee, faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-items',
-  imports: [CommonModule, HttpClientModule],
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule],
   templateUrl: './items.component.html',
   styleUrl: './items.component.css',
   providers: [ItemsService]
 })
 export class ItemsComponent implements OnInit{
-
+  faPen = faPen;
+  faDelete = faTrash;
   itemList: ItemsDto[] = [];
 
   constructor(public itemService:ItemsService,
