@@ -20,7 +20,7 @@ export class ItemsService {
   updateItem() {
     
   }
-  cereteItem(item: ItemsDto):Observable<ItemsDto>{
-    return this._http.post<ItemsDto>('http://localhost:8090/items/creat-items',item);
+  createItem(item: ItemsDto){
+    return this._http.post<String>('http://localhost:8090/items/creat-items',item);
   }
 }
