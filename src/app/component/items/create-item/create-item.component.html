@@ -3,7 +3,24 @@
 
 <div class="mt-5">
     <h4>Create Item Form:</h4>
-    <input class="form-control" type="text" placeholder="Name" />
-    <input  class="form-control" type="number" placeholder="Stocks" />
-    <button class="btn btn-success">Create</button>
-</div>
+  
+    <form [formGroup]="itemForm" (ngSubmit)="saveItem()">
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Name"
+        formControlName="name"
+      />
+  
+      <input
+        class="form-control"
+        type="number"
+        placeholder="Stocks"
+        formControlName="stock"
+      />
+  
+      <button class="btn btn-success" type="submit" [disabled]="itemForm.invalid">
+        Create
+      </button>
+    </form>
+  </div>
