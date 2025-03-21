@@ -5,6 +5,7 @@ import { UsersDto } from '../../model/users-dto';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { ItemsService } from '../../service/items.service';
 
 @Component({
   selector: 'app-user',
@@ -15,46 +16,16 @@ import { Router } from '@angular/router';
 })
 export class UserComponent {
 
+ constructor(
+    private router: Router
+  ) { }
 
-  userForm:FormGroup
 
-  constructor(
-    private fb:FormBuilder,
-    private router:Router,
-    private userServices:UsersService
-  ){
-    this.userForm=this.fb.group({
-      username:['',Validators.required],
-      password:['',Validators.required],
-      created_date:['',Validators.required],
-      created_by:['',Validators.required],
-      date_joined:['',Validators.required],
-      position:['',Validators.required],
-      email:['',Validators.required]
-    });
+  routeToCreatePage() {
+    this.router.navigate(['/home/user/create']);
   }
 
-  goBack(){
-    this.router.navigate(['/home/users']);
-  }
-  saveUser(){
-    if(this.userForm.valid){
-      const newUser:UsersDto=this.userForm.value;
-      this.userServices.createUser(newUser).subscribe(
-        res=>{
-          console.log(res)
-          alert("Successfully saved.....");
-          this.userForm.reset();
-        }, err=>{
-          console.log(err)
-          alert(err.error.message);
-        }
-      )
-    }
-    else{
-      alert("please completely fill all this fields  ");
-    }
-  }
+
 
 
 }
