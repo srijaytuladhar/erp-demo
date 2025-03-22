@@ -17,14 +17,7 @@ import { HttpClientModule } from '@angular/common/http';
 export class CreateItemComponent {
 
   itemForm:FormGroup;
-  
 
-
-  
-
-  // constructor(
-  //   private router: Router
-  // ) { }
 
   constructor(
       private fb: FormBuilder,
@@ -59,9 +52,7 @@ export class CreateItemComponent {
     else{
       alert('please fill out all feilds');
     }
-   
-  }
- 
+  } 
 }
   
 

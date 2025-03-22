@@ -1,0 +1,56 @@
+<h2>User Management</h2>
+
+<button class="btn btn-success" (click)= "routeToCreatePage()">Create</button>
+<div *ngIf="userList.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Action</th>
+          <th scope="col">ID</th>
+          <th scope="col">User Name</th>
+          <th scope="col">Password</th>
+          <th scope="col">Created Date</th>
+          <th scope="col">Created By</th>
+          <th scope="col">Date Join</th>
+          <th scope="col">Position</th>
+          <th scope="col">Email </th>
+
+        </tr>
+      </thead>
+      <tbody class="table-group-divider">
+        <tr *ngFor="let user of userList">
+          <td>
+            <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button>
+            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button> -->
+            <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button>
+            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
+
+          </td>
+          <td>{{user.userid}}</td>
+          <td>{{user.username}}</td>
+          <td>{{user.password}}</td>
+          <td>{{user.created_date}}</td>
+          <td>{{user.created_by}}</td>
+          <td>{{user.date_joined}}</td>
+          <td>{{user.position}}</td>
+          <td>{{user.email}}</td>
+        </tr>
+
+
+          <!-- <td>
+            <label class="{{users.password > 0 ? '': 'bg-danger text-white outofstock'}}">
+              {{user.password > 0 ? user.password : 'Out of Stock'}}
+            </label>
+          </td> 
+          <td>{{userList.created_date}}</td> -->
+      
+      </tbody>
+    </table>
+
+
+  <div *ngIf="userList.length == 0">
+    No Data Found
+   </div>
+  </div>
+
+
