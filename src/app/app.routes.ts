@@ -6,6 +6,7 @@ import { HomeComponent } from './component/home/home.component';
 import { CreateItemComponent } from './component/items/create-item/create-item.component';
 import { UserComponent } from './component/user/user.component';
 import { UserCreateComponent } from './component/user/user-create/user-create.component';
+import { EditItemComponent } from './component/items/edit-item/edit-item.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -18,7 +19,8 @@ export const routes: Routes = [
         { path: 'dashboard', component: DashboardComponent },
         { path: 'items/create', component: CreateItemComponent },
         {path:'user',component:UserComponent},
-        {path:'users/create',component:UserCreateComponent}
+        {path:'users/create',component:UserCreateComponent},
+        {path:'items/edit/:id',component:EditItemComponent},
     ]
   },
 ];

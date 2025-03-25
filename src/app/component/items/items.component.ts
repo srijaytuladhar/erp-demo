@@ -15,13 +15,17 @@ import { faCoffee, faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
   providers: [ItemsService]
 })
 export class ItemsComponent implements OnInit{
+
+  itemList:any[]=[];
+
   faPen = faPen;
   faDelete = faTrash;
-  itemList: ItemsDto[] = [];
+  // itemList: ItemsDto[] = [];
 
   constructor(public itemService:ItemsService,
     private router: Router
   ) { }
+
 
   ngOnInit(): void {
     this.itemService.fetchAllItems().subscribe(
@@ -37,5 +41,21 @@ export class ItemsComponent implements OnInit{
     this.router.navigate(['/home/items/create']);
   }
 
+  // for edit the data
+  editItem(id:number){
+
+    console.log('Navigating to edit: ',id);
+    this.router.navigate(['/home/items/edit',id]);
+  }
+  loadItems(){
+    this.itemService.fetchAllItems().subscribe(
+      (data)=>{
+        this.itemList=data;
+      },
+      (err)=>{
+        console.error('error fetching items:',err);
+      }
+    );
+  }
   
 }

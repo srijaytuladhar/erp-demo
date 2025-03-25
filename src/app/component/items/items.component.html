@@ -16,9 +16,12 @@
     <tbody class="table-group-divider">
       <tr *ngFor="let item of itemList">
         <td>
-          <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button>
+          <button class="btn btn-secondary" (click)="editItem(item.id)"><fa-icon [icon]="faPen"></fa-icon></button>
+          <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->
+
           <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
         </td>
+        <td>{{item.id}}</td>
         <td>{{item.id}}</td>
         <td>{{item.name}}</td>
         <td>
