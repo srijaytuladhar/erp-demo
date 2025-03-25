@@ -11,20 +11,16 @@ import { ItemsDto } from '../../../model/item-dto';
   imports: [CommonModule,ReactiveFormsModule,HttpClientModule],
   templateUrl: './edit-item.component.html',
   styleUrl: './edit-item.component.css',
- 
+  providers: [ItemsService]
 
 })
 export class EditItemComponent implements OnInit{
   editForm!:FormGroup;
   Id!:number;
-  private itemService=inject(ItemsService);
   
-
-
-
 constructor(
   private fb:FormBuilder,
-  // private itemService:ItemsService,
+  private itemService:ItemsService,
   private route:ActivatedRoute,
   private router:Router
 ){}
@@ -59,7 +55,7 @@ constructor(
   onUpdate(){
     if(this.editForm.valid){
     this.itemService.updateItem(this.editForm.value).subscribe(()=>{
-      alert('item updated successfully');
+      alert('Item updated successfully');
       this.router.navigate(['/home/items']);
     },
     (err)=>{
