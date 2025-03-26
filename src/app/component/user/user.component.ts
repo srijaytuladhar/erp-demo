@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UsersService } from '../../service/users.service';
 import { UsersDto } from '../../model/users-dto';
@@ -16,15 +16,15 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
   styleUrl: './user.component.css',
   providers:[UsersService]
 })
-export class UserComponent {
+export class UserComponent implements OnInit {
   
-    userList: UsersDto[] = [];
+    userList: any[] = [];
     faPen = faPen;
     faDelete = faTrash;
 
  constructor(
-    private router: Router,
-    public userService:UsersService
+    public userService:UsersService,
+    private router: Router
   ) { }
 
 
@@ -40,5 +40,21 @@ export class UserComponent {
 
       }
     );
+  }
+
+  editUser(id:number){
+    console.log('Navigating to edit: ',id);
+    this.router.navigate(['/home/users/edit',id]);
+    
+  }
+  loadUser(){
+      this.userService.fetchAllUsers().subscribe(
+        (data)=>{
+          this.userList=data;
+        },
+        (err)=>{
+          console.error('error fetching items:',err);
+        }
+      );
   }
 }
