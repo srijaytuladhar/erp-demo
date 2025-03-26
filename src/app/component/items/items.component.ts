@@ -6,10 +6,11 @@ import { ItemsDto } from '../../model/item-dto';
 import { Router } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faCoffee, faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-items',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule],
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule,ReactiveFormsModule,FormsModule],
   templateUrl: './items.component.html',
   styleUrl: './items.component.css',
   providers: [ItemsService]

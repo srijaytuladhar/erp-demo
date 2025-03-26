@@ -1,0 +1,38 @@
+
+<h2>Edit User</h2>
+
+<form [formGroup]="editForm" (ngSubmit)="onUpdate()">
+  <div class="mb-3">
+    <label for="username" class="form-label">User Name</label>
+    <input type="text" id="username" formControlName="username" class="form-control">
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" id="password" formControlName="password" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label for="created_date" class="form-label">created_date</label>
+    <input type="date" id="created_date" formControlName="created_date" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label for="created_by" class="form-label">created_by</label>
+    <input type="text" id="created_by" formControlName="created_by" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label for="date_joined" class="form-label">date_joined</label>
+    <input type="date" id="date_joined" formControlName="date_joined" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label for="position" class="form-label">position</label>
+    <input type="text" id="position" formControlName="position" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">email</label>
+    <input type="text" id="email" formControlName="email" class="form-control">
+  </div>
+  
+
+
+  <button type="submit" class="btn btn-primary" (click)="onUpdate()">Update</button>
+</form>

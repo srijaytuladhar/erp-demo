@@ -1,5 +1,5 @@
 export interface UsersDto{
-    userid:number;
+    userid?:number;
     username:string
     password:string
     created_date:string

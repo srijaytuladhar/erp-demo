@@ -55,7 +55,7 @@ constructor(
   onUpdate(){
     if(this.editForm.valid){
     this.itemService.updateItem(this.editForm.value).subscribe(()=>{
-      alert('Item updated successfully');
+      alert('Item updated successfully')
       this.router.navigate(['/home/items']);
     },
     (err)=>{
