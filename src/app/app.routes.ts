@@ -26,7 +26,7 @@ export const routes: Routes = [
         { path:'items/edit/:id', component:EditItemComponent },
         { path:'users/edit/:id', component:EditUserComponent },
         { path:'pr-form',component:ProductRequestFormComponent },
-        { path:'pr-form', component:ProductFetchComponent }
+        { path:'pr-form/view', component:ProductFetchComponent }
         
     ]
   },

@@ -33,9 +33,6 @@ export class ProductFetchComponent implements OnInit {
     );
     }
 
-  routeToCreatePage(){
-    this.router.navigate(['/home/product-fetch']);
-  }
 
   loadProduct(){
     this.productServices.fetchProductList().subscribe(
@@ -61,6 +58,10 @@ export class ProductFetchComponent implements OnInit {
 
     }
     );
+  }
+
+  routeToCreatePage() {
+    this.router.navigate(['/home/pr-form']);
   }
   
 }

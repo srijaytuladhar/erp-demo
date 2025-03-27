@@ -23,7 +23,7 @@ export class ProductRequestFormComponent {
     private productFormServices:ProductFormService
   ){
     this.productForm=this.fb.group({
-      id:[null],
+      itemId:[null],
       stock:[0,[Validators.required,Validators.min(1)]]
     });
   }
@@ -50,6 +50,11 @@ saveProduct(){
   else{
     alert("Please fill all the fields");
   }
+}
+
+routeToView() {
+  this.router.navigate(['/home/pr-form/view'])
+
 }
 
 }
