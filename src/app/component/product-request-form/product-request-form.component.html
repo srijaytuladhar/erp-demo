@@ -6,6 +6,10 @@
     <h4>Create Item Form:</h4>
   
     <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
+      <!-- for dynamically fetch id -->
+      <!-- <select class="form-control" formControlName="itemId">
+        <option *ngFor=" let item of itemList" [value]="item.id">{{ item.name}}</option>
+      </select> -->
       <input
         class="form-control"
         type="text"

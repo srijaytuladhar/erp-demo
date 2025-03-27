@@ -16,6 +16,8 @@ import { productRequestDto } from '../../model/productRequest-dto';
 export class ProductRequestFormComponent {
 
   productForm:FormGroup;
+  itemList: any[]=[];
+  itemService: any;
 
   constructor(
     private fb:FormBuilder,
@@ -56,5 +58,17 @@ routeToView() {
   this.router.navigate(['/home/pr-form/view'])
 
 }
+
+// add new for dropdown
+// fetchItems(){
+//   this.itemService.getItems().subscribe(
+//     (data) =>{
+//       this.itemList=data;
+//     },
+//     (error) =>{
+//       console.error('Error fetching items: ',error);
+//     }
+//   )
+// }
 
 }
