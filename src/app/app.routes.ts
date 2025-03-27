@@ -7,8 +7,9 @@ import { CreateItemComponent } from './component/items/create-item/create-item.c
 import { UserComponent } from './component/user/user.component';
 import { UserCreateComponent } from './component/user/user-create/user-create.component';
 import { EditItemComponent } from './component/items/edit-item/edit-item.component';
-import { ProductRequestFormComponent } from './component/product-request-form/product-request-form.component';
 import { EditUserComponent } from './component/user/edit-user/edit-user.component';
+import { ProductFetchComponent } from './component/product-fetch/product-fetch.component';
+import { ProductRequestFormComponent } from './component/product-request-form/product-request-form.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -23,8 +24,10 @@ export const routes: Routes = [
         { path:'user', component:UserComponent },
         { path:'users/create', component:UserCreateComponent },
         { path:'items/edit/:id', component:EditItemComponent },
-        {path:'users/edit/:id', component:EditUserComponent },
-        { path:'pr-form', component:ProductRequestFormComponent },
+        { path:'users/edit/:id', component:EditUserComponent },
+        { path:'pr-form',component:ProductRequestFormComponent },
+        { path:'pr-form', component:ProductFetchComponent }
+        
     ]
   },
 ];

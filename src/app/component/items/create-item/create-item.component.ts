@@ -50,7 +50,7 @@ export class CreateItemComponent {
       )
     }
     else{
-      alert('please fill out all feilds');
+      alert('please fill out all fields');
     }
   } 
 }

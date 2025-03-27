@@ -1,0 +1,68 @@
+import { CommonModule } from '@angular/common';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { ProductFormService } from '../../service/product-form.service';
+import { Router } from '@angular/router';
+import { IconProp } from '@fortawesome/fontawesome-svg-core';
+
+@Component({
+  selector: 'app-product-fetch',
+  imports: [CommonModule,ReactiveFormsModule,HttpClientModule,FormsModule,FontAwesomeModule],
+  templateUrl: './product-fetch.component.html',
+  styleUrl: './product-fetch.component.css',
+  providers:[ProductFormService]
+})
+export class ProductFetchComponent implements OnInit {
+  productList:any[]=[];
+  // faPen: IconProp;
+  // faDelete: IconProp;
+
+  constructor(
+    public productServices:ProductFormService,
+    private router:Router
+
+  ){}
+  ngOnInit(): void {
+    this.productServices.fetchProductList().subscribe(
+      res =>{
+        this.productList=res;
+      },err =>
+        {}
+    );
+    }
+
+  routeToCreatePage(){
+    this.router.navigate(['/home/product-fetch']);
+  }
+
+  loadProduct(){
+    this.productServices.fetchProductList().subscribe(
+      (data) =>{
+        this.productList=data;
+      },
+      (err) =>{
+        console.error('Error fetcing product List: ',err);
+      }
+    );
+  }
+
+  handleAction(productId:number,action:string ){
+    const adminAction={ id:productId,action:action };
+    this.productServices.adminAction(adminAction).subscribe(
+    (res) =>{
+      alert('Product ${action}d successfully: ');
+      this.loadProduct();
+    },
+    (err) =>{
+      console.error('Error performing %{action} action:',err);
+      alert('Error ${action}ing product ');
+
+    }
+    );
+  }
+  
+}
+
+

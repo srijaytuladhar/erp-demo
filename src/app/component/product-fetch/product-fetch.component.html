@@ -1,0 +1,44 @@
+<h2>Requested Product</h2>
+
+<button class="btn btn-success" (click)= "routeToCreatePage()">Requested</button>
+<div *ngIf="productList.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Action</th>
+          <th scope="col">ID</th>
+          <th scope="col">Requested Stock</th>
+        
+
+        </tr>
+      </thead>
+      <tbody class="table-group-divider">
+        <tr *ngFor="let product of productList">
+          <td>
+            <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button>
+            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button> -->
+            <button class="btn btn-success" (click)="handleAction(product.id,'approve')">Approve</button>
+            <button class="btn btn-succes" (click)="handleAction(product.id, 'reject')">Reject</button>
+          </td>
+          <td>{{product.id}}</td>
+          <td>{{product.stock}}</td>
+        </tr>
+
+
+          <!-- <td>
+            <label class="{{users.password > 0 ? '': 'bg-danger text-white outofstock'}}">
+              {{user.password > 0 ? user.password : 'Out of Stock'}}
+            </label>
+          </td> 
+          <td>{{userList.created_date}}</td> -->
+      
+      </tbody>
+    </table>
+
+
+  <div *ngIf="productList.length == 0">
+    No Data Found
+   </div>
+  </div>
+
+
