@@ -1,33 +1,47 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ProductFormService } from '../../service/product-form.service';
 import { productRequestDto } from '../../model/productRequest-dto';
+import { ItemsService } from '../../service/items.service';
+import { ItemsDto } from '../../model/item-dto';
+import { UtilService } from '../../service/util.service';
 
 @Component({
   selector: 'app-product-request-form',
   imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule],
   templateUrl: './product-request-form.component.html',
   styleUrl: './product-request-form.component.css',
-  providers:[ProductFormService]
+  providers:[ProductFormService, ItemsService, UtilService]
 })
-export class ProductRequestFormComponent {
+export class ProductRequestFormComponent implements OnInit {
 
   productForm:FormGroup;
-  itemList: any[]=[];
-  itemService: any;
-
+  itemList: ItemsDto[]=[];
+  
   constructor(
     private fb:FormBuilder,
     private router:Router,
-    private productFormServices:ProductFormService
-  ){
+    private productFormServices:ProductFormService,
+    private itemService: ItemsService,
+    private util: UtilService
+  ){}
+
+  ngOnInit(): void {
     this.productForm=this.fb.group({
-      itemId:[null],
+      itemId:[''],
       stock:[0,[Validators.required,Validators.min(1)]]
     });
+    this.itemService.fetchAllItems().subscribe(
+      res => {
+        this.itemList = res;
+        this.itemList = this.itemList.filter(item => item.stock > 0);
+      }, error => {
+          this.util.toastr('Unable to fetch items', true);
+      }
+    )
   }
 
   goBack(){
@@ -40,18 +54,22 @@ saveProduct(){
     this.productFormServices.createproductRequest(newProduct).subscribe(
       res=>{
         console.log(res);
-        alert("succesfully requested")
+        this.util.toastr(res.message, false);
         this.productForm.reset();
+        this.router.navigate(['/home/pr-form/view'])
       },
       err =>{
-        console.log(err)
-        alert(err.error.message);
+        this.util.toastr(err.error.message, true);
       }
     )
   }
   else{
-    alert("Please fill all the fields");
+    this.util.toastr('Please fill all the fields', true);
   }
+}
+
+isAdmin():string {
+  return sessionStorage.getItem('role');
 }
 
 routeToView() {

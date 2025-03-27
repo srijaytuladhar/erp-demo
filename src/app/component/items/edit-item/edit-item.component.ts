@@ -48,7 +48,7 @@ constructor(
       (data) =>{
         this.editForm.patchValue(data);
       },(err)=>{
-        this.util.toastr('Error fetching item details');
+        this.util.toastr('Error fetching item details', true);
       }
     );
     }
@@ -57,17 +57,17 @@ constructor(
   onUpdate(){
     if(this.editForm.valid){
     this.itemService.updateItem(this.editForm.value).subscribe(()=>{
-      this.util.toastr('Item updated successfully');
+      this.util.toastr('Item updated successfully', false);
       this.router.navigate(['/home/items']);
     },
     (err)=>{
-      this.util.toastr('Unable to update item');
+      this.util.toastr('Unable to update item', true);
     }
   
   );
   }
   else{
-    this.util.toastr('Please fill in all required fields');
+    this.util.toastr('Please fill in all required fields', true);
   }
 }
 

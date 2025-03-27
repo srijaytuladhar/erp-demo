@@ -6,13 +6,17 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ProductFormService } from '../../service/product-form.service';
 import { Router } from '@angular/router';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
+import {MatCardModule} from '@angular/material/card';
+import { ItemsService } from '../../service/items.service';
+import { UtilService } from '../../service/util.service';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-product-fetch',
-  imports: [CommonModule,ReactiveFormsModule,HttpClientModule,FormsModule,FontAwesomeModule],
+  imports: [CommonModule,ReactiveFormsModule,HttpClientModule,FormsModule,FontAwesomeModule, MatCardModule, MatProgressBarModule],
   templateUrl: './product-fetch.component.html',
   styleUrl: './product-fetch.component.css',
-  providers:[ProductFormService]
+  providers:[ProductFormService, UtilService]
 })
 export class ProductFetchComponent implements OnInit {
   productList:any[]=[];
@@ -21,7 +25,8 @@ export class ProductFetchComponent implements OnInit {
 
   constructor(
     public productServices:ProductFormService,
-    private router:Router
+    private router:Router,
+    private util: UtilService
 
   ){}
   ngOnInit(): void {
@@ -29,7 +34,9 @@ export class ProductFetchComponent implements OnInit {
       res =>{
         this.productList=res;
       },err =>
-        {}
+        {
+          this.util.toastr(err.error.message, true);
+        }
     );
     }
 
@@ -49,13 +56,11 @@ export class ProductFetchComponent implements OnInit {
     const adminAction={ id:productId,action:action };
     this.productServices.adminAction(adminAction).subscribe(
     (res) =>{
-      alert('Product ${action}d successfully: ');
+      this.util.toastr(res.message, false);
       this.loadProduct();
     },
     (err) =>{
-      console.error('Error performing %{action} action:',err);
-      alert('Error ${action}ing product ');
-
+      this.util.toastr(err.error.message, true);
     }
     );
   }

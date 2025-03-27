@@ -10,7 +10,12 @@ export class UtilService {
 
   private _snackBar = inject(MatSnackBar);
 
-  toastr(message: string) {
+  toastr(message: string, isError: boolean) {
+    if (isError) {
+      message = "⚠️ " + message;
+    } else {
+      message = "✅ " + message;
+    }
     this._snackBar.open(message, 'Close', {
       horizontalPosition: 'right',
       verticalPosition: 'top',

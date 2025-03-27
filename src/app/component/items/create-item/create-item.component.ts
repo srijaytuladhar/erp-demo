@@ -42,15 +42,15 @@ export class CreateItemComponent {
       const newItem:ItemsDto=this.itemForm.value;
       this.itemsServices.createItem(newItem).subscribe(
         res=> {
-          this.util.toastr(res.message);
+          this.util.toastr(res.message, false);
           this.itemForm.reset();
         }, err=> {
-          this.util.toastr(err.error.message);
+          this.util.toastr(err.error.message, true);
         }
       )
     }
     else{
-      this.util.toastr('Please fill out all fields');
+      this.util.toastr('Please fill out all fields', true);
     }
   }
 }

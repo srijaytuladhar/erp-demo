@@ -4,6 +4,7 @@ import { ProductRequestFormComponent } from '../component/product-request-form/p
 import { ProductRequestFormDto } from '../model/productRequestForm-dto';
 import { productRequestDto } from '../model/productRequest-dto';
 import { adminActionDto } from '../model/adminAction-dto';
+import { ServerResponse } from '../model/server-response-dto';
 
 @Injectable({
   providedIn: 'root'
@@ -16,10 +17,10 @@ export class ProductFormService {
   }
   
   createproductRequest(productRequestForm:productRequestDto){
-    return this._http.post<String>('http://localhost:8090/product-request/request',productRequestForm)
+    return this._http.post<ServerResponse>('http://localhost:8090/product-request/request',productRequestForm)
   }
   
   adminAction(adminAction:adminActionDto){
-    return this._http.post<String>('http://localhost:8090/product-request/action',adminAction)
+    return this._http.post<ServerResponse>('http://localhost:8090/product-request/action',adminAction)
   }
 }
