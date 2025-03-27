@@ -5,13 +5,14 @@ import { ItemsService } from '../../../service/items.service';
 import { ItemsDto } from '../../../model/item-dto';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
+import { UtilService } from '../../../service/util.service';
 
 @Component({
   selector: 'app-create-item',
   imports: [CommonModule,FormsModule,HttpClientModule, ReactiveFormsModule],
   templateUrl: './create-item.component.html',
   styleUrl: './create-item.component.css',
-  providers:[ItemsService]
+  providers:[ItemsService, UtilService]
 
 })
 export class CreateItemComponent {
@@ -22,7 +23,8 @@ export class CreateItemComponent {
   constructor(
       private fb: FormBuilder,
       private router:Router,
-      private itemsServices:ItemsService
+      private itemsServices:ItemsService,
+      private util: UtilService
     ) 
       {
       this.itemForm = this.fb.group({
@@ -40,17 +42,15 @@ export class CreateItemComponent {
       const newItem:ItemsDto=this.itemForm.value;
       this.itemsServices.createItem(newItem).subscribe(
         res=> {
-          console.log(res)
-          alert("Successfully saved...");
+          this.util.toastr(res.message);
           this.itemForm.reset();
         }, err=> {
-          console.log(err)
-          alert(err.error.message);
+          this.util.toastr(err.error.message);
         }
       )
     }
     else{
-      alert('please fill out all feilds');
+      this.util.toastr('Please fill out all fields');
     }
   } 
 }

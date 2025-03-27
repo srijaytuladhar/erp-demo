@@ -33,6 +33,9 @@
     </tbody>
   </table>
 </div>
-<div *ngIf="itemList.length == 0">
-  No Data Found
-</div>
+
+
+<mat-card appearance="outlined" *ngIf="itemList.length == 0" class="mt-4">
+  <!-- <mat-progress-bar mode="indeterminate"></mat-progress-bar> -->
+  <mat-card-content>No Data Found</mat-card-content>
+</mat-card>

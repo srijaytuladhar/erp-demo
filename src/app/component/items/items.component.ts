@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ItemsService } from '../../service/items.service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -7,10 +7,13 @@ import { Router } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faCoffee, faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {MatCardModule} from '@angular/material/card';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-items',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule,ReactiveFormsModule,FormsModule],
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule,ReactiveFormsModule,FormsModule, MatCardModule, MatProgressBarModule],
   templateUrl: './items.component.html',
   styleUrl: './items.component.css',
   providers: [ItemsService]
@@ -27,13 +30,21 @@ export class ItemsComponent implements OnInit{
     private router: Router
   ) { }
 
+  private _snackBar = inject(MatSnackBar);
 
+  openSnackBar(message: string, action: string) {
+    this._snackBar.open(message, action, {
+      horizontalPosition: 'right',
+      verticalPosition: 'top',
+      panelClass: ['custom-snackbar']  
+    });
+  }
   ngOnInit(): void {
     this.itemService.fetchAllItems().subscribe(
       res => { 
           this.itemList = res;
       }, err => {
-
+        this.openSnackBar('Unable to fetch Items', 'Dismiss');
       }
     );
   }

@@ -19,16 +19,16 @@
                     <div data-mdb-input-init class="form-outline mb-4">
                       <label class="form-label" for="form2Example11">Username</label>
                       <input type="email" id="form2Example11" class="form-control"
-                        placeholder="Phone number or email address" />
+                        placeholder="Phone number or email address" #username />
                     </div>
   
                     <div data-mdb-input-init class="form-outline mb-4">
                       <label class="form-label" for="form2Example22">Password</label>
-                      <input type="password" id="form2Example22" class="form-control" />
+                      <input type="password" id="form2Example22" class="form-control" #password />
                     </div>
   
                     <div class="text-center pt-1 mb-5 pb-1">
-                      <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block fa-lg gradient-custom-2 mb-3" type="button" (click)="login()">Log
+                      <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block fa-lg gradient-custom-2 mb-3" type="button" (click)="login(username.value, password.value)">Log
                         in</button>
                       <!-- <a class="text-muted" href="#!">Forgot password?</a> -->
                     </div>
