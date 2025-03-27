@@ -3,3 +3,8 @@
     font-size: 12px;
     font-weight: bold;
 }
+
+.custom-snackbar {
+    background-color: #4caf50; /* Green background */
+    color: red; /* White text color */
+  }

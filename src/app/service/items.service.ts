@@ -1,8 +1,9 @@
 import { Injectable, NgModule } from '@angular/core';
 import { ItemsDto } from '../model/item-dto';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule, HttpHeaders } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
+import { ServerResponse } from '../model/server-response-dto';
 
 
 @Injectable({
@@ -15,12 +16,22 @@ export class ItemsService {
   constructor(private _http: HttpClient) { }
 
   fetchAllItems() {
-    return this._http.get<ItemsDto[]>('http://localhost:8090/items');
+    
+  let headers = new HttpHeaders({
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+  });
+
+    return this._http.get<ItemsDto[]>('http://localhost:8090/items', { headers: headers});
   }
 
  
   createItem(item: ItemsDto){
-    return this._http.post<String>('http://localhost:8090/items/creat-items',item);
+    let headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+    });
+    return this._http.post<ServerResponse>('http://localhost:8090/items/creat-items',item, {headers: headers});
   }
 
   // editIteam(id:number){

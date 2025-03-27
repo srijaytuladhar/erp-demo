@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule} from '@angular/common/http';
 import { ItemsDto } from '../../../model/item-dto';
+import { UtilService } from '../../../service/util.service';
 
 @Component({
   selector: 'app-edit-item',
@@ -22,7 +23,8 @@ constructor(
   private fb:FormBuilder,
   private itemService:ItemsService,
   private route:ActivatedRoute,
-  private router:Router
+  private router:Router,
+  private util: UtilService
 ){}
   ngOnInit(): void {
     this.editForm=this.fb.group(
@@ -46,7 +48,7 @@ constructor(
       (data) =>{
         this.editForm.patchValue(data);
       },(err)=>{
-        alert('Error fetching item details')
+        this.util.toastr('Error fetching item details');
       }
     );
     }
@@ -55,17 +57,17 @@ constructor(
   onUpdate(){
     if(this.editForm.valid){
     this.itemService.updateItem(this.editForm.value).subscribe(()=>{
-      alert('Item updated successfully')
+      this.util.toastr('Item updated successfully');
       this.router.navigate(['/home/items']);
     },
     (err)=>{
-      alert('update failed: '+err.error.message);
+      this.util.toastr('Unable to update item');
     }
   
   );
   }
   else{
-    alert('Please fill in all required fields');
+    this.util.toastr('Please fill in all required fields');
   }
 }
 
