@@ -10,6 +10,7 @@ import { EditItemComponent } from './component/items/edit-item/edit-item.compone
 import { EditUserComponent } from './component/user/edit-user/edit-user.component';
 import { ProductFetchComponent } from './component/product-fetch/product-fetch.component';
 import { ProductRequestFormComponent } from './component/product-request-form/product-request-form.component';
+import { GoodsReceiveNoteComponent } from './component/goods-receive-note/goods-receive-note.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -26,7 +27,8 @@ export const routes: Routes = [
         { path:'items/edit/:id', component:EditItemComponent },
         { path:'users/edit/:id', component:EditUserComponent },
         { path:'pr-form',component:ProductRequestFormComponent },
-        { path:'pr-form/view', component:ProductFetchComponent }
+        { path:'pr-form/view', component:ProductFetchComponent },
+        { path:'grn-form', component:GoodsReceiveNoteComponent},
         
     ]
   },
