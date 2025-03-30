@@ -13,6 +13,7 @@ import { ProductRequestFormComponent } from './component/product-request-form/pr
 import { StoreRequisitionComponent } from './component/store-requisition/store-requisition.component';
 import { CreateStoreRequisitionComponent } from './component/store-requisition/create-store-requisition/create-store-requisition.component';
 import { ViewStoreRequisitionComponent } from './component/store-requisition/view-store-requisition/view-store-requisition.component';
+import { GoodsReceiveNoteComponent } from './component/goods-receive-note/goods-receive-note.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -33,7 +34,14 @@ export const routes: Routes = [
         { path:'users/edit/:id', component:EditUserComponent },
         { path:'pr-form',component:ProductRequestFormComponent },
         { path:'pr-form/view', component:ProductFetchComponent }
-        
+        { path: 'user', component:UserComponent },
+        { path: 'users/create', component:UserCreateComponent },
+        { path: 'items/edit/:id', component:EditItemComponent },
+        { path: 'users/edit/:id', component:EditUserComponent },
+        { path: 'pr-form',component:ProductRequestFormComponent },
+        { path: 'pr-form/view', component:ProductFetchComponent },
+        { path: 'grn-form', component:GoodsReceiveNoteComponent},
+
     ]
   },
 ];
