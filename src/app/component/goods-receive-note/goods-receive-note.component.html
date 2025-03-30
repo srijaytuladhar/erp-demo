@@ -1,6 +1,6 @@
 <h2>Received Goods </h2>
 
-<button class="btn btn-success" (click)= "routeToCreatePage()"> List</button>
+<button class="btn btn-success" (click)= "routeToCreatePage()"> Go Back</button>
 
 <div *ngIf="goodsList.length > 0">
     <table class="table">
@@ -8,7 +8,7 @@
         <tr>
             
           <th scope="col">ID</th>
-          <th scope="col">>Action By</th>
+          <th scope="col">Action By</th>
           <th scope="col">Action Date</th> 
           <th scope="col">Action Status</th>
           <th scope="col">Item Id</th>
@@ -37,7 +37,9 @@
         </tr>
       </tbody>
     </table>
-    <div *ngIf="goodsList.length == 0">
-      No Goods Found
-     </div>
-  </div>
+</div>
+
+<mat-card appearance="outlined" *ngIf="goodsList.length == 0" class="mt-4">
+  <!-- <mat-progress-bar mode="indeterminate"></mat-progress-bar> -->
+  <mat-card-content>No Data Found</mat-card-content>
+</mat-card>
