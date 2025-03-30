@@ -33,7 +33,7 @@ export const routes: Routes = [
         { path:'items/edit/:id', component:EditItemComponent },
         { path:'users/edit/:id', component:EditUserComponent },
         { path:'pr-form',component:ProductRequestFormComponent },
-        { path:'pr-form/view', component:ProductFetchComponent }
+        { path:'pr-form/view', component:ProductFetchComponent },
         { path: 'user', component:UserComponent },
         { path: 'users/create', component:UserCreateComponent },
         { path: 'items/edit/:id', component:EditItemComponent },
