@@ -1,0 +1,38 @@
+<h2>Store Requisition</h2>
+
+
+<button class="btn btn-success" (click)="routeToCreate()">Make Store Requisition</button>
+
+
+<div class="mt-5"></div>
+<p>show list of current store requisition</p>
+<table class="table">
+    <thead>
+        <tr>
+        <th scope="col">Action</th>
+        <th scope="col">ID</th>
+        <th scope="col">Project to be Used</th>
+        <th scope="col">Purpose</th>
+        <th scope="col">Requested By</th>
+        <th scope="col">Requested Date</th>
+        <th scope="col">Issued By</th>
+        <th scope="col">Issued Date</th>
+        <th scope="col">Received By</th>
+        <th scope="col">Received Date</th>
+    </tr>
+    </thead>
+    <tbody class="table-group-divider">
+        <tr>
+            <td><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView()"></mat-icon></td>
+            <td>1</td>
+            <td>Project 1</td>
+            <td>I want these for certain use for my project.</td>
+            <td>Samip</td>
+            <td>2025-01-12 12:22:22</td>
+            <td>Admin</td>
+            <td>2025-01-12 12:22:22</td>
+            <td>Siza</td>
+            <td>2025-01-12 12:22:22</td>
+        </tr>
+    </tbody>
+</table>

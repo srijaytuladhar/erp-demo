@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { ItemsService } from '../../service/items.service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -10,10 +10,20 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatCardModule} from '@angular/material/card';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
+import {MatButtonModule} from '@angular/material/button';
+import {
+  MatDialog,
+  MatDialogActions,
+  MatDialogClose,
+  MatDialogContent,
+  MatDialogRef,
+  MatDialogTitle,
+} from '@angular/material/dialog';
+import { DialogComponent } from '../utils/dialog/dialog.component';
 
 @Component({
   selector: 'app-items',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule,ReactiveFormsModule,FormsModule, MatCardModule, MatProgressBarModule],
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule,ReactiveFormsModule,FormsModule, MatCardModule, MatProgressBarModule, MatButtonModule],
   templateUrl: './items.component.html',
   styleUrl: './items.component.css',
   providers: [ItemsService]
@@ -31,7 +41,15 @@ export class ItemsComponent implements OnInit{
   ) { }
 
   private _snackBar = inject(MatSnackBar);
+  readonly dialog = inject(MatDialog);
 
+  openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
+    this.dialog.open(DialogComponent, {
+      width: '250px',
+      enterAnimationDuration,
+      exitAnimationDuration,
+    });
+  }
   openSnackBar(message: string, action: string) {
     this._snackBar.open(message, action, {
       horizontalPosition: 'right',

@@ -10,6 +10,9 @@ import { EditItemComponent } from './component/items/edit-item/edit-item.compone
 import { EditUserComponent } from './component/user/edit-user/edit-user.component';
 import { ProductFetchComponent } from './component/product-fetch/product-fetch.component';
 import { ProductRequestFormComponent } from './component/product-request-form/product-request-form.component';
+import { StoreRequisitionComponent } from './component/store-requisition/store-requisition.component';
+import { CreateStoreRequisitionComponent } from './component/store-requisition/create-store-requisition/create-store-requisition.component';
+import { ViewStoreRequisitionComponent } from './component/store-requisition/view-store-requisition/view-store-requisition.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -21,6 +24,9 @@ export const routes: Routes = [
         { path: 'items', component: ItemsComponent },
         { path: 'dashboard', component: DashboardComponent },
         { path: 'items/create', component: CreateItemComponent },
+        { path:'store-requisition', component:StoreRequisitionComponent },
+        { path:'create-store-requisition', component:CreateStoreRequisitionComponent },
+        { path:'store-requisition/:id', component:ViewStoreRequisitionComponent },
         { path:'user', component:UserComponent },
         { path:'users/create', component:UserCreateComponent },
         { path:'items/edit/:id', component:EditItemComponent },

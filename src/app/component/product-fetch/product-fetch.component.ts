@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -16,7 +16,7 @@ import {MatProgressBarModule} from '@angular/material/progress-bar';
   imports: [CommonModule,ReactiveFormsModule,HttpClientModule,FormsModule,FontAwesomeModule, MatCardModule, MatProgressBarModule],
   templateUrl: './product-fetch.component.html',
   styleUrl: './product-fetch.component.css',
-  providers:[ProductFormService, UtilService]
+  providers:[ProductFormService, UtilService, DatePipe]
 })
 export class ProductFetchComponent implements OnInit {
   productList:any[]=[];
@@ -26,8 +26,8 @@ export class ProductFetchComponent implements OnInit {
   constructor(
     public productServices:ProductFormService,
     private router:Router,
-    private util: UtilService
-
+    private util: UtilService,
+    private datePipe: DatePipe
   ){}
   ngOnInit(): void {
     this.productServices.fetchProductList().subscribe(
@@ -40,6 +40,9 @@ export class ProductFetchComponent implements OnInit {
     );
     }
 
+    convertDate(date): string {
+      return this.datePipe.transform(date, 'yyyy-MM-dd HH:mm:ss');
+    }
 
   loadProduct(){
     this.productServices.fetchProductList().subscribe(
