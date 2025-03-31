@@ -2,7 +2,7 @@
 
 <button class="btn btn-secondary" (click)="route()">Go Back</button>
 
-<div class="mt-5">
+<!-- <div class="mt-5">
     <p>same as PR form but with multiple selection for items </p>
     <form>
         <input class="form-control" type="text" placeholder="Purpose"/>
@@ -12,6 +12,76 @@
         <input class="form-control" type="text" placeholder="Purpose"/>
     </form>
     <button class="btn btn-success mt-4">Submit</button>
-</div>
+</div> -->
+<div class="mt-5">
+    <h4>Create User Form:</h4>
+  
+    <form [formGroup]="storeForm" (ngSubmit)="saveStore()">
+      <input
+        class="form-control"
+        type="text"
+        placeholder="project used"
+        formControlName="usedProject"
+      />
+  
+      <input
+        class="form-control"
+        type="text"
+        placeholder="purpose"
+        formControlName="purpose"
+      />
 
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Requested By"
+        formControlName="requestedBy"
+      />
+      <input
+        class="form-control"
+        type="Date"
+        placeholder="Requested Date"
+        formControlName="requestedDate"
+      />
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Issue By"
+        formControlName="issuedBy"
+      />
+      <input
+        class="form-control"
+        type="Date"
+        placeholder="Issued Date"
+        formControlName="issueDate"
+      />
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Receive By"
+        formControlName="receiveBy"
+      />  
+      <input
+        class="form-control"
+        type="Date"
+        placeholder="Receive Date"
+        formControlName="receiveDate"
+      /> 
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Items"
+        formControlName="items"
+      />   
+      <input
+      class="form-control"
+      type="number"
+      placeholder="Quqntity"
+      formControlName="quantity"
+    />   
+      <button class="btn btn-success" type="submit">
+        Create
+      </button>
+    </form>
+  </div>
 

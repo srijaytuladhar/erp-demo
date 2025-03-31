@@ -10,6 +10,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { GoodsReceiveNoteService } from '../../service/goods-receive-note.service';
 import { UtilService } from '../../service/util.service';
+import { UsersDto } from '../../model/users-dto';
+import { UsersService } from '../../service/users.service';
 
 @Component({
   selector: 'app-goods-receive-note',
@@ -23,13 +25,14 @@ export class GoodsReceiveNoteComponent implements OnInit {
 
   goodsList:GoodsReceiveDto[]=[];
   goodsForm:FormGroup;
+  userList:UsersDto[]=[];
 
 
   constructor(
     private fb:FormBuilder,
     public goodsReceiveNoteServicecs:GoodsReceiveNoteService,
     private router:Router,
-    private util: UtilService
+    private util: UtilService,
 
   ){}
 
@@ -72,6 +75,7 @@ export class GoodsReceiveNoteComponent implements OnInit {
         }
       );
   }
+  
   loadGoods(){
     this.goodsReceiveNoteServicecs.fetchGoodsNote().subscribe(
       (data)=>{
@@ -81,5 +85,5 @@ export class GoodsReceiveNoteComponent implements OnInit {
         console.error('Error fetching product List: ',err);
       }
     );
-  }
+  } 
 }

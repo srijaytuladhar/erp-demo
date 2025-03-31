@@ -1,4 +1,5 @@
-export interface UsersDto{
+export class UsersDto{
+
     userid?:number;
     username:string
     password:string
@@ -7,4 +8,5 @@ export interface UsersDto{
     date_joined:string
     position:string
     email:string
-}
+    role:string
+}   

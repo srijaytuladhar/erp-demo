@@ -1,12 +1,15 @@
-export interface GoodsReceiveDto{
+import { UsersDto } from "./users-dto";
+
+export interface GoodsReceiveDto extends UsersDto{
     id:number;
-    requestedBy:number;
+    requestedBy:string;
     requestedByName:string
     itemId:number;
     itemName:string;
     stocks:number;
-    actionBy:number;
+    actionBy:string;
     actionStatus:string;
     requestedDate:string
     actionDate:string
+    createdBy:string
 }
