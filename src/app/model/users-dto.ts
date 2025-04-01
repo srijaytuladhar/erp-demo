@@ -1,6 +1,6 @@
 export class UsersDto{
 
-    userid?:number;
+    userid:number;
     username:string
     password:string
     created_date:string
@@ -9,4 +9,7 @@ export class UsersDto{
     position:string
     email:string
     role:string
+    fullName:string
+   
+  
 }   

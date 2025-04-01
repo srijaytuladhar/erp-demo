@@ -11,7 +11,6 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { GoodsReceiveNoteService } from '../../service/goods-receive-note.service';
 import { UtilService } from '../../service/util.service';
 import { UsersDto } from '../../model/users-dto';
-import { UsersService } from '../../service/users.service';
 
 @Component({
   selector: 'app-goods-receive-note',
@@ -25,11 +24,11 @@ export class GoodsReceiveNoteComponent implements OnInit {
 
   goodsList:GoodsReceiveDto[]=[];
   goodsForm:FormGroup;
-  userList:UsersDto[]=[];
+  userList:UsersDto;
 
 
   constructor(
-    private fb:FormBuilder,
+   
     public goodsReceiveNoteServicecs:GoodsReceiveNoteService,
     private router:Router,
     private util: UtilService,

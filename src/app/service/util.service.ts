@@ -5,6 +5,15 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   providedIn: 'root'
 })
 export class UtilService {
+  showLoder() {
+    throw new Error('Method not implemented.');
+  }
+  hideLoder() {
+    throw new Error('Method not implemented.');
+  }
+  hideLoader() {
+    throw new Error('Method not implemented.');
+  }
   getUsers: any;
 
   constructor() { }

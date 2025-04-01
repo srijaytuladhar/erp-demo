@@ -1,6 +1,6 @@
 import { UsersDto } from "./users-dto";
 
-export interface GoodsReceiveDto extends UsersDto{
+export interface GoodsReceiveDto{
     id:number;
     requestedBy:string;
     requestedByName:string
@@ -12,4 +12,5 @@ export interface GoodsReceiveDto extends UsersDto{
     requestedDate:string
     actionDate:string
     createdBy:string
+    fullName:string
 }

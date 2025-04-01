@@ -17,6 +17,18 @@
     <h4>Create User Form:</h4>
   
     <form [formGroup]="storeForm" (ngSubmit)="saveStore()">
+      <div *ngFor=" let item of items.controls; let i=index"[formGroupName]="i">
+      <input
+      class="form-control"
+        type="text"
+        placeholder="Items"
+        formControlName="items"/> 
+        
+      <input class="form-control"type="number"placeholder="Quqntity"formControlName="quantity"/>  <br>
+    <label type="button" class="btn btn-success" (click)="addItem()">Add</label>
+    <label type="button" class="btn btn-danger" (click)="removeItem(i)">Remove</label> <br> <br>
+
+  </div> 
       <input
         class="form-control"
         type="text"
@@ -67,18 +79,7 @@
         placeholder="Receive Date"
         formControlName="receiveDate"
       /> 
-      <input
-        class="form-control"
-        type="text"
-        placeholder="Items"
-        formControlName="items"
-      />   
-      <input
-      class="form-control"
-      type="number"
-      placeholder="Quqntity"
-      formControlName="quantity"
-    />   
+      
       <button class="btn btn-success" type="submit">
         Create
       </button>

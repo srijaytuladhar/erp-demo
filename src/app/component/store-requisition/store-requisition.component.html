@@ -22,17 +22,17 @@
     </tr>
     </thead>
     <tbody class="table-group-divider">
-        <tr>
+        <tr *ngFor="let s of storeList">
             <td><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView()"></mat-icon></td>
-            <td>1</td>
-            <td>Project 1</td>
-            <td matTooltip="I want these for certain use for my project." class="hover">I want....</td>
-            <td>Samip</td>
-            <td>2025-01-12 12:22:22</td>
-            <td>Admin</td>
-            <td>2025-01-12 12:22:22</td>
-            <td>Siza</td>
-            <td>2025-01-12 12:22:22</td>
+            <td>{{ s.id}}</td>
+            <td>{{s.usedProject}}</td>
+            <td  class="hover">{{s.purpose}}</td>
+            <td>{{s.requestedBy}}</td>
+            <td>{{s.requestedDate}}</td>
+            <td>{{s.issuedBy}}</td>
+            <td>{{s.issueDate}}</td>
+            <td>{{s.receiveBy}}</td>
+            <td>{{s.receiveDate}}</td>
         </tr>
     </tbody>
 </table>

@@ -21,7 +21,11 @@
         <tr *ngFor="let goods of goodsList">
         
           <td>{{ goods.id }}</td>
-          <td>{{ goods.created_by }}</td>
+          <td>
+           
+            {{ goods.fullName }}
+           
+          </td> 
           <td>{{ goods.actionDate }}</td>
           <td>{{ goods.actionStatus }}</td>
           <td>{{ goods.itemId }}</td>

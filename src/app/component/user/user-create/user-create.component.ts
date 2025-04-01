@@ -29,7 +29,8 @@ export class UserCreateComponent {
       created_by:['',Validators.required],
       date_joined:['',Validators.required],
       position:['',Validators.required],
-      email:['',Validators.required]
+      email:['',Validators.required],
+      fullName:['',Validators.required]
     });
   }
   goBack(){
