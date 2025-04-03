@@ -16,6 +16,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 })
 export class ViewStoreRequisitionComponent {
   storeList:StoreRequisitionDto[]=[];
+  selectedItem: any;
   constructor(
     private router: Router,
     public storeRequisitionServices:StoreRequisitionService
@@ -37,5 +38,8 @@ export class ViewStoreRequisitionComponent {
 
   route() {
     this.router.navigate(['/home/store-requisition']);
+  }
+  viewItem(storeid: number) {
+    this.selectedItem = this.storeList.find(item => item.storeid === storeid);
   }
 }

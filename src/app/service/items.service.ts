@@ -17,12 +17,12 @@ export class ItemsService {
 
   fetchAllItems() {
     
-  let headers = new HttpHeaders({
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer ' + sessionStorage.getItem('token')
-  });
+  // let headers = new HttpHeaders({
+  //   'Content-Type': 'application/json',
+  //   'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+  // });
 
-    return this._http.get<ItemsDto[]>('http://localhost:8090/items', { headers: headers});
+    return this._http.get<ItemsDto[]>('http://localhost:8090/items');
   }
 
  

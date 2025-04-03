@@ -2,33 +2,33 @@
 
 <button class="btn btn-secondary" (click)="route()">Go Back</button>
 
-<!-- <div class="mt-5">
-    <p>same as PR form but with multiple selection for items </p>
-    <form>
-        <input class="form-control" type="text" placeholder="Purpose"/>
-        <input class="form-control" type="text" placeholder="Purpose"/>
-        <input class="form-control" type="text" placeholder="Purpose"/>
-        <input class="form-control" type="text" placeholder="Purpose"/>
-        <input class="form-control" type="text" placeholder="Purpose"/>
-    </form>
-    <button class="btn btn-success mt-4">Submit</button>
-</div> -->
 <div class="mt-5">
     <h4>Create User Form:</h4>
   
     <form [formGroup]="storeForm" (ngSubmit)="saveStore()">
+      <div *ngIf="items && items.controls?.length > 0">
+        <div formArrayName="items">
       <div *ngFor=" let item of items.controls; let i=index"[formGroupName]="i">
-      <input
-      class="form-control"
-        type="text"
-        placeholder="Items"
-        formControlName="items"/> 
+      
+         
+        <select class="form-control" id="item" formControlName="id">
+          <option value="" disabled>Select an item </option>
+          <option *ngFor="let i of itemList" [value]="i.id">{{ i.name }} | Remaining: {{ i.stock}}</option>
+        </select>
+        <div *ngIf="items.at(i).get('id')?.invalid && items.at(i).get('id')?.touched" class="text-danger">
+          Please select an item.
+        </div>
         
-      <input class="form-control"type="number"placeholder="Quqntity"formControlName="quantity"/>  <br>
-    <label type="button" class="btn btn-success" (click)="addItem()">Add</label>
-    <label type="button" class="btn btn-danger" (click)="removeItem(i)">Remove</label> <br> <br>
-
-  </div> 
+      <input class="form-control"type="number"placeholder="stock"formControlName="quantity"/>  <br>
+      <div *ngIf="items.at(i).get('quantity')?.invalid && items.at(i).get('quantity')?.touched" class="text-danger">
+        Please enter a valid stock.
+      </div>
+      <label type="button" class="btn btn-success" (click)="addItem()">Add</label>
+      <label type="button" class="btn btn-danger" (click)="removeItem(i)">Remove</label> <br> <br>
+      </div>
+      </div>
+      </div>
+  
       <input
         class="form-control"
         type="text"
@@ -43,24 +43,34 @@
         formControlName="purpose"
       />
 
-      <input
+      <!-- <input
         class="form-control"
         type="text"
         placeholder="Requested By"
         formControlName="requestedBy"
-      />
+      /> -->
+      <select class="form-control" id="item" formControlName="requestedBy">
+        <option value="" disabled [selected]="true">Select full name</option>
+        <option *ngFor="let i of userList" value="{{i.userid}}">{{i.fullName}}</option>
+      </select>
       <input
         class="form-control"
         type="Date"
         placeholder="Requested Date"
         formControlName="requestedDate"
       />
-      <input
+      <!-- <input
         class="form-control"
         type="text"
         placeholder="Issue By"
         formControlName="issuedBy"
-      />
+      /> -->
+      <select class="form-control" id="item" formControlName="issuedBy">
+        <option value="" disabled [selected]="true">Select  username</option>
+        <option *ngFor="let i of userList" value="{{i.userid}}">{{i.username}}</option>
+      </select>
+
+      
       <input
         class="form-control"
         type="Date"
@@ -84,5 +94,5 @@
         Create
       </button>
     </form>
-  </div>
+</div>
 

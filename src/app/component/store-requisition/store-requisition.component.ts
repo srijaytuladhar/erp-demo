@@ -18,7 +18,13 @@ import { StoreRequisitionDto } from '../../model/store-requistion-dto';
 })
 export class StoreRequisitionComponent implements OnInit {
 
-  storeList:StoreRequisitionDto[]=[];
+
+// viewItem(storeId: number) {
+//   this.selectedItem=this.storeList.find(item=>item.storeid===storeId)
+// }
+
+    // selectedItem:any=null;
+    storeList:StoreRequisitionDto[]=[];
   constructor(
     private router: Router,
     public storeRequisitionServices:StoreRequisitionService

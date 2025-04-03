@@ -1,6 +1,8 @@
+import { ItemsDto } from "./item-dto";
+
 export class StoreRequisitionDto{
 
-    id:number;
+    storeid:number;
     usedProject:string;
     purpose:string;
     requestedBy:string;
