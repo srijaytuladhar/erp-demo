@@ -21,25 +21,19 @@
         <tr *ngFor="let goods of goodsList">
         
           <td>{{ goods.id }}</td>
-          <td>{{ goods.actionBy }}</td>
+          <td>{{ getUserFullName(goods.actionBy) }}</td>
           <td>{{ goods.actionDate }}</td>
           <td>{{ goods.actionStatus }}</td>
           <td>{{ goods.itemId }}</td>
-          <td>{{ goods.requestedBy }}</td>
+          <td>{{ goods.requestedByName}}</td>
           <td>{{ goods.requestedDate }}</td>
           <td>{{ goods.stocks }}</td>
-          <!-- <td>
-            <label class="{{goods.stock > 0 ? '': 'bg-danger text-white outofstock'}}">
-              {{item.stock > 0 ? item.stock : 'Out of Stock'}}
-            </label>
-          </td> -->
-          <!-- <td>{{item.createdDate}}</td> -->
+       
         </tr>
       </tbody>
     </table>
 </div>
 
 <mat-card appearance="outlined" *ngIf="goodsList.length == 0" class="mt-4">
-  <!-- <mat-progress-bar mode="indeterminate"></mat-progress-bar> -->
   <mat-card-content>No Data Found</mat-card-content>
 </mat-card>

@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { UsersDto } from '../model/users-dto';
 import { Observable } from 'rxjs';
@@ -12,6 +12,10 @@ export class UsersService {
 
 
   fetchAllUsers() {
+    // const headers = new HttpHeaders({
+    //   'Authorization': 'Bearer ' + localStorage.getItem('token'),
+    //   'Content-Type': 'application/json'
+    // });
       return this._http.get<UsersDto[]>('http://localhost:8090/users');
     }
   

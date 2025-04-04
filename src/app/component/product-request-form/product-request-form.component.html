@@ -14,13 +14,6 @@
         <option value="" disabled [selected]="true">Select an item from the list</option>
         <option *ngFor="let i of itemList" value="{{i.id}}">{{i.name}} | Remaining: {{i.stock}}</option>
       </select>
-      <!-- <input
-        class="form-control"
-        type="text"
-        placeholder="Itemid"
-        formControlName="itemId"
-      /> -->
-  
       <input
         class="form-control"
         type="text"
