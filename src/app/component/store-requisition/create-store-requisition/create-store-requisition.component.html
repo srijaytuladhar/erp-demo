@@ -8,25 +8,37 @@
     <form [formGroup]="storeForm" (ngSubmit)="saveStore()">
       <div *ngIf="items && items.controls?.length > 0">
         <div formArrayName="items">
-      <div *ngFor=" let item of items.controls; let i=index"[formGroupName]="i">
-      
-         
-        <select class="form-control" id="item" formControlName="id">
-          <option value="" disabled>Select an item </option>
-          <option *ngFor="let i of itemList" [value]="i.id">{{ i.name }} | Remaining: {{ i.stock}}</option>
-        </select>
-        <div *ngIf="items.at(i).get('id')?.invalid && items.at(i).get('id')?.touched" class="text-danger">
-          Please select an item.
+          <table>
+            <tr>
+                <div *ngFor=" let item of items.controls; let i=index"[formGroupName]="i">
+                  <td>
+                  <select class="form-control" id="item" formControlName="id">
+                    <option value="" disabled>Select an item </option>
+                    <option *ngFor="let i of itemList" [value]="i.id">{{ i.name }} | Remaining: {{ i.stock}}</option>
+                  </select>
+                  <div *ngIf="items.at(i).get('id')?.invalid && items.at(i).get('id')?.touched" class="text-danger">
+                    Please select an item.
+                  </div>
+                  
+                <input class="form-control"type="number"placeholder="stock"formControlName="quantity"/>  <br>
+                <div *ngIf="items.at(i).get('quantity')?.invalid && items.at(i).get('quantity')?.touched" class="text-danger">
+                  Please enter a valid stock.
+                </div>
+              </td>
+              <td>
+                
+          
+                <label type="button" class="btn btn-sm btn-success" (click)="addItem()"><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="add"></mat-icon></label>
+                <label type="button" class="btn btn-sm btn-danger" (click)="removeItem(i)"><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="remove"></mat-icon>
+                </label> <br> <br>
+              </td>
+
+                </div>
+
+            </tr>
+          </table>
+          
         </div>
-        
-      <input class="form-control"type="number"placeholder="stock"formControlName="quantity"/>  <br>
-      <div *ngIf="items.at(i).get('quantity')?.invalid && items.at(i).get('quantity')?.touched" class="text-danger">
-        Please enter a valid stock.
-      </div>
-      <label type="button" class="btn btn-success" (click)="addItem()">Add</label>
-      <label type="button" class="btn btn-danger" (click)="removeItem(i)">Remove</label> <br> <br>
-      </div>
-      </div>
       </div>
   
       <input

@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { UsersDto } from '../model/users-dto';
 import { Observable } from 'rxjs';
+import { PathConstant } from '../config/path-constant';
 
 @Injectable({
   providedIn: 'root'
@@ -16,17 +17,17 @@ export class UsersService {
     //   'Authorization': 'Bearer ' + localStorage.getItem('token'),
     //   'Content-Type': 'application/json'
     // });
-      return this._http.get<UsersDto[]>('http://localhost:8090/users');
+      return this._http.get<UsersDto[]>(PathConstant.API_ENDPOINT + 'users');
     }
   
   createUser(user:UsersDto){
-    return this._http.post<String>('http://localhost:8090/users/create-users',user,{responseType:'text' as 'json'});
+    return this._http.post<String>(PathConstant.API_ENDPOINT + 'users/create-users',user,{responseType:'text' as 'json'});
 
   }
   updateUser(user:UsersDto):Observable<String>{
-    return this._http.put<String>('http://localhost:8090/users/update-user',user)
+    return this._http.put<String>(PathConstant.API_ENDPOINT + 'users/update-user',user)
   }
   getUserById(id:number):Observable<UsersDto>{
-    return this._http.get<UsersDto>(`http://localhost:8090/users/get-user/${id}`)
+    return this._http.get<UsersDto>(PathConstant.API_ENDPOINT + `users/get-user/${id}`)
   }
 }

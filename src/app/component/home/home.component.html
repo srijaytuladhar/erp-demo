@@ -12,7 +12,7 @@
     <div id="sidebar-wrapper">
         <ul class="sidebar-nav">
             <li class="text-light">
-                Welcome,   <span><a href="/home/profile"><b>{{name}}</b></a></span>
+                Welcome, <b class="profile" (click)="profile()">{{name}}</b>
             </li>
             <li class="sidebar-brand">
                 <a href="/home/dashboard">
@@ -20,31 +20,28 @@
                 </a>
             </li>
             <li>
-                <a href="/home/dashboard">Profile</a>
+                <a (click)="route('/home/dashboard')">Dashboard</a>
             </li>
             <li>
-                <a href="/home/dashboard">Dashboard</a>
+                <a (click)="route('/home/items')">Items</a>
+            </li>
+            <li (click)="route('/home/store-requisition')">
+                <button matBadge="7" matBadgeSize="large" class="btn text-white">Store Requisition</button>
+            </li>
+            <li (click)="route('/home/pr-form')">
+                <button matBadge="1" matBadgeSize="large" class="btn text-white" >PR Form</button>
             </li>
             <li>
-                <a href="/home/items">Items</a>
+                <a (click)="route('/home/dashboard')">PO Form</a>
             </li>
             <li>
-                <a href="/home/store-requisition">Store Requisition</a>
+                <a (click)="route('/home/grn-form')">GRN Form</a>
             </li>
             <li>
-                <a href="/home/pr-form"><span matBadge="1" matBadgeOverlap="false">PR Form</span></a>
-            </li>
-            <li>
-                <a href="/home/dashboard">PO Form</a>
-            </li>
-            <li>
-                <a href="/home/grn-form">GRN Form</a>
-            </li>
-            <li>
-                <a href="/home/user">Users</a>
+                <a (click)="route('/home/user')">Users</a>
             </li>
             <li class="sidebar-brand mt-5">
-                <a href="/login" class="text-danger">Logout</a>
+                <label class="text-danger" (click)="logout()">Logout</label>
             </li>
         </ul>
     </div>
@@ -63,4 +60,4 @@
     <!-- /#page-content-wrapper -->
 
 </div>
-<!-- /#wrapper -->
+<!-- /#wrapper -->            

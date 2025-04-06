@@ -10,10 +10,11 @@ import { ItemsService } from '../../../service/items.service';
 import { UtilService } from '../../../service/util.service';
 import { UsersService } from '../../../service/users.service';
 import { UsersDto } from '../../../model/users-dto';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
   selector: 'app-create-store-requisition',
-  imports: [HttpClientModule,ReactiveFormsModule,CommonModule,FormsModule],
+  imports: [HttpClientModule,ReactiveFormsModule,CommonModule,FormsModule, MatIconModule],
   templateUrl: './create-store-requisition.component.html',
   styleUrl: './create-store-requisition.component.css',
   providers:[StoreRequisitionService,ItemsService,UtilService,UsersService]
