@@ -14,6 +14,7 @@ import { StoreRequisitionComponent } from './component/store-requisition/store-r
 import { CreateStoreRequisitionComponent } from './component/store-requisition/create-store-requisition/create-store-requisition.component';
 import { ViewStoreRequisitionComponent } from './component/store-requisition/view-store-requisition/view-store-requisition.component';
 import { GoodsReceiveNoteComponent } from './component/goods-receive-note/goods-receive-note.component';
+import { UserProfileComponent } from './component/user-profile/user-profile.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -23,6 +24,7 @@ export const routes: Routes = [
     component: HomeComponent,
     children: [
         { path: 'items', component: ItemsComponent },
+        { path: 'profile', component: UserProfileComponent },
         { path: 'dashboard', component: DashboardComponent },
         { path: 'items/create', component: CreateItemComponent },
         { path:'store-requisition', component:StoreRequisitionComponent },

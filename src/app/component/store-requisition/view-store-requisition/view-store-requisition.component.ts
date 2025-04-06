@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { UtilService } from '../../../service/util.service';
 
 @Component({
   selector: 'app-view-store-requisition',
@@ -16,21 +17,23 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 })
 export class ViewStoreRequisitionComponent {
   storeList:StoreRequisitionDto[]=[];
+  viewDto:  StoreRequisitionDto;
   selectedItem: any;
   constructor(
     private router: Router,
-    public storeRequisitionServices:StoreRequisitionService
+    public storeRequisitionServices:StoreRequisitionService,
+    private util: UtilService
   ) {
 
   }
   ngOnInit(): void {
-    this.storeRequisitionServices.fetchAllStore().subscribe(
+    // todo: send id dynamically like items
+    this.storeRequisitionServices.fetchById(1).subscribe(
       res =>{
-        this.storeList=res;
+        this.viewDto=res;
       },err =>{
-
+          this.util.toastr(err.error.message, true);
       }
-
     );
     
   }

@@ -6,10 +6,14 @@ import { ItemsDto } from '../../../model/item-dto';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { UtilService } from '../../../service/util.service';
+import {MatSelectModule} from '@angular/material/select';
+import {MatInputModule} from '@angular/material/input';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatButtonModule} from '@angular/material/button';
 
 @Component({
   selector: 'app-create-item',
-  imports: [CommonModule,FormsModule,HttpClientModule, ReactiveFormsModule],
+  imports: [CommonModule,FormsModule,HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule,MatButtonModule],
   templateUrl: './create-item.component.html',
   styleUrl: './create-item.component.css',
   providers:[ItemsService, UtilService]

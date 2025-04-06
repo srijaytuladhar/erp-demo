@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import {MatBadgeModule} from '@angular/material/badge';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MatBadgeModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

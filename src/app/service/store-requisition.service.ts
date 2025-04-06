@@ -14,6 +14,9 @@ export class StoreRequisitionService {
   fetchAllStore(){
     return this._http.get<StoreRequisitionDto []>('http://localhost:8090/store-requisition')
   }
+  fetchById(id: number){
+    return this._http.get<StoreRequisitionDto>('http://localhost:8090/store-requisition/' + id)
+  }
 
   saveStoreRequisition(storeRequistion:StoreRequisitionDto){
     // const headers = new HttpHeaders({

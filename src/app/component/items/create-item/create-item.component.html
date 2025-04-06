@@ -5,22 +5,26 @@
     <h4>Create Item Form:</h4>
   
     <form [formGroup]="itemForm" (ngSubmit)="saveItem()">
-      <input
-        class="form-control"
-        type="text"
-        placeholder="Name"
-        formControlName="name"
-      />
   
-      <input
-        class="form-control"
+      <mat-form-field >
+        <mat-label>Name</mat-label>
+        <input matInput 
+        type="text"
+        placeholder="Please enter name"
+        formControlName="name">
+      </mat-form-field><br>
+      <mat-form-field>
+        <mat-label>Stock</mat-label>
+        <input matInput  
         type="number"
         placeholder="Stocks"
-        formControlName="stock"
-      />
+        formControlName="stock">
+      </mat-form-field><br>
   
       <button class="btn btn-success" type="submit" [disabled]="itemForm.invalid">
         Create
       </button>
+      
     </form>
   </div>
+

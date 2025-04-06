@@ -12,7 +12,7 @@
         <p class="mt-2">Project To Be Used: <b>{{s.usedProject}}</b></p> 
     </div>
     
-    <table class="table mt-4">
+    <table class="table mt-4" style="border: 2px solid ;">
         <thead>
             <tr>
             <th scope="col">SN</th>
@@ -21,28 +21,46 @@
         </tr>
         </thead>
         <tbody class="table-group-divider">
-            <tr *ngFor="let s of storeList">
+            <tr>
+                <td>1</td>
+                <td>Pencil</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Notebook</td>
+                <td>105</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Laptop</td>
+                <td>20</td>
+            </tr>
+            <!-- <tr *ngFor="let s of storeList">
                 <td>{{s.storeid }}</td>
                 <td>{{s.items}}</td>
                 <td>{{s.quantity}}</td>
-            </tr>
+            </tr> -->
         </tbody>
     </table><br>
-   <div class="mt-5" *ngFor="let s of storeList" >
+   <!-- <div class="mt-5" *ngFor="let s of storeList" >
         Requested by (Name): __________{{s.requestedBy}}______________ Date: ____{{ s.requestedDate}}_______________<br><br>
         Issued by: ____{{s.issuedBy}}________________                             Date: _______{{ s.issueDate}}______________<br><br>
         Received by: _____________{{s.receiveBy}}______                         Date: __{{s.receiveDate}}_________________
     
-    </div> 
-    <!-- <div class="mt-5" *ngIf="storeList.length > 0">
-        Requested by (Name): <b>{{ storeList[0]?.requestedBy }}</b> 
-        Date: <b>{{ storeList[0]?.requestedDate | date:'yyyy-MM-dd' }}</b><br><br>
+    </div>  -->
+    <div class="mt-5">
+        <!-- Requested by (Name): <b>{{ storeList[0]?.requestedBy }}</b>  -->
+        Requested by: <b>Kumar Tamang</b> 
+        <label style="margin-left: 100px;">Date: <b>{{ storeList[0]?.requestedDate | date:'yyyy-MM-dd' }}</b></label><br><br>
     
-        Issued by: <b>{{ storeList[0]?.issuedBy }}</b> 
-        Date: <b>{{ storeList[0]?.issueDate | date:'yyyy-MM-dd' }}</b><br><br>
+        <!-- Issued by: <b>{{ storeList[0]?.issuedBy }}</b>  -->
+        Issued by: <b>Srijay Tuladhar</b> 
+        <label style="margin-left: 100px;">Date: <b>{{ storeList[0]?.issueDate | date:'yyyy-MM-dd' }}</b></label><br><br>
     
-        Received by: <b>{{ storeList[0]?.receiveBy }}</b> 
-        Date: <b>{{ storeList[0]?.receiveDate | date:'yyyy-MM-dd' }}</b>
-    </div> -->
+        <!-- Received by: <b>{{ storeList[0]?.receiveBy }}</b>  -->
+        Received by: <b>Kumar Tamang</b> 
+        <label style="margin-left: 100px;">Date: <b>{{ storeList[0]?.receiveDate | date:'yyyy-MM-dd' }}</b></label>
+    </div>
     
 </div>
