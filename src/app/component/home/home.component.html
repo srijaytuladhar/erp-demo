@@ -7,6 +7,7 @@
 </script>
 
 <div id="wrapper">
+   
 
     <!-- Sidebar -->
     <div id="sidebar-wrapper">
@@ -19,30 +20,50 @@
                     <b>Home</b>
                 </a>
             </li>
-            <li>
-                <a (click)="route('/home/dashboard')">Dashboard</a>
+          
+            <mat-accordion>
+                <mat-expansion-panel  style="background-color: black;" class="text-white">
+                  <mat-expansion-panel-header style="color: white;">
+                    <mat-panel-title style="color: white;"> IMS </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  
+                    <li (click)="route('/home/dashboard')" >
+                        <button class="btn text-white"> Dashboard</button>
+                    </li>
+                    <li (click)="route('/home/items')">
+                        <button  class="btn text-white"> Items</button>
+                    </li>
+                    <li (click)="route('/home/store-requisition')">
+                        <button matBadge="{{counter}}" matBadgeSize="large" class="btn text-white">Store Requisition</button>
+                    </li>
+                    <li (click)="route('/home/pr-form')">
+                        <button matBadge="1" matBadgeSize="large" class="btn text-white" >PR Form</button>
+                    </li>
+                    <li (click)="route('/home/dashboard')" >
+                        <button class="btn text-white"> PO Form</button>
+                    </li>
+                    <li (click)="route('/home/grn-form')" >
+                        <button class="btn text-white"> GRN Form</button>
+                    </li>
+                    <li (click)="route('/home/user')">
+                        <button  class="btn text-white"> Users</button>
+                    </li>
+                </mat-expansion-panel>
+                <mat-expansion-panel  style="background-color: black;" class="text-white">
+                    <mat-expansion-panel-header style="color: white;">
+                      <mat-panel-title style="color: white;"> TMS </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <li>
+                        <a (click)="route('/home/user')">Users</a>
+                    </li>
+                </mat-expansion-panel>
+              </mat-accordion>
+              
+              <li class="sidebar-brand mt-5" (click)="logout()">
+                <label class="text-danger" >Logout</label>
             </li>
-            <li>
-                <a (click)="route('/home/items')">Items</a>
-            </li>
-            <li (click)="route('/home/store-requisition')">
-                <button matBadge="7" matBadgeSize="large" class="btn text-white">Store Requisition</button>
-            </li>
-            <li (click)="route('/home/pr-form')">
-                <button matBadge="1" matBadgeSize="large" class="btn text-white" >PR Form</button>
-            </li>
-            <li>
-                <a (click)="route('/home/dashboard')">PO Form</a>
-            </li>
-            <li>
-                <a (click)="route('/home/grn-form')">GRN Form</a>
-            </li>
-            <li>
-                <a (click)="route('/home/user')">Users</a>
-            </li>
-            <li class="sidebar-brand mt-5">
-                <label class="text-danger" (click)="logout()">Logout</label>
-            </li>
+         
+            
         </ul>
     </div>
     <!-- /#sidebar-wrapper -->
@@ -52,6 +73,7 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-lg-12">
+                    <button (click)="counterInit()">send notification</button>
                     <router-outlet></router-outlet>
                 </div>
             </div>
@@ -61,3 +83,6 @@
 
 </div>
 <!-- /#wrapper -->            
+
+
+

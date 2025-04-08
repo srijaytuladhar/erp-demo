@@ -108,8 +108,8 @@ li:hover {
 li:hover { 
     cursor: pointer;
 }
-
-@media(min-width:768px) {
+/* 768 px */
+@media(min-width:1px) {
     #wrapper {
         padding-left: 250px;
     }
@@ -140,3 +140,12 @@ li:hover {
 .profile:hover {
     cursor: pointer;
 }
+
+
+.example-container {
+    width: auto;
+    height: 100%;
+    /* The background property is added to clearly distinguish the borders between drawer and main
+       content */
+    background: #eee;
+  }
