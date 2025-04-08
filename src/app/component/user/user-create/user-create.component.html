@@ -54,7 +54,26 @@
       type="text"
       placeholder="Full Name"
       formControlName="fullName"
-    />      
+    />  
+    <div class="mb-3">
+      <label for="signature" class="form-label">Upload your profile picture</label>  
+    <input
+    class="form-control"
+    type="file"
+    placeholder="Upload image"
+    formControlName="image"
+  />
+    </div> 
+  
+  <div class="mb-3">
+    <label for="signature" class="form-label">Upload your Signature</label>
+    <input
+      id="signature"
+      class="form-control"
+      type="file"
+      formControlName="signature"
+    />
+  </div>  
       <button class="btn btn-success" type="submit">
         Create
       </button>
