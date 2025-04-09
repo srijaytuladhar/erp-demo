@@ -31,8 +31,8 @@ export class UserCreateComponent {
       position:['',Validators.required],
       email:['',Validators.required],
       fullName:['',Validators.required],
-      image:['', Validators.required],
-      signature:['', Validators.required]
+      userProfile:['', Validators.required],
+      userSignature:['', Validators.required]
     });
   }
   goBack(){

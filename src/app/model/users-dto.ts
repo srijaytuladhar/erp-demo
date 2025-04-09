@@ -10,8 +10,8 @@ export class UsersDto{
     email:string
     role:string
     fullName:string
-    image:string
-    signature:string
+    userProfile:string
+    userSignature:string
    
   
 }   
