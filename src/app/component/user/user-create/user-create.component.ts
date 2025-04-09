@@ -30,7 +30,9 @@ export class UserCreateComponent {
       date_joined:['',Validators.required],
       position:['',Validators.required],
       email:['',Validators.required],
-      fullName:['',Validators.required]
+      fullName:['',Validators.required],
+      userProfile:['', Validators.required],
+      userSignature:['', Validators.required]
     });
   }
   goBack(){

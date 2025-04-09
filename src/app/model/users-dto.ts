@@ -10,6 +10,8 @@ export class UsersDto{
     email:string
     role:string
     fullName:string
+    userProfile:string
+    userSignature:string
    
   
 }   
