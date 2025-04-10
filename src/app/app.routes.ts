@@ -15,6 +15,8 @@ import { CreateStoreRequisitionComponent } from './component/store-requisition/c
 import { ViewStoreRequisitionComponent } from './component/store-requisition/view-store-requisition/view-store-requisition.component';
 import { GoodsReceiveNoteComponent } from './component/goods-receive-note/goods-receive-note.component';
 import { UserProfileComponent } from './component/user-profile/user-profile.component';
+import { TravelApprovalPlanComponent } from './component/tms/travel-approval-plan/travel-approval-plan.component';
+import { RequestTravelApprovalPlanComponent } from './component/tms/travel-approval-plan/request-travel-approval-plan/request-travel-approval-plan.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -23,6 +25,7 @@ export const routes: Routes = [
     path: 'home',
     component: HomeComponent,
     children: [
+      // for IMS
         { path: 'items', component: ItemsComponent },
         { path: 'profile', component: UserProfileComponent },
         { path: 'dashboard', component: DashboardComponent },
@@ -44,6 +47,11 @@ export const routes: Routes = [
         { path: 'pr-form/view', component:ProductFetchComponent },
         { path: 'grn-form', component:GoodsReceiveNoteComponent},
 
+
+        // for TMS
+        { path: 'travel-approval-plan', component: TravelApprovalPlanComponent },
+        { path: 'travel-approval-plan/request', component: RequestTravelApprovalPlanComponent },
+        
     ]
   },
 ];
