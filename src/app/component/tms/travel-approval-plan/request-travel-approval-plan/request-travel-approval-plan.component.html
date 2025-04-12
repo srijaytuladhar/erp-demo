@@ -64,8 +64,8 @@
 
     <div *ngIf="travelApprovalPlanForm.controls['shared'].value === 'true'" class="mt-2">
       <mat-form-field>
-        <mat-label>Select team member</mat-label>
-        <mat-select formControlName="selectedMember">
+        <mat-label>Select team members</mat-label>
+        <mat-select formControlName="selectedMember" multiple>
           <mat-option *ngFor="let member of teamMembers" [value]="member.userid">
             {{ member.fullName }}
           </mat-option>
