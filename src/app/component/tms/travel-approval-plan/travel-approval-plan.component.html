@@ -4,4 +4,50 @@
 
 <h4 class="mt-4">List of Travel Approval Requests</h4>
 
-add table here....
+<div *ngIf="travelApprovalPlanList.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Action</th>
+          <th scope="col">ID</th> 
+          <th scope="col">Research Site</th>
+          <th scope="col">Mode of transport</th>
+          <th scope="col">Type of Travel</th>
+          <th scope="col">Travel Start Date</th>
+          <th scope="col">Travel End Date</th>
+          <th scope="col">Lodging Start Date</th>
+          <th scope="col">Lodging End Date</th>
+          <th scope="col">Vehicle Start Date</th>
+          <th scope="col">Vehicle End Date</th>
+          <th scope="col">From Location</th>
+          <th scope="col">To Location</th>
+        </tr>
+      </thead>
+      <tbody class="table-group-divider">
+        <tr *ngFor="let travelApprovalPlan of travelApprovalPlanList">
+          <td>
+            <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button>
+            <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->
+  
+            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
+          </td>
+          <td>{{travelApprovalPlan.id}}</td>
+          <td>{{travelApprovalPlan.researchSite}}</td>
+          <td>{{travelApprovalPlan.modeOfTransport}}</td>
+          <td>{{travelApprovalPlan.typesOfTravel}}</td>
+          <td>{{travelApprovalPlan.travelStartDate | date: 'yyyy-MM-dd'}}</td>
+          <td>{{travelApprovalPlan.travelEndDate | date: 'yyyy-MM-dd'}}</td>
+          <td>{{travelApprovalPlan.lodgingStartDate | date: 'yyyy-MM-dd'}}</td>
+          <td>{{travelApprovalPlan.lodgingEndDate | date: 'yyyy-MM-dd'}}</td>
+          <td>{{travelApprovalPlan.vehicleStartDate | date: 'yyyy-MM-dd'}}</td>
+          <td>{{travelApprovalPlan.vehicleEndDate | date: 'yyyy-MM-dd'}}</td>
+          <td>{{travelApprovalPlan.fromLocation}}</td>
+          <td>{{travelApprovalPlan.toLocation}}</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+  
+<mat-card appearance="outlined" *ngIf="travelApprovalPlanList.length == 0" class="mt-4">
+    <mat-card-content>No Data Found</mat-card-content>
+</mat-card>
