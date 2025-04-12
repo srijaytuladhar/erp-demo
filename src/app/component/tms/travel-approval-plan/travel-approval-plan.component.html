@@ -26,7 +26,8 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let travelApprovalPlan of travelApprovalPlanList">
           <td>
-            <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(travelApprovalPlan.id)"></mat-icon>
+            <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button> -->
             <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->
   
             <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>

@@ -17,6 +17,7 @@ import { GoodsReceiveNoteComponent } from './component/goods-receive-note/goods-
 import { UserProfileComponent } from './component/user-profile/user-profile.component';
 import { TravelApprovalPlanComponent } from './component/tms/travel-approval-plan/travel-approval-plan.component';
 import { RequestTravelApprovalPlanComponent } from './component/tms/travel-approval-plan/request-travel-approval-plan/request-travel-approval-plan.component';
+import { ViewTravelApprovalPlanComponent } from './component/tms/travel-approval-plan/view-travel-approval-plan/view-travel-approval-plan.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -50,8 +51,9 @@ export const routes: Routes = [
 
         // for TMS
         { path: 'travel-approval-plan', component: TravelApprovalPlanComponent },
-        { path: 'travel-approval-plan/request', component: RequestTravelApprovalPlanComponent },
-        
+        { path: 'travel-approval-plan/request', component: RequestTravelApprovalPlanComponent},
+        { path: 'travel-approval-plan/view/:id', component: ViewTravelApprovalPlanComponent},
+    
     ]
   },
 ];

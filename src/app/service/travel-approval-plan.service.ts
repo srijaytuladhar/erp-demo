@@ -27,11 +27,7 @@ export class TravelApprovalPlanService {
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-approval-plan/create',travelApprovalPlan, {headers: headers});
   }
 
-  updateItem(item:ItemsDto):Observable<String>{
-    return this._http.put<String>(PathConstant.API_ENDPOINT + 'items/update-item',item)
-  }
-
-  getItemById(id: number): Observable<ItemsDto> {
-    return this._http.get<ItemsDto>(PathConstant.API_ENDPOINT + `items/get-item/${id}`);
+  fetchById(id: number): Observable<TravelApprovalPlanDto> {
+    return this._http.get<TravelApprovalPlanDto>(PathConstant.API_ENDPOINT + `travel-approval-plan/${id}`);
   }
 }
