@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { ItemsDto } from '../model/item-dto';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ServerResponse } from '../model/server-response-dto';
