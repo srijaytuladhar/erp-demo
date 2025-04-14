@@ -32,7 +32,6 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
     const idParam = this.route.snapshot.paramMap.get('id');
     this.travelApprovalPlanService.fetchById(Number(idParam)).subscribe(
       res =>{
-        console.log(res)
         this.travelApprovalPlan=res;
       },err =>{
           this.util.toastr(err.error.message, true);

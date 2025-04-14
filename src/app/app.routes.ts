@@ -20,6 +20,7 @@ import { RequestTravelApprovalPlanComponent } from './component/tms/travel-appro
 import { ViewTravelApprovalPlanComponent } from './component/tms/travel-approval-plan/view-travel-approval-plan/view-travel-approval-plan.component';
 import { ProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/program-procurement-advance-request.component';
 import { CreateProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/create-program-procurement-advance-request/create-program-procurement-advance-request.component';
+import { ViewProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/view-program-procurement-advance-request/view-program-procurement-advance-request.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -57,6 +58,7 @@ export const routes: Routes = [
         { path: 'travel-approval-plan/view/:id', component: ViewTravelApprovalPlanComponent},
         { path: 'program-procurement-advance-request', component: ProgramProcurementAdvanceRequestComponent},
         { path: 'program-procurement-advance-request/create', component: CreateProgramProcurementAdvanceRequestComponent},
+        { path: 'program-procurement-advance-request/view/:id', component: ViewProgramProcurementAdvanceRequestComponent},
     ]
   },
 ];

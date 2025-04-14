@@ -49,7 +49,7 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   }
 
   routeToView(id: number): void {
-    this.router.navigate([`/home/travel-approval-plan/view/${id}`]);
+    this.router.navigate([`/home/program-procurement-advance-request/view/${id}`]);
   }
 
 }
