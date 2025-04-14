@@ -1,0 +1,45 @@
+<h2>View Program Procurement Advance Request</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5 mb-5 border p-4">
+    <img src="">
+    <h3 class="text-center">LOGO</h3>
+    <h4 class="mb-5 text-center text"><u>PROGRAM PROCUREMENT ADVANCE REQUEST DETAILS</u></h4>
+    <div >
+        <p>Name: <b>{{programProcurementAdvanceRequest.name}}</b></p>
+        <p>Project Name: <b>{{programProcurementAdvanceRequest.projectName}}</b></p>
+        <p>Purpose: <b>{{programProcurementAdvanceRequest.purpose}}</b></p>
+        <p>REQUIRED AMOUNT (In words) : <b>{{programProcurementAdvanceRequest.requiredAmountInWords}}</b></p>
+        <p>Bank Name & Branch: <b>{{programProcurementAdvanceRequest.bankName}}, {{programProcurementAdvanceRequest.bankBranch}}</b></p>
+        <p>Account Name & Number: <b>{{programProcurementAdvanceRequest.accountName}} - {{programProcurementAdvanceRequest.accountNumber}}</b></p>
+
+        <table class="table mt-4" style="border: 2px solid ;">
+            <thead>
+                <tr>
+                <th scope="col">SN</th>
+                <th scope="col">Nature</th>
+                <th scope="col">Amount</th>
+            </tr>
+            </thead>
+            <tbody class="table-group-divider">
+                <tr *ngFor="let expense of programProcurementAdvanceRequest.expenses; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{expense.nature}}</td>
+                    <td>{{expense.amount}}</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><b>Grand Total</b></td>
+                    <td>{{grandTotal}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-5">
+        <p><b>Signature (Person Requesting Advance):</b> [Insert Signature here] <span style="margin-left: 20px;">Date: <b>DATE</b></span></p>
+        <p><b>Verified by (Line Manager): </b>[Insert Signature here] <span style="margin-left: 20px;">Date: <b>DATE</b></span><br></p>
+        <p><b>Checked by (Finance & Operations Department): </b>[Insert Signature here] <span style="margin-left: 20px;">Date: <b>DATE</b></span><br></p>
+        <p><b>Approved by (Executive Director/Manager): </b>[Insert Signature here] <span style="margin-left: 20px;">Date: <b>DATE</b></span><br></p>
+    </div>
+</div>

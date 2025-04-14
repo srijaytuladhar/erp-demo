@@ -7,50 +7,50 @@
     <h3 class="text-center">LOGO</h3>
     <h4 class="mb-5 text-center text"><u>TRAVEL APPROVAL PLAN DETAILS</u></h4>
     <div class="container">
-        <div class="row">
-            <div class="col-md-6">
-        <p>Research Site: <b>{{travelApprovalPlan.researchSite}}</b></p>
-        <p class="mt-2">Mode Of Transport: <b>{{travelApprovalPlan.modeOfTransport}}</b></p> 
-        <p class="mt-2">Types of travel: <b>{{travelApprovalPlan.typesOfTravel}}</b></p>
-        <p class="mt-2">Purpose: <b>{{travelApprovalPlan.purpose}}</b></p>
-        <p class="mt-2">Travel Date: <b>{{travelApprovalPlan.travelStartDate}} - {{travelApprovalPlan.travelEndDate}}</b></p>
-        <p class="mt-2">Is this in your project/workplan budget?: <b>{{ travelApprovalPlan.inBudget ? 'Yes' : 'No' }}</b></p>
-        <p class="mt-2">Sharing the vehicle with other team members: <b>{{travelApprovalPlan.shared ? 'Yes' : 'No'}}</b></p>
-        <div *ngIf="travelApprovalPlan.shared">
-            <p class="my-2">Other Member Names:</p>
-            <ul>
-              <li *ngFor="let member of travelApprovalPlan.selectedMemberNames">
-                <b>{{ member }}</b>
-              </li>
-            </ul>
-        </div>
+      <div class="row">
+        <div class="col-md-6">
+          <p>Research Site: <b>{{travelApprovalPlan.researchSite}}</b></p>
+          <p class="mt-2">Mode Of Transport: <b>{{travelApprovalPlan.modeOfTransport}}</b></p> 
+          <p class="mt-2">Types of travel: <b>{{travelApprovalPlan.typesOfTravel}}</b></p>
+          <p class="mt-2">Purpose: <b>{{travelApprovalPlan.purpose}}</b></p>
+          <p class="mt-2">Travel Date: <b>{{travelApprovalPlan.travelStartDate}} - {{travelApprovalPlan.travelEndDate}}</b></p>
+          <p class="mt-2">Is this in your project/workplan budget?: <b>{{ travelApprovalPlan.inBudget ? 'Yes' : 'No' }}</b></p>
+          <p class="mt-2">Sharing the vehicle with other team members: <b>{{travelApprovalPlan.shared ? 'Yes' : 'No'}}</b></p>
+          <div *ngIf="travelApprovalPlan.shared">
+              <p class="my-2">Other Member Names:</p>
+              <ul>
+                <li *ngFor="let member of travelApprovalPlan.selectedMemberNames">
+                  <b>{{ member }}</b>
+                </li>
+              </ul>
+          </div>
         </div>
         <div class="col-md-6">
-        <h5>Lodging Request</h5>
-        <p class="mt-2">Dates: <b>{{travelApprovalPlan.lodgingStartDate}} - {{travelApprovalPlan.lodgingEndDate}}</b></p>
-        <p class="mt-2">Number of Nights/Days: <b>{{travelApprovalPlan.numberOfNightOrDay}}</b></p>
-        <h5>Vehicle Request In Field</h5>
-        <p class="mt-2">Vehicle: <b>{{travelApprovalPlan.vehicle}}</b></p> 
-        <p class="mt-2">Dates: <b>{{travelApprovalPlan.vehicleStartDate}} - {{travelApprovalPlan.vehicleEndDate}}</b></p> 
-        <p class="mt-2">Location: <b>{{travelApprovalPlan.fromLocation}} - {{travelApprovalPlan.toLocation}}</b></p> 
+          <h5>Lodging Request</h5>
+          <p class="mt-2">Dates: <b>{{travelApprovalPlan.lodgingStartDate}} - {{travelApprovalPlan.lodgingEndDate}}</b></p>
+          <p class="mt-2">Number of Nights/Days: <b>{{travelApprovalPlan.numberOfNightOrDay}}</b></p>
+          <h5>Vehicle Request In Field</h5>
+          <p class="mt-2">Vehicle: <b>{{travelApprovalPlan.vehicle}}</b></p> 
+          <p class="mt-2">Dates: <b>{{travelApprovalPlan.vehicleStartDate}} - {{travelApprovalPlan.vehicleEndDate}}</b></p> 
+          <p class="mt-2">Location: <b>{{travelApprovalPlan.fromLocation}} - {{travelApprovalPlan.toLocation}}</b></p> 
         </div>
-        </div>
+      </div>
 
     </div>
     <div class="container mt-5">
-        <div class="row">
-          <div class="col-md-6">
-            <h5>Submitted By:</h5>
-            <p><strong>Name:</strong> name</p>
-            <p><strong>Signature:</strong> signature</p>
-            <p><strong>Date:</strong> [Insert Date]</p>
-          </div>
-          <div class="col-md-6">
-            <h5>Verified By:</h5>
-            <p><strong>Name:</strong> name</p>
-            <p><strong>Signature:</strong> signature</p>
-            <p><strong>Date:</strong> [Insert Date]</p>
-          </div>
+      <div class="row">
+        <div class="col-md-6">
+          <h5>Submitted By:</h5>
+          <p><strong>Name:</strong> name</p>
+          <p><strong>Signature:</strong> signature</p>
+          <p><strong>Date:</strong> [Insert Date]</p>
+        </div>
+        <div class="col-md-6">
+          <h5>Verified By:</h5>
+          <p><strong>Name:</strong> name</p>
+          <p><strong>Signature:</strong> signature</p>
+          <p><strong>Date:</strong> [Insert Date]</p>
         </div>
       </div>
+    </div>
 </div>
