@@ -1,1 +1,48 @@
-<h2>User Profile</h2>
+<h2>Create User Profile</h2>
+<button class="btn btn-secondary"(click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+    <h4>Create User profile Form:</h4>
+  
+    <form [formGroup]="userProfileForm" (ngSubmit)="saveUserProfile()">
+     
+      <div class="mb-3">
+      <input
+        class="form-control"
+        type="password"
+        placeholder="password"
+        formControlName="password"
+      />
+      <button 
+      class="btn btn-link text-primary mt-1 p-0"
+      type="button"
+      (click)="goToPasswordReset()"> Reset password</button>
+      </div>
+
+
+    <div class="mb-3">
+      <label for="signature" class="form-label">Upload your profile picture</label>  
+    <input
+    class="form-control"
+    type="file"
+    (change)="onImageSelected($event)"
+    placeholder="Upload image"
+    formControlName="userImage"
+  />
+    </div> 
+  
+  <div class="mb-3">
+    <label for="signature" class="form-label">Upload your Signature</label>
+    <input
+      id="signature"
+      class="form-control"
+      type="file"
+      (change)="onSignatureSelected($event)"
+      formControlName="userSignature"
+    />
+  </div>  
+      <button class="btn btn-success" type="submit">
+        Create
+      </button>
+    </form>
+  </div>

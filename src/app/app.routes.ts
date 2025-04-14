@@ -15,6 +15,7 @@ import { CreateStoreRequisitionComponent } from './component/store-requisition/c
 import { ViewStoreRequisitionComponent } from './component/store-requisition/view-store-requisition/view-store-requisition.component';
 import { GoodsReceiveNoteComponent } from './component/goods-receive-note/goods-receive-note.component';
 import { UserProfileComponent } from './component/user-profile/user-profile.component';
+import { PasswordResetComponent } from './component/user-profile/password-reset/password-reset.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -42,8 +43,9 @@ export const routes: Routes = [
         { path: 'users/edit/:id', component:EditUserComponent },
         { path: 'pr-form',component:ProductRequestFormComponent },
         { path: 'pr-form/view', component:ProductFetchComponent },
-        { path: 'grn-form', component:GoodsReceiveNoteComponent},
-
-    ]
-  },
+        { path: 'grn-form', component:GoodsReceiveNoteComponent },
+        { path: 'user-profile', component:UserProfileComponent },
+        { path: 'password-reset', component:PasswordResetComponent },
+      ]
+    },
 ];
