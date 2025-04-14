@@ -24,7 +24,6 @@ import { UsersService } from '../../../../service/users.service';
 })
 export class RequestTravelApprovalPlanComponent {
   travelApprovalPlanForm: FormGroup;
-  range: FormGroup;
   teamMembers: any[] = [];
   
   constructor(
