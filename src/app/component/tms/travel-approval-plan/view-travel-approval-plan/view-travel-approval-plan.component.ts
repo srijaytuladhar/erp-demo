@@ -1,0 +1,46 @@
+import { Component, OnInit } from '@angular/core';
+import { TravelApprovalPlanService } from '../../../../service/travel-approval-plan.service';
+import { TravelApprovalPlanDto } from '../../../../model/travel-approval-plan-dto';
+import { UtilService } from '../../../../service/util.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+
+@Component({
+  selector: 'app-view-travel-approval-plan',
+  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  templateUrl: './view-travel-approval-plan.component.html',
+  styleUrl: './view-travel-approval-plan.component.css',
+  providers:[TravelApprovalPlanService, UtilService]
+})
+export class ViewTravelApprovalPlanComponent implements OnInit{
+ 
+  travelApprovalPlan:  TravelApprovalPlanDto;
+
+  constructor(
+    private route: ActivatedRoute,
+    private util:UtilService, 
+    private router:Router,
+    private travelApprovalPlanService:TravelApprovalPlanService
+  ){
+
+  }
+
+  ngOnInit(): void {
+    const idParam = this.route.snapshot.paramMap.get('id');
+    this.travelApprovalPlanService.fetchById(Number(idParam)).subscribe(
+      res =>{
+        this.travelApprovalPlan=res;
+      },err =>{
+          this.util.toastr(err.error.message, true);
+      }
+    );
+  }
+
+  goBack() {
+    this.router.navigate(['/home/travel-approval-plan']);
+  }
+
+}

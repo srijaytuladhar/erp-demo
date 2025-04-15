@@ -1,0 +1,48 @@
+<h2>Program Procurement Advance Request</h2>
+
+<button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
+
+<h4 class="mt-4">List of Program Procurement Advance Request</h4>
+
+<div *ngIf="programProcurementAdvanceRequestList.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Action</th>
+          <th scope="col">ID</th> 
+          <th scope="col">Name</th>
+          <th scope="col">Project Name</th>
+          <th scope="col">Purpose</th>
+          <th scope="col">REQUIRED AMOUNT (In words)</th>
+          <th scope="col">Bank Name</th>
+          <th scope="col">Bank Branch</th>
+          <th scope="col">Account Number</th>
+          <th scope="col">Account Name</th>
+        </tr>
+      </thead>
+      <tbody class="table-group-divider">
+        <tr *ngFor="let programProcurementAdvanceRequest of programProcurementAdvanceRequestList">
+          <td>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(programProcurementAdvanceRequest.id)"></mat-icon>
+            <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button> -->
+            <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->
+  
+            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
+          </td>
+          <td>{{programProcurementAdvanceRequest.id}}</td>
+          <td>{{programProcurementAdvanceRequest.name}}</td>
+          <td>{{programProcurementAdvanceRequest.projectName}}</td>
+          <td>{{programProcurementAdvanceRequest.purpose}}</td>
+          <td>{{programProcurementAdvanceRequest.requiredAmountInWords}}</td>
+          <td>{{programProcurementAdvanceRequest.bankName}}</td>
+          <td>{{programProcurementAdvanceRequest.bankBranch}}</td>
+          <td>{{programProcurementAdvanceRequest.accountName}}</td>
+          <td>{{programProcurementAdvanceRequest.accountNumber}}</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+  
+<mat-card appearance="outlined" *ngIf="programProcurementAdvanceRequestList.length == 0" class="mt-4">
+    <mat-card-content>No Data Found</mat-card-content>
+</mat-card>

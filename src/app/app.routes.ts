@@ -15,6 +15,12 @@ import { CreateStoreRequisitionComponent } from './component/store-requisition/c
 import { ViewStoreRequisitionComponent } from './component/store-requisition/view-store-requisition/view-store-requisition.component';
 import { GoodsReceiveNoteComponent } from './component/goods-receive-note/goods-receive-note.component';
 import { UserProfileComponent } from './component/user-profile/user-profile.component';
+import { TravelApprovalPlanComponent } from './component/tms/travel-approval-plan/travel-approval-plan.component';
+import { RequestTravelApprovalPlanComponent } from './component/tms/travel-approval-plan/request-travel-approval-plan/request-travel-approval-plan.component';
+import { ViewTravelApprovalPlanComponent } from './component/tms/travel-approval-plan/view-travel-approval-plan/view-travel-approval-plan.component';
+import { ProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/program-procurement-advance-request.component';
+import { CreateProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/create-program-procurement-advance-request/create-program-procurement-advance-request.component';
+import { ViewProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/view-program-procurement-advance-request/view-program-procurement-advance-request.component';
 import { PasswordResetComponent } from './component/user-profile/password-reset/password-reset.component';
 
 export const routes: Routes = [
@@ -24,6 +30,7 @@ export const routes: Routes = [
     path: 'home',
     component: HomeComponent,
     children: [
+        // for IMS
         { path: 'items', component: ItemsComponent },
         { path: 'profile', component: UserProfileComponent },
         { path: 'dashboard', component: DashboardComponent },
@@ -46,6 +53,14 @@ export const routes: Routes = [
         { path: 'grn-form', component:GoodsReceiveNoteComponent },
         { path: 'user-profile', component:UserProfileComponent },
         { path: 'password-reset', component:PasswordResetComponent },
-      ]
-    },
+
+        // for TMS
+        { path: 'travel-approval-plan', component: TravelApprovalPlanComponent },
+        { path: 'travel-approval-plan/request', component: RequestTravelApprovalPlanComponent},
+        { path: 'travel-approval-plan/view/:id', component: ViewTravelApprovalPlanComponent},
+        { path: 'program-procurement-advance-request', component: ProgramProcurementAdvanceRequestComponent},
+        { path: 'program-procurement-advance-request/create', component: CreateProgramProcurementAdvanceRequestComponent},
+        { path: 'program-procurement-advance-request/view/:id', component: ViewProgramProcurementAdvanceRequestComponent},
+    ]
+  },
 ];
