@@ -1,20 +1,29 @@
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserProfileService } from '../../service/user-profile.service';
 import { Router } from '@angular/router';
-import { validateHorizontalPosition } from '@angular/cdk/overlay';
-import { userProfileDto } from '../../model/userProfile-dto';
-
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 @Component({
   selector: 'app-user-profile',
-  imports: [HttpClientModule,FormsModule,CommonModule,ReactiveFormsModule],
+  imports: [HttpClientModule,FormsModule,CommonModule,ReactiveFormsModule, MatDatepickerModule, MatExpansionModule, MatFormFieldModule, MatButtonModule, MatInputModule, MatSelectModule, MatRadioModule],
   templateUrl: './user-profile.component.html',
   styleUrl: './user-profile.component.css',
   providers:[UserProfileService]
 })
-export class UserProfileComponent {
+export class UserProfileComponent implements OnInit {
+
+  readonly panelOpenState = signal(false);
+
+  resetPasswordForm: FormGroup;
+
   userProfileForm:FormGroup
   selectedImage:File | null=null;
   selectedSignature: File | null=null;
@@ -35,6 +44,11 @@ export class UserProfileComponent {
 
     })
   }
+  ngOnInit(): void {
+    this.resetPasswordForm = this.fb.group({
+      oldPassword: ['', Validators.required],
+    });
+    }
 
 
 onImageSelected(event:any){

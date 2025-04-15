@@ -91,6 +91,10 @@ export class PasswordResetComponent implements OnInit {
   // );
   // }
 
+  goBack() {
+    this.router.navigate(['/home/user-profile']);
+  }
+
   resetPassword(){
     if(this.resetForm.valid){
       this.usersService.updatePassword(this.resetForm.value).subscribe({

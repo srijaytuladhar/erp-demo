@@ -1,20 +1,54 @@
 <h2>Create User Profile</h2>
-<button class="btn btn-secondary"(click)="goBack()">Go Back</button>
 
 <div class="mt-5">
     <h4>Create User profile Form:</h4>
-  
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title> Reset Password</mat-panel-title>
+      </mat-expansion-panel-header>
+        <form [formGroup]="resetPasswordForm">
+          <mat-form-field>
+            <mat-label>Old Password</mat-label>
+            <input matInput type="password" placeholder="Enter Old Password" formControlName="oldPassword">
+           </mat-form-field><br>
+           <mat-form-field>
+            <mat-label>New Password</mat-label>
+            <input matInput type="password" placeholder="Enter New Password" formControlName="oldPassword">
+           </mat-form-field><br>
+           <mat-form-field>
+            <mat-label>Confirm Password</mat-label>
+            <input matInput type="password" placeholder="Enter Confirm Password" formControlName="oldPassword">
+           </mat-form-field><br>
+           <button class="btn btn-success">Reset Password</button>
+        </form>  
+     
+    
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title> Upload Profile Picture</mat-panel-title>
+      </mat-expansion-panel-header>
+        <!-- <form [formGroup]="resetPasswordForm">
+          <mat-form-field>
+            <mat-label>Required Amount (In Words)</mat-label>
+            <input matInput type="text" placeholder="Enter required amount" formControlName="oldPassword">
+           </mat-form-field>
+        </form>   -->
+     
+        <input type="text" placeholder="Upload Profile Picture"/>
+     
+      <button>Upload Profile</button>
+    </mat-expansion-panel>
+    <hr>
+    <div class="mt-5">
+      Remove the section below and make the changes accordingly
+    </div>
     <form [formGroup]="userProfileForm" (ngSubmit)="saveUserProfile()">
      
       <div class="mb-3">
-      <input
-        class="form-control"
-        type="password"
-        placeholder="password"
-        formControlName="password"
-      />
+   
       <button 
-      class="btn btn-link text-primary mt-1 p-0"
+      class="btn btn-info"
       type="button"
       (click)="goToPasswordReset()"> Reset password</button>
       </div>
