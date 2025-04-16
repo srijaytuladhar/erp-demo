@@ -1,114 +1,107 @@
 <h2>Create User Profile</h2>
 
 <div class="mt-5">
-    <h4>Create User profile Form:</h4>
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title> Reset Password</mat-panel-title>
-      </mat-expansion-panel-header>
+  <h4>Create User profile Form:</h4>
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title> Reset Password</mat-panel-title>
+    </mat-expansion-panel-header>
 
-        <form [formGroup]="resetPasswordForm" (ngSubmit)=" resetPassword()">
-          <mat-form-field>
+    <form [formGroup]="resetPasswordForm" (ngSubmit)="resetPassword()">
+      <mat-form-field>
+        <mat-label>Old Password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="Enter Old Password"
+          formControlName="oldPassword"
+        /> </mat-form-field
+      ><br />
 
-            <mat-label>Old Password</mat-label>
-            <input matInput type="password" placeholder="Enter Old Password" formControlName="oldPassword">
-           </mat-form-field><br>
+      <mat-form-field>
+        <mat-label>New Password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="Enter New Password"
+          formControlName="newPassword"
+        /> </mat-form-field
+      ><br />
 
-           <mat-form-field>
-            <mat-label>New Password</mat-label>
-            <input matInput type="password" placeholder="Enter New Password" formControlName="newPassword">
-           </mat-form-field><br>
+      <mat-form-field>
+        <mat-label>Confirm Password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="Enter Confirm Password"
+          formControlName="confirmPassword"
+        /> </mat-form-field
+      ><br />
 
-           <mat-form-field>
-            <mat-label>Confirm Password</mat-label>
-            <input matInput type="password" placeholder="Enter Confirm Password" formControlName="confirmPassword">
-           </mat-form-field><br>
-
-           <button class="btn btn-success" (click)="resetPassword()">Reset Password</button>
-        </form>  
-    </mat-expansion-panel>
+      <button class="btn btn-success" (click)="resetPassword()">
+        Reset Password
+      </button>
+    </form>
+  </mat-expansion-panel>
 </div>
 
-    <mat-expansion-panel >
-      <mat-expansion-panel-header>
-        <mat-panel-title> Upload Your Profile </mat-panel-title>
-      </mat-expansion-panel-header>
-      <form [formGroup]="userProfileForm">
-
-        <!-- <form [formGroup]="resetPasswordForm">
-          <mat-form-field>
-            <mat-label>Required Amount (In Words)</mat-label>
-            <input matInput type="text" placeholder="Enter required amount" formControlName="oldPassword">
-           </mat-form-field>
-        </form>   -->
-        <!-- <label for="userImage" id="userImage"> <b>Upload  Profile picture</b></label> <br>
-        <input type="file" ((change))="onImageSelected($event)"/><br> <br>
-        <label for="userSignature" id="userSignature"> <b> Upload Signature :</b> </label> <br>
-        <input type="file"  ((change))="onSignatureSelected($event)"> <br> <br>
-        <label for=""> <b>Enter your password</b></label> <br>
-        <input type="password"  formControlName="password"><br><br>
-      </form>
-
-     
-      <button class="btn btn-primary" (click)="saveUserProfile()">Upload Profile</button> -->
-
-      
-    <!-- </mat-expansion-panel> -->
-
-  <!-- <mat-expansion-panel>
-    <mat-expansion-panel-header>
-      <mat-panel-title> Upload Profile Picture</mat-panel-title>
-    </mat-expansion-panel-header>
-    <input type="file" placeholder="Upload Profile Picture"/>
-     
-      <button>Upload Profile</button>
-    </mat-expansion-panel> -->
-    <hr>
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title> Upload Your Profile </mat-panel-title>
+  </mat-expansion-panel-header>
+  <form [formGroup]="userProfileForm">
+    <hr />
     <div>
-    <form [formGroup]="userProfileForm" (ngSubmit)="saveUserProfile()">
-<!--      
-      <div class="mb-3">
-   
-      <button 
-      class="btn btn-info"
-      type="button"
-      (click)="goToPasswordReset()"> Reset password</button>
-      </div> -->
+      <form [formGroup]="userProfileForm" (ngSubmit)="saveUserProfile()">
+        <div class="mb-3">
+          <label for="signature" class="form-label"
+            >Upload your profile picture</label
+          >
+          <input
+            class="form-control"
+            type="file"
+            (change)="onImageSelected($event)"
+            placeholder="Upload image"
+            formControlName="userImage"
+          />
+        </div>
 
+        <div class="mb-3">
+          <label for="signature" class="form-label"
+            >Upload your Signature</label
+          >
+          <input
+            id="signature"
+            class="form-control"
+            type="file"
+            (change)="onSignatureSelected($event)"
+            formControlName="userSignature"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Enter password</label>
+          <input
+            id="password"
+            class="form-control"
+            type="text"
+            (change)="onSignatureSelected($event)"
+            formControlName="password"
+          />
+        </div>
+        <button class="btn btn-success" type="submit">Create</button>
+      </form>
+    </div>
+  </form>
+</mat-expansion-panel>
 
-    <div class="mb-3">
-      <label for="signature" class="form-label">Upload your profile picture</label>  
-    <input
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title> Upload Signature</mat-panel-title>
+  </mat-expansion-panel-header>
+  <input
     class="form-control"
     type="file"
     (change)="onImageSelected($event)"
     placeholder="Upload image"
-    formControlName="userImage"
   />
-    </div> 
-  
-  <div class="mb-3">
-    <label for="signature" class="form-label">Upload your Signature</label>
-    <input
-      id="signature"
-      class="form-control"
-      type="file"
-      (change)="onSignatureSelected($event)"
-      formControlName="userSignature"
-    />
-  </div>
-  <div class="mb-3">
-    <label for="password" class="form-label">Enter password</label>
-    <input
-      id="password"
-      class="form-control"
-      type="text"
-      (change)="onSignatureSelected($event)" 
-      formControlName="password"
-    />
-  </div>  
-      <button class="btn btn-success" type="submit">
-        Create
-      </button>
-    </form>
-  </div>
+</mat-expansion-panel>
