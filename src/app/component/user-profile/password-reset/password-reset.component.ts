@@ -20,7 +20,6 @@ export class PasswordResetComponent implements OnInit {
   Id!:number;
  
 
-
   constructor(
     private fb:FormBuilder,
     private usersService:UserProfileService,
@@ -28,7 +27,6 @@ export class PasswordResetComponent implements OnInit {
     private route:ActivatedRoute,
     private util:UtilService
   ) {}
-
   ngOnInit(): void {
     this.resetForm=this.fb.group({
       // id:[],
@@ -43,8 +41,7 @@ export class PasswordResetComponent implements OnInit {
         this.loadUserProfile(this.Id);
       }
     });
-  }
-  
+  } 
   loadUserProfile(id: number){
     this.usersService.getUserProfileById(id).subscribe(
       (data)=>{
@@ -101,20 +98,16 @@ export class PasswordResetComponent implements OnInit {
        next: (res: any)=>{
         this.util.toastr('Password reset successfully', false);
         this.router.navigate(['/home/user-profile']);
-
-        },
-      
+        },      
       error:(err) =>{
         console.error('update fail:',err);
         this.util.toastr('Unable to update',err);
         alert('update failed: '+err.error.message || 'Something went wrong');
       }
-    
     });
     }
     else{
       this.util.toastr('Please fill in all required fields', true);
     }
   }
-
 }
