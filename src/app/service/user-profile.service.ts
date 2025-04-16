@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { PathConstant } from '../config/path-constant';
 import { userProfileDto } from '../model/userProfile-dto';
@@ -17,8 +17,12 @@ export class UserProfileService {
     return this._http.get<userProfileDto[]>(PathConstant.API_ENDPOINT+"user-profile");
   }
 
-  createUserProfile(data:FormData):Observable<any>{
-    return this._http.post(PathConstant.API_ENDPOINT+'user-profile/upload',data,{responseType:'text'});
+  
+  createUserProfile(data:FormData, profileType: string):Observable<any>{
+    let headers = new HttpHeaders({
+      'profileType': profileType,
+    });
+    return this._http.post(PathConstant.API_ENDPOINT+'user-profile/update',data,{responseType:'text', headers: headers});
    }
 
   //  updatePassword(data:any):Observable<any>{

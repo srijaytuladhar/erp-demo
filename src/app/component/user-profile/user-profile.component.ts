@@ -12,6 +12,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { UtilService } from '../../service/util.service';
+import { DummyData } from '../../config/dummy-data';
 @Component({
   selector: 'app-user-profile',
   imports: [HttpClientModule,FormsModule,CommonModule,ReactiveFormsModule, MatDatepickerModule, MatExpansionModule, MatFormFieldModule, MatButtonModule, MatInputModule, MatSelectModule, MatRadioModule],
@@ -31,7 +32,7 @@ export class UserProfileComponent implements OnInit {
   selectedSignature: File | null=null;
   Id!: number;
 
-  
+  imageBase64: string = DummyData.USER;
 
   constructor(
     private fb:FormBuilder,
@@ -41,12 +42,7 @@ export class UserProfileComponent implements OnInit {
      private util:UtilService
   ){
     this.userProfileForm=this.fb.group({
-      userImage:['',Validators.required],
-      userSignature:['',Validators.required],
-      password:['',Validators.required]
-      // filePath:['',Validators.required]
-
-
+      file:['',Validators.required],
     })
   }
   ngOnInit(): void {
@@ -112,15 +108,12 @@ onSignatureSelected(event:any){
     this.router.navigate(['/home/user-profile']);
   }
   saveUserProfile(){
-      if(this.userProfileForm.valid && this.selectedImage && this.selectedSignature){
+    console.log(this.userProfileForm);
+    console.log(this.selectedImage);
+      if(this.userProfileForm.valid && this.selectedImage){
         const formData=new FormData();
-        formData.append('password', this.userProfileForm.get('password')?.value);
-        formData.append('userImage', this.selectedImage);
-        formData.append('userSignature',this.selectedSignature);
-
-
-        // const newProfile:userProfileDto=this.userProfileForm.value;
-        this.userProfileServices.createUserProfile(formData).subscribe(
+        formData.append('file', this.selectedImage);
+        this.userProfileServices.createUserProfile(formData, 'PROFILE_PICTURE').subscribe(
           res=>{
             console.log('Response from API: ',res)
             alert("Successfully saved.....");
