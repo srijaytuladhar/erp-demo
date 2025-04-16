@@ -13,6 +13,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { UtilService } from '../../service/util.service';
 import { DummyData } from '../../config/dummy-data';
+import { UserProfilePageDto } from '../../model/user-profile-page-dto';
 @Component({
   selector: 'app-user-profile',
   imports: [HttpClientModule,FormsModule,CommonModule,ReactiveFormsModule, MatDatepickerModule, MatExpansionModule, MatFormFieldModule, MatButtonModule, MatInputModule, MatSelectModule, MatRadioModule],
@@ -22,6 +23,7 @@ import { DummyData } from '../../config/dummy-data';
 })
 export class UserProfileComponent implements OnInit {
 
+  userProfile: UserProfilePageDto;
   readonly panelOpenState = signal(false);
 
   resetPasswordForm: FormGroup;
@@ -58,6 +60,9 @@ export class UserProfileComponent implements OnInit {
         this.loadUserProfile(this.Id);
       }
     });
+    this.fetchProfile();
+    console.log(this.imageBase64)
+    
   } 
   loadUserProfile(id: number){
     this.userProfileServices.getUserProfileById(id).subscribe(
@@ -69,6 +74,17 @@ export class UserProfileComponent implements OnInit {
       });
   }
     
+  fetchProfile() {
+    this.userProfileServices.fetchProfilePage().subscribe(
+      res =>{
+        this.userProfile = res;
+        this.imageBase64 = this.userProfile.base64ProfileImage;
+      }, err => {
+
+      }
+    )
+  }
+
   resetPassword(){
     if(this.resetPasswordForm.valid){
       this.userProfileServices.updatePassword(this.resetPasswordForm.value).subscribe({
@@ -120,6 +136,7 @@ onSignatureSelected(event:any){
             this.userProfileForm.reset();
             this.selectedImage=null;
             this.selectedSignature=null;
+            this.fetchProfile();
           }, err=>{
             console.log('Error Reponse: ',err)
             alert(err.error?.message || "An error occured while saving..");

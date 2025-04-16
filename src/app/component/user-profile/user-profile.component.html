@@ -2,6 +2,7 @@
 
 <div class="mt-5">
   <h4>Create User profile Form:</h4>
+  <mat-accordion>
   <mat-expansion-panel>
     <mat-expansion-panel-header>
       <mat-panel-title> Reset Password</mat-panel-title>
@@ -43,8 +44,6 @@
       </button>
     </form>
   </mat-expansion-panel>
-</div>
-
 <mat-expansion-panel>
   <mat-expansion-panel-header>
     <mat-panel-title> Upload Your Profile </mat-panel-title>
@@ -55,9 +54,7 @@
       <form [formGroup]="userProfileForm" (ngSubmit)="saveUserProfile()">
         <div class="mb-3">
           <img [src]="'data:image/png;base64,' + imageBase64" class="user-profile"><br>
-          <label for="signature" class="form-label"
-            >Upload your profile picture</label
-          >
+          <label for="signature" class="form-label">Upload your profile picture</label>
           <input
             class="form-control"
             type="file"
@@ -106,3 +103,5 @@
     placeholder="Upload image"
   />
 </mat-expansion-panel>
+</mat-accordion>
+</div>

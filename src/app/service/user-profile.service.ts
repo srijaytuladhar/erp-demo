@@ -4,6 +4,7 @@ import { PathConstant } from '../config/path-constant';
 import { userProfileDto } from '../model/userProfile-dto';
 import { Observable } from 'rxjs';
 import { PasswordResetDto } from '../model/passwordReset-dto';
+import { UserProfilePageDto } from '../model/user-profile-page-dto';
 
 @Injectable({
   providedIn: 'root'
@@ -49,6 +50,10 @@ export class UserProfileService {
   }
   getUserProfileById(id:number):Observable<userProfileDto>{
     return this._http.get<userProfileDto>(PathConstant.API_ENDPOINT + `/get-userProfile/${id}`)
+  }
+
+  fetchProfilePage():Observable<UserProfilePageDto>{
+    return this._http.get<UserProfilePageDto>(PathConstant.API_ENDPOINT + `user-profile/fetchProfile`)
   }
   
 }
