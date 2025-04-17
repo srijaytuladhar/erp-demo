@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserProfileService } from '../../service/user-profile.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -35,13 +35,15 @@ export class UserProfileComponent implements OnInit {
   Id!: number;
 
   imageBase64: string = DummyData.USER;
+  base64SignatureImage:string = DummyData.USER;
 
   constructor(
     private fb:FormBuilder,
     private router:Router,
     private userProfileServices:UserProfileService,
     private route:ActivatedRoute,
-     private util:UtilService
+     private util:UtilService,
+     private cdr:ChangeDetectorRef
   ){
     this.userProfileForm=this.fb.group({
       file:['',Validators.required],
@@ -77,13 +79,26 @@ export class UserProfileComponent implements OnInit {
   fetchProfile() {
     this.userProfileServices.fetchProfilePage().subscribe(
       res =>{
+        // console.log("Fetched profile response:", res);
         this.userProfile = res;
         this.imageBase64 = this.userProfile.base64ProfileImage;
+        this.base64SignatureImage = this.userProfile.base64SignatureImage; 
+        this.cdr.detectChanges();
+
       }, err => {
+        console.error('Error fetching profile:', err);
 
       }
     )
   }
+ 
+
+
+arrayBufferToBase64(buffer: any): string {
+  const binary = Array.from(new Uint8Array(buffer)).map(b => String.fromCharCode(b)).join('');
+  return window.btoa(binary);
+}
+
 
   resetPassword(){
     if(this.resetPasswordForm.valid){
@@ -147,6 +162,53 @@ onSignatureSelected(event:any){
         alert("please completely fill all this fields  ");
       }
     }
+
+    saveUserSignature() {
+    //   if (this.userProfileForm.valid && this.selectedSignature) {
+    //     const formData = new FormData();
+    //     formData.append('file', this.selectedSignature);
+    //     this.userProfileServices.createUserProfile(formData, 'SIGNATURE_PICTURE').subscribe(
+    //       res => {
+    //         console.log('Signature upload successful: ', res);
+    //         alert("Signature uploaded successfully.");
+    //         this.userProfileForm.reset();
+    //         this.selectedSignature = null;
+    //         this.fetchProfile();
+    //       },
+    //       err => {
+    //         console.error('Signature upload error:', err);
+    //         alert(err.error?.message || "An error occurred while uploading the signature.");
+    //       }
+    //     );
+    //   } else {
+    //     alert("Please select a signature file to upload.");
+    //   }
+    // }
+    console.log(this.userProfileForm);
+    console.log(this.selectedSignature);
+      if(this.userProfileForm.valid && this.selectedSignature){
+        const formData=new FormData();
+        formData.append('file', this.selectedSignature);
+        this.userProfileServices.createUserProfile(formData, 'SIGNATURE').subscribe(
+          res=>{
+            console.log('Response from API: ',res)
+            alert("Successfully saved.....");
+            this.userProfileForm.reset();
+            this.selectedImage=null;
+            this.selectedSignature=null;
+            this.fetchProfile();
+          }, err=>{
+            console.log('Error Reponse: ',err)
+            alert(err.error?.message || "An error occured while saving..");
+          }
+        )
+      }
+      else{
+        alert("please completely fill all this fields  ");
+      }
+    }
+
+    
 
     goToPasswordReset(){
       this.router.navigate(['/home/password-reset']);
