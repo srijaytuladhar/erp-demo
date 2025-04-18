@@ -21,6 +21,7 @@ import { ViewTravelApprovalPlanComponent } from './component/tms/travel-approval
 import { ProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/program-procurement-advance-request.component';
 import { CreateProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/create-program-procurement-advance-request/create-program-procurement-advance-request.component';
 import { ViewProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/view-program-procurement-advance-request/view-program-procurement-advance-request.component';
+import { PasswordResetComponent } from './component/user-profile/password-reset/password-reset.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -29,7 +30,7 @@ export const routes: Routes = [
     path: 'home',
     component: HomeComponent,
     children: [
-      // for IMS
+        // for IMS
         { path: 'items', component: ItemsComponent },
         { path: 'profile', component: UserProfileComponent },
         { path: 'dashboard', component: DashboardComponent },
@@ -49,8 +50,9 @@ export const routes: Routes = [
         { path: 'users/edit/:id', component:EditUserComponent },
         { path: 'pr-form',component:ProductRequestFormComponent },
         { path: 'pr-form/view', component:ProductFetchComponent },
-        { path: 'grn-form', component:GoodsReceiveNoteComponent},
-
+        { path: 'grn-form', component:GoodsReceiveNoteComponent },
+        { path: 'user-profile', component:UserProfileComponent },
+        { path: 'password-reset', component:PasswordResetComponent },
 
         // for TMS
         { path: 'travel-approval-plan', component: TravelApprovalPlanComponent },

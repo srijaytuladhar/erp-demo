@@ -1,1 +1,150 @@
-<h2>User Profile</h2>
+<h2>Create User Profile</h2>
+
+<div class="mt-5">
+  <h4>Create User profile Form:</h4>
+  <mat-accordion>
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title> Reset Password</mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <form [formGroup]="resetPasswordForm" (ngSubmit)="resetPassword()">
+      <mat-form-field>
+        <mat-label>Old Password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="Enter Old Password"
+          formControlName="oldPassword"
+        /> </mat-form-field
+      ><br />
+
+      <mat-form-field>
+        <mat-label>New Password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="Enter New Password"
+          formControlName="newPassword"
+        /> </mat-form-field
+      ><br />
+
+      <mat-form-field>
+        <mat-label>Confirm Password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="Enter Confirm Password"
+          formControlName="confirmPassword"
+        /> </mat-form-field
+      ><br />
+
+      <button class="btn btn-success" (click)="resetPassword()">
+        Reset Password
+      </button>
+    </form>
+
+  </mat-expansion-panel>
+  
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title> Upload Your Profile </mat-panel-title>
+  </mat-expansion-panel-header>
+
+
+  <form [formGroup]="userProfileForm">
+    <hr />
+    <div>
+      <form [formGroup]="userProfileForm" (ngSubmit)="saveUserProfile()">
+        <div class="mb-3">
+          <img [src]="'data:image/png;base64,' + imageBase64" class="user-profile"><br>
+          <label for="signature" class="form-label">Upload your profile picture</label>
+          <input
+            class="form-control"
+            type="file"
+            (change)="onImageSelected($event)"
+            placeholder="Upload image"
+            formControlName="file"
+          />
+        </div>
+
+        <!-- <div class="mb-3">
+          <label for="signature" class="form-label"
+            >Upload your Signature</label
+          >
+          <input
+            id="signature"
+            class="form-control"
+            type="file"
+            (change)="onSignatureSelected($event)"
+            formControlName="userSignature"
+          />
+        </div> -->
+        <!-- <div class="mb-3">
+          <label for="password" class="form-label">Enter password</label>
+          <input
+            id="password"
+            class="form-control"
+            type="text"
+            (change)="onSignatureSelected($event)"
+            formControlName="password"
+          />
+        </div> -->
+        <button class="btn btn-success" type="submit">Upload</button>
+      </form>
+    </div>
+  </form>
+</mat-expansion-panel>
+
+
+
+
+<!-- <form [formGroup]="userProfileForm">
+  <hr />
+  <div>
+    <form [formGroup]="userProfileForm" (ngSubmit)="saveUserProfile()">
+      <div class="mb-3">
+        <img [src]="'data:image/png;base64,' + imageBase64" class="user-profile"><br>
+        <label for="signature" class="form-label">Upload your signature picture</label>
+        <input
+          class="form-control"
+          type="file"
+          (change)="onSignatureSelected($event)"
+          placeholder="Upload image"
+          formControlName="file"
+        />
+      </div>
+      <button class="btn btn-success" type="submit">Upload</button>
+    </form>
+  </div>
+</form> -->
+
+
+  
+
+
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title> Upload Signature </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <form [formGroup]="userProfileForm">
+    <div>
+  
+    <form [formGroup]="userProfileForm" (ngSubmit)="saveUserSignature()">
+      <div class="mb-3">
+      <img [src]="'data:image/png;base64,' + base64SignatureImage" class="user-signature" /><br />
+      <!-- <img [src]="'data:image/png;base64,' + userProfile['base64SignatureImage']" class="user-profile" /> <br> -->
+
+      <label for="signature" class="form-label">Upload your signature picture</label>
+      <input
+        class="form-control"
+        type="file"
+        (change)="onSignatureSelected($event)"
+        placeholder="Upload signature"
+        formControlName="file"
+      />
+    </div>
+    <button class="btn btn-success" type="submit">Upload</button>
+  </form>
+  <div>
