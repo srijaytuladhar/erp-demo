@@ -22,6 +22,9 @@ import { ProgramProcurementAdvanceRequestComponent } from './component/tms/progr
 import { CreateProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/create-program-procurement-advance-request/create-program-procurement-advance-request.component';
 import { ViewProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/view-program-procurement-advance-request/view-program-procurement-advance-request.component';
 import { PasswordResetComponent } from './component/user-profile/password-reset/password-reset.component';
+import { EventReportComponent } from './component/tms/event-report/event-report.component';
+import { CreateEventReportComponent } from './component/tms/event-report/create-event-report/create-event-report.component';
+import { ViewEventReportComponent } from './component/tms/event-report/view-event-report/view-event-report.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -61,6 +64,9 @@ export const routes: Routes = [
         { path: 'program-procurement-advance-request', component: ProgramProcurementAdvanceRequestComponent},
         { path: 'program-procurement-advance-request/create', component: CreateProgramProcurementAdvanceRequestComponent},
         { path: 'program-procurement-advance-request/view/:id', component: ViewProgramProcurementAdvanceRequestComponent},
+        { path: 'event-report', component: EventReportComponent },
+        { path: 'event-report/request', component: CreateEventReportComponent},
+        { path: 'event-report/view/:id', component: ViewEventReportComponent},
     ]
   },
 ];

@@ -1,0 +1,32 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { ServerResponse } from '../model/server-response-dto';
+import { PathConstant } from '../config/path-constant';
+import { EventReportDto } from '../model/event-report-dto';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EventReportService {
+
+  constructor(private _http: HttpClient) { }
+
+  fetchAllEventReport() {
+    return this._http.get<EventReportDto[]>(PathConstant.API_ENDPOINT + 'event-report');
+  }
+
+ 
+  createEventReport(travelApprovalPlan: EventReportDto){
+    let headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+    });
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'event-report/create',travelApprovalPlan, {headers: headers});
+  }
+
+  fetchById(id: number): Observable<EventReportDto> {
+    return this._http.get<EventReportDto>(PathConstant.API_ENDPOINT + `event-report/${id}`);
+  }
+}
