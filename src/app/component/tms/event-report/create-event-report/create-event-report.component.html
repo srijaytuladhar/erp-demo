@@ -1,0 +1,48 @@
+<h2>Create Event Report</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Create Event Report Form:</h4>
+
+  <form [formGroup]="eventReportForm" (ngSubmit)="saveEventReport()" class="event-report-form mt-4">
+    <mat-form-field>
+        <mat-label>Project Name</mat-label>
+        <input matInput type="text" placeholder="Enter project name" formControlName="projectName">
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Event Title</mat-label>
+        <input matInput type="text" placeholder="Enter event title" formControlName="eventTitle">
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>COA / Alt-COA</mat-label>
+        <textarea matInput placeholder="Enter COA / Alt-COA" formControlName="coa"></textarea>
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Select a date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dateOfTheEvent" readonly>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Location(Venue, District)</mat-label>
+        <input matInput type="text" placeholder="Enter location" formControlName="location">
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Objective</mat-label>
+        <textarea matInput type="text" placeholder="Enter Objective" formControlName="objective"></textarea>
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Main Result</mat-label>
+        <textarea matInput type="text" placeholder="Enter main result" formControlName="mainResult"></textarea>
+    </mat-form-field><br>
+
+    <button class="btn btn-success mt-4" type="submit" [disabled]="eventReportForm.invalid">Create</button>
+  </form>
+</div>

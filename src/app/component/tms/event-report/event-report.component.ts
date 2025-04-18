@@ -1,0 +1,52 @@
+import { Component, OnInit } from '@angular/core';
+import { EventReportDto } from '../../../model/event-report-dto';
+import { EventReportService } from '../../../service/event-report.service';
+import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { Router } from '@angular/router';
+import { UtilService } from '../../../service/util.service';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+
+@Component({
+  selector: 'app-event-report',
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  templateUrl: './event-report.component.html',
+  styleUrl: './event-report.component.css',
+  providers: [EventReportService]
+})
+export class EventReportComponent implements OnInit{
+  eventReportList: EventReportDto[] = [];
+
+  faPen = faPen;
+  faDelete = faTrash;
+
+  constructor(
+    private router: Router,
+    private util: UtilService,
+    private eventReportService: EventReportService
+  ) {
+
+  }
+
+  ngOnInit(): void {
+    this.eventReportService.fetchAllEventReport().subscribe(
+      res => { 
+          this.eventReportList = res;
+      }, err => {
+        this.util.toastr(err.error.message, true);
+      }
+    );
+  }
+
+  makeRequest() {
+    this.router.navigate(['/home/event-report/request']);
+  }
+
+  routeToView(id: number): void {
+    this.router.navigate([`/home/event-report/view/${id}`]);
+  }
+}
