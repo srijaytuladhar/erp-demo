@@ -21,23 +21,23 @@
         </tr>
       </thead>
       <tbody class="table-group-divider">
-        <tr *ngFor="let eventReport of localTransportFareClaimList">
+        <tr *ngFor="let localTransportFareClaim of localTransportFareClaimList">
           <td>
-            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(eventReport.id)"></mat-icon>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(localTransportFareClaim.id)"></mat-icon>
             <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button> -->
             <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->
   
             <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
           </td>
-          <td>{{eventReport.id}}</td>
-          <td>{{eventReport.name}}</td>
-          <td>{{eventReport.vehicleNo}}</td>
-          <td>{{eventReport.purposeOfVisit}}</td>
-          <td>{{eventReport.date | date: 'yyyy-MM-dd'}}</td>
-          <td>{{eventReport.projectName}}</td>
-          <td>{{eventReport.fromLocation}}</td>
-          <td>{{eventReport.toLocation}}</td>
-          <td>{{eventReport.totalAmount}}</td>
+          <td>{{localTransportFareClaim.id}}</td>
+          <td>{{localTransportFareClaim.name}}</td>
+          <td>{{localTransportFareClaim.vehicleNo}}</td>
+          <td>{{localTransportFareClaim.purposeOfVisit}}</td>
+          <td>{{localTransportFareClaim.date | date: 'yyyy-MM-dd'}}</td>
+          <td>{{localTransportFareClaim.projectName}}</td>
+          <td>{{localTransportFareClaim.fromLocation}}</td>
+          <td>{{localTransportFareClaim.toLocation}}</td>
+          <td>{{localTransportFareClaim.totalAmount}}</td>
         </tr>
       </tbody>
     </table>
