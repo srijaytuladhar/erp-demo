@@ -25,6 +25,9 @@ import { PasswordResetComponent } from './component/user-profile/password-reset/
 import { EventReportComponent } from './component/tms/event-report/event-report.component';
 import { CreateEventReportComponent } from './component/tms/event-report/create-event-report/create-event-report.component';
 import { ViewEventReportComponent } from './component/tms/event-report/view-event-report/view-event-report.component';
+import { LocalTransportFareClaimComponent } from './component/tms/local-transport-fare-claim/local-transport-fare-claim.component';
+import { CreateLocalTransportFareClaimComponent } from './component/tms/local-transport-fare-claim/create-local-transport-fare-claim/create-local-transport-fare-claim.component';
+import { ViewLocalTransportFareClaimComponent } from './component/tms/local-transport-fare-claim/view-local-transport-fare-claim/view-local-transport-fare-claim.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -67,6 +70,9 @@ export const routes: Routes = [
         { path: 'event-report', component: EventReportComponent },
         { path: 'event-report/request', component: CreateEventReportComponent},
         { path: 'event-report/view/:id', component: ViewEventReportComponent},
+        { path: 'local-transport-fare-claim', component: LocalTransportFareClaimComponent },
+        { path: 'local-transport-fare-claim/request', component: CreateLocalTransportFareClaimComponent},
+        { path: 'local-transport-fare-claim/view/:id', component: ViewLocalTransportFareClaimComponent},
     ]
   },
 ];

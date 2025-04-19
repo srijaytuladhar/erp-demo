@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UtilService } from '../../../../service/util.service';
 import { Router } from '@angular/router';
@@ -22,7 +22,7 @@ import { provideNativeDateAdapter } from '@angular/material/core';
   styleUrl: './create-event-report.component.css',
   providers: [provideNativeDateAdapter(), EventReportService, UtilService]
 })
-export class CreateEventReportComponent {
+export class CreateEventReportComponent implements OnInit{
   eventReportForm: FormGroup;
   
   constructor(

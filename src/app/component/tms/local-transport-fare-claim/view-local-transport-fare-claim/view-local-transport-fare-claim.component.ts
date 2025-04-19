@@ -1,0 +1,45 @@
+import { Component, OnInit } from '@angular/core';
+import { LocalTransportFareClaimDto } from '../../../../model/local-transport-fare-claim-dto';
+import { LocalTransportFareClaimService } from '../../../../service/local-transport-fare-claim.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { UtilService } from '../../../../service/util.service';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+
+@Component({
+  selector: 'app-view-local-transport-fare-claim',
+  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  templateUrl: './view-local-transport-fare-claim.component.html',
+  styleUrl: './view-local-transport-fare-claim.component.css',
+  providers: [LocalTransportFareClaimService, UtilService]
+})
+export class ViewLocalTransportFareClaimComponent implements OnInit{
+  localTransportFareClaim:  LocalTransportFareClaimDto;
+
+  constructor(
+    private route: ActivatedRoute,
+    private util: UtilService, 
+    private router: Router,
+    private localTransportFareClaimService: LocalTransportFareClaimService
+  ){
+
+  }
+
+  ngOnInit(): void {
+    const idParam = this.route.snapshot.paramMap.get('id');
+    this.localTransportFareClaimService.fetchById(Number(idParam)).subscribe(
+      res =>{
+        this.localTransportFareClaim=res;
+      },err =>{
+          this.util.toastr(err.error.message, true);
+      }
+    );
+  }
+
+  goBack() {
+    this.router.navigate(['/home/local-transport-fare-claim']);
+  }
+
+}
