@@ -1,0 +1,48 @@
+<h2>Local Transport Fare Claim</h2>
+
+<button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
+
+<h4 class="mt-4">List of Local Transport Fare Claim</h4>
+
+<div *ngIf="localTransportFareClaimList.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Action</th>
+          <th scope="col">ID</th> 
+          <th scope="col">Name</th>
+          <th scope="col">Vehicle No</th>
+          <th scope="col">Purpose of visit</th>
+          <th scope="col">Date</th>
+          <th scope="col">Project Name</th>
+          <th scope="col">From Location</th>
+          <th scope="col">To Location</th>
+          <th scope="col">Total Amount</th>
+        </tr>
+      </thead>
+      <tbody class="table-group-divider">
+        <tr *ngFor="let eventReport of localTransportFareClaimList">
+          <td>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(eventReport.id)"></mat-icon>
+            <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button> -->
+            <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->
+  
+            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
+          </td>
+          <td>{{eventReport.id}}</td>
+          <td>{{eventReport.name}}</td>
+          <td>{{eventReport.vehicleNo}}</td>
+          <td>{{eventReport.purposeOfVisit}}</td>
+          <td>{{eventReport.date | date: 'yyyy-MM-dd'}}</td>
+          <td>{{eventReport.projectName}}</td>
+          <td>{{eventReport.fromLocation}}</td>
+          <td>{{eventReport.toLocation}}</td>
+          <td>{{eventReport.totalAmount}}</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+  
+<mat-card appearance="outlined" *ngIf="localTransportFareClaimList.length == 0" class="mt-4">
+    <mat-card-content>No Data Found</mat-card-content>
+</mat-card>
