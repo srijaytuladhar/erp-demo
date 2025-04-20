@@ -1,0 +1,90 @@
+import { CommonModule } from '@angular/common';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { ProductFormService } from '../../../service/product-form.service';
+import { UtilService } from '../../../service/util.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import { ProductRequestFormDto } from '../../../model/productRequestForm-dto';
+
+@Component({
+  selector: 'app-product-request-form',
+  imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  templateUrl: './create-product-request.component.html',
+  styleUrl: './create-product-request.component.css',
+  providers:[ProductFormService, UtilService]
+})
+export class CreateProductRequestComponent implements OnInit {
+
+  productRequestDto: ProductRequestFormDto []=[];
+  productForm:FormGroup;
+  
+  constructor(
+    private fb:FormBuilder,
+    private router:Router,
+    private productFormServices:ProductFormService,
+    private util: UtilService
+  ){}
+
+  ngOnInit(): void {
+    this.productForm=this.fb.group({
+      nameOfProject:['', Validators.required],
+      purpose:['',Validators.required],
+      dateOfRequirement:['',Validators.required],
+      items:this.fb.array([]),
+ });
+ this.addProductDetails();
+ this.productForm.reset();
+ 
+  }
+saveProductRequest(){
+  if(this.productForm.valid){
+    const newProduct:ProductRequestFormDto=this.productForm.value;
+    this.productFormServices.createproductRequest(newProduct).subscribe(
+      res=>{
+        this.util.toastr(res.message, false);
+        this.productForm.reset();
+      },
+      err =>{
+        this.util.toastr(err.error.message, true);
+      }
+    )
+  }
+  else{
+    this.util.toastr('Please fill all the fields', true);
+  }
+}
+
+
+routeToView() {
+  this.router.navigate(['/home/pr-form/create'])
+
+}
+
+
+goBack(){
+  this.router.navigate(['/home/pr-form']);
+}
+
+get items():FormArray {
+  return this.productForm.get('items') as FormArray;
+
+}
+addProductDetails():void{
+  const productList=this.fb.group({
+    description:['',Validators.required],
+    specification:['',Validators.required],
+    quantity:['', Validators.required],
+    rate:['', Validators.required]  
+  });
+  this.items.push(productList);
+}
+
+}

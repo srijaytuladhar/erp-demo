@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProductFetchComponent } from './product-fetch.component';
+import { ProductRequestComponent } from './product-request.component';
 
-describe('ProductFetchComponent', () => {
-  let component: ProductFetchComponent;
-  let fixture: ComponentFixture<ProductFetchComponent>;
+describe('ProductRequestComponent', () => {
+  let component: ProductRequestComponent;
+  let fixture: ComponentFixture<ProductRequestComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductFetchComponent]
+      imports: [ProductRequestComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ProductFetchComponent);
+    fixture = TestBed.createComponent(ProductRequestComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

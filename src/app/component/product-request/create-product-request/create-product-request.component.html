@@ -1,0 +1,54 @@
+<h2>Create Product Request</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Create Product Request Form:</h4>
+
+  <form [formGroup]="productForm" (ngSubmit)="saveProductRequest()" class="product-request-form mt-4">
+ 
+
+    <mat-form-field>
+        <mat-label>Project Name</mat-label>
+        <input matInput type="text" placeholder="Enter project name" formControlName="nameOfProject">
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Purpose</mat-label>
+        <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Requirement date </mat-label>
+        <input matInput type="text" placeholder="Enter requirement date" formControlName="dateOfRequirement">
+    </mat-form-field><br>
+
+    <div formArrayName="items">
+        <h6>Peoduct Details</h6>
+        <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+  
+          <mat-form-field>
+            <mat-label>Description</mat-label>
+            <input matInput formControlName="description" type="text" />
+          </mat-form-field>
+          
+          <mat-form-field>
+            <mat-label>Specification</mat-label>
+            <input matInput formControlName="specification" type="text" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Quantity</mat-label>
+            <input matInput formControlName="quantity" type="number" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Rate</mat-label>
+            <input matInput formControlName="rate" type="number" />
+          </mat-form-field>
+
+        </div>   
+      </div>
+    <button class="btn btn-success mt-4" type="submit">Create</button>
+  </form>
+</div>

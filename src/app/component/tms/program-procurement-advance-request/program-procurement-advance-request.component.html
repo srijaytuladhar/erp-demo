@@ -24,9 +24,6 @@
         <tr *ngFor="let programProcurementAdvanceRequest of programProcurementAdvanceRequestList">
           <td>
             <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(programProcurementAdvanceRequest.id)"></mat-icon>
-            <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button> -->
-            <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->
-  
             <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
           </td>
           <td>{{programProcurementAdvanceRequest.id}}</td>
