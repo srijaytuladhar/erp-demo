@@ -13,13 +13,15 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { ProductRequestFormDto } from '../../../model/productRequestForm-dto';
+import { provideNativeDateAdapter } from '@angular/material/core';
 
 @Component({
   selector: 'app-product-request-form',
   imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-product-request.component.html',
   styleUrl: './create-product-request.component.css',
-  providers:[ProductFormService, UtilService]
+  providers:[ProductFormService, UtilService,provideNativeDateAdapter()],
+  
 })
 export class CreateProductRequestComponent implements OnInit {
 
@@ -46,7 +48,13 @@ export class CreateProductRequestComponent implements OnInit {
   }
 saveProductRequest(){
   if(this.productForm.valid){
-    const newProduct:ProductRequestFormDto=this.productForm.value;
+
+    const formValue=this.productForm.value;
+    const formattedDate = this.formatDate(new Date(formValue.dateOfRequirement));
+    const newProduct:ProductRequestFormDto={
+      ...formValue,
+      dateOfRequirement:formattedDate 
+    }
     this.productFormServices.createproductRequest(newProduct).subscribe(
       res=>{
         this.util.toastr(res.message, false);
@@ -85,6 +93,13 @@ addProductDetails():void{
     rate:['', Validators.required]  
   });
   this.items.push(productList);
+}
+
+private formatDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = ('0' + (date.getMonth() + 1)).slice(-2);
+  const day = ('0' + date.getDate()).slice(-2);
+  return `${year}-${month}-${day}`;
 }
 
 }

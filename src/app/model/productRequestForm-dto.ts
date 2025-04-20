@@ -3,12 +3,7 @@ export class ProductRequestFormDto{
     requestedBy:string;
     nameOfProject:string;
     purpose:string;
-    dateOfRequirement:string;
-    // description:string;
-    // specification:string;
-    // quantity:number;
-    // rate:number;
-    // totalAmount:number;
+    dateOfRequirement:Date;
     items:ItemsDto[];
 
 }
