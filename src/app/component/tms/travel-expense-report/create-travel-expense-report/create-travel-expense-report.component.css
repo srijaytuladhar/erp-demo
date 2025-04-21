@@ -1,0 +1,12 @@
+.travel-expense-form mat-form-field {
+    width: 100%;
+    max-width: 400px;
+}
+
+.section {
+    margin-top: 20px    ;
+  }
+
+.section mat-form-field {
+    margin-right: 5px;
+}

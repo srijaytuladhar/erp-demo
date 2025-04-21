@@ -8,8 +8,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
-import { TravelApprovalPlanDto } from '../../../model/travel-approval-plan-dto';
-import { TravelApprovalPlanService } from '../../../service/travel-approval-plan.service';
 import { UtilService } from '../../../service/util.service';
 import { ProgramProcurementAdvanceRequestDto } from '../../../model/program-procurement-advance-request-dto';
 

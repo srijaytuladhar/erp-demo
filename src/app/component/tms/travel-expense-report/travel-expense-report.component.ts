@@ -1,0 +1,52 @@
+import { Component, OnInit } from '@angular/core';
+import { TravelExpenseDto } from '../../../model/travel-expense-report-dto';
+import { TravelExpenseReportService } from '../../../service/travel-expense-report.service';
+import { Router } from '@angular/router';
+import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { UtilService } from '../../../service/util.service';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+
+@Component({
+  selector: 'app-travel-expense-report',
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  templateUrl: './travel-expense-report.component.html',
+  styleUrl: './travel-expense-report.component.css',
+  providers: [TravelExpenseReportService]
+})
+export class TravelExpenseReportComponent implements OnInit{
+  travelExpenseReportList: TravelExpenseDto[] = [];
+
+  faPen = faPen;
+  faDelete = faTrash;
+
+  constructor(
+    private router: Router,
+    private util: UtilService,
+    private travelExpenseService: TravelExpenseReportService
+  ) {
+
+  }
+
+  ngOnInit(): void {
+    this.travelExpenseService.fetchAllTravelExpense().subscribe(
+      res => { 
+          this.travelExpenseReportList = res;
+      }, err => {
+        this.util.toastr(err.error.message, true);
+      }
+    );
+  }
+
+  makeRequest() {
+    this.router.navigate(['/home/travel-expense/request']);
+  }
+
+  routeToView(id: number): void {
+    this.router.navigate([`/home/travel-expense/view/${id}`]);
+  }
+}
