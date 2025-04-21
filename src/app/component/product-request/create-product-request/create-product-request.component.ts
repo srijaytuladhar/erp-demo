@@ -95,6 +95,14 @@ addProductDetails():void{
   this.items.push(productList);
 }
 
+removeProductDetails(index: number): void {
+  this.items.removeAt(index);
+}
+
+
+
+
+
 private formatDate(date: Date): string {
   const year = date.getFullYear();
   const month = ('0' + (date.getMonth() + 1)).slice(-2);
