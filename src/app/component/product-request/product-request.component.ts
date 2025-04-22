@@ -1,0 +1,83 @@
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { ProductFormService } from '../../service/product-form.service';
+import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { Router } from '@angular/router';
+import { UtilService } from '../../service/util.service';
+import { ItemsDto, ProductRequestFormDto } from '../../model/productRequestForm-dto';
+import { faEye } from '@fortawesome/free-solid-svg-icons';
+@Component({
+  selector: 'app-product-request',
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  templateUrl: './product-request.component.html',
+  styleUrl: './product-request.component.css',
+  providers:[ProductFormService]
+})
+export class ProductRequestComponent implements OnInit {
+
+  productRequestList:ProductRequestFormDto [] = [];
+  productRequest: ProductRequestFormDto;
+
+  faPen=faPen;
+  faDelete = faTrash;
+  faEye = faEye;
+
+  constructor(
+    private router:Router,
+    private productRequestServices:ProductFormService,
+    private util:UtilService
+  ){}
+
+  ngOnInit(): void {
+    this.productRequestServices.fetchProductList().subscribe(
+      res => {
+        const groupedMap = new Map<number, ProductRequestFormDto>();
+  
+        res.forEach((entry: any) => {
+          const id = entry.id;
+  
+          if (!groupedMap.has(id)) {
+            groupedMap.set(id, {
+              id: entry.id,
+              requestedBy: entry.requestedBy,
+              nameOfProject: entry.nameOfProject,
+              purpose: entry.purpose,
+              dateOfRequirement: entry.dateOfRequirement,
+              items: []
+            });
+          }
+            const item: ItemsDto = {
+            description: entry.description,
+            specification: entry.specification,
+            quantity: entry.quantity,
+            rate: entry.rate,
+            totalAmount: entry.totalAmount
+          };
+  
+          groupedMap.get(id)!.items.push(item);
+        });
+  
+        this.productRequestList = Array.from(groupedMap.values());
+        console.log('Grouped Requests:', this.productRequestList);
+      },
+      err => {
+        this.util.toastr(err.error.message, true);
+      }
+    );
+  }
+  
+
+  makeRequest(){
+    this.router.navigate([ '/home/pr-form/request' ]);
+  }
+
+  routeToView(id: number): void {
+    this.router.navigate([`/home/pr-form/view/${id}`]);
+  }
+
+}

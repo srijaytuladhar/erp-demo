@@ -8,8 +8,6 @@ import { UserComponent } from './component/user/user.component';
 import { UserCreateComponent } from './component/user/user-create/user-create.component';
 import { EditItemComponent } from './component/items/edit-item/edit-item.component';
 import { EditUserComponent } from './component/user/edit-user/edit-user.component';
-import { ProductFetchComponent } from './component/product-fetch/product-fetch.component';
-import { ProductRequestFormComponent } from './component/product-request-form/product-request-form.component';
 import { StoreRequisitionComponent } from './component/store-requisition/store-requisition.component';
 import { CreateStoreRequisitionComponent } from './component/store-requisition/create-store-requisition/create-store-requisition.component';
 import { ViewStoreRequisitionComponent } from './component/store-requisition/view-store-requisition/view-store-requisition.component';
@@ -22,6 +20,9 @@ import { ProgramProcurementAdvanceRequestComponent } from './component/tms/progr
 import { CreateProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/create-program-procurement-advance-request/create-program-procurement-advance-request.component';
 import { ViewProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/view-program-procurement-advance-request/view-program-procurement-advance-request.component';
 import { PasswordResetComponent } from './component/user-profile/password-reset/password-reset.component';
+import {  CreateProductRequestComponent } from './component/product-request/create-product-request/create-product-request.component';
+import {  ProductRequestComponent } from './component/product-request/product-request.component';
+import { ViewProductRequestComponent } from './component/product-request/view-product-request/view-product-request.component';
 import { EventReportComponent } from './component/tms/event-report/event-report.component';
 import { CreateEventReportComponent } from './component/tms/event-report/create-event-report/create-event-report.component';
 import { ViewEventReportComponent } from './component/tms/event-report/view-event-report/view-event-report.component';
@@ -48,14 +49,16 @@ export const routes: Routes = [
         { path:'users/create', component:UserCreateComponent },
         { path:'items/edit/:id', component:EditItemComponent },
         { path:'users/edit/:id', component:EditUserComponent },
-        { path:'pr-form',component:ProductRequestFormComponent },
-        { path:'pr-form/view', component:ProductFetchComponent },
         { path: 'user', component:UserComponent },
         { path: 'users/create', component:UserCreateComponent },
         { path: 'items/edit/:id', component:EditItemComponent },
         { path: 'users/edit/:id', component:EditUserComponent },
-        { path: 'pr-form',component:ProductRequestFormComponent },
-        { path: 'pr-form/view', component:ProductFetchComponent },
+
+
+        { path: 'pr-form',component:ProductRequestComponent },
+        { path: 'pr-form/request', component:CreateProductRequestComponent },
+        { path:'pr-form/view/:id', component:ViewProductRequestComponent},
+
         { path: 'grn-form', component:GoodsReceiveNoteComponent },
         { path: 'user-profile', component:UserProfileComponent },
         { path: 'password-reset', component:PasswordResetComponent },

@@ -1,0 +1,46 @@
+<h2>View Product Request</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5 mb-5 border p-4">
+    <img src="">
+    <h3 class="text-center">LOGO</h3>
+    <h4 class="mb-5 text-center text"><u>PRODUCT REQUEST FORM </u></h4>
+    <div >
+        <p>Requested By: <b>{{productRequest?.requestedBy || '-----'  }}</b></p>
+        <p> Name of the Project: <b>{{productRequest?.nameOfProject}}</b></p>
+        <p>Purpose: <b>{{productRequest?.purpose}}</b></p>
+        <p>Date of Requirement : <b>{{productRequest?.dateOfRequirement}}</b></p>
+      
+        <table class="table mt-4" style="border: 2px solid ;">
+            <thead>
+                <tr>
+                <th scope="col">SN</th>
+                <th scope="col">Description</th>
+                <th scope="col">Quality/Specification</th>
+                <th scope="col">Quality</th>
+                <th scope="col">Rate</th>
+                <th scope="col">Total Amount </th>
+                 </tr>
+            </thead>
+
+
+            <tbody class="table-group-divider">
+                <tr *ngFor="let item of productRequest?.items; let i= index">
+               
+                  <td>{{ i +1 }}</td>
+                  <td>{{item.description}}</td>
+                  <td>{{item.specification}}</td>
+                  <td>{{item.quantity}}</td>
+                  <td>{{item.rate}}</td>
+                  <td>{{item.totalAmount}}</td>
+                  
+                </tr>
+              </tbody>
+        </table>
+    </div>
+    <div class="mt-5">
+        <p><b>Submitted by:------- &nbsp;&nbsp;&nbsp;&nbsp;  Review by:---------- &nbsp;&nbsp;&nbsp;&nbsp;   Approved by:------------</b></p>
+        <p><b>Date:---------------- &nbsp;&nbsp;&nbsp;&nbsp;  Date:------------------- &nbsp;&nbsp;&nbsp;&nbsp;   Date:-----------------</b></p>
+
+</div>
