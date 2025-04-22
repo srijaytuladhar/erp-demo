@@ -30,7 +30,7 @@ export class CreateStoreRequisitionComponent implements OnInit{
   storeForm:FormGroup
   itemList: ItemsDto[]=[];
   userList:UsersDto[]=[];
-    // i: number;
+    
  
 
   get items(): FormArray{
@@ -87,10 +87,11 @@ saveStore(){
   if(this.storeForm.valid){
     const newStore:StoreRequisitionDto=this.storeForm.value;
     this.storeRequisitionServices.saveStoreRequisition(newStore).subscribe(
-      res=>{
-        alert('Sucessfully create Store')
+      res=>{   
+        this.util.toastr('Store Requisition saved successfully ',false) 
         this.storeForm.reset();
       }, err=>{
+
         this.util.toastr(err.error.message, true);
       }
     )
