@@ -2,16 +2,17 @@ import { ItemsDto } from "./item-dto";
 
 export class StoreRequisitionDto{
 
-    storeid:number;
+    id:number;
+    requestedBy:string;
     usedProject:string;
     purpose:string;
-    requestedBy:string;
-    requestedDate:Date;
-    issuedBy:string;
-    issueDate:Date;
-    receiveBy:string
-    receiveDate:Date;
-    items:string;   
+    item:string;
+    items:ItemDto[]; 
+
+}
+
+export class ItemDto{
+    name:string;
     quantity:number;
 
 }

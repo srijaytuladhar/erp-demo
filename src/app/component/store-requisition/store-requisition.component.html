@@ -13,26 +13,16 @@
         <th scope="col">ID</th>
         <th scope="col">Project to be Used</th>
         <th scope="col">Purpose</th>
-        <th scope="col">Requested By</th>
-        <th scope="col">Requested Date</th>
-        <th scope="col">Issued By</th>
-        <th scope="col">Issued Date</th>
-        <th scope="col">Received By</th>
-        <th scope="col">Received Date</th>
+       
     </tr>
     </thead>
     <tbody class="table-group-divider">
         <tr *ngFor="let s of storeList">
             <td><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView()"></mat-icon>
-            <td>{{ s.storeid}}</td>
+            <td>{{ s.id}}</td>
             <td>{{s.usedProject}}</td>
             <td  class="hover">{{s.purpose}}</td>
-            <td>{{s.requestedBy}}</td>
-            <td>{{s.requestedDate}}</td>
-            <td>{{s.issuedBy}}</td>
-            <td>{{s.issueDate}}</td>
-            <td>{{s.receiveBy}}</td>
-            <td>{{s.receiveDate}}</td>
+
         </tr>
     </tbody>
 </table>

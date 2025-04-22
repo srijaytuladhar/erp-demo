@@ -1,111 +1,53 @@
-<h2>Create Store Requisition</h2>
+
+  <h2>Create Store Requisition</h2>
 
 <button class="btn btn-secondary" (click)="route()">Go Back</button>
-
 <div class="mt-5">
-    <h4>Create User Form:</h4>
-  
-    <form [formGroup]="storeForm" (ngSubmit)="saveStore()">
-      <div *ngIf="items && items.controls?.length > 0">
-        <div formArrayName="items">
-          <table>
-            <tr>
-                <div *ngFor=" let item of items.controls; let i=index"[formGroupName]="i">
-                  <td>
-                  <select class="form-control" id="item" formControlName="id">
-                    <option value="" disabled>Select an item </option>
-                    <option *ngFor="let i of itemList" [value]="i.id">{{ i.name }} | Remaining: {{ i.stock}}</option>
-                  </select>
-                  <div *ngIf="items.at(i).get('id')?.invalid && items.at(i).get('id')?.touched" class="text-danger">
-                    Please select an item.
-                  </div>
-                  
-                <input class="form-control"type="number"placeholder="stock"formControlName="quantity"/>  <br>
-                <div *ngIf="items.at(i).get('quantity')?.invalid && items.at(i).get('quantity')?.touched" class="text-danger">
-                  Please enter a valid stock.
+  <h4>Create Product Request Form:</h4>
+
+  <form [formGroup]="storeForm" (ngSubmit)="saveStore()" class="product-request-form mt-4">
+ 
+
+    <mat-form-field>
+        <mat-label>Project Name</mat-label>
+        <input matInput type="text" placeholder="Enter project name" formControlName="usedProject">
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Purpose</mat-label>
+        <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
+    </mat-form-field><br>
+
+      <div formArrayName="items">
+        <table>
+          <tr>
+              <div *ngFor=" let item of items.controls; let i=index"[formGroupName]="i">
+                <td>
+                <select class="form-control" id="item" formControlName="name">
+                  <option value="" disabled>Select an item </option>
+                  <option *ngFor="let i of itemList" [value]="i.name">{{ i.name }} | Remaining: {{ i.stock}}</option>
+                </select>
+                <div *ngIf="items.at(i).get('name')?.invalid && items.at(i).get('name')?.touched" class="text-danger">
+                  Please select an item.
                 </div>
-              </td>
-              <td>
                 
-          
-                <label type="button" class="btn btn-sm btn-success" (click)="addItem()"><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="add"></mat-icon></label>
-                <label type="button" class="btn btn-sm btn-danger" (click)="removeItem(i)"><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="remove"></mat-icon>
-                </label> <br> <br>
-              </td>
+              <input class="form-control"type="number"placeholder="stock"formControlName="quantity"/>  <br>
+              <div *ngIf="items.at(i).get('quantity')?.invalid && items.at(i).get('quantity')?.touched" class="text-danger">
+                Please enter a valid stock.
+              </div>
+            </td>
+            <td>
+                  <label type="button" class="btn btn-sm btn-success" (click)="addItem()"><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="add"></mat-icon></label>
+              <label type="button" class="btn btn-sm btn-danger" (click)="removeItem(i)"><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="remove"></mat-icon>
+              </label> <br> <br>
+            </td>
 
-                </div>
+              </div>
 
-            </tr>
-          </table>
-          
-        </div>
-      </div>
-  
-      <input
-        class="form-control"
-        type="text"
-        placeholder="project used"
-        formControlName="usedProject"
-      />
-  
-      <input
-        class="form-control"
-        type="text"
-        placeholder="purpose"
-        formControlName="purpose"
-      />
-
-      <!-- <input
-        class="form-control"
-        type="text"
-        placeholder="Requested By"
-        formControlName="requestedBy"
-      /> -->
-      
-      <select class="form-control" id="item" formControlName="requestedBy">
-        <option value="" disabled [selected]="true">Select full name</option>
-        <option *ngFor="let i of userList" value="{{i.userid}}">{{i.fullName}}</option>
-      </select>
-      <input
-        class="form-control"
-        type="Date"
-        placeholder="Requested Date"
-        formControlName="requestedDate"
-      />
-      <!-- <input
-        class="form-control"
-        type="text"
-        placeholder="Issue By"
-        formControlName="issuedBy"
-      /> -->
-      <select class="form-control" id="item" formControlName="issuedBy">
-        <option value="" disabled [selected]="true">Select  username</option>
-        <option *ngFor="let i of userList" value="{{i.userid}}">{{i.username}}</option>
-      </select>
-
-      
-      <input
-        class="form-control"
-        type="Date"
-        placeholder="Issued Date"
-        formControlName="issueDate"
-      />
-      <input
-        class="form-control"
-        type="text"
-        placeholder="Receive By"
-        formControlName="receiveBy"
-      />  
-      <input
-        class="form-control"
-        type="Date"
-        placeholder="Receive Date"
-        formControlName="receiveDate"
-      /> 
-      
-      <button class="btn btn-success" type="submit">
+          </tr>
+        </table>
+     <button class="btn btn-success" type="submit">
         Create
       </button>
-    </form>
-</div>
-
+      </div>
+    

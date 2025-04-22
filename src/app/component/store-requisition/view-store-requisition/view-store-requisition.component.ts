@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { StoreRequisitionDto } from '../../../model/store-requistion-dto';
 import { StoreRequisitionService } from '../../../service/store-requisition.service';
 import { CommonModule } from '@angular/common';
@@ -22,27 +22,27 @@ export class ViewStoreRequisitionComponent {
   constructor(
     private router: Router,
     public storeRequisitionServices:StoreRequisitionService,
-    private util: UtilService
-  ) {
+    private util: UtilService,
+    private route:ActivatedRoute
+  ) {}
 
-  }
   ngOnInit(): void {
-    // todo: send id dynamically like items
-    this.storeRequisitionServices.fetchById(1).subscribe(
+    const idParam=this.route.snapshot.paramMap.get('id')
+    this.storeRequisitionServices.fetchById(Number(idParam)).subscribe(
       res =>{
+        res.items = JSON.parse(res.item);
         this.viewDto=res;
-      },err =>{
-          this.util.toastr(err.error.message, true);
+      }, err =>{
+        this.util.toastr(err.error.message,true);
       }
-    );
-    
+    )
   }
   
 
-  route() {
+  goBack() {
     this.router.navigate(['/home/store-requisition']);
   }
   viewItem(storeid: number) {
-    this.selectedItem = this.storeList.find(item => item.storeid === storeid);
+    this.selectedItem = this.storeList.find(item => item.id === storeid);
   }
 }

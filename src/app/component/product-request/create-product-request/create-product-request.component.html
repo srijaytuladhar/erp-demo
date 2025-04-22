@@ -26,47 +26,6 @@
     </mat-form-field><br> 
      
 
-    <!-- <div formArrayName="items">
-        <h6>Product Details</h6>
-        <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="product-item">
-  
-          <mat-form-field>
-            <mat-label>Description</mat-label>
-            <input matInput formControlName="description" type="text" />
-          </mat-form-field>
-          
-          <mat-form-field>
-            <mat-label>Specification</mat-label>
-            <input matInput formControlName="specification" type="text" />
-          </mat-form-field>
-
-          <mat-form-field>
-            <mat-label>Quantity</mat-label>
-            <input matInput formControlName="quantity" type="number" />
-          </mat-form-field>
-          <mat-form-field>
-            <mat-label>Rate</mat-label>
-            <input matInput formControlName="rate" type="number" />
-          </mat-form-field>
-        
-      </div> 
-    
-        <button mat-raised-button color="primary" type="button" (click)="addProductDetails()">
-          <mat-icon>add</mat-icon> Add Items
-        </button>
-        <ng-container *ngIf="items.length > 1">
-          <button mat-mini-fab color="warn" type="button" (click)="removeProductDetails(i)">
-            <mat-icon>remove</mat-icon>
-        </button>
-      
-  
-        <button class="btn btn-success mt-4" type="submit">Create</button>
-       
-    </div>
-    
-  </form>
-</div> -->
-
 <div formArrayName="items">
   <h6>Product Details</h6>
   <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="product-item">
@@ -91,7 +50,6 @@
       <input matInput formControlName="rate" type="number" />
     </mat-form-field>
 
-    <!-- Buttons on the same line -->
     <div class="item-actions">
       <button mat-raised-button color="primary" type="button" (click)="addProductDetails()">
         <mat-icon>add</mat-icon> Add Items
@@ -103,6 +61,6 @@
         </button>
       </ng-container>
     </div>
-
+    <button class="btn btn-success mt-4" type="submit">Create</button>
   </div>
 </div>
