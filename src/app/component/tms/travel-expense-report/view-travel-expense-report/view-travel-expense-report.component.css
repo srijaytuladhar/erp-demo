@@ -1,0 +1,11 @@
+tr, td, th {
+    border: 2px solid;
+}
+
+thead {
+    text-align: center;
+}
+
+.table-section {
+    margin-top: 20px;
+}

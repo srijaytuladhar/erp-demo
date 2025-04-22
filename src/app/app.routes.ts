@@ -29,6 +29,9 @@ import { ViewEventReportComponent } from './component/tms/event-report/view-even
 import { LocalTransportFareClaimComponent } from './component/tms/local-transport-fare-claim/local-transport-fare-claim.component';
 import { CreateLocalTransportFareClaimComponent } from './component/tms/local-transport-fare-claim/create-local-transport-fare-claim/create-local-transport-fare-claim.component';
 import { ViewLocalTransportFareClaimComponent } from './component/tms/local-transport-fare-claim/view-local-transport-fare-claim/view-local-transport-fare-claim.component';
+import { TravelExpenseReportComponent } from './component/tms/travel-expense-report/travel-expense-report.component';
+import { CreateTravelExpenseReportComponent } from './component/tms/travel-expense-report/create-travel-expense-report/create-travel-expense-report.component';
+import { ViewTravelExpenseReportComponent } from './component/tms/travel-expense-report/view-travel-expense-report/view-travel-expense-report.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -76,6 +79,9 @@ export const routes: Routes = [
         { path: 'local-transport-fare-claim', component: LocalTransportFareClaimComponent },
         { path: 'local-transport-fare-claim/request', component: CreateLocalTransportFareClaimComponent},
         { path: 'local-transport-fare-claim/view/:id', component: ViewLocalTransportFareClaimComponent},
+        { path: 'travel-expense', component: TravelExpenseReportComponent },
+        { path: 'travel-expense/request', component: CreateTravelExpenseReportComponent},
+        { path: 'travel-expense/view/:id', component: ViewTravelExpenseReportComponent},
     ]
   },
 ];

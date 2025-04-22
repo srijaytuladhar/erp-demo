@@ -1,0 +1,46 @@
+<h2>Travel Expense</h2>
+
+<button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
+
+<h4 class="mt-4">List of Travel Expense</h4>
+
+<div *ngIf="travelExpenseReportList.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Action</th>
+          <th scope="col">ID</th> 
+          <th scope="col">Name</th>
+          <th scope="col">Designation</th>
+          <th scope="col">Start Travel Date</th>
+          <th scope="col">End Travel Date</th>
+          <th scope="col">Purpose</th>
+          <th scope="col">Advance</th>
+          <th scope="col">Surplus/Deficit</th>
+        </tr>
+      </thead>
+      <tbody class="table-group-divider">
+        <tr *ngFor="let travelExpense of travelExpenseReportList">
+          <td>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(travelExpense.id)"></mat-icon>
+            <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button> -->
+            <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->
+  
+            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
+          </td>
+          <td>{{travelExpense.id}}</td>
+          <td>{{travelExpense.name}}</td>
+          <td>{{travelExpense.designation}}</td>
+          <td>{{travelExpense.travelStartDate | date: 'yyyy-MM-dd'}}</td>
+          <td>{{travelExpense.travelEndDate | date: 'yyyy-MM-dd'}}</td>
+          <td>{{travelExpense.purpose}}</td>
+          <td>{{travelExpense.advance}}</td>
+          <td>{{travelExpense.surplusDeficit}}</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+  
+<mat-card appearance="outlined" *ngIf="travelExpenseReportList.length == 0" class="mt-4">
+    <mat-card-content>No Data Found</mat-card-content>
+</mat-card>

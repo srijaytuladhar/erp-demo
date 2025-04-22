@@ -52,7 +52,6 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
   saveProgramProcurementAdvanceRequest(): void {
     if (this.programProcurementAdvanceRequestForm.valid) {
       const programProcurementAdvanceRequest:ProgramProcurementAdvanceRequestDto=this.programProcurementAdvanceRequestForm.value;
-      console.log(programProcurementAdvanceRequest);
       
       this.programProcurementAdvanceRequestService.createProgramProcurementAdvanceRequest(programProcurementAdvanceRequest).subscribe(
         res=> {

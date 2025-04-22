@@ -1,0 +1,51 @@
+export interface TravelExpenseDto {
+    id: number;
+    name: string;
+    designation: string;
+    travelStartDate: Date;
+    travelEndDate: Date;
+    purpose: string;
+    advance: number;
+    surplusDeficit: number;
+  
+    accommodations: AccommodationDto[];
+    perDiems: PerDiemDto[];
+    transportations: TransportationDto[];
+    otherExpenses: OtherExpenseDto[];
+}
+
+export interface AccommodationDto {
+    date: Date;
+    noOfNights: number;
+    ratePerNight: number;
+    total: number;
+    vat: number;
+    grandTotal: number;
+    remarks: string;
+}
+
+export interface PerDiemDto {
+    fromLocation: string;
+    toLocation: string;
+    perDiemRate: number;
+    totalPerDiem: number;
+    remarks: string;
+}
+
+export interface TransportationDto {
+    date: Date;
+    fromLocation: string;
+    toLocation: string;
+    rate: number;
+    total: number;
+    remarks: string;
+}
+
+export interface OtherExpenseDto {
+    date: string;
+    purpose: string;
+    quantity: number;
+    rate: number;
+    total: number;
+    remarks: string;
+}

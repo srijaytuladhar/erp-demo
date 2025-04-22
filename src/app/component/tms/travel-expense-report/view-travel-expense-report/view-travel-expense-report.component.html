@@ -1,0 +1,143 @@
+<h2>View Travel Expense</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5 mb-5 border p-4">
+    <img src="">
+    <h3 class="text-center">LOGO</h3>
+    <h4 class="mb-5 text-center text"><u>TRAVEL EXPENSE DETAILS</u></h4>
+    <div class="container">
+        <p>Name: <b>{{travelExpense.name}}</b></p>
+        <p class="mt-2">Designation: <b>{{travelExpense.designation}}</b></p> 
+        <p class="mt-2">Travel Dates: <b>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</b></p>
+        <p class="mt-2">Purpose: <b>{{travelExpense.purpose}}</b></p>
+        <div *ngIf="travelExpense.accommodations.length > 0">
+            <h3>Accommodation</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                <thead>
+                    <tr>
+                    <th>Date</th>
+                    <th>No. of Nights</th>
+                    <th>Rate per Night</th>
+                    <th>Total</th>
+                    <th>Vat(13%)</th>
+                    <th>Grand Total</th>
+                    <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let accommodation of travelExpense.accommodations">
+                    <td>{{ accommodation.date }}</td>
+                    <td>{{ accommodation.noOfNights }}</td>
+                    <td>{{ accommodation.ratePerNight }}</td>
+                    <td>{{ accommodation.total }}</td>
+                    <td>{{ accommodation.vat }}</td>
+                    <td>{{ accommodation.grandTotal }}</td>
+                    <td>{{ accommodation.remarks }}</td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mt-4" *ngIf="travelExpense.perDiems.length > 0">
+            <h3>Per Diem</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                <thead>
+                    <tr>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Rate</th>
+                    <th>Total</th>
+                    <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let perDiem of travelExpense.perDiems">
+                    <td>{{ perDiem.fromLocation }}</td>
+                    <td>{{ perDiem.toLocation }}</td>
+                    <td>{{ perDiem.perDiemRate }}</td>
+                    <td>{{ perDiem.totalPerDiem }}</td>
+                    <td>{{ perDiem.remarks }}</td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mt-4" *ngIf="travelExpense.transportations.length > 0">
+            <h3>Transportation</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                <thead>
+                    <tr>
+                    <th>Date</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Rate</th>
+                    <th>Total</th>
+                    <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let transportation of travelExpense.transportations">
+                    <td>{{ transportation.date }}</td>
+                    <td>{{ transportation.fromLocation }}</td>
+                    <td>{{ transportation.toLocation }}</td>
+                    <td>{{ transportation.rate }}</td>
+                    <td>{{ transportation.total }}</td>
+                    <td>{{ transportation.remarks }}</td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mt-4" *ngIf="travelExpense.otherExpenses.length > 0">
+            <h3>Other Expenses</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                <thead>
+                    <tr>
+                    <th>Date</th>
+                    <th>Purpose</th>
+                    <th>Quantity</th>
+                    <th>Rate</th>
+                    <th>Total</th>
+                    <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let expense of travelExpense.otherExpenses">
+                    <td>{{ expense.date }}</td>
+                    <td>{{ expense.purpose }}</td>
+                    <td>{{ expense.quantity }}</td>
+                    <td>{{ expense.rate }}</td>
+                    <td>{{ expense.total }}</td>
+                    <td>{{ expense.remarks }}</td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-5">
+      <div class="row gy-4">
+        <div class="col-md-6">
+          <p><strong>Submitted By:</strong> name</p>
+          <p><strong>Date:</strong> [Insert Date]</p>
+        </div>
+        <div class="col-md-6">
+            <p><strong>Reviewed By (Line Manager):</strong> name</p>
+            <p><strong>Date:</strong> [Insert Date]</p>
+        </div>
+        <div class="col-md-6">
+            <p><strong>Checked By (Finance Department):</strong> name</p>
+            <p><strong>Date:</strong> [Insert Date]</p>
+        </div>
+        <div class="col-md-6">
+            <p><strong>Approved By (Executive Director/Manager):</strong> name</p>
+            <p><strong>Date:</strong> [Insert Date]</p>
+        </div>
+      </div>
+    </div>
+</div>
