@@ -1,0 +1,55 @@
+<h2>View Local Transport Fare Claim</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5 mb-5 border p-4">
+    <img src="">
+    <h3 class="text-center">LOGO</h3>
+    <h4 class="mb-5 text-center text"><u>LOCAL TRANSPORT FARE CLAIM DETAILS</u></h4>
+    <div class="container">
+        <p>Name: <b>{{localTransportFareClaim.name}}</b></p>
+        <div>
+            <p class="my-2">Other Member Names:</p>
+            <ul>
+            <li *ngFor="let member of localTransportFareClaim.selectedMemberNames">
+                <b>{{ member }}</b>
+            </li>
+            </ul>
+        </div>
+        <p class="mt-2">Vehicle No: <b>{{localTransportFareClaim.vehicleNo}}</b></p> 
+        <p class="mt-2">Purpose of visit: <b>{{localTransportFareClaim.purposeOfVisit}}</b></p>
+        <p class="mt-2">Project Name/No/Activity: <b>{{localTransportFareClaim.projectName}}</b></p>
+        <p class="mt-2">Location: <b>{{localTransportFareClaim.fromLocation}} -> {{localTransportFareClaim.toLocation}}</b></p>
+        <p class="mt-2">Total Amount(NPR): <b>{{localTransportFareClaim.totalAmount}}</b></p>
+        <p class="mt-2">Amount in Words: <b>{{localTransportFareClaim.totalAmountInWords}}</b></p>
+        <p class="mt-2">Remarks: <b>{{localTransportFareClaim.remarks}}</b></p>
+    </div>
+    <div class="container mt-5">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <h5>Claimed by:</h5>
+          <p><strong>Signature:</strong> signature</p>
+          <p><strong>Date:</strong> [Insert Date]</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Certified by (Line Manager):</h5>
+          <p><strong>Signature:</strong> signature</p>
+          <p><strong>Date:</strong> [Insert Date]</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Checked by (Finance):</h5>
+          <p><strong>Signature:</strong> signature</p>
+          <p><strong>Date:</strong> [Insert Date]</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Approved by (Executive Director/Manager):</h5>
+          <p><strong>Signature:</strong> signature</p>
+          <p><strong>Date:</strong> [Insert Date]</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Received by</h5>
+          <p><strong>Name:</strong> signature</p>
+        </div>
+      </div>
+    </div>
+</div>

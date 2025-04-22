@@ -1,0 +1,80 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LocalTransportFareClaimService } from '../../../../service/local-transport-fare-claim.service';
+import { LocalTransportFareClaimDto } from '../../../../model/local-transport-fare-claim-dto';
+import { Router } from '@angular/router';
+import { UtilService } from '../../../../service/util.service';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { UsersService } from '../../../../service/users.service';
+
+@Component({
+  selector: 'app-create-local-transport-fare-claim',
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  templateUrl: './create-local-transport-fare-claim.component.html',
+  styleUrl: './create-local-transport-fare-claim.component.css',
+  providers: [provideNativeDateAdapter(), LocalTransportFareClaimService, UtilService, UsersService]
+})
+export class CreateLocalTransportFareClaimComponent implements OnInit{
+  localTransportFareClaimForm: FormGroup;
+  teamMembers: any[] = [];
+  
+  constructor(
+    private fb: FormBuilder, 
+    private util: UtilService, 
+    private router: Router, 
+    private userService: UsersService,
+    private localTransportFareClaimServicecal: LocalTransportFareClaimService
+  ) {}
+
+  ngOnInit(): void {
+    this.localTransportFareClaimForm = this.fb.group({
+      name: ['', Validators.required],
+      vehicleNo: ['', Validators.required],
+      purposeOfVisit: ['', Validators.required],
+      projectName: ['', Validators.required],
+      selectedMember: [null],
+      fromLocation: ['', Validators.required],
+      toLocation: ['', Validators.required],
+      date: ['', Validators.required],
+      totalAmount: ['', Validators.required],
+      totalAmountInWords: ['', null],
+      remarks: ['', null],
+    });
+
+    this.userService.fetchAllUsers().subscribe(
+      res => { 
+          this.teamMembers = res;
+      }, err => {
+
+      }
+    );
+  }
+
+  saveLocalTransportFareClaim(): void {
+    if (this.localTransportFareClaimForm.valid) {
+      const localTransportFareClaim:LocalTransportFareClaimDto = this.localTransportFareClaimForm.value;
+      
+      this.localTransportFareClaimServicecal.createLocalTransportFareClaim(localTransportFareClaim).subscribe(
+        res=> {
+          this.util.toastr(res.message, false);
+          this.localTransportFareClaimForm.reset();
+        }, err=> {
+          this.util.toastr(err.error.message, true);
+        }
+      )
+    }
+  }
+
+  goBack() {
+    this.router.navigate(['/home/local-transport-fare-claim']);
+  }
+}

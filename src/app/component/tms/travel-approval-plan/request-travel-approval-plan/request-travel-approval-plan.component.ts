@@ -14,6 +14,7 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { TravelApprovalPlanDto } from '../../../../model/travel-approval-plan-dto';
 import { TravelApprovalPlanService } from '../../../../service/travel-approval-plan.service';
 import { UsersService } from '../../../../service/users.service';
+import { DummyData } from '../../../../config/dummy-data';
 
 @Component({
   selector: 'app-request-travel-approval-plan',
@@ -84,4 +85,13 @@ export class RequestTravelApprovalPlanComponent {
     this.router.navigate(['/home/travel-approval-plan']);
   }
 
+  getProfileImage(base64: string): string {
+    let image = '';
+    if (base64 !== null && base64 !== undefined && base64 !== '') {
+      image = base64;
+    } else {
+      image = DummyData.USER;
+    }
+    return image;
+  }
 }
