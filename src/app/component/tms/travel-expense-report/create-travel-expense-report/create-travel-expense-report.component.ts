@@ -14,10 +14,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
 
 @Component({
   selector: 'app-create-travel-expense-report',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-travel-expense-report.component.html',
   styleUrl: './create-travel-expense-report.component.css',
   providers: [provideNativeDateAdapter(), TravelExpenseReportService, UtilService]
@@ -49,7 +50,8 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       accommodations: this.fb.array([]),
       perDiems: this.fb.array([]),
       transportations: this.fb.array([]),
-      otherExpenses: this.fb.array([])
+      otherExpenses: this.fb.array([]),
+      assignedTeamMember:[null]
     });
   }
 
@@ -67,6 +69,10 @@ export class CreateTravelExpenseReportComponent implements OnInit{
     }));
   }
 
+  removeAccommodation(index: number): void {
+    this.accommodations.removeAt(index);
+  }
+  
   addPerDiem() {
     this.perDiems.push(this.fb.group({
       fromLocation: ['', Validators.required],
@@ -75,6 +81,10 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       totalPerDiem: [0, Validators.required],
       remarks: ['', null]
     }));
+  }
+
+  removePerDiem(index: number): void {
+    this.perDiems.removeAt(index);
   }
 
   addTransportation() {
@@ -88,6 +98,10 @@ export class CreateTravelExpenseReportComponent implements OnInit{
     }));
   }
 
+  removeTransportation(index: number): void {
+    this.transportations.removeAt(index);
+  }
+
   addOtherExpense() {
     this.otherExpenses.push(this.fb.group({
       date: ['', Validators.required],
@@ -96,6 +110,10 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       rate: [0, Validators.required],
       remarks: ['', null]
     }));
+  }
+
+  removeOtherExpense(index: number): void {
+    this.otherExpenses.removeAt(index);
   }
 
   saveTravelExpense(): void {

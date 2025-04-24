@@ -67,6 +67,14 @@
         <textarea matInput type="text" placeholder="Enter remarks" formControlName="remarks"></textarea>
     </mat-form-field><br>
 
+    <hr>
+
+    <app-assign-member 
+      controlName="assignedTeamMember" 
+      label="Assign team member" 
+      [multiple]="false">
+    </app-assign-member><br>
+
     <button class="btn btn-success mt-4" type="submit" [disabled]="localTransportFareClaimForm.invalid">Create</button>
   </form>
 </div>

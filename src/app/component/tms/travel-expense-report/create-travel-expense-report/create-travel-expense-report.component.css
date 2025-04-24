@@ -10,3 +10,13 @@
 .section mat-form-field {
     margin-right: 5px;
 }
+
+.custom-red-button {
+    color: #fff !important;
+    border-color: #e53935 !important;
+    background-color: #e53935 !important;
+}
+
+.custom-red-button:hover {
+    background-color: #d32f2f !important;
+}

@@ -15,10 +15,11 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { ProgramProcurementAdvanceRequestDto } from '../../../../model/program-procurement-advance-request-dto';
+import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
 
 @Component({
   selector: 'app-create-program-procurement-advance-request',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-program-procurement-advance-request.component.html',
   styleUrl: './create-program-procurement-advance-request.component.css',
   providers: [ProgramProcurementAdvanceRequestService, UtilService]
@@ -45,6 +46,7 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
       accountName: ['', null],
       accountNumber: ['', null],
       expenses: this.fb.array([]),
+      assignedTeamMember:[null]
     });
     this.addExpense();
   }

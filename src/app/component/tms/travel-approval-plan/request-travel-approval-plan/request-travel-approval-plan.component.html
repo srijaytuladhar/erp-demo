@@ -63,14 +63,11 @@
     </div>
 
     <div *ngIf="travelApprovalPlanForm.controls['shared'].value === 'true'" class="mt-2">
-      <mat-form-field>
-        <mat-label>Select team members</mat-label>
-        <mat-select formControlName="selectedMember" multiple>
-          <mat-option *ngFor="let member of teamMembers" [value]="member.userid">
-            {{ member.fullName }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+      <app-assign-member 
+        controlName="selectedMember" 
+        label="Shared members" 
+        [multiple]="true">
+      </app-assign-member>
     </div>
 
     <mat-form-field class="mt-2 mb-3">
@@ -117,16 +114,12 @@
 
     <hr>
 
-    <div>
-      <mat-form-field>
-        <mat-label>Assign team members</mat-label>
-        <mat-select formControlName="selectedMember">
-          <mat-option *ngFor="let member of teamMembers" [value]="member.userid">
-            <img [src]="'data:image/png;base64,' + getProfileImage(member.profileImage)" class="user-profile" /> {{ member.fullName }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
+    <app-assign-member 
+      controlName="assignedTeamMember" 
+      label="Assign team member" 
+      [multiple]="false">
+    </app-assign-member><br>
+
     <button class="btn btn-success" type="submit" [disabled]="travelApprovalPlanForm.invalid">Create</button>
   </form>
 </div>
