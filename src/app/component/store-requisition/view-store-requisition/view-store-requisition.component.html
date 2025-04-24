@@ -1,66 +1,42 @@
-<h2>View Store Requisition</h2>
 
-<button class="btn btn-secondary" (click)="route()">Go Back</button>
+<h2>View Store  Requisition</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
 <div class="mt-5 mb-5 border p-4">
     <img src="">
     <h3 class="text-center">LOGO</h3>
-    <h4 class="mb-5 text-center text"><u>STORE REQUISITION FORM</u></h4>
-    <div *ngFor="let s of storeList">
-        <p>Item Requested By: <b>{{s.requestedBy}}</b></p>
-        <p class="mt-2">Purpose: <b>{{s.purpose}}</b></p> 
-        <p class="mt-2">Project To Be Used: <b>{{s.usedProject}}</b></p> 
+    <h4 class="mb-5 text-center text"><u>STORE REQUISITION FORM </u></h4>
+    <div >
+        <p>Requested By: <b>{{viewDto?.requestedBy || '-----'  }}</b></p>
+        <p> Name of the Project: <b>{{viewDto?.usedProject}}</b></p>
+        <p>Purpose: <b>{{viewDto?.purpose}}</b></p>
+      
+        <table class="table mt-4" style="border: 2px solid ;">
+            <thead>
+                <tr>
+                    <th scope="col">SN</th>
+                    <th scope="col">Items</th>
+                    <th scope="col">Quantity</th>
+                 </tr>
+            </thead>
+
+
+            <tbody class="table-group-divider">
+                <tr *ngFor="let item of viewDto?.items; let i= index">
+               
+                  <td>{{ i +1 }}</td>
+                  <td>{{item.name}}</td>
+                  <td>{{item.quantity}}</td>
+                
+                  
+                </tr>
+              </tbody>
+        </table>
     </div>
-    
-    <table class="table mt-4" style="border: 2px solid ;">
-        <thead>
-            <tr>
-            <th scope="col">SN</th>
-            <th scope="col">Items</th>
-            <th scope="col">Quantity</th>
-        </tr>
-        </thead>
-        <tbody class="table-group-divider">
-            <tr>
-                <td>1</td>
-                <td>Pencil</td>
-                <td>10</td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>Notebook</td>
-                <td>105</td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>Laptop</td>
-                <td>20</td>
-            </tr>
-            <!-- <tr *ngFor="let s of storeList">
-                <td>{{s.storeid }}</td>
-                <td>{{s.items}}</td>
-                <td>{{s.quantity}}</td>
-            </tr> -->
-        </tbody>
-    </table><br>
-   <!-- <div class="mt-5" *ngFor="let s of storeList" >
-        Requested by (Name): __________{{s.requestedBy}}______________ Date: ____{{ s.requestedDate}}_______________<br><br>
-        Issued by: ____{{s.issuedBy}}________________                             Date: _______{{ s.issueDate}}______________<br><br>
-        Received by: _____________{{s.receiveBy}}______                         Date: __{{s.receiveDate}}_________________
-    
-    </div>  -->
     <div class="mt-5">
-        <!-- Requested by (Name): <b>{{ storeList[0]?.requestedBy }}</b>  -->
-        Requested by: <b>Kumar Tamang</b> 
-        <label style="margin-left: 100px;">Date: <b>{{ storeList[0]?.requestedDate | date:'yyyy-MM-dd' }}</b></label><br><br>
-    
-        <!-- Issued by: <b>{{ storeList[0]?.issuedBy }}</b>  -->
-        Issued by: <b>Srijay Tuladhar</b> 
-        <label style="margin-left: 100px;">Date: <b>{{ storeList[0]?.issueDate | date:'yyyy-MM-dd' }}</b></label><br><br>
-    
-        <!-- Received by: <b>{{ storeList[0]?.receiveBy }}</b>  -->
-        Received by: <b>Kumar Tamang</b> 
-        <label style="margin-left: 100px;">Date: <b>{{ storeList[0]?.receiveDate | date:'yyyy-MM-dd' }}</b></label>
-    </div>
+        Requested by (Name): _______________________    Date: ___________________<br><br>
+        Issued by: ___________________                  Date: _____________________<br><br>
+        Received by: ___________________                Date: __________________
     
 </div>

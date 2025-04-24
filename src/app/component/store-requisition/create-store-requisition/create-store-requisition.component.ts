@@ -11,10 +11,16 @@ import { UtilService } from '../../../service/util.service';
 import { UsersService } from '../../../service/users.service';
 import { UsersDto } from '../../../model/users-dto';
 import {MatIconModule} from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-create-store-requisition',
-  imports: [HttpClientModule,ReactiveFormsModule,CommonModule,FormsModule, MatIconModule],
+  imports: [HttpClientModule,ReactiveFormsModule,CommonModule,FormsModule, MatIconModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-store-requisition.component.html',
   styleUrl: './create-store-requisition.component.css',
   providers:[StoreRequisitionService,ItemsService,UtilService,UsersService]
@@ -24,7 +30,7 @@ export class CreateStoreRequisitionComponent implements OnInit{
   storeForm:FormGroup
   itemList: ItemsDto[]=[];
   userList:UsersDto[]=[];
-    // i: number;
+    
  
 
   get items(): FormArray{
@@ -44,14 +50,8 @@ export class CreateStoreRequisitionComponent implements OnInit{
     this.storeForm=this.fb.group({
       usedProject:['',Validators.required],
       purpose:['',Validators.required],
-      requestedBy:['',Validators.required],
-      requestedDate:['',Validators.required],
-      issuedBy:['',Validators.required],
-      issueDate:['',Validators.required],
-      receiveBy:['',Validators.required],
-      receiveDate:['',Validators.required],
+      
       items:this.fb.array([])
-      // quantity:['', Validators.required]
 
     });
     this.addItem();
@@ -87,10 +87,11 @@ saveStore(){
   if(this.storeForm.valid){
     const newStore:StoreRequisitionDto=this.storeForm.value;
     this.storeRequisitionServices.saveStoreRequisition(newStore).subscribe(
-      res=>{
-        alert('Sucessfully create Store')
+      res=>{   
+        this.util.toastr('Store Requisition saved successfully ',false) 
         this.storeForm.reset();
       }, err=>{
+
         this.util.toastr(err.error.message, true);
       }
     )
@@ -109,21 +110,17 @@ saveStore(){
 
   addItem(){
     this.items.push(this.createdItemField());
-    // (this.storeForm.get('items') as FormArray).push(this. createdItemField());
 
   }
   createdItemField():FormGroup{
     return this.fb.group({
-      id:['',Validators.required],
+      name:['',Validators.required],
       quantity:['',[Validators.required,Validators.min(1)]]
     });
 
   }
 
   removeItem(index:number){
-    // if(this.items.length >1){
-    //   this.items.removeAt(index)
-    // }
     const items = this.storeForm.get('items') as FormArray;
     if (items.length > 1) {
       items.removeAt(index);
