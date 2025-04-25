@@ -11,5 +11,6 @@ export class LocalTransportFareClaimDto {
     totalAmount: string;
     totalAmountInWords: string;
     remarks: string;
+    assignedTeamMember: string;
     selectedMemberNames:string[];
 }

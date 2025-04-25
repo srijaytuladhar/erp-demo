@@ -14,10 +14,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
 
 @Component({
   selector: 'app-create-event-report',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-event-report.component.html',
   styleUrl: './create-event-report.component.css',
   providers: [provideNativeDateAdapter(), EventReportService, UtilService]
@@ -41,6 +42,7 @@ export class CreateEventReportComponent implements OnInit{
       location: ['', Validators.required],
       objective: ['', null],
       mainResult: ['', null],
+      assignedTeamMember:[null]
     });
   }
 

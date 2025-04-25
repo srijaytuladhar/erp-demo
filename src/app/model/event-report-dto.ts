@@ -7,4 +7,5 @@ export class EventReportDto {
     location: string;
     objective: string;
     mainResult: string;
+    assignedTeamMember: string;
 }
