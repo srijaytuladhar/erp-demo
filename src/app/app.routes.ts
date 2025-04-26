@@ -32,6 +32,7 @@ import { ViewLocalTransportFareClaimComponent } from './component/tms/local-tran
 import { TravelExpenseReportComponent } from './component/tms/travel-expense-report/travel-expense-report.component';
 import { CreateTravelExpenseReportComponent } from './component/tms/travel-expense-report/create-travel-expense-report/create-travel-expense-report.component';
 import { ViewTravelExpenseReportComponent } from './component/tms/travel-expense-report/view-travel-expense-report/view-travel-expense-report.component';
+import { ChequeGeneratorComponent } from './component/cheque-generator/cheque-generator/cheque-generator.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -82,6 +83,9 @@ export const routes: Routes = [
         { path: 'travel-expense', component: TravelExpenseReportComponent },
         { path: 'travel-expense/request', component: CreateTravelExpenseReportComponent},
         { path: 'travel-expense/view/:id', component: ViewTravelExpenseReportComponent},
+
+        { path: 'cheque-generator', component: ChequeGeneratorComponent},
+
     ]
   },
 ];

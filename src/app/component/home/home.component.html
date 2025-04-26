@@ -69,6 +69,14 @@
                         <button  class="btn text-white"> Travel Expense</button>
                     </li>
                 </mat-expansion-panel>
+                <mat-expansion-panel  style="background-color: black;" class="text-white">
+                    <mat-expansion-panel-header style="color: white;">
+                      <mat-panel-title style="color: white;"> Utils </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <li (click)="route('/home/cheque-generator')">
+                        <button  class="btn text-white"> Cheque Generator</button>
+                    </li>
+                </mat-expansion-panel>
               </mat-accordion>
               
               <li class="sidebar-brand mt-5" (click)="logout()">
