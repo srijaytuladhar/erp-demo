@@ -3,7 +3,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { AmountUtilService } from '../../utils/amount-utils/amount-util.service';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-
+import { jsPDF } from 'jspdf';
+import html2canvas from 'html2canvas';
 @Component({
   selector: 'app-cheque-generator',
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, ReactiveFormsModule],
@@ -57,4 +58,51 @@ export class ChequeGeneratorComponent implements OnInit {
       return 'NPR ' + amount;
     }
   }
-}
+
+  test() {
+    const content = document.getElementById('content-to-pdf');   
+    content.style.backgroundColor = 'none';
+    content.style.backgroundImage = 'url("opac.png")';
+    content.style.backgroundImage = 'url("./opac.png")';
+  }
+
+  public convertToPDF(): void {
+    // Target the div by ID
+    const content = document.getElementById('content-to-pdf');   
+    const originalBackground = content.style.backgroundImage;
+    const originalBorder = content.style.border;
+
+    if (content) {
+      content.style.backgroundImage = 'none';
+      content.style.border = 'none';
+      // Use html2canvas to capture the content as an image
+      html2canvas(content).then((canvas) => {
+        // Initialize jsPDF
+        const pdf = new jsPDF();
+  
+        // Convert the canvas to image data
+        const imgData = canvas.toDataURL('image/png');
+  
+        // Get the width and height of the canvas in pixels
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+  
+        // Convert canvas dimensions from pixels to millimeters (1px = 0.264583mm)
+        const pdfWidth = canvasWidth * 0.264583; // Width in mm
+        const pdfHeight = canvasHeight * 0.264583; // Height in mm
+  
+        // Set the PDF page size to match the content's size
+        pdf.internal.pageSize.width = pdfWidth;
+        pdf.internal.pageSize.height = pdfHeight;  
+        // Add the image to the PDF (Top-left corner at 0,0, with the width and height of the div)
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+        content.style.backgroundImage = originalBackground;
+        content.style.border = originalBorder;
+
+        // Save the generated PDF
+        pdf.save('generated-file.pdf');
+      });
+    }
+  }
+}  
+
