@@ -19,6 +19,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SignatureModalComponent } from '../../../common/signature-modal/signature-modal.component';
 import { Overlay } from '@angular/cdk/overlay';
 import { UserProfileService } from '../../../../service/user-profile.service';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-request-travel-approval-plan',
@@ -36,6 +37,7 @@ export class RequestTravelApprovalPlanComponent {
     private router:Router, 
     private dialog: MatDialog,
     private overlay: Overlay,
+    private dialogUtilService: DialogUtilService,
     private travelApprovalPlanService:TravelApprovalPlanService
   ) {}
 
@@ -65,16 +67,10 @@ export class RequestTravelApprovalPlanComponent {
   }
 
   saveRequestTravelForm(): void {
-    // if (this.travelApprovalPlanForm.valid) {
-      const dialogRef = this.dialog.open(SignatureModalComponent, {
-        width: '500px',
-        scrollStrategy: this.overlay.scrollStrategies.noop()
-      });
-  
-      dialogRef.afterClosed().subscribe(selectedSignature => {
+    if (this.travelApprovalPlanForm.valid) {
+      this.dialogUtilService.openSignatureDialog( this.travelApprovalPlanForm,'assignedTeamMember', false).subscribe(selectedSignature => {
         if (selectedSignature) {
           const newItem:TravelApprovalPlanDto = this.travelApprovalPlanForm.value;
-          
           this.travelApprovalPlanService.createTravelPlan(newItem).subscribe(
             res=> {
               this.util.toastr(res.message, false);
@@ -82,10 +78,10 @@ export class RequestTravelApprovalPlanComponent {
             }, err=> {
               this.util.toastr(err.error.message, true);
             }
-        )}
+          )
         }
-      )
-    // }
+      })
+    }
   }
 
   goBack() {

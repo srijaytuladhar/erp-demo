@@ -112,14 +112,14 @@
       <input matInput placeholder="Enter To Location" formControlName="toLocation">
     </mat-form-field><br>
 
-    <hr>
+    <!-- <hr>
 
     <app-assign-member 
       controlName="assignedTeamMember" 
       label="Assign team member" 
       [multiple]="false">
-    </app-assign-member><br>
+    </app-assign-member><br> -->
 
-    <button class="btn btn-success" type="submit">Create</button>
+    <button class="btn btn-success" type="submit" [disabled]="travelApprovalPlanForm.invalid">Create</button>
   </form>
 </div>
