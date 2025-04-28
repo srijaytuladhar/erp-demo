@@ -14,11 +14,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-create-travel-expense-report',
-  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-travel-expense-report.component.html',
   styleUrl: './create-travel-expense-report.component.css',
   providers: [provideNativeDateAdapter(), TravelExpenseReportService, UtilService]
@@ -31,6 +31,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
     private fb: FormBuilder, 
     private util: UtilService, 
     private router: Router, 
+    private dialogUtilService: DialogUtilService,
     private travelExpenseReportService: TravelExpenseReportService
   ) {}
 
@@ -118,17 +119,21 @@ export class CreateTravelExpenseReportComponent implements OnInit{
 
   saveTravelExpense(): void {
     if (this.travelExpenseForm.valid) {
-      const localTransportFareClaim:TravelExpenseDto = this.travelExpenseForm.value;
-      
-      this.travelExpenseReportService.createTravelExpense(localTransportFareClaim).subscribe(
-        res=> {
-          this.util.toastr(res.message, false);
-          this.travelExpenseForm.reset();
-          this.buildForm();
-        }, err=> {
-          this.util.toastr(err.error.message, true);
+      this.dialogUtilService.openSignatureDialog( this.travelExpenseForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+        if (selectedSignature) {
+          const localTransportFareClaim:TravelExpenseDto = this.travelExpenseForm.value;
+          
+          this.travelExpenseReportService.createTravelExpense(localTransportFareClaim).subscribe(
+            res=> {
+              this.util.toastr(res.message, false);
+              this.travelExpenseForm.reset();
+              this.buildForm();
+            }, err=> {
+              this.util.toastr(err.error.message, true);
+            }
+          )
         }
-      )
+      })
     }
   }
 

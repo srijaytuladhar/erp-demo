@@ -16,7 +16,6 @@ import { TravelApprovalPlanService } from '../../../../service/travel-approval-p
 import { DummyData } from '../../../../config/dummy-data';
 import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
 import { MatDialog } from '@angular/material/dialog';
-import { SignatureModalComponent } from '../../../common/signature-modal/signature-modal.component';
 import { Overlay } from '@angular/cdk/overlay';
 import { UserProfileService } from '../../../../service/user-profile.service';
 import { DialogUtilService } from '../../../utils/dialog-util.service';

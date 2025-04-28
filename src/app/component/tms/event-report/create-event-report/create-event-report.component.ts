@@ -14,11 +14,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-create-event-report',
-  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-event-report.component.html',
   styleUrl: './create-event-report.component.css',
   providers: [provideNativeDateAdapter(), EventReportService, UtilService]
@@ -30,6 +30,7 @@ export class CreateEventReportComponent implements OnInit{
     private fb: FormBuilder, 
     private util: UtilService, 
     private router: Router, 
+    private dialogUtilService: DialogUtilService,
     private eventReportService: EventReportService
   ) {}
 
@@ -48,16 +49,20 @@ export class CreateEventReportComponent implements OnInit{
 
   saveEventReport(): void {
     if (this.eventReportForm.valid) {
-      const eventReport:EventReportDto = this.eventReportForm.value;
-      
-      this.eventReportService.createEventReport(eventReport).subscribe(
-        res=> {
-          this.util.toastr(res.message, false);
-          this.eventReportForm.reset();
-        }, err=> {
-          this.util.toastr(err.error.message, true);
+      this.dialogUtilService.openSignatureDialog( this.eventReportForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+        if (selectedSignature) {
+          const eventReport:EventReportDto = this.eventReportForm.value;
+          
+          this.eventReportService.createEventReport(eventReport).subscribe(
+            res=> {
+              this.util.toastr(res.message, false);
+              this.eventReportForm.reset();
+            }, err=> {
+              this.util.toastr(err.error.message, true);
+            }
+          )
         }
-      )
+      })
     }
   }
 

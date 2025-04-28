@@ -76,10 +76,6 @@ export class SignatureModalComponent{
     }
   }
 
-  cancel() {
-    this.dialogRef.close();
-  }
-
   getProfileImage(base64: string): string {
       let image = '';
       if (base64 !== null && base64 !== undefined && base64 !== '') {
