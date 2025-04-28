@@ -1,0 +1,86 @@
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import { ProductOrderService } from '../../../service/product-order.service';
+import { UtilService } from '../../../service/util.service';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { ProductOrderFormDto } from '../../../model/productOrder-dto';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-create-product-order',
+  imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  templateUrl: './create-product-order.component.html',
+  styleUrl: './create-product-order.component.css',
+  providers:[ProductOrderService,UtilService,provideNativeDateAdapter()]
+})
+export class CreateProductOrderComponent implements OnInit {
+  productOrderDto:ProductOrderFormDto []=[];
+  productOrderForm:FormGroup;
+
+  constructor(
+    private fb:FormBuilder,
+    private router:Router,
+    private productOrderFormServices:ProductOrderService,
+    private util: UtilService
+  ){}
+  ngOnInit(): void {
+    this.productOrderForm=this.fb.group({
+      address:['',Validators.required],
+      email:['',Validators.required],
+      phoneNumber:['',Validators.required],
+      products:this.fb.array([])
+    });
+    this.addProductOrder();
+    // this.productOrderForm.reset();
+  }
+  addProductOrder():void{
+    const productOrderList=this.fb.group({
+      description:['',Validators.required],
+      quantity:['',Validators.required],
+      unitPrice:['',Validators.required],
+      linePrice: [{ value: 0, disabled: true }]
+    });
+    this.Products.push(productOrderList);
+  }
+  removePeoductOrder(index:number):void{
+    this.Products.removeAt(index);
+  }
+
+  get Products(): FormArray{
+    return this.productOrderForm.get('products') as FormArray;
+  }
+
+  saveProductOrder(){
+    if(this.productOrderForm.valid){
+      const formValue=this.productOrderForm.value;
+      this.productOrderFormServices.createProductOrder(formValue).subscribe(
+        res=>{
+          this.util.toastr(res.message,false);
+          this.productOrderForm.reset();
+
+        },err =>{
+          this.util.toastr(err.error.message,true);
+        }
+      )
+    }
+    else{
+      this.util.toastr('Please fill all the fields',true);
+    }
+  }
+  routeToView(){
+    this.router.navigate(['/home/po-form/request'])
+  }
+  goBack(){
+    this.router.navigate(['/home/po-form']);
+  }
+
+}

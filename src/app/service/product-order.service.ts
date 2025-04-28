@@ -1,0 +1,26 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { ProductOrderFormDto } from '../model/productOrder-dto';
+import { ServerResponse } from '../model/server-response-dto';
+import { PathConstant } from '../config/path-constant';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ProductOrderService {
+  constructor(private _http:HttpClient) { } 
+
+
+  fetchProductOrderList():Observable<ProductOrderFormDto[]>{
+    return this._http.get<ProductOrderFormDto[]>(PathConstant.API_ENDPOINT+'product-order')
+  }
+
+  createProductOrder(productOrderForm:ProductOrderFormDto){
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'product-order/request',productOrderForm)
+  }
+  fetchById(id:number):Observable<ProductOrderFormDto>{
+    return this._http.get<ProductOrderFormDto>(PathConstant.API_ENDPOINT+`product-order/${id}`)
+  }
+ 
+}

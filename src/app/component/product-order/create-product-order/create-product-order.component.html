@@ -1,0 +1,64 @@
+<h2>Create Product Order</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Create Product Order Form:</h4>
+
+  <form [formGroup]="productOrderForm" (ngSubmit)="saveProductOrder()" class="product-request-form mt-4">
+ 
+
+    <mat-form-field>
+        <mat-label>Address</mat-label>
+        <input matInput type="text" placeholder="Enter address" formControlName="address">
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput placeholder="Enter email" formControlName="email">
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Phone number</mat-label>
+        <input matInput type="number" placeholder="Enter phone number" formControlName="phoneNumber">
+    </mat-form-field><br>
+
+      
+
+<div formArrayName="products">
+  <h6>Product Details</h6>
+  <div *ngFor="let product of Products.controls; let i = index" [formGroupName]="i" class="product-order">
+    
+ 
+
+    <mat-form-field>
+      <mat-label>Description</mat-label>
+      <textarea matInput type="text" placeholder="Enter description" formControlName="description"></textarea>
+  </mat-form-field><br>
+
+
+
+    <mat-form-field>
+      <mat-label>Quantity</mat-label>
+      <input matInput formControlName="quantity" type="number" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Unit price</mat-label>
+      <input matInput formControlName="unitPrice" type="number" />
+    </mat-form-field>
+
+    <div class="item-actions">
+      <button mat-raised-button color="primary" type="button" (click)="addProductOrder()">
+        <mat-icon>add</mat-icon> Add Order
+      </button>
+
+      <ng-container *ngIf="Products.length > 1">
+        <button mat-raised-button color="warn" type="button" (click)="removePeoductOrder(i)">
+          <mat-icon>remove</mat-icon> Remove Order
+        </button>
+      </ng-container>
+    </div>
+    <button class="btn btn-success mt-4" type="submit">Create</button>
+  </div>
+</div>

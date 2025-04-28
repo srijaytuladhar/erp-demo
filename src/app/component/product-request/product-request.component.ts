@@ -63,7 +63,7 @@ export class ProductRequestComponent implements OnInit {
         });
   
         this.productRequestList = Array.from(groupedMap.values());
-        console.log('Grouped Requests:', this.productRequestList);
+        // console.log('Grouped Requests:', this.productRequestList);
       },
       err => {
         this.util.toastr(err.error.message, true);

@@ -1,0 +1,79 @@
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { ProductOrderService } from '../../service/product-order.service';
+import { ProductDto, ProductOrderFormDto } from '../../model/productOrder-dto';
+import { FormGroup } from '@angular/forms';
+import { faPen, faTrash, faEye } from '@fortawesome/free-solid-svg-icons';
+import { Router } from '@angular/router';
+import { UtilService } from '../../service/util.service';
+
+@Component({
+  selector: 'app-product-order',
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  templateUrl: './product-order.component.html',
+  styleUrl: './product-order.component.css',
+  providers:[ProductOrderService]
+})
+export class ProductOrderComponent implements OnInit {
+
+  productOrderList: ProductOrderFormDto[]=[];
+  productOrder:FormGroup;
+
+    faPen=faPen;
+    faDelete = faTrash;
+    faEye = faEye;
+
+
+    constructor(
+      private router:Router,
+      private productOrderServices:ProductOrderService,
+      private util:UtilService
+    ){}
+
+  ngOnInit(): void {
+    this.productOrderServices.fetchProductOrderList().subscribe(
+      res=>{
+        const groupedMap=new Map<number, ProductOrderFormDto>();
+        res.forEach((entry:any)=>{
+          const id=entry.id;
+          if(!groupedMap.has(id)){
+            groupedMap.set(id,{
+              id:entry.id,
+              address:entry.address,
+              email:entry.email,
+              phoneNumber:entry.phoneNumber,
+              products:[]
+
+            });
+          }
+          const product: ProductDto={
+            description: entry.description,
+            quantity: entry.quantity,
+            unitPrice: entry.unitPrice,
+            linePrice: entry.linePrice,
+        
+          };
+          groupedMap.get(id)!.products.push(product);
+        });
+        this.productOrderList=Array.from(groupedMap.values());
+        console.log('Group Request:',this.productOrderList);
+      },
+      err =>{
+        this.util.toastr(err.error.message,true);
+      }
+    );
+  }
+  makeRequest(){
+    this.router.navigate([ '/home/po-form/request' ]);
+  }
+  routeToView(id: number): void {
+    this.router.navigate([`/home/po-form/view/${id}`]);
+  }
+
+
+}
