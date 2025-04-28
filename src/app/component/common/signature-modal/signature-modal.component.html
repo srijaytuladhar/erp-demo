@@ -1,0 +1,14 @@
+<h4 mat-dialog-title>By selecting your signature, You are approving this action.</h4>
+<mat-dialog-content>
+  <div class="signature-options">
+    <div class="signature-img" (click)="selectSignature(signature)">
+      <!-- <img [src]="signature" [class.selected]="signature === selectedSignature"/> -->
+      <img [src]="'data:image/png;base64,' + signature" [class.selected]="signature === selectedSignature" /><br />
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-button (click)="submit()" [disabled]="!selectedSignature">Submit</button>
+</mat-dialog-actions>
