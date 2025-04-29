@@ -1,0 +1,88 @@
+import { Component, Inject, inject, Input, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { CommonModule } from '@angular/common';
+import { MatDialogModule } from '@angular/material/dialog';
+import { UserProfileService } from '../../../service/user-profile.service';
+import { UtilService } from '../../../service/util.service';
+import { HttpClientModule } from '@angular/common/http';
+import { UsersService } from '../../../service/users.service';
+import { DummyData } from '../../../config/dummy-data';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import {MatStepperModule} from '@angular/material/stepper';
+import { ControlContainer, FormGroupDirective, FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-signature-modal',
+  imports: [CommonModule, HttpClientModule, FormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, ReactiveFormsModule, MatStepperModule],
+  templateUrl: './signature-modal.component.html',
+  styleUrl: './signature-modal.component.css',
+  providers: [UserProfileService, UsersService],
+  // viewProviders: [{ provide: ControlContainer, useExisting: FormGroupDirective }]
+})
+export class SignatureModalComponent{
+  constructor(
+    public dialogRef: MatDialogRef<SignatureModalComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private userProfileService: UserProfileService,
+    private userService: UsersService,
+    private util: UtilService
+  ) {}
+  signature: string;
+  selectedSignature: string | null = null;
+
+  teamMembers: any[] = [];
+
+  selectedMember: any = null;
+
+  ngOnInit(): void {
+    this.loadUserProfile();
+    this.userService.fetchAllUsers().subscribe(
+      res => { 
+          this.teamMembers = res;
+      }, err => {
+
+      }
+    );
+  }
+
+  loadUserProfile(){
+    this.userProfileService.fetchProfilePage().subscribe(
+      (data)=>{
+        this.signature = data.base64SignatureImage;
+      },
+      (err)=>{
+        this.util.toastr('Error fetching UserProfile Details', true);
+      });
+  }
+  
+  selectSignature(signature: string) {
+    this.selectedSignature = signature;
+  }
+
+  onMemberSelected(event: any): void {
+    this.selectedMember = this.teamMembers.find(member => member.userid === event.value);
+
+    if (this.data.controlName) {
+      this.data.formGroup.controls[this.data.controlName].setValue(this.selectedMember.userid);
+    }
+  }
+
+  submit() {
+    if (this.selectedSignature) {
+      this.dialogRef.close(this.selectedSignature);
+    }
+  }
+
+  getProfileImage(base64: string): string {
+      let image = '';
+      if (base64 !== null && base64 !== undefined && base64 !== '') {
+        image = base64;
+      } else {
+        image = DummyData.USER;
+      }
+      return image;
+  }
+}

@@ -11,14 +11,11 @@
         <input matInput type="text" placeholder="Enter name" formControlName="name">
     </mat-form-field><br>
 
-    <mat-form-field>
-        <mat-label>Select team members</mat-label>
-        <mat-select formControlName="selectedMember" multiple>
-          <mat-option *ngFor="let member of teamMembers" [value]="member.userid">
-            {{ member.fullName }}
-          </mat-option>
-        </mat-select>
-    </mat-form-field><br>
+    <app-assign-member 
+        controlName="selectedMember" 
+        label="Select team member" 
+        [multiple]="true">
+    </app-assign-member><br>
 
     <mat-form-field>
         <mat-label>Vehicle No</mat-label>

@@ -66,6 +66,12 @@
                 <mat-label>Remarks</mat-label>
                 <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
             </mat-form-field>
+
+            <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeAccommodation(i)">
+              <mat-icon>delete</mat-icon>
+              Remove Other Expenses
+            </button>
+
             <hr *ngIf="i !== accommodations.controls.length - 1" />
         </div>
         <button mat-stroked-button color="primary" type="button" (click)="addAccommodation()">+ Add Accommodation</button>
@@ -96,6 +102,12 @@
                 <mat-label>Remarks</mat-label>
                 <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
             </mat-form-field>
+
+            <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removePerDiem(i)">
+              <mat-icon>delete</mat-icon>
+              Remove Other Expenses
+            </button>
+
             <hr *ngIf="i !== perDiems.controls.length - 1" />
         </div>
         <button mat-stroked-button color="primary" type="button" (click)="addPerDiem()">+ Add Per Diem</button>
@@ -132,6 +144,12 @@
                 <mat-label>Remarks</mat-label>
                 <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
             </mat-form-field>
+
+            <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeTransportation(i)">
+              <mat-icon>delete</mat-icon>
+              Remove Other Expenses
+            </button>
+
             <hr *ngIf="i !== transportations.controls.length - 1" />
         </div>
         <button mat-stroked-button color="primary" type="button" (click)="addTransportation()">+ Add Transport</button>
@@ -164,6 +182,12 @@
                 <mat-label>Remarks</mat-label>
                 <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
             </mat-form-field>
+            
+            <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeOtherExpense(i)">
+              <mat-icon>delete</mat-icon>
+              Remove Other Expenses
+            </button>
+
             <hr *ngIf="i !== otherExpenses.controls.length - 1" />
         </div>
         <button mat-stroked-button color="primary" type="button" (click)="addOtherExpense()">+ Add Other Expenses</button>

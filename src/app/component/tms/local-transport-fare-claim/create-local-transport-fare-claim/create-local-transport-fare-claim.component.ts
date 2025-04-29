@@ -15,10 +15,12 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { UsersService } from '../../../../service/users.service';
+import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-create-local-transport-fare-claim',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-local-transport-fare-claim.component.html',
   styleUrl: './create-local-transport-fare-claim.component.css',
   providers: [provideNativeDateAdapter(), LocalTransportFareClaimService, UtilService, UsersService]
@@ -32,6 +34,7 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
     private util: UtilService, 
     private router: Router, 
     private userService: UsersService,
+    private dialogUtilService: DialogUtilService,
     private localTransportFareClaimServicecal: LocalTransportFareClaimService
   ) {}
 
@@ -48,6 +51,7 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
       totalAmount: ['', Validators.required],
       totalAmountInWords: ['', null],
       remarks: ['', null],
+      assignedTeamMember:[null]
     });
 
     this.userService.fetchAllUsers().subscribe(
@@ -61,16 +65,20 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
 
   saveLocalTransportFareClaim(): void {
     if (this.localTransportFareClaimForm.valid) {
-      const localTransportFareClaim:LocalTransportFareClaimDto = this.localTransportFareClaimForm.value;
-      
-      this.localTransportFareClaimServicecal.createLocalTransportFareClaim(localTransportFareClaim).subscribe(
-        res=> {
-          this.util.toastr(res.message, false);
-          this.localTransportFareClaimForm.reset();
-        }, err=> {
-          this.util.toastr(err.error.message, true);
+      this.dialogUtilService.openSignatureDialog( this.localTransportFareClaimForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+        if (selectedSignature) {
+          const localTransportFareClaim:LocalTransportFareClaimDto = this.localTransportFareClaimForm.value;
+          
+          this.localTransportFareClaimServicecal.createLocalTransportFareClaim(localTransportFareClaim).subscribe(
+            res=> {
+              this.util.toastr(res.message, false);
+              this.localTransportFareClaimForm.reset();
+            }, err=> {
+              this.util.toastr(err.error.message, true);
+            }
+          )
         }
-      )
+      })
     }
   }
 

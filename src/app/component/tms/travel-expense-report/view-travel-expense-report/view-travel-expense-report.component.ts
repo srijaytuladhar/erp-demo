@@ -7,10 +7,11 @@ import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { PdfDownloadComponent } from "../../../utils/pdf-utils/pdf-download/pdf-download.component";
 
 @Component({
   selector: 'app-view-travel-expense-report',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent],
   templateUrl: './view-travel-expense-report.component.html',
   styleUrl: './view-travel-expense-report.component.css',
    providers:[TravelExpenseReportService, UtilService]

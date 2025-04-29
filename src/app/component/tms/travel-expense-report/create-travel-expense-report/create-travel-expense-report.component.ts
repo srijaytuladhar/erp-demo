@@ -14,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-create-travel-expense-report',
@@ -30,6 +31,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
     private fb: FormBuilder, 
     private util: UtilService, 
     private router: Router, 
+    private dialogUtilService: DialogUtilService,
     private travelExpenseReportService: TravelExpenseReportService
   ) {}
 
@@ -49,7 +51,8 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       accommodations: this.fb.array([]),
       perDiems: this.fb.array([]),
       transportations: this.fb.array([]),
-      otherExpenses: this.fb.array([])
+      otherExpenses: this.fb.array([]),
+      assignedTeamMember:[null]
     });
   }
 
@@ -67,6 +70,10 @@ export class CreateTravelExpenseReportComponent implements OnInit{
     }));
   }
 
+  removeAccommodation(index: number): void {
+    this.accommodations.removeAt(index);
+  }
+  
   addPerDiem() {
     this.perDiems.push(this.fb.group({
       fromLocation: ['', Validators.required],
@@ -75,6 +82,10 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       totalPerDiem: [0, Validators.required],
       remarks: ['', null]
     }));
+  }
+
+  removePerDiem(index: number): void {
+    this.perDiems.removeAt(index);
   }
 
   addTransportation() {
@@ -88,6 +99,10 @@ export class CreateTravelExpenseReportComponent implements OnInit{
     }));
   }
 
+  removeTransportation(index: number): void {
+    this.transportations.removeAt(index);
+  }
+
   addOtherExpense() {
     this.otherExpenses.push(this.fb.group({
       date: ['', Validators.required],
@@ -98,19 +113,27 @@ export class CreateTravelExpenseReportComponent implements OnInit{
     }));
   }
 
+  removeOtherExpense(index: number): void {
+    this.otherExpenses.removeAt(index);
+  }
+
   saveTravelExpense(): void {
     if (this.travelExpenseForm.valid) {
-      const localTransportFareClaim:TravelExpenseDto = this.travelExpenseForm.value;
-      
-      this.travelExpenseReportService.createTravelExpense(localTransportFareClaim).subscribe(
-        res=> {
-          this.util.toastr(res.message, false);
-          this.travelExpenseForm.reset();
-          this.buildForm();
-        }, err=> {
-          this.util.toastr(err.error.message, true);
+      this.dialogUtilService.openSignatureDialog( this.travelExpenseForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+        if (selectedSignature) {
+          const localTransportFareClaim:TravelExpenseDto = this.travelExpenseForm.value;
+          
+          this.travelExpenseReportService.createTravelExpense(localTransportFareClaim).subscribe(
+            res=> {
+              this.util.toastr(res.message, false);
+              this.travelExpenseForm.reset();
+              this.buildForm();
+            }, err=> {
+              this.util.toastr(err.error.message, true);
+            }
+          )
         }
-      )
+      })
     }
   }
 

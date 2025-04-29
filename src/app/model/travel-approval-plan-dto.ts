@@ -18,5 +18,7 @@ export class TravelApprovalPlanDto {
     vehicleEndDate:Date;
     fromLocation:string;
     toLocation:string;
+    assignedTeamMember: string;
     selectedMemberNames:string[];
+    selectedSignature: string;
 }

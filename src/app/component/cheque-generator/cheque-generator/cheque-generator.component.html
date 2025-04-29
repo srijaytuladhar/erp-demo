@@ -1,0 +1,69 @@
+<h2>Cheque Generator</h2>
+<form [formGroup]="form">
+    <mat-form-field>
+        <mat-label>Pay Against</mat-label>
+        <input matInput type="text" placeholder="Enter Pay Against" formControlName="payAgainst">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Amount</mat-label>
+        <input matInput type="number" placeholder="Enter Amount" formControlName="amount">
+    </mat-form-field>
+</form>
+
+
+<style>
+    .box::before {
+        opacity: 0.2;
+    }
+    .box{
+        width: 625.7px;
+        height: 300px;
+        background-size: cover; /* or contain */
+        background-image: url('opac.png');
+        background-position: center;
+        background-repeat: no-repeat;
+        border: solid black;
+    }
+    p {
+        font-weight: bold;
+    }
+    .formattedDate {
+        margin-top: -30px;
+        text-align: right;
+        margin-right: 2px;
+        letter-spacing: 12px;
+    }
+    .payAgainst {
+        margin-left: 140px;
+        margin-top: -5px;
+    }
+    .amount {
+        text-align: right;
+        margin-right: 40px;
+    }
+    .aountInWords {
+        margin-top: -52px;
+        margin-left: 80px;
+        font-size: 10px;
+        white-space: pre-wrap;
+    }
+    .payee {
+        margin-top: 20px;
+        margin-left: 260px;
+    }
+</style>
+<div>
+    
+</div>
+<div class="box mt-4" id="content-to-pdf">
+    <div class="pri">
+        <p class="payee">A/C PAYEE</p>
+        <p class="formattedDate">{{formattedDate}}</p>
+        <p class="payAgainst">{{ form.value.payAgainst ? form.value.payAgainst : 'XXXX XXX XXXXX' }}</p>
+        <p class="amount">{{ form.value.amount > 999999999 ? 'Invalid Amount' : getAmount(form.value.amount)}}</p>
+        <p class="aountInWords" [innerHTML]="amountInWords(form.value.amount)"></p>
+    
+    </div>
+    </div>
+<button class="btn btn-success mt-4" (click)="convertToPDF()">Download PDF</button>
+

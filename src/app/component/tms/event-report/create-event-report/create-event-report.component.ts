@@ -14,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-create-event-report',
@@ -29,6 +30,7 @@ export class CreateEventReportComponent implements OnInit{
     private fb: FormBuilder, 
     private util: UtilService, 
     private router: Router, 
+    private dialogUtilService: DialogUtilService,
     private eventReportService: EventReportService
   ) {}
 
@@ -41,21 +43,26 @@ export class CreateEventReportComponent implements OnInit{
       location: ['', Validators.required],
       objective: ['', null],
       mainResult: ['', null],
+      assignedTeamMember:[null]
     });
   }
 
   saveEventReport(): void {
     if (this.eventReportForm.valid) {
-      const eventReport:EventReportDto = this.eventReportForm.value;
-      
-      this.eventReportService.createEventReport(eventReport).subscribe(
-        res=> {
-          this.util.toastr(res.message, false);
-          this.eventReportForm.reset();
-        }, err=> {
-          this.util.toastr(err.error.message, true);
+      this.dialogUtilService.openSignatureDialog( this.eventReportForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+        if (selectedSignature) {
+          const eventReport:EventReportDto = this.eventReportForm.value;
+          
+          this.eventReportService.createEventReport(eventReport).subscribe(
+            res=> {
+              this.util.toastr(res.message, false);
+              this.eventReportForm.reset();
+            }, err=> {
+              this.util.toastr(err.error.message, true);
+            }
+          )
         }
-      )
+      })
     }
   }
 

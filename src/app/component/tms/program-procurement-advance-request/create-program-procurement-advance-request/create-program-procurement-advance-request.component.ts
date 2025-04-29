@@ -15,6 +15,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { ProgramProcurementAdvanceRequestDto } from '../../../../model/program-procurement-advance-request-dto';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-create-program-procurement-advance-request',
@@ -31,6 +32,7 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
     private fb: FormBuilder, 
     private util: UtilService, 
     private router:Router, 
+    private dialogUtilService: DialogUtilService,
     private programProcurementAdvanceRequestService:ProgramProcurementAdvanceRequestService
   ) {}
 
@@ -45,22 +47,27 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
       accountName: ['', null],
       accountNumber: ['', null],
       expenses: this.fb.array([]),
+      assignedTeamMember:[null]
     });
     this.addExpense();
   }
 
   saveProgramProcurementAdvanceRequest(): void {
     if (this.programProcurementAdvanceRequestForm.valid) {
-      const programProcurementAdvanceRequest:ProgramProcurementAdvanceRequestDto=this.programProcurementAdvanceRequestForm.value;
-      
-      this.programProcurementAdvanceRequestService.createProgramProcurementAdvanceRequest(programProcurementAdvanceRequest).subscribe(
-        res=> {
-          this.util.toastr(res.message, false);
-          this.programProcurementAdvanceRequestForm.reset();
-        }, err=> {
-          this.util.toastr(err.error.message, true);
+      this.dialogUtilService.openSignatureDialog( this.programProcurementAdvanceRequestForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+        if (selectedSignature) {
+          const programProcurementAdvanceRequest:ProgramProcurementAdvanceRequestDto=this.programProcurementAdvanceRequestForm.value;
+          
+          this.programProcurementAdvanceRequestService.createProgramProcurementAdvanceRequest(programProcurementAdvanceRequest).subscribe(
+            res=> {
+              this.util.toastr(res.message, false);
+              this.programProcurementAdvanceRequestForm.reset();
+            }, err=> {
+              this.util.toastr(err.error.message, true);
+            }
+          )
         }
-      )
+      })
     }
   }
 

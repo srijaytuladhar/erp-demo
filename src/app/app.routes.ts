@@ -35,6 +35,7 @@ import { ViewTravelExpenseReportComponent } from './component/tms/travel-expense
 import { ProductOrderComponent } from './component/product-order/product-order.component';
 import { CreateProductOrderComponent } from './component/product-order/create-product-order/create-product-order.component';
 import { ViewProductOrderComponent } from './component/product-order/view-product-order/view-product-order.component';
+import { ChequeGeneratorComponent } from './component/cheque-generator/cheque-generator/cheque-generator.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -89,6 +90,9 @@ export const routes: Routes = [
         { path: 'travel-expense', component: TravelExpenseReportComponent },
         { path: 'travel-expense/request', component: CreateTravelExpenseReportComponent},
         { path: 'travel-expense/view/:id', component: ViewTravelExpenseReportComponent},
+
+        { path: 'cheque-generator', component: ChequeGeneratorComponent},
+
     ]
   },
 ];

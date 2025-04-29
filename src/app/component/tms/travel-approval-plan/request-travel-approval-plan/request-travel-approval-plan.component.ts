@@ -13,25 +13,30 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { TravelApprovalPlanDto } from '../../../../model/travel-approval-plan-dto';
 import { TravelApprovalPlanService } from '../../../../service/travel-approval-plan.service';
-import { UsersService } from '../../../../service/users.service';
 import { DummyData } from '../../../../config/dummy-data';
+import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
+import { MatDialog } from '@angular/material/dialog';
+import { Overlay } from '@angular/cdk/overlay';
+import { UserProfileService } from '../../../../service/user-profile.service';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-request-travel-approval-plan',
-  imports: [CommonModule, FormsModule,HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule],
+  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule],
   templateUrl: './request-travel-approval-plan.component.html',
   styleUrl: './request-travel-approval-plan.component.css',
-  providers:[provideNativeDateAdapter(), TravelApprovalPlanService, UtilService, UsersService]
+  providers:[provideNativeDateAdapter(), TravelApprovalPlanService, UtilService, UserProfileService]
 })
 export class RequestTravelApprovalPlanComponent {
   travelApprovalPlanForm: FormGroup;
-  teamMembers: any[] = [];
   
   constructor(
     private fb: FormBuilder, 
     private util: UtilService, 
     private router:Router, 
-    private userService:UsersService,
+    private dialog: MatDialog,
+    private overlay: Overlay,
+    private dialogUtilService: DialogUtilService,
     private travelApprovalPlanService:TravelApprovalPlanService
   ) {}
 
@@ -45,6 +50,7 @@ export class RequestTravelApprovalPlanComponent {
       inBudget: [null, Validators.required],
       shared: [null, Validators.required],
       selectedMember: [null],
+      sharedVehicleMembers:[null],
       travelStartDate:[null, Validators.required],
       travelEndDate:[null, Validators.required],
       lodgingStartDate:[null, Validators.required],
@@ -54,30 +60,26 @@ export class RequestTravelApprovalPlanComponent {
       vehicleStartDate:[null, Validators.required],
       vehicleEndDate:[null, Validators.required],
       fromLocation:[null,Validators.required],
-      toLocation:[null,Validators.required]
+      toLocation:[null,Validators.required],
+      assignedTeamMember:[null]
     });
-
-    this.userService.fetchAllUsers().subscribe(
-      res => { 
-          this.teamMembers = res;
-      }, err => {
-
-      }
-    );
   }
 
   saveRequestTravelForm(): void {
     if (this.travelApprovalPlanForm.valid) {
-      const newItem:TravelApprovalPlanDto=this.travelApprovalPlanForm.value;
-      
-      this.travelApprovalPlanService.createTravelPlan(newItem).subscribe(
-        res=> {
-          this.util.toastr(res.message, false);
-          this.travelApprovalPlanForm.reset();
-        }, err=> {
-          this.util.toastr(err.error.message, true);
+      this.dialogUtilService.openSignatureDialog( this.travelApprovalPlanForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+        if (selectedSignature) {
+          const newItem:TravelApprovalPlanDto = this.travelApprovalPlanForm.value;
+          this.travelApprovalPlanService.createTravelPlan(newItem).subscribe(
+            res=> {
+              this.util.toastr(res.message, false);
+              this.travelApprovalPlanForm.reset();
+            }, err=> {
+              this.util.toastr(err.error.message, true);
+            }
+          )
         }
-      )
+      })
     }
   }
 

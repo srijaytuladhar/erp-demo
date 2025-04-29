@@ -1,0 +1,9 @@
+<mat-form-field>
+    <mat-label>{{ label }}</mat-label>
+    <mat-select [formControlName]="controlName" [multiple]="multiple">
+      <mat-option *ngFor="let member of teamMembers" [value]="member.userid">
+        <img [src]="'data:image/png;base64,' + getProfileImage(member.profileImage)" class="user-profile" /> 
+        {{ member.fullName }}
+      </mat-option>
+    </mat-select>
+</mat-form-field>
