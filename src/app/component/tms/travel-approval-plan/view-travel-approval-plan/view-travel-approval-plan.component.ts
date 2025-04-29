@@ -7,10 +7,11 @@ import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 
 @Component({
   selector: 'app-view-travel-approval-plan',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule, PdfDownloadComponent],
   templateUrl: './view-travel-approval-plan.component.html',
   styleUrl: './view-travel-approval-plan.component.css',
   providers:[TravelApprovalPlanService, UtilService]
@@ -23,7 +24,7 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
     private route: ActivatedRoute,
     private util:UtilService, 
     private router:Router,
-    private travelApprovalPlanService:TravelApprovalPlanService
+    private travelApprovalPlanService:TravelApprovalPlanService,
   ){
 
   }
