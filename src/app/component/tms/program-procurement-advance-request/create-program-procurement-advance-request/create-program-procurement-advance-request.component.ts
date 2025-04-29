@@ -22,7 +22,7 @@ import { DialogUtilService } from '../../../utils/dialog-util.service';
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-program-procurement-advance-request.component.html',
   styleUrl: './create-program-procurement-advance-request.component.css',
-  providers: [ProgramProcurementAdvanceRequestService, UtilService]
+  providers: [ProgramProcurementAdvanceRequestService, UtilService, DialogUtilService]
 })
 export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
   programProcurementAdvanceRequestForm: FormGroup;
@@ -54,7 +54,7 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
 
   saveProgramProcurementAdvanceRequest(): void {
     if (this.programProcurementAdvanceRequestForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.programProcurementAdvanceRequestForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog( this.programProcurementAdvanceRequestForm,'assignedTeamMember', false, null).subscribe(selectedSignature => {
         if (selectedSignature) {
           const programProcurementAdvanceRequest:ProgramProcurementAdvanceRequestDto=this.programProcurementAdvanceRequestForm.value;
           

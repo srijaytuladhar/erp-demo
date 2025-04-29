@@ -23,8 +23,10 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let programProcurementAdvanceRequest of programProcurementAdvanceRequestList">
           <td>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="check_circle" (click)="accept(programProcurementAdvanceRequest)"></mat-icon>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="cancel" (click)="reject(programProcurementAdvanceRequest)"></mat-icon>
             <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(programProcurementAdvanceRequest.id)"></mat-icon>
-            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
+            <!-- <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button> -->
           </td>
           <td>{{programProcurementAdvanceRequest.id}}</td>
           <td>{{programProcurementAdvanceRequest.name}}</td>

@@ -22,6 +22,8 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let eventReport of eventReportList">
           <td>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="check_circle" (click)="accept(eventReport)"></mat-icon>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="cancel" (click)="reject(eventReport)"></mat-icon>
             <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(eventReport.id)"></mat-icon>
             <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button> -->
             <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->

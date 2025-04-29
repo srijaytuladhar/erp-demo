@@ -10,13 +10,14 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { UtilService } from '../../../service/util.service';
 import { ProgramProcurementAdvanceRequestDto } from '../../../model/program-procurement-advance-request-dto';
+import { DialogUtilService } from '../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-program-procurement-advance-request',
   imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './program-procurement-advance-request.component.html',
   styleUrl: './program-procurement-advance-request.component.css',
-  providers:[ProgramProcurementAdvanceRequestService]
+  providers:[ProgramProcurementAdvanceRequestService, DialogUtilService]
 })
 export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   programProcurementAdvanceRequestList: ProgramProcurementAdvanceRequestDto[] = [];
@@ -27,6 +28,7 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   constructor(
     private router: Router,
     private util: UtilService,
+    private dialogUtilService: DialogUtilService,
     private programProcurementAdvanceRequestService:ProgramProcurementAdvanceRequestService
   ) {
 
@@ -50,4 +52,11 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
     this.router.navigate([`/home/program-procurement-advance-request/view/${id}`]);
   }
 
+  accept(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
+    this.dialogUtilService.accept(programProcurementAdvanceRequest, 'program procurement advance');
+  }
+
+  reject(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
+    this.dialogUtilService.reject(programProcurementAdvanceRequest, 'program procurement advance');
+  }
 }

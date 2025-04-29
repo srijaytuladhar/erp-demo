@@ -23,7 +23,7 @@ import { DialogUtilService } from '../../../utils/dialog-util.service';
   imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-local-transport-fare-claim.component.html',
   styleUrl: './create-local-transport-fare-claim.component.css',
-  providers: [provideNativeDateAdapter(), LocalTransportFareClaimService, UtilService, UsersService]
+  providers: [provideNativeDateAdapter(), LocalTransportFareClaimService, UtilService, UsersService, DialogUtilService]
 })
 export class CreateLocalTransportFareClaimComponent implements OnInit{
   localTransportFareClaimForm: FormGroup;
@@ -65,7 +65,7 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
 
   saveLocalTransportFareClaim(): void {
     if (this.localTransportFareClaimForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.localTransportFareClaimForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog( this.localTransportFareClaimForm,'assignedTeamMember', false, null).subscribe(selectedSignature => {
         if (selectedSignature) {
           const localTransportFareClaim:LocalTransportFareClaimDto = this.localTransportFareClaimForm.value;
           

@@ -7,10 +7,11 @@ import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 
 @Component({
   selector: 'app-view-program-procurement-advance-request',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule, PdfDownloadComponent],
   templateUrl: './view-program-procurement-advance-request.component.html',
   styleUrl: './view-program-procurement-advance-request.component.css',
   providers:[ProgramProcurementAdvanceRequestService, UtilService]

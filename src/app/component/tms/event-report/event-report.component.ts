@@ -10,13 +10,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { DialogUtilService } from '../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-event-report',
   imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './event-report.component.html',
   styleUrl: './event-report.component.css',
-  providers: [EventReportService]
+  providers: [EventReportService, DialogUtilService]
 })
 export class EventReportComponent implements OnInit{
   eventReportList: EventReportDto[] = [];
@@ -27,6 +28,7 @@ export class EventReportComponent implements OnInit{
   constructor(
     private router: Router,
     private util: UtilService,
+    private dialogUtilService: DialogUtilService,
     private eventReportService: EventReportService
   ) {
 
@@ -48,5 +50,13 @@ export class EventReportComponent implements OnInit{
 
   routeToView(id: number): void {
     this.router.navigate([`/home/event-report/view/${id}`]);
+  }
+
+  accept(eventReport: EventReportDto) {
+    this.dialogUtilService.accept(eventReport, 'event report');
+  }
+
+  reject(eventReport: EventReportDto) {
+    this.dialogUtilService.reject(eventReport, 'event report');
   }
 }

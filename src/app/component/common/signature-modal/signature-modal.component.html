@@ -1,7 +1,7 @@
 <form [formGroup]="data.formGroup">
   <mat-vertical-stepper [linear]="true">
 
-    <mat-step label="Assign Team Member">
+    <mat-step *ngIf="data.stage !== 'APPROVE'" [completed]="selectedMember" label="Assign Team Member">
       <mat-form-field class="p-0">
         <mat-label>Assign team member</mat-label>
         <mat-select [formControlName]="data.controlName" [multiple]="data.multiple" (selectionChange)="onMemberSelected($event)">
@@ -16,9 +16,9 @@
       </div>
     </mat-step>
 
-    <mat-step label="Select Signature">
+    <mat-step [completed]="selectedSignature" label="Select Signature">
       <h5>By selecting your signature, you are approving this action.</h5>
-      <div class="signature-options" *ngIf="selectedMember">
+      <div class="signature-options" *ngIf="selectedMember || data.stage === 'APPROVE'">
         <div class="signature-img" (click)="selectSignature(signature)">
           <img [src]="'data:image/png;base64,' + signature" [class.selected]="signature === selectedSignature" /><br />
         </div>
