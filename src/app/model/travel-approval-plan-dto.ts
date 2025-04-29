@@ -26,4 +26,8 @@ export class TravelApprovalPlanDto {
     submittedBy: string;
     submittedBySignature: string;
     submittedDate: string;
+
+    approvedBy: string;
+    approvedBySignature: string;
+    approvedDate: string;
 }
