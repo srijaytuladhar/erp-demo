@@ -1,0 +1,27 @@
+.signature-img {
+  display: inline-block;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.signature-img img {
+  max-width: 200px;
+  max-height: 200px;
+  transition: border 0.3s ease;
+}
+
+.signature-img img.selected {
+  border: 3px solid #007bff;
+}
+
+mat-form-field {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 20px;
+}
+.user-profile {
+  height: 40px;
+  width: 40px;
+  margin-right: 20px;
+  border-radius: 50%;
+}

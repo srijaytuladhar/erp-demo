@@ -43,14 +43,6 @@
         <textarea matInput type="text" placeholder="Enter main result" formControlName="mainResult"></textarea>
     </mat-form-field><br>
 
-    <hr>
-
-    <app-assign-member 
-      controlName="assignedTeamMember" 
-      label="Assign team member" 
-      [multiple]="false">
-    </app-assign-member><br>
-
     <button class="btn btn-success mt-4" type="submit" [disabled]="eventReportForm.invalid">Create</button>
   </form>
 </div>

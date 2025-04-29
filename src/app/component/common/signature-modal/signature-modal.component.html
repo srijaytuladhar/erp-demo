@@ -1,0 +1,41 @@
+<form [formGroup]="data.formGroup">
+  <mat-vertical-stepper [linear]="true">
+
+    <mat-step label="Assign Team Member">
+      <mat-form-field class="p-0">
+        <mat-label>Assign team member</mat-label>
+        <mat-select [formControlName]="data.controlName" [multiple]="data.multiple" (selectionChange)="onMemberSelected($event)">
+          <mat-option *ngFor="let member of teamMembers" [value]="member.userid">
+            <img [src]="'data:image/png;base64,' + getProfileImage(member.profileImage)" class="user-profile" /> 
+            {{ member.fullName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div mat-dialog-actions>
+        <button mat-button matStepperNext [disabled]="!data.controlName">Next</button>
+      </div>
+    </mat-step>
+
+    <mat-step label="Select Signature">
+      <h5>By selecting your signature, you are approving this action.</h5>
+      <div class="signature-options" *ngIf="selectedMember">
+        <div class="signature-img" (click)="selectSignature(signature)">
+          <img [src]="'data:image/png;base64,' + signature" [class.selected]="signature === selectedSignature" /><br />
+        </div>
+      </div>
+      <div mat-dialog-actions>
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-button matStepperNext [disabled]="!selectedSignature">Next</button>
+      </div>
+    </mat-step>
+
+    <mat-step label="Confirm Action">
+      
+      <div mat-dialog-actions>
+        <button mat-button mat-dialog-close>Cancel</button>
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-button (click)="submit()" [disabled]="!selectedSignature">Submit</button>
+      </div>
+    </mat-step>
+  </mat-vertical-stepper>
+</form>
