@@ -21,4 +21,9 @@ export class TravelApprovalPlanDto {
     assignedTeamMember: string;
     selectedMemberNames:string[];
     selectedSignature: string;
+
+    // user details
+    submittedBy: string;
+    submittedBySignature: string;
+    submittedDate: string;
 }
