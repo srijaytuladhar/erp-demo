@@ -32,6 +32,9 @@ import { ViewLocalTransportFareClaimComponent } from './component/tms/local-tran
 import { TravelExpenseReportComponent } from './component/tms/travel-expense-report/travel-expense-report.component';
 import { CreateTravelExpenseReportComponent } from './component/tms/travel-expense-report/create-travel-expense-report/create-travel-expense-report.component';
 import { ViewTravelExpenseReportComponent } from './component/tms/travel-expense-report/view-travel-expense-report/view-travel-expense-report.component';
+import { ProductOrderComponent } from './component/product-order/product-order.component';
+import { CreateProductOrderComponent } from './component/product-order/create-product-order/create-product-order.component';
+import { ViewProductOrderComponent } from './component/product-order/view-product-order/view-product-order.component';
 import { ChequeGeneratorComponent } from './component/cheque-generator/cheque-generator/cheque-generator.component';
 
 export const routes: Routes = [
@@ -62,6 +65,10 @@ export const routes: Routes = [
         { path: 'pr-form',component:ProductRequestComponent },
         { path: 'pr-form/request', component:CreateProductRequestComponent },
         { path:'pr-form/view/:id', component:ViewProductRequestComponent},
+
+        { path:'po-form',component:ProductOrderComponent},
+        { path:'po-form/request',component:CreateProductOrderComponent},
+        { path:'po-form/view/:id', component:ViewProductOrderComponent},
 
         { path: 'grn-form', component:GoodsReceiveNoteComponent },
         { path: 'user-profile', component:UserProfileComponent },

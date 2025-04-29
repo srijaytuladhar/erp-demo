@@ -1,0 +1,40 @@
+<h2>Product Request</h2>
+
+<button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
+
+<h4 class="mt-4">List of Product  Request</h4>
+
+<div *ngIf="productOrderList.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Action</th>
+          <th scope="col">ID</th> 
+          <th scope="col">Address</th>
+          <th scope="col">Email</th>
+          <th scope="col">Phone Number</th>
+        </tr>      
+        <tbody class="table-group-divider">
+          <ng-container *ngFor="let request of productOrderList">
+            <ng-container *ngFor="let product of request.products">
+              <tr>
+                <td>
+                  <button mat-icon-button (click)="routeToView(request.id)" [title]="'View'" style="cursor:pointer;">
+                    <fa-icon [icon]="faEye"></fa-icon>
+                  </button>
+                </td>
+                <td>{{ request.id }}</td>
+                <td>{{ request.address }}</td>
+                <td>{{ request.email }}</td>
+                <td>{{ request.phoneNumber }}</td>
+              </tr>
+            </ng-container>
+          </ng-container>
+        </tbody>   
+    </table>
+</div>
+<mat-card appearance="outlined" *ngIf="productOrderList.length == 0" class="mt-4">
+    <mat-card-content>No Data Found</mat-card-content>
+</mat-card>
+
+
