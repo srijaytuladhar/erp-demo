@@ -49,7 +49,7 @@ export class CreateEventReportComponent implements OnInit{
 
   saveEventReport(): void {
     if (this.eventReportForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.eventReportForm,'assignedTeamMember', false, null).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog( this.eventReportForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
           const eventReport:EventReportDto = this.eventReportForm.value;
           

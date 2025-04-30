@@ -67,7 +67,7 @@ export class RequestTravelApprovalPlanComponent {
 
   saveRequestTravelForm(): void {
     if (this.travelApprovalPlanForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.travelApprovalPlanForm,'assignedTeamMember', false, null).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog( this.travelApprovalPlanForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
           const newItem:TravelApprovalPlanDto = this.travelApprovalPlanForm.value;
           this.travelApprovalPlanService.createTravelPlan(newItem).subscribe(

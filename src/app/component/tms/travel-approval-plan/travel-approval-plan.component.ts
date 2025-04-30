@@ -60,4 +60,8 @@ export class TravelApprovalPlanComponent implements OnInit{
   reject(travelApprovalPlan: TravelApprovalPlanDto) {
     this.dialogUtilService.reject(travelApprovalPlan, 'travel approval plan');
   }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
 }

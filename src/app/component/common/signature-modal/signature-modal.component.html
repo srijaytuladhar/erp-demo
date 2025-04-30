@@ -1,4 +1,12 @@
-<form [formGroup]="data.formGroup">
+<div *ngIf="!isBtnClicked && data.isApproveReject" class="dialog">
+  <h6>Please proceed forward by approving or rejecting the requested form.</h6><br>
+  <section> 
+    <button class="btn btn-success" (click)="toggleApprove(true)">Accept</button>&nbsp;
+    <button class="btn btn-danger ml-4" (click)="toggleApprove(false)">Reject</button>
+  </section>
+  </div>
+<form [formGroup]="data.formGroup" *ngIf="isBtnClicked || !data.isApproveReject">
+  <div *ngIf="isApprove || !data.isApproveReject">
   <mat-vertical-stepper [linear]="true">
 
     <mat-step *ngIf="data.stage !== 'APPROVE'" [completed]="selectedMember" label="Assign Team Member">
@@ -32,10 +40,21 @@
     <mat-step label="Confirm Action">
       
       <div mat-dialog-actions>
-        <button mat-button mat-dialog-close>Cancel</button>
+        <button mat-button (click)="closeDialog()">Cancel</button>
         <button mat-button matStepperPrevious>Back</button>
         <button mat-button (click)="submit()" [disabled]="!selectedSignature">Submit</button>
       </div>
     </mat-step>
   </mat-vertical-stepper>
+  </div>
+  <div *ngIf="!isApprove && data.isApproveReject">
+    <h5 mat-dialog-title style="font-size: 1.2em; text-align: center;">Are you sure you want to reject this action?</h5>
+    <mat-dialog-content>
+      {{ data.message }}
+    </mat-dialog-content>
+    <mat-dialog-actions>
+      <button mat-button (click)="closeDialog()" >No</button>
+      <button mat-button (click)="submit()">Yes</button>
+    </mat-dialog-actions>
+  </div>
 </form>

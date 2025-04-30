@@ -28,8 +28,23 @@ export class DialogUtilService {
     const assignMemberForm = this.fb.group({
       assignedTeamMember: [null]
     });
-    this.openSignatureDialog(assignMemberForm,'assignedTeamMember', false, detail.stage).subscribe(selectedSignature => {
-      if (selectedSignature) {
+    this.openSignatureDialog(assignMemberForm,'assignedTeamMember', false, detail.stage, true).subscribe(res => {
+      if (!res.isApprove) {
+        const payload = {
+          ...assignMemberForm.value,
+          stage: detail.stage,
+          action: 'REJECT',
+          id: detail.id
+        };
+        this.acceptReject(payload, featureName).subscribe(
+          res=> {
+            this.util.toastr(res.message ? res.message : 'Rejected successfully', false);
+          }, err=> {
+            this.util.toastr(err.error.message, true);
+          }
+        )
+      }
+      if (res.isApprove && res.selectedSignature) {
         const payload = {
           ...assignMemberForm.value,
           stage: detail.stage,
@@ -66,7 +81,7 @@ export class DialogUtilService {
     })
   }
 
-  openSignatureDialog(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string): Observable<any> {
+  openSignatureDialog(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean): Observable<any> {
     const dialogRef = this.dialog.open(SignatureModalComponent, {
       width: '500px',
       scrollStrategy: this.overlay.scrollStrategies.noop(),
@@ -74,7 +89,8 @@ export class DialogUtilService {
         controlName: controlName,
         formGroup: formGroup,
         multiple: multiple,
-        stage: stage
+        stage: stage,
+        isApproveReject: isApproveReject
       }
     });
 

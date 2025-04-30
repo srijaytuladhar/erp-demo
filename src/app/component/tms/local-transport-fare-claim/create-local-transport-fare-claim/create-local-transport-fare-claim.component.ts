@@ -65,7 +65,7 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
 
   saveLocalTransportFareClaim(): void {
     if (this.localTransportFareClaimForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.localTransportFareClaimForm,'assignedTeamMember', false, null).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog( this.localTransportFareClaimForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
           const localTransportFareClaim:LocalTransportFareClaimDto = this.localTransportFareClaimForm.value;
           

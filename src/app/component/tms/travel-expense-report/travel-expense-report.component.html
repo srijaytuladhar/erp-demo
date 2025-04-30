@@ -22,8 +22,8 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let travelExpense of travelExpenseReportList">
           <td>
-            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="check_circle" (click)="accept(travelExpense)"></mat-icon>
-            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="cancel" (click)="reject(travelExpense)"></mat-icon>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="check_circle" (click)="accept(travelExpense, true)"></mat-icon>
+            <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="cancel" (click)="accept(travelExpense, false)"></mat-icon>
             <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(travelExpense.id)"></mat-icon>
             <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button> -->
             <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->

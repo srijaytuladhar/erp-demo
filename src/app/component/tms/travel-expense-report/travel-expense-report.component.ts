@@ -52,11 +52,8 @@ export class TravelExpenseReportComponent implements OnInit{
     this.router.navigate([`/home/travel-expense/view/${id}`]);
   }
 
-  accept(travelExpense: TravelExpenseDto) {
+  accept(travelExpense: TravelExpenseDto, isApprove: boolean) {
     this.dialogUtilService.accept(travelExpense, 'travel expense');
   }
 
-  reject(travelExpense: TravelExpenseDto) {
-    this.dialogUtilService.reject(travelExpense, 'travel expense');
-  }
 }
