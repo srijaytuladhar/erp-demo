@@ -10,13 +10,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { DialogUtilService } from '../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-travel-expense-report',
   imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './travel-expense-report.component.html',
   styleUrl: './travel-expense-report.component.css',
-  providers: [TravelExpenseReportService]
+  providers: [TravelExpenseReportService, DialogUtilService]
 })
 export class TravelExpenseReportComponent implements OnInit{
   travelExpenseReportList: TravelExpenseDto[] = [];
@@ -27,6 +28,7 @@ export class TravelExpenseReportComponent implements OnInit{
   constructor(
     private router: Router,
     private util: UtilService,
+    private dialogUtilService: DialogUtilService,
     private travelExpenseService: TravelExpenseReportService
   ) {
 
@@ -49,4 +51,9 @@ export class TravelExpenseReportComponent implements OnInit{
   routeToView(id: number): void {
     this.router.navigate([`/home/travel-expense/view/${id}`]);
   }
+
+  accept(travelExpense: TravelExpenseDto, isApprove: boolean) {
+    this.dialogUtilService.accept(travelExpense, 'travel expense');
+  }
+
 }

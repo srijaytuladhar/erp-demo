@@ -21,7 +21,7 @@ import { DialogUtilService } from '../../../utils/dialog-util.service';
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-event-report.component.html',
   styleUrl: './create-event-report.component.css',
-  providers: [provideNativeDateAdapter(), EventReportService, UtilService]
+  providers: [provideNativeDateAdapter(), EventReportService, UtilService, DialogUtilService]
 })
 export class CreateEventReportComponent implements OnInit{
   eventReportForm: FormGroup;
@@ -49,7 +49,7 @@ export class CreateEventReportComponent implements OnInit{
 
   saveEventReport(): void {
     if (this.eventReportForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.eventReportForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog( this.eventReportForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
           const eventReport:EventReportDto = this.eventReportForm.value;
           

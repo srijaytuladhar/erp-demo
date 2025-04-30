@@ -21,7 +21,7 @@ import { DialogUtilService } from '../../../utils/dialog-util.service';
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-travel-expense-report.component.html',
   styleUrl: './create-travel-expense-report.component.css',
-  providers: [provideNativeDateAdapter(), TravelExpenseReportService, UtilService]
+  providers: [provideNativeDateAdapter(), TravelExpenseReportService, UtilService, DialogUtilService]
 })
 export class CreateTravelExpenseReportComponent implements OnInit{
   travelExpenseForm: FormGroup;
@@ -119,7 +119,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
 
   saveTravelExpense(): void {
     if (this.travelExpenseForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.travelExpenseForm,'assignedTeamMember', false).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog( this.travelExpenseForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
           const localTransportFareClaim:TravelExpenseDto = this.travelExpenseForm.value;
           

@@ -23,6 +23,7 @@ export class TravelApprovalPlanDto {
     selectedSignature: string;
 
     // user details
+    submittedById: number;
     submittedBy: string;
     submittedBySignature: string;
     submittedDate: string;

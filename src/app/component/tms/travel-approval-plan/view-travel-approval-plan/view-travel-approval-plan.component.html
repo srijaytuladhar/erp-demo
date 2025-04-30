@@ -49,11 +49,16 @@
         </div>
         <div class="col-md-6">
           <h5>Verified By:</h5>
-          <p><strong>Name:</strong> {{travelApprovalPlan.approvedBy}}</p>
-          <p><strong>Signature:</strong>
-            <img [src]="'data:image/png;base64,' + travelApprovalPlan.approvedBySignature" class="user-signature" /><br />
-          </p>
-          <p><strong>Date:</strong>  {{travelApprovalPlan.approvedDate}}</p>
+          <div *ngIf="travelApprovalPlan.approvedBy !== 'N/A'">
+            <p><strong>Name:</strong> {{travelApprovalPlan.approvedBy}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + travelApprovalPlan.approvedBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{travelApprovalPlan.approvedDate}}</p>
+          </div>
+          <div *ngIf="travelApprovalPlan.approvedBy === 'N/A'">
+            <p><strong>PENDING (Sent for Approval)</strong></p>
+          </div>
         </div>
       </div>
     </div>

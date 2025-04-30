@@ -37,6 +37,9 @@ export class SignatureModalComponent{
 
   selectedMember: any = null;
 
+  isApprove: boolean = null;
+  isBtnClicked: boolean = false;
+
   ngOnInit(): void {
     this.loadUserProfile();
     this.userService.fetchAllUsers().subscribe(
@@ -70,9 +73,16 @@ export class SignatureModalComponent{
     }
   }
 
+  closeDialog() {
+    this.dialogRef.close();
+  }
+
   submit() {
-    if (this.selectedSignature) {
-      this.dialogRef.close(this.selectedSignature);
+    if (!this.isApprove) {
+      this.dialogRef.close({ selectedSignature: this.selectedSignature, isApprove: this.isApprove });
+    }
+    if (this.isApprove && this.selectedSignature) {
+      this.dialogRef.close({ selectedSignature: this.selectedSignature, isApprove: this.isApprove });
     }
   }
 
@@ -84,5 +94,15 @@ export class SignatureModalComponent{
         image = DummyData.USER;
       }
       return image;
+  }
+
+  toggleApprove(isApprove: boolean)  {
+    this.isApprove = isApprove;
+    this.isBtnClicked = true;
+    // if (this.isApprove === null) {
+    //   this.isApprove = true;
+    // } else {
+    //   this.isApprove = !this.isApprove
+    // }
   }
 }

@@ -10,13 +10,14 @@ import { MatCardModule } from '@angular/material/card';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { MatIconModule } from '@angular/material/icon';
+import { DialogUtilService } from '../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-travel-approval-plan',
   imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './travel-approval-plan.component.html',
   styleUrl: './travel-approval-plan.component.css',
-  providers:[TravelApprovalPlanService]
+  providers:[TravelApprovalPlanService, DialogUtilService]
 })
 export class TravelApprovalPlanComponent implements OnInit{
 
@@ -28,6 +29,7 @@ export class TravelApprovalPlanComponent implements OnInit{
   constructor(
     private router: Router,
     private util: UtilService,
+    private dialogUtilService: DialogUtilService,
     private travelApprovalPlanService:TravelApprovalPlanService
   ) {
 
@@ -49,5 +51,17 @@ export class TravelApprovalPlanComponent implements OnInit{
 
   routeToView(id: number): void {
     this.router.navigate([`/home/travel-approval-plan/view/${id}`]);
+  }
+
+  accept(travelApprovalPlan: TravelApprovalPlanDto) {
+    this.dialogUtilService.accept(travelApprovalPlan, 'travel approval plan');
+  }
+
+  reject(travelApprovalPlan: TravelApprovalPlanDto) {
+    this.dialogUtilService.reject(travelApprovalPlan, 'travel approval plan');
+  }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
   }
 }
