@@ -36,6 +36,7 @@ import { ProductOrderComponent } from './component/product-order/product-order.c
 import { CreateProductOrderComponent } from './component/product-order/create-product-order/create-product-order.component';
 import { ViewProductOrderComponent } from './component/product-order/view-product-order/view-product-order.component';
 import { ChequeGeneratorComponent } from './component/cheque-generator/cheque-generator/cheque-generator.component';
+import { ViewGoodsReciveNoteComponent } from './component/goods-receive-note/view-goods-recive-note/view-goods-recive-note.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -71,6 +72,9 @@ export const routes: Routes = [
         { path:'po-form/view/:id', component:ViewProductOrderComponent},
 
         { path: 'grn-form', component:GoodsReceiveNoteComponent },
+        { path: 'grn-form/view/:id', component:ViewGoodsReciveNoteComponent },
+        
+
         { path: 'user-profile', component:UserProfileComponent },
         { path: 'password-reset', component:PasswordResetComponent },
 

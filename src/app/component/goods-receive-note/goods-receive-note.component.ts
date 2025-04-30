@@ -1,7 +1,4 @@
-import { Component, inject, OnInit, TemplateRef } from '@angular/core';
-import { GoodsReceiveDto } from '../../model/goodsReceive-dto';
-import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
+
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule, NgIfContext } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -12,67 +9,78 @@ import { GoodsReceiveNoteService } from '../../service/goods-receive-note.servic
 import { UtilService } from '../../service/util.service';
 import { UsersDto } from '../../model/users-dto';
 import { UsersService } from '../../service/users.service';
+import { faPen, faTrash, faEye } from '@fortawesome/free-solid-svg-icons';
+import { ProductOrderFormDto, ProductDto } from '../../model/productOrder-dto';
+import { ProductOrderService } from '../../service/product-order.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { GoodsReciveNoteDto } from '../../model/goodsReceive-dto';
 
 @Component({
   selector: 'app-goods-receive-note',
-  imports: [CommonModule,HttpClientModule,ReactiveFormsModule,FormsModule,FontAwesomeModule,MatCardModule,MatProgressBarModule],
+  standalone: true,
+  // imports: [CommonModule,HttpClientModule,ReactiveFormsModule,FormsModule,FontAwesomeModule,MatCardModule,MatProgressBarModule],
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+
   templateUrl: './goods-receive-note.component.html',
   styleUrl: './goods-receive-note.component.css',
-  providers:[GoodsReceiveNoteService,UsersService]
+  providers:[GoodsReceiveNoteService,UsersService, ProductOrderService]
 })
 export class GoodsReceiveNoteComponent implements OnInit {
-
-
-  goodsList:GoodsReceiveDto[]=[];
-  userList:UsersDto[]=[];
-
-
-  constructor(
-   
-    public goodsReceiveNoteServicecs:GoodsReceiveNoteService,
-    private router:Router,
-    private util: UtilService,
-    private userServices:UsersService
-
-  ){}
-
-  private _snackBar = inject(MatSnackBar);
-
-  openSnackBar(message: string, action: string) {
-    this._snackBar.open(message, action, {
-      horizontalPosition: 'right',
-      verticalPosition: 'top',
-      panelClass: ['custom-snackbar']  
-    });
-  }
-
-  routeToCreatePage() {
-    this.router.navigate(['/home/grn-form']);
-  }
-
-  ngOnInit(): void {
-      this.goodsReceiveNoteServicecs.fetchGoodsNote().subscribe(
-        res =>{
-          this.goodsList=res;
-
+   productOrderList: GoodsReciveNoteDto[]=[];
+    productOrder:FormGroup;
+  
+      faPen=faPen;
+      faDelete = faTrash;
+      faEye = faEye;
+  
+  
+      constructor(
+        private router:Router,
+        private productOrderServices:GoodsReceiveNoteService,
+        private util:UtilService
+      ){}
+  
+    ngOnInit(): void {
+      this.productOrderServices.fetchProductOrderList().subscribe(
+        res=>{
+          const groupedMap=new Map<number, GoodsReciveNoteDto>();
+          res.forEach((entry:any)=>{
+            const id=entry.id;
+            if(!groupedMap.has(id)){
+              groupedMap.set(id,{
+                id:entry.id,
+                address:entry.address,
+                email:entry.email,
+                phoneNumber:entry.phoneNumber,
+                products:[]
+  
+              });
+            }
+            const product: ProductDto={
+              description: entry.description,
+              quantity: entry.quantity,
+              unitPrice: entry.unitPrice,
+              linePrice: entry.linePrice,
+          
+            };
+            groupedMap.get(id)!.products.push(product);
+          });
+          this.productOrderList=Array.from(groupedMap.values());
+          console.log('Group Request:',this.productOrderList);
         },
-        err=>{
-          this.util.toastr('Unable to fetch goods recive note',true);
+        err =>{
+          this.util.toastr(err.error.message,true);
         }
       );
-      this.userServices.fetchAllUsers().subscribe(
-        res=>{
-          this.userList=res;
-        },
-        err=>{
-          this.util.toastr('Unable to fetch user',true);
-
-        }
-      )
-  }
-  getUserFullName(userId: any): string {
-    const user = this.userList.find(user => user.userid === userId);
-    return user ? user.fullName : 'Unknown User';
-  }
+    }
+    // makeRequest(){
+    //   this.router.navigate([ '/home/grn-form/request' ]);
+    // }
+    routeToView(id: number): void {
+      this.router.navigate([`/home/grn-form/view/${id}`]);
+    }
   
 }

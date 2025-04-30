@@ -1,0 +1,70 @@
+<h2>View Goods  Recive Note</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5 mb-5 border p-4">
+    <img src="">
+    <!-- <h3 class="text-center">LOGO</h3>
+    <h4 class="mb-5 text-center text"><u>PRODUCT ORDER FORM</u></h4> -->
+
+    <div class="d-flex justify-content-between">
+
+        <div>
+            <p>Address : <b>{{viewDto?.address || '-----'}}</b></p>
+            <p>Email: <b>{{viewDto?.email}}</b></p>
+            <p>Phone number: <b>{{viewDto?.phoneNumber}}</b></p>
+        </div>
+
+        <div style="text-align: right;">
+            <p>Date: <b>28-04-2025</b></p>
+            <p>Project Name: <b>Awesome Project</b></p>
+            <p>Project Number: <b>PRJ-2025-001</b></p>
+            <p>PO #: <b>27-04-2025</b></p>
+        </div>
+
+    </div>
+
+    <table class="table mt-4" style="border: 2px solid; width:100%">
+        <thead>
+            <tr>
+                <th scope="col"style="width: 5%;">SN</th>
+                <th scope="col" style="width: 5%;">Description</th>
+                <th scope="col"style="width: 5%;">Quantity</th>
+                <th scope="col"style="width: 5%;">Unit Price</th>
+                <th scope="col"style="width: 15%;">Line Price</th>
+            </tr>
+        </thead>
+
+        <tbody class="table-group-divider">
+            <tr *ngFor="let item of viewDto?.products; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ item.description }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.unitPrice }}</td>
+                <td>{{ item.linePrice }}</td>
+            </tr>
+
+
+ <tr>
+    <td colspan="4" class="text-end" style="padding: 10px 20px;"><b>Sub-Total</b></td>
+    <td><b>{{ viewDto?.subTotal | number:'1.2-2' }}</b></td>
+</tr>
+
+
+<tr>
+    <td colspan="4" class="text-end" style="padding: 10px 20px;"><b>Value Added Tax (VAT) 13%</b></td>
+    <td><b>{{ viewDto?.vat | number:'1.2-2' }}</b></td>
+</tr>
+
+
+<tr>
+    <td colspan="4" class="text-end" style="padding: 10px 20px;"><b>Grand Total</b></td>
+    <td><b>{{ viewDto?.grandTotal | number:'1.2-2' }}</b></td>
+</tr>
+<tr>
+    <td colspan="4" class="text-start"><b>Amount in words</b></td>
+    <td><b>{{ viewDto?.amountWords  }}</b></td>
+</tr>
+        </tbody>
+    </table>
+</div>
