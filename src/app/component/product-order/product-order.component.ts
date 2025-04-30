@@ -75,5 +75,4 @@ export class ProductOrderComponent implements OnInit {
     this.router.navigate([`/home/po-form/view/${id}`]);
   }
 
-
 }

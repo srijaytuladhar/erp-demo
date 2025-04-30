@@ -1,16 +1,19 @@
-import { UsersDto } from "./users-dto";
-
-export interface GoodsReceiveDto{
+export class GoodsReciveNoteDto{
     id:number;
-    requestedBy:string;
-    requestedByName:string
-    itemId:number;
-    itemName:string;
-    stocks:number;
-    actionBy:string;
-    actionStatus:string;
-    requestedDate:string
-    actionDate:string
-    createdBy:string
-    fullName:string
+    address:string;
+    email:string;
+    phoneNumber:number;
+    subTotal?: number;
+    vat?: number;
+    grandTotal?: number;
+    amountWords?:string;
+    products:ProductDto[];
+}
+
+export class ProductDto{
+    description:string;
+    quantity:number;
+    unitPrice:number;
+    linePrice:number;
+
 }

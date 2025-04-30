@@ -1,21 +1,21 @@
 import { HttpClientModule, HttpHeaders,HttpClient } from '@angular/common/http';
 import { Injectable, NgModule } from '@angular/core';
-import { GoodsReceiveDto } from '../model/goodsReceive-dto';
-import { UsersDto } from '../model/users-dto';
 import { PathConstant } from '../config/path-constant';
+import { Observable } from 'rxjs';
+import { GoodsReciveNoteDto } from '../model/goodsReceive-dto';
 
 @Injectable({
   providedIn: 'root'
 })
-export class GoodsReceiveNoteService {
+export class GoodsReceiveNoteService {  
 
   constructor( private _http:HttpClient) { }
 
   
-  fetchGoodsNote(){
-    return this._http.get<GoodsReceiveDto[]>(PathConstant.API_ENDPOINT + 'goods-receive/goods-request');
-  }
-  fetchAllUsers() {
-        return this._http.get<UsersDto[]>(PathConstant.API_ENDPOINT + 'users');
-      }
+   fetchProductOrderList():Observable<GoodsReciveNoteDto[]>{
+      return this._http.get<GoodsReciveNoteDto[]>(PathConstant.API_ENDPOINT+'goods-receive')
+    }
+  fetchById(id:number):Observable<GoodsReciveNoteDto>{
+      return this._http.get<GoodsReciveNoteDto>(PathConstant.API_ENDPOINT+`goods-receive/${id}`)
+    }
 }
