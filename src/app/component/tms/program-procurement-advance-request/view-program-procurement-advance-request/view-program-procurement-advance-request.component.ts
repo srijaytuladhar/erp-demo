@@ -8,6 +8,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
+import { AmountUtilService } from '../../../utils/amount-utils/amount-util.service';
 
 @Component({
   selector: 'app-view-program-procurement-advance-request',
@@ -24,7 +25,8 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
     private route: ActivatedRoute,
     private util: UtilService, 
     private router: Router,
-    private programProcurementAdvanceRequestService: ProgramProcurementAdvanceRequestService
+    private programProcurementAdvanceRequestService: ProgramProcurementAdvanceRequestService,
+    private amountUtil: AmountUtilService
   ){
 
   }
@@ -43,6 +45,10 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
 
   goBack() {
     this.router.navigate(['/home/program-procurement-advance-request']);
+  }
+
+  returnAmountInWords(): string {
+    return this.amountUtil.amountInWords(this.grandTotal, false);
   }
 
 }

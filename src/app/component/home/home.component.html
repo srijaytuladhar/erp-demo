@@ -15,10 +15,17 @@
             <li class="text-light">
                 Welcome, <b class="profile" (click)="profile()">{{name}}</b>
             </li>
-            <li class="sidebar-brand">
+            <!-- <li class="sidebar-brand">
                 <a href="/home/dashboard">
                     <b>Home</b>
                 </a>
+            </li> -->
+            <li (click)="route('/home/dashboard')" >
+                <button class="btn text-white"> Dashboard</button>
+            </li>
+
+            <li (click)="route('/home/user')" *ngIf="isSuperAdmin()">
+                <button  class="btn text-white"> Users</button>
             </li>
           
             <mat-accordion>
@@ -27,9 +34,7 @@
                     <mat-panel-title style="color: white;"> IMS </mat-panel-title>
                   </mat-expansion-panel-header>
                   
-                    <li (click)="route('/home/dashboard')" >
-                        <button class="btn text-white"> Dashboard</button>
-                    </li>
+                  
                     <li (click)="route('/home/items')">
                         <button  class="btn text-white"> Items</button>
                     </li>
@@ -44,9 +49,6 @@
                     </li>
                     <li (click)="route('/home/grn-form')" >
                         <button class="btn text-white"> GRN Form</button>
-                    </li>
-                    <li (click)="route('/home/user')">
-                        <button  class="btn text-white"> Users</button>
                     </li>
                 </mat-expansion-panel>
                 <mat-expansion-panel  style="background-color: black;" class="text-white">

@@ -40,7 +40,7 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
     this.programProcurementAdvanceRequestForm = this.fb.group({
       name: ['', Validators.required],
       projectName: ['', Validators.required],
-      requiredAmountInWords: ['', Validators.required],
+      // requiredAmountInWords: ['', Validators.required],
       purpose: ['', null],
       bankName: ['', null],
       bankBranch: ['', null],

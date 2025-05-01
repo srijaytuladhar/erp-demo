@@ -9,10 +9,11 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import {MatMenuModule} from '@angular/material/menu';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterOutlet, MatBadgeModule, MatSidenavModule, MatButtonModule, MatAccordion, MatExpansionModule, MatFormFieldModule, MatIconModule, MatMenuModule, MatInputModule],
+  imports: [CommonModule, RouterOutlet, MatBadgeModule, MatSidenavModule, MatButtonModule, MatAccordion, MatExpansionModule, MatFormFieldModule, MatIconModule, MatMenuModule, MatInputModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -48,5 +49,9 @@ export class HomeComponent implements OnInit {
 
   route(uri: string) {
     this.router.navigate([uri]);
+  }
+
+  isSuperAdmin(): boolean {
+    return sessionStorage.getItem('role') === 'ADMIN'
   }
 }

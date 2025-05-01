@@ -11,10 +11,11 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { MatIconModule } from '@angular/material/icon';
 import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-travel-approval-plan',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [MatButtonModule, MatMenuModule, MatIconModule,CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './travel-approval-plan.component.html',
   styleUrl: './travel-approval-plan.component.css',
   providers:[TravelApprovalPlanService, DialogUtilService]

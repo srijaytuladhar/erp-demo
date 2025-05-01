@@ -8,9 +8,8 @@
           <th scope="col">Action</th>
           <th scope="col">ID</th>
           <th scope="col">User Name</th>
-          <th scope="col">Password</th>
           <th scope="col">Created Date</th>
-          <th scope="col">Created By</th>
+          <!-- <th scope="col">Created By</th> -->
           <th scope="col">Date Join</th>
           <th scope="col">Position</th>
           <th scope="col">Email </th>
@@ -20,20 +19,18 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let user of userList">
           <td>
-            <!-- <button class="btn btn-secondary"><fa-icon [icon]="faPen"></fa-icon></button>
-            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button> -->
+         
             <button class="btn btn-secondary" (click)="editUser(user.userid)"><fa-icon [icon]="faPen"></fa-icon></button>
-            <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button>
+            <!-- <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button> -->
 
           </td>
-          <td>{{user.userid}}</td>
+          <td>{{user.userid ? user.userid : 'N/A'}}</td>
           <td>{{user.username}}</td>
-          <td>{{user.password}}</td>
-          <td>{{user.created_date}}</td>
-          <td>{{user.created_by}}</td>
-          <td>{{user.date_joined}}</td>
+          <td>{{user.created_date ? user.created_date : 'N/A'}}</td>
+          <!-- <td>{{user.created_by}}</td> -->
+          <td>{{user.date_joined ? user.date_joined : 'N/A'}}</td>
           <td>{{user.position}}</td>
-          <td>{{user.email}}</td>
+          <td>{{user.email ? user.email : 'N/A'}}</td>
         </tr>
       </tbody>
     </table>
