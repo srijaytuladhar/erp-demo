@@ -4,3 +4,7 @@ mat-icon:hover {
 .hover:hover {
     cursor: pointer;
 }
+
+.vert {
+    margin-top: -10px;
+}

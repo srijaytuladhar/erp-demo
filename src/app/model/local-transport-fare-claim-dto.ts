@@ -13,4 +13,14 @@ export class LocalTransportFareClaimDto {
     remarks: string;
     assignedTeamMember: string;
     selectedMemberNames:string[];
+
+    // user details
+    submittedById: number;
+    submittedBy: string;
+    submittedBySignature: string;
+    submittedDate: string;
+
+    approvedBy: string;
+    approvedBySignature: string;
+    approvedDate: string;
 }

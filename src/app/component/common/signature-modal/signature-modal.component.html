@@ -1,7 +1,7 @@
 <div *ngIf="!isBtnClicked && data.isApproveReject" class="dialog">
   <h6>Please proceed forward by approving or rejecting the requested form.</h6><br>
   <section> 
-    <button class="btn btn-success" (click)="toggleApprove(true)">Accept</button>&nbsp;
+    <button class="btn btn-success" (click)="toggleApprove(true)">Approve</button>&nbsp;
     <button class="btn btn-danger ml-4" (click)="toggleApprove(false)">Reject</button>
   </section>
   </div>
@@ -32,7 +32,7 @@
         </div>
       </div>
       <div mat-dialog-actions>
-        <button mat-button matStepperPrevious>Back</button>
+        <button *ngIf="data.stage !== 'APPROVE'" mat-button matStepperPrevious>Back</button>
         <button mat-button matStepperNext [disabled]="!selectedSignature">Next</button>
       </div>
     </mat-step>

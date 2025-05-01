@@ -13,6 +13,16 @@ export interface TravelExpenseDto {
     perDiems: PerDiemDto[];
     transportations: TransportationDto[];
     otherExpenses: OtherExpenseDto[];
+
+    // user details
+    submittedById: number;
+    submittedBy: string;
+    submittedBySignature: string;
+    submittedDate: string;
+
+    approvedBy: string;
+    approvedBySignature: string;
+    approvedDate: string;
 }
 
 export interface AccommodationDto {

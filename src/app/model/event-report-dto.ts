@@ -8,4 +8,14 @@ export class EventReportDto {
     objective: string;
     mainResult: string;
     assignedTeamMember: string;
+
+    // user details
+    submittedById: number;
+    submittedBy: string;
+    submittedBySignature: string;
+    submittedDate: string;
+
+    approvedBy: string;
+    approvedBySignature: string;
+    approvedDate: string;
 }

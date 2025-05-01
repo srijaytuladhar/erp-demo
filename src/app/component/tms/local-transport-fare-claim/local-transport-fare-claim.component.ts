@@ -11,10 +11,11 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-local-transport-fare-claim',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './local-transport-fare-claim.component.html',
   styleUrl: './local-transport-fare-claim.component.css',
   providers: [LocalTransportFareClaimService, DialogUtilService]
@@ -52,11 +53,11 @@ export class LocalTransportFareClaimComponent implements OnInit{
     this.router.navigate([`/home/local-transport-fare-claim/view/${id}`]);
   }
   
-  accept(localTransportFareClaim: LocalTransportFareClaimDto) {
-    this.dialogUtilService.accept(localTransportFareClaim, 'local transport fare claim');
+  approveRejectAction(localTransportFareClaim: LocalTransportFareClaimDto) {
+    this.dialogUtilService.accept(localTransportFareClaim, 'LOCAL_TRANSPORT');
   }
 
-  reject(localTransportFareClaim: LocalTransportFareClaimDto) {
-    this.dialogUtilService.reject(localTransportFareClaim, 'local transport fare claim');
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
   }
 }

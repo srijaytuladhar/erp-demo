@@ -11,10 +11,11 @@ import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { UtilService } from '../../../service/util.service';
 import { ProgramProcurementAdvanceRequestDto } from '../../../model/program-procurement-advance-request-dto';
 import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-program-procurement-advance-request',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './program-procurement-advance-request.component.html',
   styleUrl: './program-procurement-advance-request.component.css',
   providers:[ProgramProcurementAdvanceRequestService, DialogUtilService]
@@ -52,11 +53,11 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
     this.router.navigate([`/home/program-procurement-advance-request/view/${id}`]);
   }
 
-  accept(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
-    this.dialogUtilService.accept(programProcurementAdvanceRequest, 'program procurement advance');
+  approveRejectAction(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
+    this.dialogUtilService.accept(programProcurementAdvanceRequest, 'PROGRAM_PROCUREMENT');
   }
 
-  reject(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
-    this.dialogUtilService.reject(programProcurementAdvanceRequest, 'program procurement advance');
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
   }
 }

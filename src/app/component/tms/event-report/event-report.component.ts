@@ -11,10 +11,11 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-event-report',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './event-report.component.html',
   styleUrl: './event-report.component.css',
   providers: [EventReportService, DialogUtilService]
@@ -52,11 +53,11 @@ export class EventReportComponent implements OnInit{
     this.router.navigate([`/home/event-report/view/${id}`]);
   }
 
-  accept(eventReport: EventReportDto) {
-    this.dialogUtilService.accept(eventReport, 'event report');
+  approveRejectAction(eventReport: EventReportDto) {
+    this.dialogUtilService.accept(eventReport, 'EVENT_REPORT');
   }
 
-  reject(eventReport: EventReportDto) {
-    this.dialogUtilService.reject(eventReport, 'event report');
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
   }
 }

@@ -54,12 +54,8 @@ export class TravelApprovalPlanComponent implements OnInit{
     this.router.navigate([`/home/travel-approval-plan/view/${id}`]);
   }
 
-  accept(travelApprovalPlan: TravelApprovalPlanDto) {
-    this.dialogUtilService.accept(travelApprovalPlan, 'travel approval plan');
-  }
-
-  reject(travelApprovalPlan: TravelApprovalPlanDto) {
-    this.dialogUtilService.reject(travelApprovalPlan, 'travel approval plan');
+  approveRejectAction(travelApprovalPlan: TravelApprovalPlanDto) {
+    this.dialogUtilService.accept(travelApprovalPlan, 'TRAVEL_APPROVAL_PLAN');
   }
 
   isLoggedInUser(): number {

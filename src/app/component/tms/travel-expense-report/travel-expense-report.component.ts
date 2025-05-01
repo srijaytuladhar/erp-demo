@@ -11,10 +11,11 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-travel-expense-report',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './travel-expense-report.component.html',
   styleUrl: './travel-expense-report.component.css',
   providers: [TravelExpenseReportService, DialogUtilService]
@@ -52,8 +53,11 @@ export class TravelExpenseReportComponent implements OnInit{
     this.router.navigate([`/home/travel-expense/view/${id}`]);
   }
 
-  accept(travelExpense: TravelExpenseDto, isApprove: boolean) {
-    this.dialogUtilService.accept(travelExpense, 'travel expense');
+  approveRejectAction(travelExpense: TravelExpenseDto) {
+    this.dialogUtilService.accept(travelExpense, 'TRAVEL_EXPENSE');
   }
 
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
 }
