@@ -2,7 +2,7 @@
 
 <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
-<div class="mt-5 mb-5 border p-4" id="download">
+<div *ngIf="travelExpense" class="mt-5 mb-5 border p-4" id="download">
     <img src="">
     <h3 class="text-center">LOGO</h3>
     <h4 class="mb-5 text-center text"><u>TRAVEL EXPENSE DETAILS</u></h4>
@@ -123,22 +123,50 @@
     <div class="container mt-5">
       <div class="row gy-4">
         <div class="col-md-6">
-          <p><strong>Submitted By:</strong> name</p>
-          <p><strong>Date:</strong> [Insert Date]</p>
+          <h5>Submitted By:</h5>
+          <div *ngIf="travelExpense.submittedBy !== 'N/A'">
+            <p><strong>Name:</strong> {{travelExpense.submittedBy}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + travelExpense.submittedBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{travelExpense.submittedDate}}</p>
+          </div>
         </div>
         <div class="col-md-6">
-            <p><strong>Reviewed By (Line Manager):</strong> name</p>
-            <p><strong>Date:</strong> [Insert Date]</p>
+            <h5>Reviewed By (Line Manager):</h5>
+            <div *ngIf="travelExpense.verifiedBy !== 'N/A'; else pendingApproval">
+                <p><strong>Name:</strong> {{travelExpense.verifiedBy}}</p>
+                <p><strong>Signature:</strong>
+                  <img [src]="'data:image/png;base64,' + travelExpense.verifiedBySignature" class="user-signature" /><br />
+                </p>
+                <p><strong>Date:</strong>  {{travelExpense.verifiedDate}}</p>
+            </div>
         </div>
         <div class="col-md-6">
-            <p><strong>Checked By (Finance Department):</strong> name</p>
-            <p><strong>Date:</strong> [Insert Date]</p>
+            <h5>Checked By (Finance Department):</h5>
+            <div *ngIf="travelExpense.checkedBy !== 'N/A'; else pendingApproval">
+                <p><strong>Name:</strong> {{travelExpense.checkedBy}}</p>
+                <p><strong>Signature:</strong>
+                  <img [src]="'data:image/png;base64,' + travelExpense.checkedBySignature" class="user-signature" /><br />
+                </p>
+                <p><strong>Date:</strong>  {{travelExpense.checkedDate}}</p>
+              </div>
         </div>
         <div class="col-md-6">
-            <p><strong>Approved By (Executive Director/Manager):</strong> name</p>
-            <p><strong>Date:</strong> [Insert Date]</p>
+            <h5>Approved By (Executive Director/Manager):</h5>
+            <div *ngIf="travelExpense.approvedBy !== 'N/A'; else pendingApproval">
+                <p><strong>Name:</strong> {{travelExpense.approvedBy}}</p>
+                <p><strong>Signature:</strong>
+                  <img [src]="'data:image/png;base64,' + travelExpense.approvedBySignature" class="user-signature" /><br />
+                </p>
+                <p><strong>Date:</strong>  {{travelExpense.approvedDate}}</p>
+            </div>
         </div>
       </div>
     </div>
 </div>
 <app-pdf-download></app-pdf-download>
+
+<ng-template #pendingApproval>
+    <span><strong>PENDING (Sent for Approval)</strong></span>
+</ng-template>

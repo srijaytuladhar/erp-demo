@@ -2,7 +2,7 @@
 
 <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
-<div class="mt-5 mb-5 border p-4" id="download">
+<div *ngIf="eventReport" class="mt-5 mb-5 border p-4" id="download">
     <img src="">
     <h3 class="text-center">LOGO</h3>
     <h4 class="mb-5 text-center text"><u>EVENT REPORT DETAILS</u></h4>
@@ -22,21 +22,27 @@
       <div class="row">
         <div class="col-md-4">
           <h5>Submitted By:</h5>
-          <p><strong>Name:</strong> name</p>
-          <p><strong>Signature:</strong> signature</p>
-          <p><strong>Date:</strong> [Insert Date]</p>
+          <div *ngIf="eventReport.submittedBy !== 'N/A'">
+            <p><strong>Name:</strong> {{eventReport.submittedBy}}</p>
+            <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + eventReport.submittedBySignature"class="user-signature" /></p>
+            <p><strong>Date:</strong> {{ eventReport.submittedDate }}</p>
+          </div>
         </div>
         <div class="col-md-4">
           <h5>Verified By (Line Manager):</h5>
-          <p><strong>Name:</strong> name</p>
-          <p><strong>Signature:</strong> signature</p>
-          <p><strong>Date:</strong> [Insert Date]</p>
+          <div *ngIf="eventReport.verifiedBy !== 'N/A'; else pendingApproval">
+            <p><strong>Name:</strong> {{eventReport.verifiedBy}}</p>
+            <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + eventReport.verifiedBySignature"class="user-signature" /></p>
+            <p><strong>Date:</strong> {{ eventReport.verifiedDate }}</p>
+          </div>
         </div>
         <div class="col-md-4">
         <h5>Approved By (Manager):</h5>
-            <p><strong>Name:</strong> name</p>
-            <p><strong>Signature:</strong> signature</p>
-            <p><strong>Date:</strong> [Insert Date]</p>
+          <div *ngIf="eventReport.approvedBy !== 'N/A'; else pendingApproval">
+            <p><strong>Name:</strong> {{eventReport.approvedBy}}</p>
+            <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + eventReport.approvedBySignature"class="user-signature" /></p>
+            <p><strong>Date:</strong> {{ eventReport.approvedDate }}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -44,3 +50,7 @@
 </div>
 
 <app-pdf-download></app-pdf-download>
+
+<ng-template #pendingApproval>
+  <span><strong>PENDING (Sent for Approval)</strong></span>
+</ng-template>

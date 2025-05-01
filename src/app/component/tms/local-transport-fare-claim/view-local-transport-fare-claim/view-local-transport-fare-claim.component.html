@@ -2,7 +2,7 @@
 
 <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
-<div class="mt-5 mb-5 border p-4" id="download">
+<div *ngIf="localTransportFareClaim" class="mt-5 mb-5 border p-4" id="download">
     <img src="">
     <h3 class="text-center">LOGO</h3>
     <h4 class="mb-5 text-center text"><u>LOCAL TRANSPORT FARE CLAIM DETAILS</u></h4>
@@ -28,23 +28,43 @@
       <div class="row gy-4">
         <div class="col-md-4">
           <h5>Claimed by:</h5>
-          <p><strong>Signature:</strong> signature</p>
-          <p><strong>Date:</strong> [Insert Date]</p>
+          <div *ngIf="localTransportFareClaim.submittedBy !== 'N/A'">
+            <p><strong>Name:</strong> {{localTransportFareClaim.submittedBy}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + localTransportFareClaim.submittedBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{localTransportFareClaim.submittedDate}}</p>
+          </div>
         </div>
         <div class="col-md-4">
           <h5>Certified by (Line Manager):</h5>
-          <p><strong>Signature:</strong> signature</p>
-          <p><strong>Date:</strong> [Insert Date]</p>
+          <div *ngIf="localTransportFareClaim.verifiedBy !== 'N/A'; else pendingApproval">
+            <p><strong>Name:</strong> {{localTransportFareClaim.verifiedBy}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + localTransportFareClaim.verifiedBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{localTransportFareClaim.verifiedDate}}</p>
+          </div>
         </div>
         <div class="col-md-4">
           <h5>Checked by (Finance):</h5>
-          <p><strong>Signature:</strong> signature</p>
-          <p><strong>Date:</strong> [Insert Date]</p>
+          <div *ngIf="localTransportFareClaim.checkedBy !== 'N/A'; else pendingApproval">
+            <p><strong>Name:</strong> {{localTransportFareClaim.checkedBy}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + localTransportFareClaim.checkedBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{localTransportFareClaim.checkedDate}}</p>
+          </div>
         </div>
         <div class="col-md-4">
           <h5>Approved by (Executive Director/Manager):</h5>
-          <p><strong>Signature:</strong> signature</p>
-          <p><strong>Date:</strong> [Insert Date]</p>
+          <div *ngIf="localTransportFareClaim.approvedBy !== 'N/A'; else pendingApproval">
+            <p><strong>Name:</strong> {{localTransportFareClaim.approvedBy}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + localTransportFareClaim.approvedBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{localTransportFareClaim.approvedDate}}</p>
+          </div>
         </div>
         <div class="col-md-4">
           <h5>Received by</h5>
@@ -55,3 +75,7 @@
 </div>
 
 <app-pdf-download></app-pdf-download>
+
+<ng-template #pendingApproval>
+  <span><strong>PENDING (Sent for Approval)</strong></span>
+</ng-template>

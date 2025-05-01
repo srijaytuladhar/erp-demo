@@ -22,6 +22,14 @@ export interface ProgramProcurementAdvanceRequestDto {
     submittedBySignature: string;
     submittedDate: string;
 
+    verifiedBy: string;
+    verifiedBySignature: string;
+    verifiedDate: string;
+
+    checkedBy: string;
+    checkedBySignature: string;
+    checkedDate: string;
+
     approvedBy: string;
     approvedBySignature: string;
     approvedDate: string;

@@ -15,6 +15,10 @@ export class EventReportDto {
     submittedBySignature: string;
     submittedDate: string;
 
+    verifiedBy: string;
+    verifiedBySignature: string;
+    verifiedDate: string;
+
     approvedBy: string;
     approvedBySignature: string;
     approvedDate: string;

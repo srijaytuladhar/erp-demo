@@ -9,3 +9,8 @@ thead {
 .table-section {
     margin-top: 20px;
 }
+
+.user-signature{
+    width: 200px;
+    margin-left: 20px;
+}

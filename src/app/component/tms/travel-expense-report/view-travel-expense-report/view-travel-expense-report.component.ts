@@ -17,7 +17,7 @@ import { PdfDownloadComponent } from "../../../utils/pdf-utils/pdf-download/pdf-
    providers:[TravelExpenseReportService, UtilService]
 })
 export class ViewTravelExpenseReportComponent {
-  travelExpense:  TravelExpenseDto;
+  travelExpense: TravelExpenseDto;
   
     constructor(
       private route: ActivatedRoute,
