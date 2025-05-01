@@ -79,7 +79,6 @@ export class UserProfileComponent implements OnInit {
   fetchProfile() {
     this.userProfileServices.fetchProfilePage().subscribe(
       res =>{
-        // console.log("Fetched profile response:", res);
         this.userProfile = res;
         this.imageBase64 = this.userProfile.base64ProfileImage;
         this.base64SignatureImage = this.userProfile.base64SignatureImage; 
@@ -122,92 +121,91 @@ arrayBufferToBase64(buffer: any): string {
 onImageSelected(event:any){
   const file= event.target.files?.[0];
   if(File){
-    this.selectedImage=file;
-    // this.userProfileForm.patchValue({ useImage:file });
+   
+  this.selectedImage=file;
   }
 }
 
 onSignatureSelected(event:any){
   const file= event.target.files?.[0];
   if(file){
+    
     this.selectedSignature=file;
-    // this.userProfileForm.patchValue({ userSignature:file });
   }
 }
 
   goBack(){
     this.router.navigate(['/home/user-profile']);
   }
-  saveUserProfile(){
-    console.log(this.userProfileForm);
-    console.log(this.selectedImage);
-      if(this.userProfileForm.valid && this.selectedImage){
-        const formData=new FormData();
-        formData.append('file', this.selectedImage);
-        this.userProfileServices.createUserProfile(formData, 'PROFILE_PICTURE').subscribe(
-          res=>{
-            console.log('Response from API: ',res)
-            alert("Successfully saved.....");
-            this.userProfileForm.reset();
-            this.selectedImage=null;
-            this.selectedSignature=null;
-            this.fetchProfile();
-          }, err=>{
-            console.log('Error Reponse: ',err)
-            alert(err.error?.message || "An error occured while saving..");
-          }
-        )
-      }
-      else{
-        alert("please completely fill all this fields  ");
-      }
-    }
 
+  saveUserProfile() {
+    if (this.selectedImage) {
+      const fileType = this.selectedImage.type;
+      const fileSize = this.selectedImage.size;
+      const validTypes = ['image/jpeg', 'image/png'];
+  
+      if (!validTypes.includes(fileType)) {
+        this.util.toastr('Only JPEG and PNG files are allowed.', true);
+        return;
+      }
+  
+      if (fileSize > 1048576) {
+        this.util.toastr('Image must be smaller than 1MB.', true);
+        return;
+      }
+  
+      const formData = new FormData();
+      formData.append('file', this.selectedImage);
+      this.userProfileServices.createUserProfile(formData, 'PROFILE_PICTURE').subscribe({
+        next: res => {
+          this.util.toastr('Profile picture uploaded successfully', false);
+          this.userProfileForm.reset();
+          this.selectedImage = null;
+          this.fetchProfile();
+        },
+        error: err => {
+          this.util.toastr(err.error?.message || 'An error occurred while saving.', true);
+        }
+      });
+    } else {
+      this.util.toastr('Please choose an image before uploading.', true);
+    }
+  }
+  
     saveUserSignature() {
-    //   if (this.userProfileForm.valid && this.selectedSignature) {
-    //     const formData = new FormData();
-    //     formData.append('file', this.selectedSignature);
-    //     this.userProfileServices.createUserProfile(formData, 'SIGNATURE_PICTURE').subscribe(
-    //       res => {
-    //         console.log('Signature upload successful: ', res);
-    //         alert("Signature uploaded successfully.");
-    //         this.userProfileForm.reset();
-    //         this.selectedSignature = null;
-    //         this.fetchProfile();
-    //       },
-    //       err => {
-    //         console.error('Signature upload error:', err);
-    //         alert(err.error?.message || "An error occurred while uploading the signature.");
-    //       }
-    //     );
-    //   } else {
-    //     alert("Please select a signature file to upload.");
-    //   }
-    // }
-    console.log(this.userProfileForm);
-    console.log(this.selectedSignature);
-      if(this.userProfileForm.valid && this.selectedSignature){
-        const formData=new FormData();
+      if (this.selectedSignature) {
+        const fileType = this.selectedSignature.type;
+        const fileSize = this.selectedSignature.size;
+        const validTypes = ['image/jpeg', 'image/png'];
+    
+        if (!validTypes.includes(fileType)) {
+          this.util.toastr('Only JPEG and PNG files are allowed.', true);
+          return;
+        }
+    
+        if (fileSize > 1048576) {
+          this.util.toastr('Signature must be smaller than 1MB.', true);
+          return;
+        }
+    
+        const formData = new FormData();
         formData.append('file', this.selectedSignature);
-        this.userProfileServices.createUserProfile(formData, 'SIGNATURE').subscribe(
-          res=>{
-            console.log('Response from API: ',res)
-            alert("Successfully saved.....");
+        this.userProfileServices.createUserProfile(formData, 'SIGNATURE').subscribe({
+          next: res => {
+            this.util.toastr('Signature uploaded successfully', false);
             this.userProfileForm.reset();
-            this.selectedImage=null;
-            this.selectedSignature=null;
+            this.selectedSignature = null;
             this.fetchProfile();
-          }, err=>{
-            console.log('Error Reponse: ',err)
-            alert(err.error?.message || "An error occured while saving..");
+          },
+          error: err => {
+            this.util.toastr(err.error?.message || 'An error occurred while saving.', true);
           }
-        )
-      }
-      else{
-        alert("please completely fill all this fields  ");
+        });
+      } else {
+        this.util.toastr('Please choose a signature before uploading.', true);
       }
     }
-
+    
     
 
     goToPasswordReset(){
