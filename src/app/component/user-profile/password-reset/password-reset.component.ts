@@ -52,42 +52,6 @@ export class PasswordResetComponent implements OnInit {
       });
   }
 
-  // resetPassword(){
-   
-  //   if(this.resetForm.invalid){
-  //     alert('please fill in all fields');
-  //     return;
-  //   }
-  //   const{ oldPassword,newPassword,confirmPassword }=this.resetForm.value;
-
-  //   if(newPassword !== confirmPassword){
-  //     alert('new password and confirm passsword do not match ');
-  //     return;
-  //   }
-    
-  //   const payload={
-  //     // id:9,
-  //     password: oldPassword,
-  //     newPassword: newPassword,
-  //     confirmPassword: confirmPassword
-  //   }
-    // const formData = new FormData();
-    //   formData.append('oldPassword', oldPassword);
-    //   formData.append('newPassword', newPassword);
-    //   formData.append('confirmPassword', confirmPassword);
-
-  //   this.usersService.updatePassword(payload).subscribe(
-  //     (res) =>{
-  //       alert('Password update successfully ')
-  //       this.router.navigate(['/home/profile']);
-  //     },
-  //     (err) =>{
-  //       console.error('Error:',err);
-  //       alert(err.error?.message || 'Error updating password');
-  //     }
-  // );
-  // }
-
   goBack() {
     this.router.navigate(['/home/user-profile']);
   }
