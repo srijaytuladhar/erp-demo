@@ -4,28 +4,35 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UsersService } from '../../../service/users.service';
 import { ActivatedRoute, Route, Router } from '@angular/router';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { MatButtonModule } from '@angular/material/button';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import { UtilService } from '../../../service/util.service';
 
 @Component({
   selector: 'app-edit-user',
-  imports: [CommonModule,ReactiveFormsModule,HttpClientModule,FontAwesomeModule,FormsModule],
+  imports: [CommonModule, FormsModule,  MatNativeDateModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './edit-user.component.html',
   styleUrl: './edit-user.component.css',
-  providers:[UsersService]
+  providers:[UsersService,UtilService]
 })
 export class EditUserComponent implements OnInit{
 
   editForm!:FormGroup
-  // Userid!:number
   Id!: number;
 
 constructor(
   private fb:FormBuilder,
   private userService:UsersService,
   private route:ActivatedRoute,
-  private router:Router
+  private router:Router,
+  private util:UtilService
 ){}
-
 
   ngOnInit(): void {
     this.editForm=this.fb.group(
@@ -62,22 +69,22 @@ constructor(
 
     onUpdate(){
       if(this.editForm.valid){
-        this.userService.updateUser(this.editForm.value).subscribe(()=>{
-          alert('User update successfully')
-          this.router.navigate(['/home/users']);
+        this.userService.updateUser(this.editForm.value).subscribe((res:any)=>{
+          this.util.toastr(res.message || 'User updated successfully', false);
+          this.router.navigate(['/home/user']);
         },
         (err)=>{
-          console.error('update failed: ',err);
-          alert('update failed: '+err.error.message);
+          this.util.toastr(err.error?.message || 'Update failed', true);
         }
         );
         }
       
       else{
-        alert('Please fill in required fields')
-      }
-    }
+        this.util.toastr('Please fill in required fields', true);
 
+      }
+       
+    }
 }
 
 
