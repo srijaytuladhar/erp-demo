@@ -1,63 +1,56 @@
 <h2>Create User</h2>
-<button class="btn btn-secondary"(click)="goBack()">Go Back</button>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
 <div class="mt-5">
-    <h4>Create User Form:</h4>
-  
-    <form [formGroup]="userForm" (ngSubmit)="saveUser()">
-      <input
-        class="form-control"
-        type="text"
-        placeholder="userName"
-        formControlName="username"
-      />
-  
-      <input
-        class="form-control"
-        type="password"
-        placeholder="password"
-        formControlName="password"
-      />
+  <h4>Create User Form:</h4>
 
-      <input
-        class="form-control"
-        type="Date"
-        placeholder="created_date"
-        formControlName="created_date"
-      />
-      <input
-        class="form-control"
-        type="text"
-        placeholder="created_by"
-        formControlName="created_by"
-      />
-      <input
-        class="form-control"
-        type="Date"
-        placeholder="date_joined"
-        formControlName="date_joined"
-      />
-      <input
-        class="form-control"
-        type="text"
-        placeholder="position"
-        formControlName="position"
-      />
-      <input
-        class="form-control"
-        type="text"
-        placeholder="email"
-        formControlName="email"
-      /> 
-      <input
-      class="form-control"
-      type="text"
-      placeholder="Full Name"
-      formControlName="fullName"
-    />  
-       
-      <button class="btn btn-success" type="submit">
-        Create
-      </button>
-    </form>
-  </div>
+  <form [formGroup]="userForm" (ngSubmit)="saveUser()" class="create-user-form mt-4">
+    
+    <mat-form-field>
+      <mat-label>Username</mat-label>
+      <input matInput type="text" placeholder="Enter username" formControlName="username">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Password</mat-label>
+      <input matInput type="password" placeholder="Enter password" formControlName="password">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Created Date</mat-label>
+      <input matInput [matDatepicker]="createdPicker" formControlName="created_date" readonly>
+      <mat-datepicker-toggle matSuffix [for]="createdPicker"></mat-datepicker-toggle>
+      <mat-datepicker #createdPicker></mat-datepicker>
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Created By</mat-label>
+      <input matInput type="text" placeholder="Enter creator's name" formControlName="created_by">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Date Joined</mat-label>
+      <input matInput [matDatepicker]="joinedPicker" formControlName="date_joined" readonly>
+      <mat-datepicker-toggle matSuffix [for]="joinedPicker"></mat-datepicker-toggle>
+      <mat-datepicker #joinedPicker></mat-datepicker>
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Position</mat-label>
+      <input matInput type="text" placeholder="Enter position" formControlName="position">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input matInput type="email" placeholder="Enter email" formControlName="email">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Full Name</mat-label>
+      <input matInput type="text" placeholder="Enter full name" formControlName="fullName">
+    </mat-form-field><br>
+
+    <button class="btn btn-success mt-4" type="submit" [disabled]="userForm.invalid">Create</button>
+  </form>
+</div>

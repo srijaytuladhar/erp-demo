@@ -98,7 +98,6 @@ export class ViewGoodsReciveNoteComponent implements OnInit {
 
 
 
-
   goBack(){
     this.router.navigate(['/home/grn-form']);
   }

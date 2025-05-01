@@ -5,13 +5,22 @@ import { UsersDto } from '../../../model/users-dto';
 import { UsersService } from '../../../service/users.service';
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import { MatNativeDateModule } from '@angular/material/core';
+import { UtilService } from '../../../service/util.service';
 
 @Component({
   selector: 'app-user-create',
-  imports: [HttpClientModule,FormsModule,CommonModule,ReactiveFormsModule],
+  imports: [CommonModule, FormsModule,  MatNativeDateModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './user-create.component.html',
   styleUrl: './user-create.component.css',
-  providers: [UsersService]
+  providers: [UsersService,  UtilService, UsersService]
 })
 export class UserCreateComponent {
 
@@ -20,7 +29,9 @@ export class UserCreateComponent {
   constructor(
     private fb:FormBuilder,
     private router:Router,
-    private userServices:UsersService
+    private userServices:UsersService,
+    private util: UtilService,
+
   ){
     this.userForm=this.fb.group({
       username:['',Validators.required],
@@ -43,12 +54,11 @@ export class UserCreateComponent {
       const newUser:UsersDto=this.userForm.value;
       this.userServices.createUser(newUser).subscribe(
         res=>{
-          console.log('Response from API: ',res)
-          alert("Successfully saved.....");
           this.userForm.reset();
+          this.util.toastr(res as string, false);
+
         }, err=>{
-          console.log('Error Reponse: ',err)
-          alert(err.error?.message || "An error occured while saving..");
+          this.util.toastr(err.error.message,true);
         }
       )
     }
