@@ -57,7 +57,7 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
     this.dialogUtilService.accept(programProcurementAdvanceRequest, 'PROGRAM_PROCUREMENT');
   }
 
-  isLoggedInUser(): number {
+  isAssignedMember(): number {
     return Number(sessionStorage.getItem("userId"));
   }
 }
