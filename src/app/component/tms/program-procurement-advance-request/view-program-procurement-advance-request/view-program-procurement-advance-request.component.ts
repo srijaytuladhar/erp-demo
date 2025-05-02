@@ -9,10 +9,11 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { AmountUtilService } from '../../../utils/amount-utils/amount-util.service';
+import { LogoComponent } from "../../../common/logo/logo.component";
 
 @Component({
   selector: 'app-view-program-procurement-advance-request',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule, PdfDownloadComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent],
   templateUrl: './view-program-procurement-advance-request.component.html',
   styleUrl: './view-program-procurement-advance-request.component.css',
   providers:[ProgramProcurementAdvanceRequestService, UtilService]

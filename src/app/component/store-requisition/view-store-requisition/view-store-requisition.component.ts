@@ -7,10 +7,11 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { UtilService } from '../../../service/util.service';
+import { LogoComponent } from "../../common/logo/logo.component";
 
 @Component({
   selector: 'app-view-store-requisition',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent],
   templateUrl: './view-store-requisition.component.html',
   styleUrl: './view-store-requisition.component.css',
   providers:[StoreRequisitionService]

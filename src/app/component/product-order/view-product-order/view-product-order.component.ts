@@ -7,10 +7,11 @@ import { ProductOrderService } from '../../../service/product-order.service';
 import { ProductOrderFormDto } from '../../../model/productOrder-dto';
 import { Router, ActivatedRoute } from '@angular/router';
 import { UtilService } from '../../../service/util.service';
+import { LogoComponent } from "../../common/logo/logo.component";
 
 @Component({
   selector: 'app-view-product-order',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent],
   templateUrl: './view-product-order.component.html',
   styleUrl: './view-product-order.component.css',
   providers:[ProductOrderService]

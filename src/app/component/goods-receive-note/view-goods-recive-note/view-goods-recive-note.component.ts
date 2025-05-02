@@ -1,18 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { GoodsReciveNoteDto } from '../../../model/goodsReceive-dto';
-import { ProductOrderFormDto } from '../../../model/productOrder-dto';
-import { ProductOrderService } from '../../../service/product-order.service';
 import { UtilService } from '../../../service/util.service';
 import { GoodsReceiveNoteService } from '../../../service/goods-receive-note.service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { LogoComponent } from "../../common/logo/logo.component";
 
 @Component({
   selector: 'app-view-goods-recive-note',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent],
   templateUrl: './view-goods-recive-note.component.html',
   styleUrl: './view-goods-recive-note.component.css',
   providers:[GoodsReceiveNoteService]

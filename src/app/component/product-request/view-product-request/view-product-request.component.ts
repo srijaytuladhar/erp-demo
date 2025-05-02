@@ -7,10 +7,11 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ProductRequestFormDto } from '../../../model/productRequestForm-dto';
 import { ActivatedRoute, Router } from '@angular/router';
+import { LogoComponent } from "../../common/logo/logo.component";
 
 @Component({
   selector: 'app-view-product-request',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent],
   templateUrl: './view-product-request.component.html',
   styleUrl: './view-product-request.component.css',
   providers:[ProductFormService,UtilService],

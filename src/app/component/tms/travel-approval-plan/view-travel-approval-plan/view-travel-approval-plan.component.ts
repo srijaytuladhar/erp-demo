@@ -9,10 +9,11 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { DummyData } from '../../../../config/dummy-data';
+import { LogoComponent } from "../../../common/logo/logo.component";
 
 @Component({
   selector: 'app-view-travel-approval-plan',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule, PdfDownloadComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent],
   templateUrl: './view-travel-approval-plan.component.html',
   styleUrl: './view-travel-approval-plan.component.css',
   providers:[TravelApprovalPlanService, UtilService]
