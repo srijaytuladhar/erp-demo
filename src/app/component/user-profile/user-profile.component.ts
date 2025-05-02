@@ -63,8 +63,6 @@ export class UserProfileComponent implements OnInit {
       }
     });
     this.fetchProfile();
-    console.log(this.imageBase64)
-    
   } 
   loadUserProfile(id: number){
     this.userProfileServices.getUserProfileById(id).subscribe(
@@ -80,8 +78,12 @@ export class UserProfileComponent implements OnInit {
     this.userProfileServices.fetchProfilePage().subscribe(
       res =>{
         this.userProfile = res;
-        this.imageBase64 = this.userProfile.base64ProfileImage;
-        this.base64SignatureImage = this.userProfile.base64SignatureImage; 
+        if (this.userProfile.base64ProfileImage !== null) {
+          this.imageBase64 = this.userProfile.base64ProfileImage;
+        }
+        if (this.userProfile.base64SignatureImage !== null) {
+          this.base64SignatureImage = this.userProfile.base64SignatureImage; 
+        }
         this.cdr.detectChanges();
 
       }, err => {

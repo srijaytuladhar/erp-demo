@@ -4,7 +4,9 @@
 
 <div *ngIf="travelApprovalPlan" class="mt-5 mb-5 border p-4" id="download">
     <img src="">
-    <h3 class="text-center">LOGO</h3>
+    <h3 class="text-center">
+      <img [src]="'data:image/png;base64,' + logo" class="logo"><br>
+    </h3>
     <h4 class="mb-5 text-center text"><u>TRAVEL APPROVAL PLAN DETAILS</u></h4>
     <div class="container">
       <div class="row">

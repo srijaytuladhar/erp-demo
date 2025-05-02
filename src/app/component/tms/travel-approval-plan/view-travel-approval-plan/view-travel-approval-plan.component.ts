@@ -8,6 +8,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
+import { DummyData } from '../../../../config/dummy-data';
 
 @Component({
   selector: 'app-view-travel-approval-plan',
@@ -18,6 +19,7 @@ import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-
 })
 export class ViewTravelApprovalPlanComponent implements OnInit{
  
+  logo = DummyData.LOGO;
   travelApprovalPlan:  TravelApprovalPlanDto;
 
   constructor(

@@ -39,6 +39,7 @@ export class SignatureModalComponent{
 
   isApprove: boolean = null;
   isBtnClicked: boolean = false;
+  isProfileValid: boolean = false;
 
   ngOnInit(): void {
     this.loadUserProfile();
@@ -55,9 +56,13 @@ export class SignatureModalComponent{
     this.userProfileService.fetchProfilePage().subscribe(
       (data)=>{
         this.signature = data.base64SignatureImage;
+        if (this.signature !== null) {
+          this.isProfileValid = true;
+        }
       },
       (err)=>{
-        this.util.toastr('Error fetching UserProfile Details', true);
+        this.isProfileValid = false;
+        // this.util.toastr('Error fetching UserProfile Details', true);
       });
   }
   
