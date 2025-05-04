@@ -57,6 +57,7 @@ export class CreateEventReportComponent implements OnInit{
             res=> {
               this.util.toastr(res.message, false);
               this.eventReportForm.reset();
+              this.goBack();
             }, err=> {
               this.util.toastr(err.error.message, true);
             }

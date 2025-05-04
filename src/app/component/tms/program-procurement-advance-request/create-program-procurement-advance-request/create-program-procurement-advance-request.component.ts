@@ -62,6 +62,7 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
             res=> {
               this.util.toastr(res.message, false);
               this.programProcurementAdvanceRequestForm.reset();
+              this.goBack();
             }, err=> {
               this.util.toastr(err.error.message, true);
             }

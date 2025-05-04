@@ -128,6 +128,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
               this.util.toastr(res.message, false);
               this.travelExpenseForm.reset();
               this.buildForm();
+              this.goBack();
             }, err=> {
               this.util.toastr(err.error.message, true);
             }

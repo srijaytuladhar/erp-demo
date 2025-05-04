@@ -74,6 +74,7 @@ export class RequestTravelApprovalPlanComponent {
             res=> {
               this.util.toastr(res.message, false);
               this.travelApprovalPlanForm.reset();
+              this.goBack();
             }, err=> {
               this.util.toastr(err.error.message, true);
             }
