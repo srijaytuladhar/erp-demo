@@ -8,34 +8,29 @@ export class AmountUtilService {
   constructor() { }
 
   public amountInWords(amount: number, linebreak: boolean): string {
-    const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
-    const teens = ["Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
-    const tens = ["", "Ten", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+    const ones = [
+      '', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+      'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen',
+      'Seventeen', 'Eighteen', 'Nineteen'
+    ];
+    const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    const convertToWords = (num: number): string => {
+      if (num === 0) return 'zero';
+      if (num < 20) return ones[num];
+      if (num < 100) return tens[Math.floor(num / 10)] + (num % 10 ? ' ' + ones[num % 10] : '');
+      if (num < 1000) return ones[Math.floor(num / 100)] + ' hundred' + (num % 100 ? ' and ' + convertToWords(num % 100) : '');
+      if (num < 100000) return convertToWords(Math.floor(num / 1000)) + ' thousand' + (num % 1000 ? ' ' + convertToWords(num % 1000) : '');
+      if (num < 10000000) return convertToWords(Math.floor(num / 100000)) + ' lakh' + (num % 100000 ? ' ' + convertToWords(num % 100000) : '');
+      return convertToWords(Math.floor(num / 10000000)) + ' crore' + (num % 10000000 ? ' ' + convertToWords(num % 10000000) : '');
+    };
   
-    if (amount === 0) return "Zero";
+    const rupees = Math.floor(amount);
+    const paisa = Math.round((amount - rupees) * 100);
   
-    if (typeof amount !== 'number') amount = parseFloat(amount);
-  
-    const numStr = amount.toString();
-    const [integerPart] = numStr.split('.');
-    const num = parseInt(integerPart);
-  
-    const crore = Math.floor(num / 10000000);
-    const lakh = Math.floor((num % 10000000) / 100000);
-    const thousand = Math.floor((num % 100000) / 1000);
-    const hundred = Math.floor((num % 1000) / 100);
-    const rest = num % 100;
-  
+    const rupeesPart = convertToWords(rupees) + ' rupee' + (rupees !== 1 ? 's' : '');
+    const paisaPart = paisa ? ' and ' + convertToWords(paisa) + ' paisa' : '';
     let words = '';
-  
-    if (crore) words += this.convertTwoDigit(crore, ones, teens, tens) + ' Crore ';
-    if (lakh) words += this.convertTwoDigit(lakh, ones, teens, tens) + ' Lakh ';
-    if (thousand) words += this.convertTwoDigit(thousand, ones, teens, tens) + ' Thousand ';
-    if (hundred) words += ones[hundred] + ' Hundred ';
-    if (rest > 0) {
-      if (words !== '') words += 'and ';
-      words += this.convertTwoDigit(rest, ones, teens, tens);
-    }
+    words =  (rupeesPart + paisaPart).trim();
     if (linebreak) {
       return this.insertLineBreaks(words.trim());
     } else {
