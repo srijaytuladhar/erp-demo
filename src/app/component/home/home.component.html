@@ -1,110 +1,54 @@
-<script>
-    $("#menu-toggle").click(function(e) {
-  e.preventDefault();
-  $("#wrapper").toggleClass("toggled");
-});
-
-</script>
-
-<div id="wrapper">
-   
-
-    <!-- Sidebar -->
-    <div id="sidebar-wrapper">
-        <ul class="sidebar-nav">
-            <li class="text-light">
-                Welcome, <b class="profile" (click)="profile()">{{name}}</b>
-            </li>
-            <!-- <li class="sidebar-brand">
-                <a href="/home/dashboard">
-                    <b>Home</b>
-                </a>
-            </li> -->
-            <li (click)="route('/home/dashboard')" >
-                <button class="btn text-white"> Dashboard</button>
-            </li>
-
-            <li (click)="route('/home/user')" *ngIf="isSuperAdmin()">
-                <button  class="btn text-white"> Users</button>
-            </li>
-          
-            <mat-accordion>
-                <mat-expansion-panel  style="background-color: black;" class="text-white">
-                  <mat-expansion-panel-header style="color: white;">
-                    <mat-panel-title style="color: white;"> IMS </mat-panel-title>
-                  </mat-expansion-panel-header>
-                  
-                  
-                    <li (click)="route('/home/items')">
-                        <button  class="btn text-white"> Items</button>
-                    </li>
-                    <li (click)="route('/home/store-requisition')">
-                        <button matBadge="{{counter}}" matBadgeSize="large" class="btn text-white">Store Requisition</button>
-                    </li>
-                    <li (click)="route('/home/pr-form')">
-                        <button matBadge="1" matBadgeSize="large" class="btn text-white" >PR Form</button>
-                    </li>
-                    <li (click)="route('/home/po-form')" >
-                        <button class="btn text-white"> PO Form</button>
-                    </li>
-                    <li (click)="route('/home/grn-form')" >
-                        <button class="btn text-white"> GRN Form</button>
-                    </li>
-                </mat-expansion-panel>
-                <mat-expansion-panel  style="background-color: black;" class="text-white">
-                    <mat-expansion-panel-header style="color: white;">
-                      <mat-panel-title style="color: white;"> TMS </mat-panel-title>
-                    </mat-expansion-panel-header>
-                    <li (click)="route('/home/travel-approval-plan')">
-                        <button  class="btn text-white"> Travel Approval Plan</button>
-                    </li>
-                    <li (click)="route('/home/program-procurement-advance-request')">
-                        <button  class="btn text-white"> Program Procurement</button>
-                    </li>
-                    <li (click)="route('/home/event-report')">
-                        <button  class="btn text-white"> Event Report</button>
-                    </li>
-                    <li (click)="route('/home/local-transport-fare-claim')">
-                        <button  class="btn text-white"> Local Transport Fare</button>
-                    </li>
-                    <li (click)="route('/home/travel-expense')">
-                        <button  class="btn text-white"> Travel Expense</button>
-                    </li>
-                </mat-expansion-panel>
-                <mat-expansion-panel  style="background-color: black;" class="text-white">
-                    <mat-expansion-panel-header style="color: white;">
-                      <mat-panel-title style="color: white;"> Utils </mat-panel-title>
-                    </mat-expansion-panel-header>
-                    <li (click)="route('/home/cheque-generator')">
-                        <button  class="btn text-white"> Cheque Generator</button>
-                    </li>
-                </mat-expansion-panel>
-              </mat-accordion>
-              
-              <li class="sidebar-brand mt-5" (click)="logout()">
-                <label class="text-danger" >Logout</label>
-            </li>
-         
-            
-        </ul>
-    </div>
-    <!-- /#sidebar-wrapper -->
-
-    <!-- Page Content -->
-    <div id="page-content-wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-12">
-                    <!-- <button (click)="counterInit()">send notification</button> -->
-                    <router-outlet></router-outlet>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /#page-content-wrapper -->
-
-</div>
-<!-- /#wrapper -->            
-
-
-
+<mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #drawer class="sidenav" [mode]="isHandset ? 'over' : 'side'" [opened]="!isHandset">
+      <mat-toolbar color="primary">Menu</mat-toolbar>
+      <mat-nav-list>
+        <a mat-list-item (click)="route('/home/dashboard')"><label class="item">Dashboard</label></a>
+        <a mat-list-item *ngIf="isSuperAdmin()" (click)="route('/home/user')"><label class="item">Users</label></a>
+  
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>IMS</mat-panel-title>
+          </mat-expansion-panel-header>
+          <a mat-list-item (click)="route('/home/items')">Items</a>
+          <a mat-list-item (click)="route('/home/store-requisition')">Store Requisition</a>
+          <a mat-list-item (click)="route('/home/pr-form')">PR Form</a>
+          <a mat-list-item (click)="route('/home/po-form')">PO Form</a>
+          <a mat-list-item (click)="route('/home/grn-form')">GRN Form</a>
+        </mat-expansion-panel>
+  
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>TMS</mat-panel-title>
+          </mat-expansion-panel-header>
+          <a mat-list-item (click)="route('/home/travel-approval-plan')">Travel Approval Plan</a>
+          <a mat-list-item (click)="route('/home/program-procurement-advance-request')">Program Procurement</a>
+          <a mat-list-item (click)="route('/home/event-report')">Event Report</a>
+          <a mat-list-item (click)="route('/home/local-transport-fare-claim')">Local Transport Fare</a>
+          <a mat-list-item (click)="route('/home/travel-expense')">Travel Expense</a>
+        </mat-expansion-panel>
+  
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Utils</mat-panel-title>
+          </mat-expansion-panel-header>
+          <a mat-list-item (click)="route('/home/cheque-generator')">Cheque Generator</a>
+        </mat-expansion-panel>
+  
+        <a mat-list-item (click)="logout()"><label class="logout">Logout</label></a>
+      </mat-nav-list>
+    </mat-sidenav>
+  
+    <mat-sidenav-content>
+      <mat-toolbar color="primary">
+        <button mat-icon-button (click)="drawer.toggle()" >
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="flex-spacer"></span>
+        <span class="welcome">Welcome, <b (click)="profile()" class="profile">{{name}}</b></span>
+      </mat-toolbar>
+  
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>

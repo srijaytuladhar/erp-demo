@@ -3,17 +3,20 @@ import { Router, RouterOutlet } from '@angular/router';
 import {MatBadgeModule} from '@angular/material/badge';
 import {MatButtonModule} from '@angular/material/button';
 import {MatSidenavModule} from '@angular/material/sidenav';
-import {provideNativeDateAdapter} from '@angular/material/core';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import {MatMenuModule} from '@angular/material/menu';
 import { CommonModule } from '@angular/common';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import {MatToolbarModule} from '@angular/material/toolbar';
+import { MatListModule } from '@angular/material/list';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterOutlet, MatBadgeModule, MatSidenavModule, MatButtonModule, MatAccordion, MatExpansionModule, MatFormFieldModule, MatIconModule, MatMenuModule, MatInputModule],
+  imports: [CommonModule, RouterOutlet, MatTooltipModule, MatListModule, MatSidenavModule, MatToolbarModule, MatBadgeModule, MatSidenavModule, MatButtonModule, MatExpansionModule, MatFormFieldModule, MatIconModule, MatMenuModule, MatInputModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -22,11 +25,16 @@ export class HomeComponent implements OnInit {
   showFiller = true;
   accordion = viewChild.required(MatAccordion);
   counter = 0;
+  isHandset: boolean = false;
+
   constructor(
     private router:Router,
-
+    private breakpointObserver: BreakpointObserver
   ) {
-    
+    this.breakpointObserver.observe([Breakpoints.Handset])
+      .subscribe(result => {
+        this.isHandset = result.matches;
+      });
   }
 
   counterInit() {
