@@ -59,6 +59,7 @@ saveProductRequest(){
       res=>{
         this.util.toastr(res.message, false);
         this.productForm.reset();
+        this.goBack();
       },
       err =>{
         this.util.toastr(err.error.message, true);

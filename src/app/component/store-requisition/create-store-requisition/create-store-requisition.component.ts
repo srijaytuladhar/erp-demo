@@ -90,6 +90,7 @@ saveStore(){
       res=>{   
         this.util.toastr('Store Requisition saved successfully ',false) 
         this.storeForm.reset();
+        this.goBack();
       }, err=>{
 
         this.util.toastr(err.error.message, true);

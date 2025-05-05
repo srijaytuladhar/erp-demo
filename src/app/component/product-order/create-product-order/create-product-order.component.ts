@@ -66,7 +66,7 @@ export class CreateProductOrderComponent implements OnInit {
         res=>{
           this.util.toastr(res.message,false);
           this.productOrderForm.reset();
-
+          this.goBack();
         },err =>{
           this.util.toastr(err.error.message,true);
         }

@@ -9,6 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { LogoComponent } from "../../../common/logo/logo.component";
+import { AmountUtilService } from '../../../utils/amount-utils/amount-util.service';
 
 @Component({
   selector: 'app-view-local-transport-fare-claim',
@@ -19,12 +20,14 @@ import { LogoComponent } from "../../../common/logo/logo.component";
 })
 export class ViewLocalTransportFareClaimComponent implements OnInit{
   localTransportFareClaim:  LocalTransportFareClaimDto;
+  amountInWords: string = '';
 
   constructor(
     private route: ActivatedRoute,
     private util: UtilService, 
     private router: Router,
-    private localTransportFareClaimService: LocalTransportFareClaimService
+    private localTransportFareClaimService: LocalTransportFareClaimService,
+    private amountUtil: AmountUtilService
   ){
 
   }
@@ -34,6 +37,7 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
     this.localTransportFareClaimService.fetchById(Number(idParam)).subscribe(
       res =>{
         this.localTransportFareClaim=res;
+        this.amountInWords = this.amountUtil.amountInWords(Number(this.localTransportFareClaim.totalAmount), false);
       },err =>{
           this.util.toastr(err.error.message, true);
       }
