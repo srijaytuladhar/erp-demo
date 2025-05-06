@@ -42,3 +42,7 @@ mat-sidenav-content {
 .item { 
 }
 
+
+.badge {
+  font-size: 0.2em;
+}

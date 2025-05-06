@@ -37,6 +37,10 @@ export class TravelApprovalPlanComponent implements OnInit{
   }
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  public fetchAll() {
     this.travelApprovalPlanService.fetchAllTravelApprovalPlan().subscribe(
       res => { 
           this.travelApprovalPlanList = res;
@@ -60,7 +64,13 @@ export class TravelApprovalPlanComponent implements OnInit{
   }
 
   approveRejectAction(travelApprovalPlan: TravelApprovalPlanDto) {
-    this.dialogUtilService.accept(travelApprovalPlan, 'TRAVEL_APPROVAL_PLAN');
+    this.dialogUtilService.accept(travelApprovalPlan, 'TRAVEL_APPROVAL_PLAN').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 
   isLoggedInUser(): number {

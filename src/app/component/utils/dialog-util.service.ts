@@ -19,14 +19,15 @@ export class DialogUtilService {
     private overlay: Overlay, 
     private fb: FormBuilder, 
     private util: UtilService,
-    private _http: HttpClient
+    private _http: HttpClient,
   ) {}
 
     
-  accept(detail: any, featureName: string) {
+  accept(detail: any, featureName: string): Observable<boolean> {
     const assignMemberForm = this.fb.group({
       assignedTeamMember: [null]
     });
+    return new Observable<boolean>((observer) => {
     this.openSignatureDialog(assignMemberForm,'assignedTeamMember', false, detail.stage, true).subscribe(res => {
       if (!res.isApprove) {
         const payload = {
@@ -38,8 +39,11 @@ export class DialogUtilService {
         this.acceptReject(payload, featureName).subscribe(
           res=> {
             this.util.toastr(res.message ? res.message : 'Rejected successfully', false);
+            observer.next(true); // return false for reject
+            observer.complete();
           }, err=> {
             this.util.toastr(err.error.message, true);
+            observer.error(err);
           }
         )
       }
@@ -53,12 +57,16 @@ export class DialogUtilService {
         this.acceptReject(payload, featureName).subscribe(
           res=> {
             this.util.toastr(res.message ? res.message : 'Approved successfully', false);
+            observer.next(true); // return false for reject
+            observer.complete();
           }, err=> {
             this.util.toastr(err.error.message, true);
+            observer.error(err);
           }
         )
       }
-    })
+    });
+  });
   }
 
   openSignatureDialog(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean): Observable<any> {

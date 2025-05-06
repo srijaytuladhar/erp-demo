@@ -19,8 +19,8 @@
           <th scope="col">Travel End Date</th>
           <th scope="col">Lodging Start Date</th>
           <th scope="col">Lodging End Date</th>
-          <th scope="col">Vehicle Start Date</th>
-          <th scope="col">Vehicle End Date</th>
+          <!-- <th scope="col">Vehicle Start Date</th> -->
+          <!-- <th scope="col">Vehicle End Date</th> -->
           <th scope="col">From Location</th>
           <th scope="col">To Location</th>
         </tr>
@@ -28,7 +28,7 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let travelApprovalPlan of travelApprovalPlanList">
           <td>
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="." matBadgeSize="medium" *ngIf="isAssigned(travelApprovalPlan)">
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(travelApprovalPlan)">
               <mat-icon>more_vert</mat-icon>
             </button>
             <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(travelApprovalPlan)">
@@ -39,7 +39,7 @@
                 <mat-icon>visibility</mat-icon>
                 <span>View</span>
               </button>
-              <button mat-menu-item (click)="approveRejectAction(travelApprovalPlan)" *ngIf="isLoggedInUser() !== travelApprovalPlan.submittedById && travelApprovalPlan.status === 'PENDING'">
+              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(travelApprovalPlan)" *ngIf="isLoggedInUser() !== travelApprovalPlan.submittedById && travelApprovalPlan.status === 'PENDING'">
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>
@@ -51,8 +51,8 @@
             <!-- <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button> -->
           </td>
           <td>{{travelApprovalPlan.id}}</td>
-          <td>{{travelApprovalPlan.stage}}</td>
-          <td>{{travelApprovalPlan.status}}</td>
+          <td><label class="badge bg-light text-dark">{{travelApprovalPlan.stage}}</label></td>
+          <td><span class="badge {{travelApprovalPlan.status === 'APPROVED' ? 'bg-success' : travelApprovalPlan.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{travelApprovalPlan.status}}</span></td>
           <td>{{travelApprovalPlan.researchSite}}</td>
           <td>{{travelApprovalPlan.modeOfTransport}}</td>
           <td>{{travelApprovalPlan.typesOfTravel}}</td>
@@ -60,8 +60,8 @@
           <td>{{travelApprovalPlan.travelEndDate | date: 'yyyy-MM-dd'}}</td>
           <td>{{travelApprovalPlan.lodgingStartDate | date: 'yyyy-MM-dd'}}</td>
           <td>{{travelApprovalPlan.lodgingEndDate | date: 'yyyy-MM-dd'}}</td>
-          <td>{{travelApprovalPlan.vehicleStartDate | date: 'yyyy-MM-dd'}}</td>
-          <td>{{travelApprovalPlan.vehicleEndDate | date: 'yyyy-MM-dd'}}</td>
+          <!-- <td>{{travelApprovalPlan.vehicleStartDate | date: 'yyyy-MM-dd'}}</td> -->
+          <!-- <td>{{travelApprovalPlan.vehicleEndDate | date: 'yyyy-MM-dd'}}</td> -->
           <td>{{travelApprovalPlan.fromLocation}}</td>
           <td>{{travelApprovalPlan.toLocation}}</td>
         </tr>
