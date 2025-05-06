@@ -12,10 +12,11 @@ import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { MatIconModule } from '@angular/material/icon';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatMenuModule } from '@angular/material/menu';
+import {MatBadgeModule} from '@angular/material/badge';
 
 @Component({
   selector: 'app-travel-approval-plan',
-  imports: [MatButtonModule, MatMenuModule, MatIconModule,CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [MatButtonModule, MatMenuModule, MatIconModule,CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule],
   templateUrl: './travel-approval-plan.component.html',
   styleUrl: './travel-approval-plan.component.css',
   providers:[TravelApprovalPlanService, DialogUtilService]
@@ -23,7 +24,6 @@ import { MatMenuModule } from '@angular/material/menu';
 export class TravelApprovalPlanComponent implements OnInit{
 
   travelApprovalPlanList: TravelApprovalPlanDto[] = [];
-
   faPen = faPen;
   faDelete = faTrash;
 
@@ -45,6 +45,11 @@ export class TravelApprovalPlanComponent implements OnInit{
       }
     );
   }
+
+  isAssigned(travelApprovalPlan: any): boolean {
+    return this.isLoggedInUser() !== travelApprovalPlan.submittedById && travelApprovalPlan.status === 'PENDING';
+  }
+
 
   makeRequest() {
     this.router.navigate(['/home/travel-approval-plan/request']);
