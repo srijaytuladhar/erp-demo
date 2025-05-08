@@ -12,10 +12,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
 
 @Component({
   selector: 'app-event-report',
-  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule],
   templateUrl: './event-report.component.html',
   styleUrl: './event-report.component.css',
   providers: [EventReportService, DialogUtilService]
@@ -36,6 +37,10 @@ export class EventReportComponent implements OnInit{
   }
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     this.eventReportService.fetchAllEventReport().subscribe(
       res => { 
           this.eventReportList = res;
@@ -54,10 +59,20 @@ export class EventReportComponent implements OnInit{
   }
 
   approveRejectAction(eventReport: EventReportDto) {
-    this.dialogUtilService.accept(eventReport, 'EVENT_REPORT');
+    this.dialogUtilService.accept(eventReport, 'EVENT_REPORT').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 
   isLoggedInUser(): number {
     return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssigned(eventReport: any): boolean {
+    return this.isLoggedInUser() !== eventReport.submittedById && this.isLoggedInUser() === eventReport.assignedTeamMember && eventReport.status === 'PENDING';
   }
 }

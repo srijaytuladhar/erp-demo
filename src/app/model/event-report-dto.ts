@@ -22,4 +22,7 @@ export class EventReportDto {
     approvedBy: string;
     approvedBySignature: string;
     approvedDate: string;
+
+    stage: string;
+    status: string;
 }

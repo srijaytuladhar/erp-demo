@@ -10,6 +10,8 @@
         <tr>
           <th scope="col">Action</th>
           <th scope="col">ID</th> 
+          <th scope="col">Stage</th>
+          <th scope="col">Status</th>
           <th scope="col">Name</th>
           <th scope="col">Vehicle No</th>
           <th scope="col">Purpose of visit</th>
@@ -23,7 +25,10 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let localTransportFareClaim of localTransportFareClaimList">
           <td>
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(localTransportFareClaim)">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(localTransportFareClaim)">
               <mat-icon>more_vert</mat-icon>
             </button>
             <mat-menu #menu="matMenu">
@@ -31,13 +36,15 @@
                 <mat-icon>visibility</mat-icon>
                 <span>View</span>
               </button>
-              <button mat-menu-item (click)="approveRejectAction(localTransportFareClaim)" *ngIf="isLoggedInUser() !== localTransportFareClaim.submittedById">
+              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(localTransportFareClaim)" *ngIf="isAssigned(localTransportFareClaim)">
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>
             </mat-menu>
           </td>
           <td>{{localTransportFareClaim.id}}</td>
+          <td><label class="badge bg-light text-dark">{{localTransportFareClaim.stage}}</label></td>
+          <td><span class="badge {{localTransportFareClaim.status === 'APPROVED' ? 'bg-success' : localTransportFareClaim.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{localTransportFareClaim.status}}</span></td>
           <td>{{localTransportFareClaim.name}}</td>
           <td>{{localTransportFareClaim.vehicleNo}}</td>
           <td>{{localTransportFareClaim.purposeOfVisit}}</td>

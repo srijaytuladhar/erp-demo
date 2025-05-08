@@ -33,4 +33,7 @@ export interface ProgramProcurementAdvanceRequestDto {
     approvedBy: string;
     approvedBySignature: string;
     approvedDate: string;
+
+    stage: string;
+    status: string;
 }

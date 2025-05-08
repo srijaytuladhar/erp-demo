@@ -10,6 +10,8 @@
         <tr>
           <th scope="col">Action</th>
           <th scope="col">ID</th> 
+          <th scope="col">Stage</th>
+          <th scope="col">Status</th>
           <th scope="col">Name</th>
           <th scope="col">Project Name</th>
           <th scope="col">Purpose</th>
@@ -23,7 +25,10 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let programProcurementAdvanceRequest of programProcurementAdvanceRequestList">
           <td>
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(programProcurementAdvanceRequest)">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(programProcurementAdvanceRequest)">
               <mat-icon>more_vert</mat-icon>
             </button>
             <mat-menu #menu="matMenu">
@@ -31,13 +36,15 @@
                 <mat-icon>visibility</mat-icon>
                 <span>View</span>
               </button>
-              <button mat-menu-item (click)="approveRejectAction(programProcurementAdvanceRequest)" *ngIf="isAssignedMember() === programProcurementAdvanceRequest.assignedTeamMember">
+              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(programProcurementAdvanceRequest)" *ngIf="isAssigned(programProcurementAdvanceRequest)">
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>
             </mat-menu>
           </td>
           <td>{{programProcurementAdvanceRequest.id}}</td>
+          <td><label class="badge bg-light text-dark">{{programProcurementAdvanceRequest.stage}}</label></td>
+          <td><span class="badge {{programProcurementAdvanceRequest.status === 'APPROVED' ? 'bg-success' : programProcurementAdvanceRequest.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{programProcurementAdvanceRequest.status}}</span></td>
           <td>{{programProcurementAdvanceRequest.name}}</td>
           <td>{{programProcurementAdvanceRequest.projectName}}</td>
           <td>{{programProcurementAdvanceRequest.purpose}}</td>

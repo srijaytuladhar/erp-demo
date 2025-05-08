@@ -31,6 +31,9 @@ export interface TravelExpenseDto {
     approvedBy: string;
     approvedBySignature: string;
     approvedDate: string;
+
+    stage: string;
+    status: string;
 }
 
 export interface AccommodationDto {

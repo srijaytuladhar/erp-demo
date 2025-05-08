@@ -12,10 +12,11 @@ import { UtilService } from '../../../service/util.service';
 import { ProgramProcurementAdvanceRequestDto } from '../../../model/program-procurement-advance-request-dto';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
 
 @Component({
   selector: 'app-program-procurement-advance-request',
-  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule],
   templateUrl: './program-procurement-advance-request.component.html',
   styleUrl: './program-procurement-advance-request.component.css',
   providers:[ProgramProcurementAdvanceRequestService, DialogUtilService]
@@ -36,6 +37,10 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     this.programProcurementAdvanceRequestService.fetchAllProgramProcurementAdvanceRequest().subscribe(
       res => { 
           this.programProcurementAdvanceRequestList = res;
@@ -54,10 +59,24 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   }
 
   approveRejectAction(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
-    this.dialogUtilService.accept(programProcurementAdvanceRequest, 'PROGRAM_PROCUREMENT');
+    this.dialogUtilService.accept(programProcurementAdvanceRequest, 'PROGRAM_PROCUREMENT').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 
   isAssignedMember(): number {
     return Number(sessionStorage.getItem("userId"));
+  }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssigned(programProcurementAdvanceRequest: any): boolean {
+    return this.isLoggedInUser() !== programProcurementAdvanceRequest.submittedById && this.isLoggedInUser() === programProcurementAdvanceRequest.assignedTeamMember && programProcurementAdvanceRequest.status === 'PENDING';
   }
 }

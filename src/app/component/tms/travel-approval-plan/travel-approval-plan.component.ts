@@ -54,7 +54,6 @@ export class TravelApprovalPlanComponent implements OnInit{
     return this.isLoggedInUser() !== travelApprovalPlan.submittedById && travelApprovalPlan.status === 'PENDING';
   }
 
-
   makeRequest() {
     this.router.navigate(['/home/travel-approval-plan/request']);
   }

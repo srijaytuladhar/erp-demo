@@ -12,10 +12,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
 
 @Component({
   selector: 'app-travel-expense-report',
-  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule],
   templateUrl: './travel-expense-report.component.html',
   styleUrl: './travel-expense-report.component.css',
   providers: [TravelExpenseReportService, DialogUtilService]
@@ -36,6 +37,10 @@ export class TravelExpenseReportComponent implements OnInit{
   }
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     this.travelExpenseService.fetchAllTravelExpense().subscribe(
       res => { 
           this.travelExpenseReportList = res;
@@ -54,10 +59,20 @@ export class TravelExpenseReportComponent implements OnInit{
   }
 
   approveRejectAction(travelExpense: TravelExpenseDto) {
-    this.dialogUtilService.accept(travelExpense, 'TRAVEL_EXPENSE');
+    this.dialogUtilService.accept(travelExpense, 'TRAVEL_EXPENSE').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 
   isLoggedInUser(): number {
     return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssigned(travelExpense: any): boolean {
+    return this.isLoggedInUser() !== travelExpense.submittedById && this.isLoggedInUser() === travelExpense.assignedTeamMember && travelExpense.status === 'PENDING';
   }
 }

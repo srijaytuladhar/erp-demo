@@ -10,6 +10,8 @@
         <tr>
           <th scope="col">Action</th>
           <th scope="col">ID</th> 
+          <th scope="col">Stage</th>
+          <th scope="col">Status</th>
           <th scope="col">Name</th>
           <th scope="col">Designation</th>
           <th scope="col">Start Travel Date</th>
@@ -22,7 +24,10 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let travelExpense of travelExpenseReportList">
           <td>
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(travelExpense)">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(travelExpense)">
               <mat-icon>more_vert</mat-icon>
             </button>
             <mat-menu #menu="matMenu">
@@ -30,13 +35,15 @@
                 <mat-icon>visibility</mat-icon>
                 <span>View</span>
               </button>
-              <button mat-menu-item (click)="approveRejectAction(travelExpense)" *ngIf="isLoggedInUser() !== travelExpense.submittedById">
+              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(travelExpense)" *ngIf="isAssigned(travelExpense)">
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>
             </mat-menu>
           </td>
           <td>{{travelExpense.id}}</td>
+          <td><label class="badge bg-light text-dark">{{travelExpense.stage}}</label></td>
+          <td><span class="badge {{travelExpense.status === 'APPROVED' ? 'bg-success' : travelExpense.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{travelExpense.status}}</span></td>
           <td>{{travelExpense.name}}</td>
           <td>{{travelExpense.designation}}</td>
           <td>{{travelExpense.travelStartDate | date: 'yyyy-MM-dd'}}</td>

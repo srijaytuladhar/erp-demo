@@ -37,3 +37,14 @@ mat-form-field {
 h6 {
   font-size: 0.9em;
 }
+
+.remarks-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}

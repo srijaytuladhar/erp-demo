@@ -80,11 +80,17 @@
   <div *ngIf="!isApprove && data.isApproveReject">
     <h5 mat-dialog-title style="font-size: 1.2em; text-align: center;">Are you sure you want to reject this action?</h5>
     <mat-dialog-content>
-      {{ data.message }}
+      <mat-form-field class="remarks-field mt-4">
+        <mat-label>Remarks (required)</mat-label>
+        <textarea matInput  [formControl]="remarksControl" rows="2" required></textarea>
+        <mat-error *ngIf="remarksControl.hasError('required')">
+          Remarks is required.
+        </mat-error>
+      </mat-form-field>
     </mat-dialog-content>
     <mat-dialog-actions>
       <button mat-button (click)="closeDialog()" >No</button>
-      <button mat-button (click)="submit()">Yes</button>
+      <button mat-button (click)="submit()" [disabled]="!this.remarksControl.value">Yes</button>
     </mat-dialog-actions>
   </div>
 </form>

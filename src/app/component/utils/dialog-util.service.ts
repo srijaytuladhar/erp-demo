@@ -32,6 +32,7 @@ export class DialogUtilService {
       if (!res.isApprove) {
         const payload = {
           ...assignMemberForm.value,
+          remarks: res.remarks,
           stage: detail.stage,
           action: 'REJECT',
           id: detail.id

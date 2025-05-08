@@ -12,7 +12,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import {MatStepperModule} from '@angular/material/stepper';
-import { ControlContainer, FormControl, FormGroupDirective, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { debounceTime } from 'rxjs';
 
 @Component({
@@ -33,6 +33,7 @@ export class SignatureModalComponent{
   ) {}
   signature: string;
   selectedSignature: string | null = null;
+  remarksControl = new FormControl('', [Validators.required]);
 
   teamMembers: any[] = [];
 
@@ -93,12 +94,16 @@ export class SignatureModalComponent{
   }
 
   submit() {
-    if (!this.isApprove) {
-      this.dialogRef.close({ selectedSignature: this.selectedSignature, isApprove: this.isApprove });
+    if (this.data.isApproveReject && !this.isApprove && this.remarksControl.invalid) {
+      this.remarksControl.markAsTouched();
+      return;
     }
-    if (this.isApprove && this.selectedSignature) {
-      this.dialogRef.close({ selectedSignature: this.selectedSignature, isApprove: this.isApprove });
-    }
+  
+    this.dialogRef.close({
+      isApprove: this.isApprove,
+      selectedSignature: this.selectedSignature,
+      remarks: !this.isApprove && this.data.isApproveReject ? this.remarksControl.value : null
+    });
   }
 
   getProfileImage(base64: string): string {

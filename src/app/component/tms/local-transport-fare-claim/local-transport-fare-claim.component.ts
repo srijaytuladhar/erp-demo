@@ -12,10 +12,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
 
 @Component({
   selector: 'app-local-transport-fare-claim',
-  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule],
   templateUrl: './local-transport-fare-claim.component.html',
   styleUrl: './local-transport-fare-claim.component.css',
   providers: [LocalTransportFareClaimService, DialogUtilService]
@@ -36,6 +37,10 @@ export class LocalTransportFareClaimComponent implements OnInit{
   }
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     this.localTransportFareClaimService.fetchAllLocalTransportFareClaim().subscribe(
       res => { 
           this.localTransportFareClaimList = res;
@@ -54,10 +59,20 @@ export class LocalTransportFareClaimComponent implements OnInit{
   }
   
   approveRejectAction(localTransportFareClaim: LocalTransportFareClaimDto) {
-    this.dialogUtilService.accept(localTransportFareClaim, 'LOCAL_TRANSPORT');
+    this.dialogUtilService.accept(localTransportFareClaim, 'LOCAL_TRANSPORT').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 
   isLoggedInUser(): number {
     return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssigned(localTransportFareClaim: any): boolean {
+    return this.isLoggedInUser() !== localTransportFareClaim.submittedById && this.isLoggedInUser() === localTransportFareClaim.assignedTeamMember && localTransportFareClaim.status === 'PENDING';
   }
 }
