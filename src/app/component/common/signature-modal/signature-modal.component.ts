@@ -12,7 +12,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import {MatStepperModule} from '@angular/material/stepper';
-import { ControlContainer, FormGroupDirective, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ControlContainer, FormControl, FormGroupDirective, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { debounceTime } from 'rxjs';
 
 @Component({
   selector: 'app-signature-modal',
@@ -41,6 +42,9 @@ export class SignatureModalComponent{
   isBtnClicked: boolean = false;
   isProfileValid: boolean = false;
 
+  searchControl = new FormControl('');
+  searchText = '';
+
   ngOnInit(): void {
     this.loadUserProfile();
     this.userService.fetchAllUsers().subscribe(
@@ -50,6 +54,12 @@ export class SignatureModalComponent{
 
       }
     );
+
+    this.searchControl.valueChanges
+    .pipe(debounceTime(200))
+    .subscribe((text: string) => {
+      this.searchText = (text || '').toLowerCase();
+    });
   }
 
   loadUserProfile(){
@@ -110,4 +120,16 @@ export class SignatureModalComponent{
     //   this.isApprove = !this.isApprove
     // }
   }
+
+
+isVisible(member: any): boolean {
+  return member.fullName.toLowerCase().includes(this.searchText);
+}
+
+stopKeyEvents(event: KeyboardEvent) {
+  const key = event.key.toLowerCase();
+  if (key === ' ' || (event.ctrlKey && key === 'a')) {
+    event.stopPropagation();
+  }
+}
 }

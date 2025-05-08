@@ -9,3 +9,16 @@
     margin-right: 20px;
     border-radius: 50%;
 }
+
+.search-input {
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+  }
+  .user-profile {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
