@@ -1,9 +1,9 @@
-<h2>Create Product Request</h2>
+<h2>Create Purchase Request</h2>
 
 <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
 <div class="mt-5">
-  <h4>Create Product Request Form:</h4>
+  <h4>Create Purchase Request Form:</h4>
 
   <form [formGroup]="productForm" (ngSubmit)="saveProductRequest()" class="product-request-form mt-4">
  
@@ -17,7 +17,11 @@
         <mat-label>Purpose</mat-label>
         <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
     </mat-form-field><br>
-
+    <!-- TODO -->
+    <mat-form-field>
+      <mat-label>Budget Line</mat-label>
+      <input matInput type="text" placeholder="Enter Budget Line" formControlName="budgetLine">
+    </mat-form-field><br>
       <mat-form-field appearance="fill">
       <mat-label>Requirement Date</mat-label>
       <input matInput [matDatepicker]="picker" formControlName="dateOfRequirement" placeholder="Choose a date">

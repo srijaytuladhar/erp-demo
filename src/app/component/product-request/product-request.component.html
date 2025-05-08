@@ -1,8 +1,8 @@
-<h2>Product Request</h2>
+<h2>Purchase Request</h2>
 
 <button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
 
-<h4 class="mt-4">List of Product  Request</h4>
+<h4 class="mt-4">List of Purchase Request</h4>
 
 <div *ngIf="productRequestList.length > 0">
     <table class="table">
@@ -12,9 +12,11 @@
           <th scope="col">ID</th> 
           <th scope="col">Description</th>
           <th scope="col">Specification</th>
+          <th scope="col">Requested By</th>
           <th scope="col">Quantity</th>
           <th scope="col">Rate</th>
           <th scope="col">Total Amount</th>
+          <th scope="col">Budget Line</th>
         </tr>      
         <tbody class="table-group-divider">
           <ng-container *ngFor="let request of productRequestList">
@@ -28,9 +30,11 @@
                 <td>{{ request.id }}</td>
                 <td>{{ item.description }}</td>
                 <td>{{ item.specification }}</td>
+                <td>{{ 'TODO' }}</td>
                 <td>{{ item.quantity }}</td>
                 <td>{{ item.rate }}</td>
                 <td>{{ item.totalAmount }}</td>
+                <td>{{ 'TODO' }}</td>
               </tr>
             </ng-container>
           </ng-container>

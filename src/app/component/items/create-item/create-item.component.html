@@ -10,15 +10,34 @@
         <mat-label>Name</mat-label>
         <input matInput 
         type="text"
-        placeholder="Please enter name"
+        placeholder="Enter name"
         formControlName="name">
       </mat-form-field><br>
+      
       <mat-form-field>
         <mat-label>Stock</mat-label>
         <input matInput  
         type="number"
-        placeholder="Stocks"
+        placeholder="Enter stocks"
         formControlName="stock">
+      </mat-form-field><br>
+
+      <mat-form-field>
+        <mat-label>Vendor Purchased From</mat-label>
+        <input matInput  
+        type="text"
+        placeholder="Enter vendor purchased from"
+        formControlName="vendor">
+      </mat-form-field><br>
+
+      <!-- TODO: fetch from api -->
+      <mat-form-field>
+        <mat-label>Select Cateogory</mat-label>
+        <mat-select formControlName="category">
+          <mat-option value="1">Stationary</mat-option>
+          <mat-option value="2">Groceries</mat-option>
+          <mat-option value="3">IT</mat-option>
+        </mat-select>
       </mat-form-field><br>
   
       <button class="btn btn-success" type="submit" [disabled]="itemForm.invalid">
