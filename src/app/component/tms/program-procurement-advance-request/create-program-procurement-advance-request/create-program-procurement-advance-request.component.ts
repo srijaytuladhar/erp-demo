@@ -16,10 +16,11 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { ProgramProcurementAdvanceRequestDto } from '../../../../model/program-procurement-advance-request-dto';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
+import { ProjectsComponent } from "../../../common/projects/projects.component";
 
 @Component({
   selector: 'app-create-program-procurement-advance-request',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule, ProjectsComponent],
   templateUrl: './create-program-procurement-advance-request.component.html',
   styleUrl: './create-program-procurement-advance-request.component.css',
   providers: [ProgramProcurementAdvanceRequestService, UtilService, DialogUtilService]

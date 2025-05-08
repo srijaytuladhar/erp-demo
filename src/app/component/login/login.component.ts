@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../service/auth.service';
 import { HttpClientModule } from '@angular/common/http';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { UtilService } from '../../service/util.service';
 
 @Component({
   selector: 'app-login',
@@ -15,6 +16,7 @@ export class LoginComponent {
 
   constructor(private router: Router,
     private authService: AuthService,
+    private util: UtilService
   ) {
 
   }
@@ -43,6 +45,10 @@ export class LoginComponent {
       verticalPosition: 'top',
       panelClass: ['custom-snackbar']  
     });
+  }
+
+  forgetPassword() {
+    this.util.toastr('Should open popup and call an api then a field to enter OTP should come.', false);
   }
 
 }
