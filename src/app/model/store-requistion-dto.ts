@@ -8,6 +8,7 @@ export class StoreRequisitionDto{
     purpose:string;
     item:string;
     items:ItemDto[]; 
+    assignedTeamMember:string
 
 }
 

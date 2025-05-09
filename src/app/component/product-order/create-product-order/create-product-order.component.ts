@@ -14,13 +14,16 @@ import { UtilService } from '../../../service/util.service';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { ProductOrderFormDto } from '../../../model/productOrder-dto';
 import { Router } from '@angular/router';
+import { ItemsService } from '../../../service/items.service';
+import { UsersService } from '../../../service/users.service';
+import { DialogUtilService } from '../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-create-product-order',
   imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-product-order.component.html',
   styleUrl: './create-product-order.component.css',
-  providers:[ProductOrderService,UtilService,provideNativeDateAdapter()]
+  providers:[ProductOrderService,UtilService,provideNativeDateAdapter(),ItemsService,UsersService,DialogUtilService]
 })
 export class CreateProductOrderComponent implements OnInit {
   productOrderDto:ProductOrderFormDto []=[];
@@ -30,13 +33,21 @@ export class CreateProductOrderComponent implements OnInit {
     private fb:FormBuilder,
     private router:Router,
     private productOrderFormServices:ProductOrderService,
-    private util: UtilService
+    private util: UtilService,
+    private userService:UsersService,
+    private dialogUtilService: DialogUtilService,
+    private itemService: ItemsService,
+
+
+
   ){}
   ngOnInit(): void {
     this.productOrderForm=this.fb.group({
       address:['',Validators.required],
       email:['',Validators.required],
       phoneNumber:['',Validators.required],
+      assignedTeamMember: [null],
+
       products:this.fb.array([])
     });
     this.addProductOrder();
@@ -61,6 +72,9 @@ export class CreateProductOrderComponent implements OnInit {
 
   saveProductOrder(){
     if(this.productOrderForm.valid){
+      this.dialogUtilService.openSignatureDialog(this.productOrderForm, 'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
+      if (selectedSignature) {
+       
       const formValue=this.productOrderForm.value;
       this.productOrderFormServices.createProductOrder(formValue).subscribe(
         res=>{
@@ -70,7 +84,9 @@ export class CreateProductOrderComponent implements OnInit {
         },err =>{
           this.util.toastr(err.error.message,true);
         }
-      )
+      );
+    }
+  });
     }
     else{
       this.util.toastr('Please fill all the fields',true);
