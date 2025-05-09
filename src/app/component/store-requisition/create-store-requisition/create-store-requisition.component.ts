@@ -17,19 +17,21 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
+import { DialogUtilService } from '../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-create-store-requisition',
   imports: [HttpClientModule,ReactiveFormsModule,CommonModule,FormsModule, MatIconModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-store-requisition.component.html',
   styleUrl: './create-store-requisition.component.css',
-  providers:[StoreRequisitionService,ItemsService,UtilService,UsersService]
+  providers:[StoreRequisitionService,ItemsService,UtilService,UsersService,DialogUtilService]
 })
 export class CreateStoreRequisitionComponent implements OnInit{
 
   storeForm:FormGroup
   itemList: ItemsDto[]=[];
   userList:UsersDto[]=[];
+
     
  
 
@@ -43,7 +45,8 @@ export class CreateStoreRequisitionComponent implements OnInit{
     private storeRequisitionServices:StoreRequisitionService,
     private itemService: ItemsService,
     private util: UtilService,
-    private userService:UsersService
+    private userService:UsersService,
+    private dialogUtilService: DialogUtilService
 
   
   ) {
@@ -51,7 +54,9 @@ export class CreateStoreRequisitionComponent implements OnInit{
       usedProject:['',Validators.required],
       purpose:['',Validators.required],
       
-      items:this.fb.array([])
+      items:this.fb.array([]),
+      // for assign member
+      assignedTeamMember: [null]
 
     });
     this.addItem();
@@ -83,28 +88,29 @@ export class CreateStoreRequisitionComponent implements OnInit{
     this.router.navigate(['/home/store-requision']);
   }
 
-saveStore(){
-  if(this.storeForm.valid){
-    const newStore:StoreRequisitionDto=this.storeForm.value;
-    this.storeRequisitionServices.saveStoreRequisition(newStore).subscribe(
-      res=>{   
-        this.util.toastr('Store Requisition saved successfully ',false) 
-        this.storeForm.reset();
-        this.goBack();
-      }, err=>{
-
-        this.util.toastr(err.error.message, true);
+saveStore() {
+  if (this.storeForm.valid) {
+    this.dialogUtilService.openSignatureDialog(this.storeForm, 'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
+      if (selectedSignature) {
+        const newStore: StoreRequisitionDto = this.storeForm.value;
+        this.storeRequisitionServices.saveStoreRequisition(newStore).subscribe(
+          res => {
+            this.util.toastr('Store Requisition saved successfully', false);
+            this.storeForm.reset();
+            this.goBack();
+          },
+          err => {
+            this.util.toastr(err.error.message, true);
+          }
+        );
       }
-    )
-  }
-  else{
+    });
+  } else {
     this.storeForm.markAllAsTouched();
-    console.log('form validation errors: ', this.storeForm.errors);
-    console.log('Form values:',this.storeForm.errors);
-      this.util.toastr('Please fill all the fields', true);
+    this.util.toastr('Please fill all the fields', true);
   }
 }
-  
+
   route() {
     this.router.navigate(['/home/store-requisition']);
   }
