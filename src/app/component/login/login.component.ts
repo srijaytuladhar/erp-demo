@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, QueryList, ViewChildren } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../service/auth.service';
 import { HttpClientModule } from '@angular/common/http';
@@ -99,26 +99,30 @@ export class DialogContentExampleDialog {
   });
   isEditable = true;
 
-  otpForm = new FormGroup({
-    otp: new FormControl(''),
-  });
   constructor(private util: UtilService) {}
 
   forgetPassword() {
     this.util.toastr('Password changed successfully.', false);
   }
 
-  otp: string[] = ['', '', '', ''];
-  otpArray = new Array(4); // to create 4 inputs
+  otpForm = new FormGroup({
+    otp0: new FormControl(''),
+    otp1: new FormControl(''),
+    otp2: new FormControl(''),
+    otp3: new FormControl('')
+  });
 
-  autoFocusNext(event: any, index: number): void {
+  otpControls = ['otp0', 'otp1', 'otp2', 'otp3'];
+
+  @ViewChildren('otpInput') otpInputs!: QueryList<ElementRef>;
+
+  onInput(event: any, index: number): void {
     const input = event.target;
     const value = input.value;
 
-    if (value.length === 1 && index < this.otp.length - 1) {
-      const nextInput =
-        input.parentElement.nextElementSibling?.querySelector('input');
-      nextInput?.focus();
+    if (value.length === 1 && index < this.otpControls.length - 1) {
+      const inputsArray = this.otpInputs.toArray();
+      inputsArray[index + 1].nativeElement.focus();
     }
   }
 
@@ -126,13 +130,12 @@ export class DialogContentExampleDialog {
     const input = event.target as HTMLInputElement;
 
     if (event.key === 'Backspace' && input.value === '' && index > 0) {
-      const prevInput =
-        input.parentElement.previousElementSibling?.querySelector('input');
-      prevInput?.focus();
+      const inputsArray = this.otpInputs.toArray();
+      inputsArray[index - 1].nativeElement.focus();
     }
   }
 
   get fullOtp(): string {
-    return this.otp.join('');
+    return this.otpControls.map(control => this.otpForm.get(control)?.value).join('');
   }
 }
