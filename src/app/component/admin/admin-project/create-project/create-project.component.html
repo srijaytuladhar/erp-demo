@@ -1,0 +1,16 @@
+<h2>Create Project</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Create Project Form:</h4>
+
+  <form [formGroup]="projectForm" (ngSubmit)="saveProject()" class="project-form mt-4">
+    <mat-form-field>
+        <mat-label>Project Name</mat-label>
+        <input matInput type="text" placeholder="Enter project name" formControlName="projectName">
+    </mat-form-field><br>
+
+    <button class="btn btn-success mt-4" type="submit" [disabled]="projectForm.invalid">Create</button>
+  </form>
+</div>

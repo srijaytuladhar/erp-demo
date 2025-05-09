@@ -1,0 +1,10 @@
+mat-icon:hover {
+    cursor: pointer;
+}
+.hover:hover {
+    cursor: pointer;
+}
+
+.vert {
+    margin-top: -10px;
+}
