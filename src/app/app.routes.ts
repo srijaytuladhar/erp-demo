@@ -37,6 +37,8 @@ import { CreateProductOrderComponent } from './component/product-order/create-pr
 import { ViewProductOrderComponent } from './component/product-order/view-product-order/view-product-order.component';
 import { ChequeGeneratorComponent } from './component/cheque-generator/cheque-generator/cheque-generator.component';
 import { ViewGoodsReciveNoteComponent } from './component/goods-receive-note/view-goods-recive-note/view-goods-recive-note.component';
+import { AdminProjectComponent } from './component/admin/admin-project/admin-project.component';
+import { AdminCategoryComponent } from './component/admin/admin-category/admin-category.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -45,6 +47,12 @@ export const routes: Routes = [
     path: 'home',
     component: HomeComponent,
     children: [
+        // for ADMIN
+        { path:'user', component:UserComponent },
+        { path:'users/create', component:UserCreateComponent },
+        { path:'projects', component:AdminProjectComponent },
+        { path:'categories', component:AdminCategoryComponent },
+
         // for IMS
         { path: 'items', component: ItemsComponent },
         { path: 'profile', component: UserProfileComponent },
@@ -53,8 +61,6 @@ export const routes: Routes = [
         { path:'store-requisition', component:StoreRequisitionComponent },
         { path:'create-store-requisition', component:CreateStoreRequisitionComponent },
         { path:'store-requisition/:id', component:ViewStoreRequisitionComponent },
-        { path:'user', component:UserComponent },
-        { path:'users/create', component:UserCreateComponent },
         { path:'items/edit/:id', component:EditItemComponent },
         { path:'users/edit/:id', component:EditUserComponent },
         { path: 'user', component:UserComponent },
