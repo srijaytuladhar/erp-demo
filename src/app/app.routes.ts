@@ -39,6 +39,7 @@ import { ChequeGeneratorComponent } from './component/cheque-generator/cheque-ge
 import { ViewGoodsReciveNoteComponent } from './component/goods-receive-note/view-goods-recive-note/view-goods-recive-note.component';
 import { AdminProjectComponent } from './component/admin/admin-project/admin-project.component';
 import { AdminCategoryComponent } from './component/admin/admin-category/admin-category.component';
+import { CreateProjectComponent } from './component/admin/admin-project/create-project/create-project.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -51,6 +52,7 @@ export const routes: Routes = [
         { path:'user', component:UserComponent },
         { path:'users/create', component:UserCreateComponent },
         { path:'projects', component:AdminProjectComponent },
+        { path:'projects/create', component:CreateProjectComponent },
         { path:'categories', component:AdminCategoryComponent },
 
         // for IMS

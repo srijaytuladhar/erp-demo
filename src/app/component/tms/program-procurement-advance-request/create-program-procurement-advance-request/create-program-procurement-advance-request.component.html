@@ -11,7 +11,11 @@
         <input matInput type="text" placeholder="Enter name" formControlName="name">
     </mat-form-field><br>
 
-    <app-projects></app-projects>
+    <app-projects 
+      controlName="projectName" 
+      label="Select Project" 
+      [multiple]="false">
+    </app-projects><br>
 <!-- 
     <mat-form-field>
         <mat-label>Project Name</mat-label>
