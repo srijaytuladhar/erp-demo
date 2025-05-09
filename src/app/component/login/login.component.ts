@@ -12,74 +12,83 @@ import { MatButtonModule } from '@angular/material/button';
   imports: [HttpClientModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
-  providers: [AuthService]
+  providers: [AuthService],
 })
 export class LoginComponent {
-
-  constructor(private router: Router,
+  constructor(
+    private router: Router,
     private authService: AuthService,
     private util: UtilService
-  ) {
-
-  }
+  ) {}
 
   login(username: string, password: string) {
     this.authService.login(username, password).subscribe(
-      res => {
-          sessionStorage.setItem('token', res.token);
-          sessionStorage.setItem('role', res.role);
-          sessionStorage.setItem('name', res.name);
-          sessionStorage.setItem('userId', res.userId);
-          this.router.navigate(['/home']);
-      }, error => {
+      (res) => {
+        sessionStorage.setItem('token', res.token);
+        sessionStorage.setItem('role', res.role);
+        sessionStorage.setItem('name', res.name);
+        sessionStorage.setItem('userId', res.userId);
+        this.router.navigate(['/home']);
+      },
+      (error) => {
         this.openSnackBar('Invalid Username or Password', 'Close');
         console.log(error);
       }
-    )
+    );
   }
 
   private _snackBar = inject(MatSnackBar);
-
 
   openSnackBar(message: string, action: string) {
     this._snackBar.open(message, action, {
       horizontalPosition: 'right',
       verticalPosition: 'top',
-      panelClass: ['custom-snackbar']  
+      panelClass: ['custom-snackbar'],
     });
   }
-
 
   readonly dialog = inject(MatDialog);
 
   openDialog() {
     const dialogRef = this.dialog.open(DialogContentExampleDialog);
 
-    dialogRef.afterClosed().subscribe(result => {
-    });
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 }
 
-
-import {FormBuilder, Validators, FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {MatInputModule} from '@angular/material/input';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatStepperModule} from '@angular/material/stepper';
+import {
+  FormBuilder,
+  Validators,
+  FormsModule,
+  ReactiveFormsModule,
+  FormGroup,
+  FormControl,
+} from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatStepperModule } from '@angular/material/stepper';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'forget-password-dialog',
   templateUrl: 'forget-password.html',
-  imports: [MatDialogModule, MatButtonModule, MatInputModule, MatFormFieldModule, ReactiveFormsModule, MatStepperModule,
+  imports: [
+    MatDialogModule,
+    MatButtonModule,
+    MatInputModule,
+    MatFormFieldModule,
+    ReactiveFormsModule,
+    MatStepperModule,
     MatButtonModule,
     MatStepperModule,
     FormsModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
+    CommonModule,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DialogContentExampleDialog {
-
   private _formBuilder = inject(FormBuilder);
 
   firstFormGroup = this._formBuilder.group({
@@ -90,16 +99,40 @@ export class DialogContentExampleDialog {
   });
   isEditable = true;
 
-
-  constructor(
-    private util: UtilService
-  ) {
-
-  }
+  otpForm = new FormGroup({
+    otp: new FormControl(''),
+  });
+  constructor(private util: UtilService) {}
 
   forgetPassword() {
     this.util.toastr('Password changed successfully.', false);
   }
 
+  otp: string[] = ['', '', '', ''];
+  otpArray = new Array(4); // to create 4 inputs
 
+  autoFocusNext(event: any, index: number): void {
+    const input = event.target;
+    const value = input.value;
+
+    if (value.length === 1 && index < this.otp.length - 1) {
+      const nextInput =
+        input.parentElement.nextElementSibling?.querySelector('input');
+      nextInput?.focus();
+    }
+  }
+
+  onKeyDown(event: KeyboardEvent, index: number): void {
+    const input = event.target as HTMLInputElement;
+
+    if (event.key === 'Backspace' && input.value === '' && index > 0) {
+      const prevInput =
+        input.parentElement.previousElementSibling?.querySelector('input');
+      prevInput?.focus();
+    }
+  }
+
+  get fullOtp(): string {
+    return this.otp.join('');
+  }
 }
