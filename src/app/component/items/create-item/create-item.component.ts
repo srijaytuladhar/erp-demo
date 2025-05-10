@@ -10,25 +10,28 @@ import {MatSelectModule} from '@angular/material/select';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatButtonModule} from '@angular/material/button';
+import { CategoryDto } from '../../../model/category-dto';
+import { CategoryService } from '../../../service/category.service';
 
 @Component({
   selector: 'app-create-item',
   imports: [CommonModule,FormsModule,HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule,MatButtonModule],
   templateUrl: './create-item.component.html',
   styleUrl: './create-item.component.css',
-  providers:[ItemsService, UtilService]
+  providers:[ItemsService, UtilService,CategoryService]
 
 })
 export class CreateItemComponent {
 
   itemForm:FormGroup;
-
+  categories:CategoryDto[]=[];
 
   constructor(
       private fb: FormBuilder,
       private router:Router,
       private itemsServices:ItemsService,
-      private util: UtilService
+      private util: UtilService,
+      private categoryService:CategoryService
     )
       {
       this.itemForm = this.fb.group({
@@ -37,8 +40,20 @@ export class CreateItemComponent {
       name: ['', Validators.required],
       stock: ['', [Validators.required, Validators.min(1)]]
     });
+    this.loadCategories();
   }
 
+  loadCategories(){
+    this.categoryService.fetchAllActiveCategory().subscribe({
+      next:(data)=>{
+        this.categories=data;
+      },
+      error:(err)=>{
+        console.error('Error fetching categories', err);
+      }
+    });
+  }
+  
   goBack() {
     this.router.navigate(['/home/items']);
   }

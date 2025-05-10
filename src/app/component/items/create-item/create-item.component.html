@@ -30,16 +30,16 @@
         formControlName="vendor">
       </mat-form-field><br>
 
-      <!-- TODO: fetch from api -->
+  
       <mat-form-field>
-        <mat-label>Select Cateogory</mat-label>
-        <mat-select formControlName="category">
-          <mat-option value="1">Stationary</mat-option>
-          <mat-option value="2">Groceries</mat-option>
-          <mat-option value="3">IT</mat-option>
+        <mat-label>Select Category</mat-label>
+        <mat-select formControlName="categoryName">
+          <mat-option *ngFor="let cat of categories" [value]="cat.id">
+            {{ cat.categoryName }}
+          </mat-option>
         </mat-select>
       </mat-form-field><br>
-  
+
       <button class="btn btn-success" type="submit" [disabled]="itemForm.invalid">
         Create
       </button>
