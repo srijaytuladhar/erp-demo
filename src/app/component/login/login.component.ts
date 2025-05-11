@@ -66,7 +66,7 @@ import {
 } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatStepperModule } from '@angular/material/stepper';
+import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { CommonModule } from '@angular/common';
 @Component({
   selector: 'forget-password-dialog',
@@ -85,8 +85,10 @@ import { CommonModule } from '@angular/common';
     MatFormFieldModule,
     MatInputModule,
     CommonModule,
+    HttpClientModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [AuthService],
 })
 export class DialogContentExampleDialog {
   private _formBuilder = inject(FormBuilder);
@@ -97,12 +99,44 @@ export class DialogContentExampleDialog {
   secondFormGroup = this._formBuilder.group({
     secondCtrl: ['', Validators.required],
   });
-  isEditable = true;
+  isEditable = false;
 
-  constructor(private util: UtilService) {}
+  constructor(private util: UtilService, private authService: AuthService) {}
 
   forgetPassword() {
-    this.util.toastr('Password changed successfully.', false);
+    this.authService.forgetPassword(this.firstFormGroup.get('firstCtrl')?.value).subscribe(
+      res => { 
+        // this.util.toastr(res.message, false);
+      },
+      err => {
+        // this.util.toastr(err.error.message, false);
+      }
+    );
+  }
+
+  isOtp = false;
+  showErrMessage = false;
+  verifyOtp (stepper: MatStepper) {
+    this.authService.verifyOtp(this.firstFormGroup.get('firstCtrl')?.value, this.fullOtp()).subscribe(
+      res => { 
+        this.showErrMessage = false;
+        this.isOtp = true;
+        stepper.next();
+        // this.util.toastr(res.message, false);
+      },
+      err => {
+        this.isOtp = false;
+        this.util.toastr(err.error.message, true);
+        this.showErrMessage = true;
+      }
+    );
+  }
+
+  isOtpValid(): boolean {
+    if (this.fullOtp().length === 4) {
+      return true;
+    }
+    return false;
   }
 
   otpForm = new FormGroup({
@@ -135,7 +169,7 @@ export class DialogContentExampleDialog {
     }
   }
 
-  get fullOtp(): string {
+  fullOtp(): string {
     return this.otpControls.map(control => this.otpForm.get(control)?.value).join('');
   }
 }
