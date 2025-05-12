@@ -40,6 +40,7 @@ import { ViewGoodsReciveNoteComponent } from './component/goods-receive-note/vie
 import { AdminProjectComponent } from './component/admin/admin-project/admin-project.component';
 import { AdminCategoryComponent } from './component/admin/admin-category/admin-category.component';
 import { CreateProjectComponent } from './component/admin/admin-project/create-project/create-project.component';
+import { CreateCategoryComponent } from './component/admin/admin-category/create-category/create-category.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -53,6 +54,7 @@ export const routes: Routes = [
         { path:'users/create', component:UserCreateComponent },
         { path:'projects', component:AdminProjectComponent },
         { path:'projects/create', component:CreateProjectComponent },
+        { path:'categories/create', component:CreateCategoryComponent },
         { path:'categories', component:AdminCategoryComponent },
 
         // for IMS

@@ -1,1 +1,41 @@
 <h2>Category Management</h2>
+
+<button (click)="makeRequest()" class="btn btn-success mt-4">Create</button>
+
+<h4 class="mt-4">List of Projects</h4>
+
+<div *ngIf="categoryList.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Action</th>
+          <th scope="col">ID</th> 
+          <th scope="col">Category Name</th>
+          <th scope="col">Created Date</th>
+        </tr>
+      </thead>
+      <tbody class="table-group-divider">
+        <tr *ngFor="let category of categoryList">
+          <td>
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="deleteCategory(category.id)">
+                <mat-icon>delete</mat-icon>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
+          </td>
+          <td>{{category.id}}</td>
+          <td>{{category.categoryName}}</td>
+          <td>{{category.createdDate | date: 'yyyy-MM-dd'}}</td>
+
+        </tr>
+      </tbody>
+    </table>
+</div>
+  
+<mat-card appearance="outlined" *ngIf="categoryList.length == 0" class="mt-4">
+    <mat-card-content>No Data Found</mat-card-content>
+</mat-card>

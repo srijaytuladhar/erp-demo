@@ -15,8 +15,6 @@ export class ProjectService {
   fetchAllActiveProject() {
     return this._http.get<ProjectDto[]>(PathConstant.API_ENDPOINT + 'project');
   }
-
- 
   createProject(projectDto: ProjectDto){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
