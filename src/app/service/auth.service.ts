@@ -31,6 +31,19 @@ export class AuthService {
     );
   }
 
+  changePassword(username, otp, confirmPassword, newPassword) {
+    let req = {
+      email: username,
+      otp: otp,
+      confirmPassword: confirmPassword,
+      newPassword: newPassword
+    };
+    return this._http.post<ServerResponse>(
+      PathConstant.API_ENDPOINT + 'public/forgetPassword',
+      req
+    );
+  }
+
   verifyOtp(username, otp) {
     let req = {
       email: username,

@@ -99,6 +99,10 @@ export class DialogContentExampleDialog {
   secondFormGroup = this._formBuilder.group({
     secondCtrl: ['', Validators.required],
   });
+  thirdFormGroup = this._formBuilder.group({
+    confirmPassword: ['', Validators.required],
+    newPassword: ['', Validators.required],
+  });
   isEditable = false;
 
   constructor(private util: UtilService, private authService: AuthService) {}
@@ -112,6 +116,21 @@ export class DialogContentExampleDialog {
         // this.util.toastr(err.error.message, false);
       }
     );
+  }
+
+  resetPassword() {
+    this.authService.changePassword(
+      this.firstFormGroup.get('firstCtrl')?.value,
+      this.fullOtp(),
+      this.thirdFormGroup.get('confirmPassword')?.value,
+      this.thirdFormGroup.get('newPassword')?.value,
+    ).subscribe(
+      res => {
+        this.util.toastr(res.message, false);
+      }, err => {
+        this.util.toastr(err.error.message, true);
+      }
+    )
   }
 
   isOtp = false;
