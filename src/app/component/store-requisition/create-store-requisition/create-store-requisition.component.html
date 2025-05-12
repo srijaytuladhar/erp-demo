@@ -24,11 +24,11 @@
               <div *ngFor=" let item of items.controls; let i=index"[formGroupName]="i">
                 <td>
                 <select class="form-control" id="item" formControlName="name">
-                  <option value="" disabled>Select an item </option>
+                  <option value="" disabled>Select category </option>
                   <option *ngFor="let i of itemList" [value]="i.name">{{ i.name }} | Remaining: {{ i.stock}}</option>
                 </select>
                 <div *ngIf="items.at(i).get('name')?.invalid && items.at(i).get('name')?.touched" class="text-danger">
-                  Please select an item.
+                  Please select an category.
                 </div>
                 
               <input class="form-control"type="number"placeholder="stock"formControlName="quantity"/>  <br>

@@ -14,13 +14,16 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { ProductRequestFormDto } from '../../../model/productRequestForm-dto';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { UsersService } from '../../../service/users.service';
+import { DialogUtilService } from '../../utils/dialog-util.service';
+import { ItemsService } from '../../../service/items.service';
 
 @Component({
   selector: 'app-product-request-form',
   imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-product-request.component.html',
   styleUrl: './create-product-request.component.css',
-  providers:[ProductFormService, UtilService,provideNativeDateAdapter()],
+  providers:[ProductFormService, UtilService,provideNativeDateAdapter(),UsersService,DialogUtilService,ItemsService],
   
 })
 export class CreateProductRequestComponent implements OnInit {
@@ -32,7 +35,12 @@ export class CreateProductRequestComponent implements OnInit {
     private fb:FormBuilder,
     private router:Router,
     private productFormServices:ProductFormService,
-    private util: UtilService
+    private util: UtilService,
+     private userService:UsersService,
+    private dialogUtilService: DialogUtilService,
+    private itemService: ItemsService,
+
+
   ){}
 
   ngOnInit(): void {
@@ -42,6 +50,7 @@ export class CreateProductRequestComponent implements OnInit {
       purpose:['',Validators.required],
       dateOfRequirement:['',Validators.required],
       items:this.fb.array([]),
+      assignedTeamMember: [null]
  });
  this.addProductDetails();
  this.productForm.reset();
@@ -49,6 +58,9 @@ export class CreateProductRequestComponent implements OnInit {
   }
 saveProductRequest(){
   if(this.productForm.valid){
+      this.dialogUtilService.openSignatureDialog(this.productForm, 'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
+        if (selectedSignature) {
+
 
     const formValue=this.productForm.value;
     const formattedDate = this.formatDate(new Date(formValue.dateOfRequirement));
@@ -65,7 +77,9 @@ saveProductRequest(){
       err =>{
         this.util.toastr(err.error.message, true);
       }
-    )
+    );
+    }
+    });
   }
   else{
     this.util.toastr('Please fill all the fields', true);
