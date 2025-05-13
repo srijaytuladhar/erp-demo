@@ -30,8 +30,8 @@
                   </button>
                 </td>
                 <td>{{ request.id }}</td>
-                <td>{{ request.stage }}</td>
-                <td>{{ request.status }}</td>
+                <td><label class="badge bg-light text-dark">{{request.stage}}</label></td>
+                <td><span class="badge {{request.status === 'APPROVED' ? 'bg-success' : request.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{request.status}}</span></td>
                 <td>{{ item.description }}</td>
                 <td>{{ item.specification }}</td>
                 <td>{{ 'TODO' }}</td>

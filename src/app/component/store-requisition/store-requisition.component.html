@@ -1,11 +1,8 @@
 <h2>Store Requisition</h2>
+<button class="btn btn-success mt-4" (click)="routeToCreate()">Make Store Requisition</button>
 
+<h4 class="mt-4">List of Store Requisition</h4>
 
-<button class="btn btn-success" (click)="routeToCreate()">Make Store Requisition</button>
-
-
-<div class="mt-5"></div>
-<p>show list of current store requisition</p>
 <table class="table">
     <thead>
         <tr>
@@ -21,8 +18,8 @@
         <tr *ngFor="let s of storeList">
             <td><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView()"></mat-icon>
             <td>{{ s.id}}</td>
-            <td>{{ s.stage}}</td>
-            <td>{{ s.status}}</td>
+            <td><label class="badge bg-light text-dark">{{s.stage}}</label></td>
+            <td><span class="badge {{s.status === 'APPROVED' ? 'bg-success' : s.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{s.status}}</span></td>
             <td>{{s.usedProject}}</td>
             <td  class="hover">{{s.purpose}}</td>
         </tr>
