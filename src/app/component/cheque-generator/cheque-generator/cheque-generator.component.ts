@@ -86,7 +86,6 @@ export class ChequeGeneratorComponent implements OnInit {
         // Get the width and height of the canvas in pixels
         const canvasWidth = canvas.width;
         const canvasHeight = canvas.height;
-  
         // Convert canvas dimensions from pixels to millimeters (1px = 0.264583mm)
         const pdfWidth = canvasWidth * 0.264583; // Width in mm
         const pdfHeight = canvasHeight * 0.264583; // Height in mm

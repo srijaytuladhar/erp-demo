@@ -4,7 +4,7 @@
       <mat-nav-list>
         <a mat-list-item (click)="route('/home/dashboard')"><label class="item">Dashboard</label></a>
         <mat-accordion>
-        <mat-expansion-panel>
+        <mat-expansion-panel *ngIf="isSuperAdmin()">
           <mat-expansion-panel-header>
             <mat-panel-title>Super Admin</mat-panel-title>
           </mat-expansion-panel-header>

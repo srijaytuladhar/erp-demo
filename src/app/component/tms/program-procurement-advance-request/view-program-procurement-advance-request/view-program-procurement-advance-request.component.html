@@ -53,6 +53,7 @@
         <div class="mt-4">
             <b>Checked by (Finance & Operations Department): </b>
             <ng-container *ngIf="programProcurementAdvanceRequest.checkedBy !== 'N/A'; else pendingApproval">
+                <!-- <span class="text-danger" style="font-size: 2em;">REJECTED</span> -->
                 <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.checkedBySignature" class="user-signature" /> 
                 <span style="margin-left: 20px;">Date: <b>{{programProcurementAdvanceRequest.checkedDate}}</b></span><br>
             </ng-container>
