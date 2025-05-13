@@ -33,7 +33,7 @@
   
       <mat-form-field>
         <mat-label>Select Category</mat-label>
-        <mat-select formControlName="categoryName">
+        <mat-select formControlName="category">
           <mat-option *ngFor="let cat of categories" [value]="cat.id">
             {{ cat.categoryName }}
           </mat-option>
