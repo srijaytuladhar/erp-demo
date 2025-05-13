@@ -38,10 +38,15 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
       res =>{ 
         this.grandTotal = res.expenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
         this.programProcurementAdvanceRequest=res;
+        this.mapRejected.stage = res.stage;
+        if (res.status === 'REJECTED') {
+          this.mapRejected.flag = true;
+        }
       },err =>{
           this.util.toastr(err.error.message, true);
       }
     );
+
   }
 
   goBack() {
@@ -50,6 +55,14 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
 
   returnAmountInWords(): string {
     return this.amountUtil.amountInWords(this.grandTotal, false);
+  }
+
+  mapRejected: {stage: string, flag: boolean} = {stage: '', flag: false};
+
+  isRejected(stage: string): boolean {
+    if (this.mapRejected.stage === stage && this.mapRejected.flag) {
+      return true;
+    } return false;
   }
 
 }
