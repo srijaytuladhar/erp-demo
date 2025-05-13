@@ -10,6 +10,8 @@
         <tr>
           <th scope="col">Action</th>
           <th scope="col">ID</th> 
+          <th scope="col">Status</th> 
+          <th scope="col">Stage</th> 
           <th scope="col">Description</th>
           <th scope="col">Specification</th>
           <th scope="col">Requested By</th>
@@ -28,6 +30,8 @@
                   </button>
                 </td>
                 <td>{{ request.id }}</td>
+                <td>{{ request.stage }}</td>
+                <td>{{ request.status }}</td>
                 <td>{{ item.description }}</td>
                 <td>{{ item.specification }}</td>
                 <td>{{ 'TODO' }}</td>

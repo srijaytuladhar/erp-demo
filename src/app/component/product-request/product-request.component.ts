@@ -48,6 +48,8 @@ export class ProductRequestComponent implements OnInit {
               nameOfProject: entry.nameOfProject,
               purpose: entry.purpose,
               dateOfRequirement: entry.dateOfRequirement,
+              stage: entry.stage,
+              status:entry.status,
               items: []
             });
           }
@@ -63,7 +65,6 @@ export class ProductRequestComponent implements OnInit {
         });
   
         this.productRequestList = Array.from(groupedMap.values());
-        // console.log('Grouped Requests:', this.productRequestList);
       },
       err => {
         this.util.toastr(err.error.message, true);
@@ -71,7 +72,6 @@ export class ProductRequestComponent implements OnInit {
     );
   }
   
-
   makeRequest(){
     this.router.navigate([ '/home/pr-form/request' ]);
   }

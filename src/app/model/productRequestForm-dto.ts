@@ -4,6 +4,8 @@ export class ProductRequestFormDto{
     nameOfProject:string;
     purpose:string;
     dateOfRequirement:Date;
+    stage:string;
+    status:string;
     items:ItemsDto[];
 
 }

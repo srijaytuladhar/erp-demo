@@ -20,7 +20,6 @@ import { AmountUtilService } from '../../utils/amount-utils/amount-util.service'
 export class ViewProductOrderComponent implements OnInit {
 
   productOrderList:ProductOrderFormDto[]=[];
-  // viewDto:ProductOrderFormDto;
   viewDto: ProductOrderFormDto = new ProductOrderFormDto(); 
   selectedProduct:any;
 
@@ -50,5 +49,4 @@ export class ViewProductOrderComponent implements OnInit {
   viewProduct(id:number){
     this.selectedProduct=this.productOrderList.find(product=>product.id === id);
   }
-
 }

@@ -20,7 +20,7 @@ export class StoreRequisitionComponent implements OnInit {
 
 
 
-    storeList:StoreRequisitionDto[]=[];
+  storeList:StoreRequisitionDto[]=[];
   constructor(
     private router: Router,
     public storeRequisitionServices:StoreRequisitionService

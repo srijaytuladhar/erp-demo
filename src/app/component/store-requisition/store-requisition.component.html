@@ -11,18 +11,20 @@
         <tr>
         <th scope="col">Action</th>
         <th scope="col">ID</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Status</th>
         <th scope="col">Project to be Used</th>
         <th scope="col">Purpose</th>
-       
     </tr>
     </thead>
     <tbody class="table-group-divider">
         <tr *ngFor="let s of storeList">
             <td><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView()"></mat-icon>
             <td>{{ s.id}}</td>
+            <td>{{ s.stage}}</td>
+            <td>{{ s.status}}</td>
             <td>{{s.usedProject}}</td>
             <td  class="hover">{{s.purpose}}</td>
-
         </tr>
     </tbody>
 </table>

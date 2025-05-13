@@ -7,6 +7,8 @@ export class StoreRequisitionDto{
     usedProject:string;
     purpose:string;
     item:string;
+    stage:string;
+    status:string;
     items:ItemDto[]; 
     assignedTeamMember:string
 

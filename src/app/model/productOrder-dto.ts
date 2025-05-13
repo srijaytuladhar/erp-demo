@@ -7,6 +7,9 @@ export class ProductOrderFormDto{
     vat?: number;
     grandTotal?: number;
     amountWords?:string;
+
+    stage: string;
+    status: string;
     products:ProductDto[];
 }
 

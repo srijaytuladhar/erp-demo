@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ProductOrderFormDto } from '../model/productOrder-dto';
 import { ServerResponse } from '../model/server-response-dto';
@@ -17,7 +17,11 @@ export class ProductOrderService {
   }
 
   createProductOrder(productOrderForm:ProductOrderFormDto){
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'product-order/request',productOrderForm)
+    let headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+    });
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'product-order/request',productOrderForm, {headers: headers})
   }
   fetchById(id:number):Observable<ProductOrderFormDto>{
     return this._http.get<ProductOrderFormDto>(PathConstant.API_ENDPOINT+`product-order/${id}`)

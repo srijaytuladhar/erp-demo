@@ -11,13 +11,14 @@ import { FormGroup } from '@angular/forms';
 import { faPen, faTrash, faEye } from '@fortawesome/free-solid-svg-icons';
 import { Router } from '@angular/router';
 import { UtilService } from '../../service/util.service';
+import { DialogUtilService } from '../utils/dialog-util.service';
 
 @Component({
   selector: 'app-product-order',
   imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './product-order.component.html',
   styleUrl: './product-order.component.css',
-  providers:[ProductOrderService]
+  providers:[ProductOrderService,DialogUtilService]
 })
 export class ProductOrderComponent implements OnInit {
 
@@ -32,7 +33,8 @@ export class ProductOrderComponent implements OnInit {
     constructor(
       private router:Router,
       private productOrderServices:ProductOrderService,
-      private util:UtilService
+      private util:UtilService,
+      private dialogUtilService: DialogUtilService,
     ){}
 
   ngOnInit(): void {
@@ -47,6 +49,8 @@ export class ProductOrderComponent implements OnInit {
               address:entry.address,
               email:entry.email,
               phoneNumber:entry.phoneNumber,
+              stage: entry.stage,
+              status: entry.status,
               products:[]
 
             });
@@ -69,10 +73,25 @@ export class ProductOrderComponent implements OnInit {
     );
   }
   makeRequest(){
-    this.router.navigate([ '/home/po-form/request' ]);
+    this.router.navigate(['/home/po-form/request' ]);
   }
   routeToView(id: number): void {
     this.router.navigate([`/home/po-form/view/${id}`]);
   }
 
+  isAssigned(productOrder:any):boolean{
+    return this.isLoggedInUser() !== productOrder.submittedById && productOrder.status === 'PENDING';
+  }
+   isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+   approveRejectAction(productOrder: ProductDto) {
+      this.dialogUtilService.accept(productOrder, 'PRODUCT_ORDER').subscribe(
+        result => {
+          if (result) {
+            this. ngOnInit();
+          }
+        }
+      );
+    }
 }
