@@ -26,5 +26,4 @@ export class ProductOrderService {
   fetchById(id:number):Observable<ProductOrderFormDto>{
     return this._http.get<ProductOrderFormDto>(PathConstant.API_ENDPOINT+`product-order/${id}`)
   }
- 
 }
