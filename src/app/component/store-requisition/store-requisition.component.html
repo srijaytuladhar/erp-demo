@@ -16,7 +16,7 @@
     </thead>
     <tbody class="table-group-divider">
         <tr *ngFor="let s of storeList">
-            <td><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView()"></mat-icon>
+            <td><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView(s.id)"></mat-icon>
             <td>{{ s.id}}</td>
             <td><label class="badge bg-light text-dark">{{s.stage}}</label></td>
             <td><span class="badge {{s.status === 'APPROVED' ? 'bg-success' : s.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{s.status}}</span></td>

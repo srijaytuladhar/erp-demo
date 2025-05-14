@@ -43,7 +43,7 @@ export class StoreRequisitionComponent implements OnInit {
     this.router.navigate(['/home/create-store-requisition']);
   }
 
-  routeToView() {
-    this.router.navigate(['/home/store-requisition/1']);
+  routeToView(id) {
+    this.router.navigate(['/home/store-requisition/' + id]);
   }
 }
