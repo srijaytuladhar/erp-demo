@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UsersDto } from '../../../model/users-dto';
@@ -22,9 +22,11 @@ import { UtilService } from '../../../service/util.service';
   styleUrl: './user-create.component.css',
   providers: [UsersService,  UtilService, UsersService]
 })
-export class UserCreateComponent {
+export class UserCreateComponent implements OnInit {
 
   userForm:FormGroup
+  userRole:UsersDto[]=[];
+  roles:string[]=[];
 
   constructor(
     private fb:FormBuilder,
@@ -41,10 +43,17 @@ export class UserCreateComponent {
       date_joined:['',Validators.required],
       position:['',Validators.required],
       email:['',Validators.required],
-      fullName:['',Validators.required]
-     
+      fullName:['',Validators.required],     
     });
+  
   }
+  ngOnInit(): void {
+    this.userServices.getRoles().subscribe({
+    next: (data) => this.roles = data,
+    error: () => this.util.toastr('Failed to load roles', true)
+  });
+  }
+
   goBack(){
     this.router.navigate(['/home/user']);
   }
@@ -67,3 +76,7 @@ export class UserCreateComponent {
     }
   }
 }
+function ngOnInit() {
+  throw new Error('Function not implemented.');
+}
+
