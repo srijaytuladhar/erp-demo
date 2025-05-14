@@ -35,50 +35,76 @@
             </tbody>
         </table>
     </div>
-    <div class="mt-5">
-        <div class="mt-4" *ngIf="showStageDiv(0)">
+    <div class="container mt-5">
+      <div class="row gy-4">
+        <div class="col-md-6" *ngIf="showStageDiv(0)">
             <b>Signature (Person Requesting Advance):</b>
             <ng-container *ngIf="programProcurementAdvanceRequest.submittedBy !== 'N/A'"> 
-                <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.submittedBySignature" class="user-signature" /> 
-                <span style="margin-left: 20px;">Date: <b>{{programProcurementAdvanceRequest.submittedDate}}</b></span>
+                <p><strong>Name:</strong> {{programProcurementAdvanceRequest.submittedBy}}</p>
+                <p><strong>Signature:</strong>
+                <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.submittedBySignature" class="user-signature" /><br />
+                </p>
+                <p><strong>Date:</strong>  {{programProcurementAdvanceRequest.submittedDate}}</p>
             </ng-container>
         </div>
-        <div class="mt-4" *ngIf="showStageDiv(1)">
-            <b>Verified by (Line Manager): </b>
-            <ng-container *ngIf="programProcurementAdvanceRequest.verifiedBy !== 'N/A'; else pendingApproval">
-                <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.verifiedBySignature" class="user-signature" /> 
-                <span style="margin-left: 20px;">Date: <b>{{programProcurementAdvanceRequest.verifiedDate}}</b></span><br>
-            </ng-container>
+        <div class="col-md-6" *ngIf="showStageDiv(1)">
+            <div *ngIf="!isRejected(1)">
+                <b>Verified by (Line Manager): </b>
+                <ng-container *ngIf="programProcurementAdvanceRequest.verifiedBy !== 'N/A'; else pendingApproval">
+                    <p><strong>Name:</strong> {{programProcurementAdvanceRequest.verifiedBy}}</p>
+                    <p><strong>Signature:</strong>
+                    <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.verifiedBySignature" class="user-signature" /><br />
+                    </p>
+                    <p><strong>Date:</strong>  {{programProcurementAdvanceRequest.verifiedDate}}</p>
+                </ng-container>
+            </div>
+            <div *ngIf="isRejected(1)">
+                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{programProcurementAdvanceRequest.verifiedBy}}</strong>
+                <p><strong>Remarks: </strong>{{programProcurementAdvanceRequest.rejectedRemarks}}</p>
+            </div>
         </div>
-        <div class="mt-4" *ngIf="showStageDiv(2)">
-            <b>Checked by (Finance & Operations Department): </b>
-            <ng-container *ngIf="programProcurementAdvanceRequest.checkedBy !== 'N/A'; else pendingApproval">
-                <!-- <span class="text-danger" style="font-size: 2em;">REJECTED</span> -->
-                <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.checkedBySignature" class="user-signature" /> 
-                <span style="margin-left: 20px;">Date: <b>{{programProcurementAdvanceRequest.checkedDate}}</b></span><br>
-            </ng-container>
+        <div class="col-md-6" *ngIf="showStageDiv(2)">
+            <div *ngIf="!isRejected(2)">
+                <b>Checked by (Finance & Operations Department): </b>
+                <ng-container *ngIf="programProcurementAdvanceRequest.checkedBy !== 'N/A'; else pendingApproval">
+                    <!-- <span class="text-danger" style="font-size: 2em;">REJECTED</span> -->
+                    <p><strong>Name:</strong> {{programProcurementAdvanceRequest.checkedBy}}</p>
+                    <p><strong>Signature:</strong>
+                    <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.checkedBySignature" class="user-signature" /><br />
+                    </p>
+                    <p><strong>Date:</strong>  {{programProcurementAdvanceRequest.checkedDate}}</p>
+                </ng-container>
+            </div>
+            <div *ngIf="isRejected(2)">
+                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{programProcurementAdvanceRequest.checkedBy}}</strong>
+                <p><strong>Remarks: </strong>{{programProcurementAdvanceRequest.rejectedRemarks}}</p>
+            </div>
         </div>
-        <div class="mt-4" *ngIf="showStageDiv(3)">
+        <div class="col-md-6" *ngIf="showStageDiv(3)">
             <div *ngIf="!isRejected(3)">
-                <ng-container *ngIf="programProcurementAdvanceRequest.approvedBy !== 'N/A'; else pendingApproval">
                 <b>Approved by (Executive Director/Manager): </b>
-                <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.approvedBySignature"class="user-signature" />
-                <span style="margin-left: 20px;">Date: <b>{{ programProcurementAdvanceRequest.approvedDate }}</b></span>
-            </ng-container>
+                <ng-container *ngIf="programProcurementAdvanceRequest.approvedBy !== 'N/A'; else pendingApproval">
+                    <p><strong>Name:</strong> {{programProcurementAdvanceRequest.approvedBy}}</p>
+                    <p><strong>Signature:</strong>
+                    <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.approvedBySignature" class="user-signature" /><br />
+                    </p>
+                    <p><strong>Date:</strong>  {{programProcurementAdvanceRequest.approvedDate}}</p>
+                </ng-container>
             </div>
             
             <div *ngIf="isRejected(3)">
                 <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{programProcurementAdvanceRequest.approvedBy}}</strong>
-                <p><strong>Remarks: </strong>TODO REMARKS....</p>
+                <p><strong>Remarks: </strong>{{programProcurementAdvanceRequest.rejectedRemarks}}</p>
             </div>
           </div>
+      </div>
     </div>
 </div>
 
 <app-pdf-download></app-pdf-download>
 
 <ng-template #pendingApproval>
-    <span><strong>PENDING (Sent for Approval)</strong></span>
+    <br><span><strong>PENDING (Sent for Approval)</strong></span>
 </ng-template>
 <ng-template #rejectedApproval>
     <span><strong class="text-danger">REJECTED BY: </strong></span>

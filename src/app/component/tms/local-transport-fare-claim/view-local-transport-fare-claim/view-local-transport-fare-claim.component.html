@@ -26,7 +26,7 @@
     </div>
     <div class="container mt-5">
       <div class="row gy-4">
-        <div class="col-md-4">
+        <div class="col-md-6">
           <h5>Claimed by:</h5>
           <div *ngIf="localTransportFareClaim.submittedBy !== 'N/A'">
             <p><strong>Name:</strong> {{localTransportFareClaim.submittedBy}}</p>
@@ -36,40 +36,58 @@
             <p><strong>Date:</strong>  {{localTransportFareClaim.submittedDate}}</p>
           </div>
         </div>
-        <div class="col-md-4">
-          <h5>Certified by (Line Manager):</h5>
-          <div *ngIf="localTransportFareClaim.verifiedBy !== 'N/A'; else pendingApproval">
-            <p><strong>Name:</strong> {{localTransportFareClaim.verifiedBy}}</p>
-            <p><strong>Signature:</strong>
-              <img [src]="'data:image/png;base64,' + localTransportFareClaim.verifiedBySignature" class="user-signature" /><br />
-            </p>
-            <p><strong>Date:</strong>  {{localTransportFareClaim.verifiedDate}}</p>
+        <div class="col-md-6" *ngIf="showStageDiv(1)">
+          <div *ngIf="!isRejected(1)">
+            <h5>Certified by (Line Manager):</h5>
+            <div *ngIf="localTransportFareClaim.verifiedBy !== 'N/A'; else pendingApproval">
+              <p><strong>Name:</strong> {{localTransportFareClaim.verifiedBy}}</p>
+              <p><strong>Signature:</strong>
+                <img [src]="'data:image/png;base64,' + localTransportFareClaim.verifiedBySignature" class="user-signature" /><br />
+              </p>
+              <p><strong>Date:</strong>  {{localTransportFareClaim.verifiedDate}}</p>
+            </div>
+          </div>
+          <div *ngIf="isRejected(1)">
+            <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{localTransportFareClaim.verifiedBy}}</strong>
+            <p><strong>Remarks: </strong>{{localTransportFareClaim.rejectedRemarks}}</p>
           </div>
         </div>
-        <div class="col-md-4">
-          <h5>Checked by (Finance):</h5>
-          <div *ngIf="localTransportFareClaim.checkedBy !== 'N/A'; else pendingApproval">
-            <p><strong>Name:</strong> {{localTransportFareClaim.checkedBy}}</p>
-            <p><strong>Signature:</strong>
-              <img [src]="'data:image/png;base64,' + localTransportFareClaim.checkedBySignature" class="user-signature" /><br />
-            </p>
-            <p><strong>Date:</strong>  {{localTransportFareClaim.checkedDate}}</p>
+        <div class="col-md-6" *ngIf="showStageDiv(2)">
+          <div *ngIf="!isRejected(2)">
+            <h5>Checked by (Finance):</h5>
+            <div *ngIf="localTransportFareClaim.checkedBy !== 'N/A'; else pendingApproval">
+              <p><strong>Name:</strong> {{localTransportFareClaim.checkedBy}}</p>
+              <p><strong>Signature:</strong>
+                <img [src]="'data:image/png;base64,' + localTransportFareClaim.checkedBySignature" class="user-signature" /><br />
+              </p>
+              <p><strong>Date:</strong>  {{localTransportFareClaim.checkedDate}}</p>
+            </div>
+          </div>
+          <div *ngIf="isRejected(2)">
+            <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{localTransportFareClaim.checkedBy}}</strong>
+            <p><strong>Remarks: </strong>{{localTransportFareClaim.rejectedRemarks}}</p>
           </div>
         </div>
-        <div class="col-md-4">
-          <h5>Approved by (Executive Director/Manager):</h5>
-          <div *ngIf="localTransportFareClaim.approvedBy !== 'N/A'; else pendingApproval">
-            <p><strong>Name:</strong> {{localTransportFareClaim.approvedBy}}</p>
-            <p><strong>Signature:</strong>
-              <img [src]="'data:image/png;base64,' + localTransportFareClaim.approvedBySignature" class="user-signature" /><br />
-            </p>
-            <p><strong>Date:</strong>  {{localTransportFareClaim.approvedDate}}</p>
+        <div class="col-md-6" *ngIf="showStageDiv(3)">
+          <div *ngIf="!isRejected(3)">
+            <h5>Approved by (Executive Director/Manager):</h5>
+            <div *ngIf="localTransportFareClaim.approvedBy !== 'N/A'; else pendingApproval">
+              <p><strong>Name:</strong> {{localTransportFareClaim.approvedBy}}</p>
+              <p><strong>Signature:</strong>
+                <img [src]="'data:image/png;base64,' + localTransportFareClaim.approvedBySignature" class="user-signature" /><br />
+              </p>
+              <p><strong>Date:</strong>  {{localTransportFareClaim.approvedDate}}</p>
+            </div>
+          </div>
+          <div *ngIf="isRejected(3)">
+            <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{localTransportFareClaim.approvedBy}}</strong>
+            <p><strong>Remarks: </strong>{{localTransportFareClaim.rejectedRemarks}}</p>
           </div>
         </div>
-        <div class="col-md-4">
+        <!-- <div class="col-md-4">
           <h5>Received by</h5>
           <p><strong>Name:</strong> signature</p>
-        </div>
+        </div> -->
       </div>
     </div>
 </div>
@@ -78,4 +96,8 @@
 
 <ng-template #pendingApproval>
   <span><strong>PENDING (Sent for Approval)</strong></span>
+</ng-template>
+
+<ng-template #rejectedApproval>
+    <span><strong class="text-danger">REJECTED BY: </strong></span>
 </ng-template>

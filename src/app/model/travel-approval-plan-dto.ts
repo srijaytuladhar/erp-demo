@@ -34,5 +34,5 @@ export class TravelApprovalPlanDto {
 
     stage: string;
     status: string;
-
+    rejectedRemarks: string;
 }

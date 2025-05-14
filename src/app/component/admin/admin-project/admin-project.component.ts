@@ -11,6 +11,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogComponent } from '../../utils/dialog/dialog.component';
 
 @Component({
   selector: 'app-admin-project',
@@ -23,6 +25,7 @@ export class AdminProjectComponent {
     projectList: ProjectDto[] = [];
   
     constructor(
+      private dialog: MatDialog,
       private router: Router,
       private util: UtilService,
       private projectService: ProjectService
@@ -48,15 +51,26 @@ export class AdminProjectComponent {
     }
   
     deleteProject(id: number) {
-      this.projectService.deleteProject(id).subscribe(
-        res => {
-          this.util.toastr("Project deleted successfully", false);
-          this.fetchAll();
-        },
-        err => {
-          this.util.toastr("Error", true);
+      const dialogRef = this.dialog.open(DialogComponent, {
+        data: {
+          title: 'Confirm',
+          message: 'Do you want to delete this project?'
         }
-      );
-    }
+      });
+  
+      dialogRef.afterClosed().subscribe(result => {
+        if (result === true) {
+        this.projectService.deleteProject(id).subscribe(
+          res => {
+            this.util.toastr("Project deleted successfully", false);
+            this.fetchAll();
+          },
+          err => {
+            this.util.toastr("Error", true);
+          }
+        );
+      }
+    })
+  }
 
 }

@@ -9,6 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { LogoComponent } from "../../../common/logo/logo.component";
+import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
 
 @Component({
   selector: 'app-view-event-report',
@@ -30,11 +31,14 @@ export class ViewEventReportComponent implements OnInit{
 
   }
 
+  progressMap = StageProgressUtil.progressMap;
+
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.eventReportService.fetchById(Number(idParam)).subscribe(
       res =>{
-        this.eventReport=res;
+        this.eventReport=res;   
+        this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
       },err =>{
           this.util.toastr(err.error.message, true);
       }
@@ -44,5 +48,13 @@ export class ViewEventReportComponent implements OnInit{
   goBack() {
     this.router.navigate(['/home/event-report']);
   }
+  
+  showStageDiv(index): boolean {
+    return StageProgressUtil.showStageDiv(index, this.progressMap);
+  }
 
+  isRejected(index):boolean {
+    console.log(this.progressMap)
+    return this.progressMap[index].rejected;
+  }
 }

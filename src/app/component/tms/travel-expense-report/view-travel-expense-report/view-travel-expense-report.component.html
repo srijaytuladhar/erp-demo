@@ -132,34 +132,52 @@
             <p><strong>Date:</strong>  {{travelExpense.submittedDate}}</p>
           </div>
         </div>
-        <div class="col-md-6">
-            <h5>Reviewed By (Line Manager):</h5>
-            <div *ngIf="travelExpense.verifiedBy !== 'N/A'; else pendingApproval">
-                <p><strong>Name:</strong> {{travelExpense.verifiedBy}}</p>
-                <p><strong>Signature:</strong>
-                  <img [src]="'data:image/png;base64,' + travelExpense.verifiedBySignature" class="user-signature" /><br />
-                </p>
-                <p><strong>Date:</strong>  {{travelExpense.verifiedDate}}</p>
+        <div class="col-md-6" *ngIf="showStageDiv(1)">
+            <div *ngIf="!isRejected(1)">
+                <h5>Reviewed By (Line Manager):</h5>
+                <div *ngIf="travelExpense.verifiedBy !== 'N/A'; else pendingApproval">
+                    <p><strong>Name:</strong> {{travelExpense.verifiedBy}}</p>
+                    <p><strong>Signature:</strong>
+                    <img [src]="'data:image/png;base64,' + travelExpense.verifiedBySignature" class="user-signature" /><br />
+                    </p>
+                    <p><strong>Date:</strong>  {{travelExpense.verifiedDate}}</p>
+                </div>
+            </div>
+            <div *ngIf="isRejected(1)">
+                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelExpense.verifiedBy}}</strong>
+                <p><strong>Remarks: </strong>{{travelExpense.rejectedRemarks}}</p>
             </div>
         </div>
-        <div class="col-md-6">
-            <h5>Checked By (Finance Department):</h5>
-            <div *ngIf="travelExpense.checkedBy !== 'N/A'; else pendingApproval">
-                <p><strong>Name:</strong> {{travelExpense.checkedBy}}</p>
-                <p><strong>Signature:</strong>
-                  <img [src]="'data:image/png;base64,' + travelExpense.checkedBySignature" class="user-signature" /><br />
-                </p>
-                <p><strong>Date:</strong>  {{travelExpense.checkedDate}}</p>
-              </div>
+        <div class="col-md-6" *ngIf="showStageDiv(2)">
+            <div *ngIf="!isRejected(2)">
+                <h5>Checked By (Finance Department):</h5>
+                <div *ngIf="travelExpense.checkedBy !== 'N/A'; else pendingApproval">
+                    <p><strong>Name:</strong> {{travelExpense.checkedBy}}</p>
+                    <p><strong>Signature:</strong>
+                    <img [src]="'data:image/png;base64,' + travelExpense.checkedBySignature" class="user-signature" /><br />
+                    </p>
+                    <p><strong>Date:</strong>  {{travelExpense.checkedDate}}</p>
+                </div>
+            </div>
+            <div *ngIf="isRejected(2)">
+                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelExpense.checkedBy}}</strong>
+                <p><strong>Remarks: </strong>{{travelExpense.rejectedRemarks}}</p>
+            </div>
         </div>
-        <div class="col-md-6">
-            <h5>Approved By (Executive Director/Manager):</h5>
-            <div *ngIf="travelExpense.approvedBy !== 'N/A'; else pendingApproval">
-                <p><strong>Name:</strong> {{travelExpense.approvedBy}}</p>
-                <p><strong>Signature:</strong>
-                  <img [src]="'data:image/png;base64,' + travelExpense.approvedBySignature" class="user-signature" /><br />
-                </p>
-                <p><strong>Date:</strong>  {{travelExpense.approvedDate}}</p>
+        <div class="col-md-6" *ngIf="showStageDiv(3)">
+            <div *ngIf="!isRejected(3)">
+                <h5>Approved By (Executive Director/Manager):</h5>
+                <div *ngIf="travelExpense.approvedBy !== 'N/A'; else pendingApproval">
+                    <p><strong>Name:</strong> {{travelExpense.approvedBy}}</p>
+                    <p><strong>Signature:</strong>
+                    <img [src]="'data:image/png;base64,' + travelExpense.approvedBySignature" class="user-signature" /><br />
+                    </p>
+                    <p><strong>Date:</strong>  {{travelExpense.approvedDate}}</p>
+                </div>
+            </div>
+            <div *ngIf="isRejected(3)">
+                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelExpense.approvedBy}}</strong>
+                <p><strong>Remarks: </strong>{{travelExpense.rejectedRemarks}}</p>
             </div>
         </div>
       </div>
@@ -169,4 +187,8 @@
 
 <ng-template #pendingApproval>
     <span><strong>PENDING (Sent for Approval)</strong></span>
+</ng-template>
+
+<ng-template #rejectedApproval>
+    <span><strong class="text-danger">REJECTED BY: </strong></span>
 </ng-template>

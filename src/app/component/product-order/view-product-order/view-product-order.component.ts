@@ -9,6 +9,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { UtilService } from '../../../service/util.service';
 import { LogoComponent } from "../../common/logo/logo.component";
 import { AmountUtilService } from '../../utils/amount-utils/amount-util.service';
+import { StageProgressUtil } from '../../common/stage-progress/stage-progress-util';
 
 @Component({
   selector: 'app-view-product-order',
@@ -30,6 +31,9 @@ export class ViewProductOrderComponent implements OnInit {
     private route:ActivatedRoute,
     private amountUtil: AmountUtilService
   ) {}
+
+  progressMap = StageProgressUtil.progressMap;
+
   ngOnInit(): void {
     const idParam=this.route.snapshot.paramMap.get('id')
     this.productOrderServices.fetchById(Number(idParam)).subscribe(
@@ -37,6 +41,7 @@ export class ViewProductOrderComponent implements OnInit {
 
         this.viewDto=res;
         this.viewDto.amountWords = this.amountUtil.amountInWords(this.viewDto.grandTotal, false)
+        this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
       },err=>{
         this.util.toastr(err.error.message,true);
       }
@@ -48,5 +53,14 @@ export class ViewProductOrderComponent implements OnInit {
   }
   viewProduct(id:number){
     this.selectedProduct=this.productOrderList.find(product=>product.id === id);
+  }
+
+  showStageDiv(index): boolean {
+    return StageProgressUtil.showStageDiv(index, this.progressMap);
+  }
+
+  isRejected(index):boolean {
+    console.log(this.progressMap)
+    return this.progressMap[index].rejected;
   }
 }

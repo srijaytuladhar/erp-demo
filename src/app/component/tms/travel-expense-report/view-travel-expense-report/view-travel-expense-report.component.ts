@@ -9,6 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from "../../../utils/pdf-utils/pdf-download/pdf-download.component";
 import { LogoComponent } from "../../../common/logo/logo.component";
+import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
 
 @Component({
   selector: 'app-view-travel-expense-report',
@@ -28,12 +29,15 @@ export class ViewTravelExpenseReportComponent {
     ){
   
     }
+
+    progressMap = StageProgressUtil.progressMap;
   
     ngOnInit(): void {
       const idParam = this.route.snapshot.paramMap.get('id');
       this.travelExpenseReportService.fetchById(Number(idParam)).subscribe(
         res =>{
           this.travelExpense=res;
+          this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
         },err =>{
             this.util.toastr(err.error.message, true);
         }
@@ -42,5 +46,13 @@ export class ViewTravelExpenseReportComponent {
   
     goBack() {
       this.router.navigate(['/home/travel-expense']);
+    }
+
+    showStageDiv(index): boolean {
+      return StageProgressUtil.showStageDiv(index, this.progressMap);
+    }
+
+    isRejected(index):boolean {
+      return this.progressMap[index].rejected;
     }
 }

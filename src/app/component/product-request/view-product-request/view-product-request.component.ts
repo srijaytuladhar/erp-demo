@@ -8,6 +8,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ProductRequestFormDto } from '../../../model/productRequestForm-dto';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LogoComponent } from "../../common/logo/logo.component";
+import { StageProgressUtil } from '../../common/stage-progress/stage-progress-util';
 
 @Component({
   selector: 'app-view-product-request',
@@ -29,19 +30,31 @@ export class ViewProductRequestComponent implements OnInit {
     private productRequestServices:ProductFormService
   ){}
 
+  progressMap = StageProgressUtil.progressMap;
+
  ngOnInit(): void {
     const idParam=this.route.snapshot.paramMap.get('id')
     this.productRequestServices.fetchById(Number(idParam)).subscribe(
       res =>{
         this.productRequest=res;
+        this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
       }, err =>{
         this.util.toastr(err.error.message,true);
       }
     )
   }
 
-goBack(){
-  this.router.navigate(['/home/pr-form']);
-}
+  goBack(){
+    this.router.navigate(['/home/pr-form']);
+  }
+
+  showStageDiv(index): boolean {
+    return StageProgressUtil.showStageDiv(index, this.progressMap);
+  }
+
+  isRejected(index):boolean {
+    console.log(this.progressMap)
+    return this.progressMap[index].rejected;
+  }
   
 }

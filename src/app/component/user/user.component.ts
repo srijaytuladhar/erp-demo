@@ -7,11 +7,17 @@ import { HttpClientModule } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { MatIconModule } from '@angular/material/icon';
+import { UtilService } from '../../service/util.service';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
+import { DialogComponent } from '../utils/dialog/dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 
 @Component({
   selector: 'app-user',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule, MatIconModule, MatMenuModule, MatButtonModule],
   templateUrl:'./user.component.html',
   styleUrl: './user.component.css',
   providers:[UsersService]
@@ -23,8 +29,10 @@ export class UserComponent implements OnInit {
     faDelete = faTrash;
 
  constructor(
+    private util: UtilService,
     public userService:UsersService,
-    private router: Router
+    private router: Router,
+    private dialog: MatDialog, 
   ) { }
 
 
@@ -33,6 +41,10 @@ export class UserComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll(){
     this.userService.fetchAllUsers().subscribe(
       res => { 
           this.userList = res;
@@ -57,4 +69,28 @@ export class UserComponent implements OnInit {
         }
       );
   }
+
+  deleteUser(id: number) {
+
+    const dialogRef = this.dialog.open(DialogComponent, {
+      data: {
+        title: 'Confirm',
+        message: 'Do you want to delete this user?'
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === true) {
+        this.userService.deleteUser(id).subscribe(
+          res => {
+            this.util.toastr("User deleted successfully", false);
+            this.fetchAll();
+          },
+          err => {
+            this.util.toastr("Error", true);
+          }
+      );
+      }
+    });
+    }
 }

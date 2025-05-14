@@ -36,4 +36,5 @@ export interface ProgramProcurementAdvanceRequestDto {
 
     stage: string;
     status: string;
+    rejectedRemarks: string;
 }
