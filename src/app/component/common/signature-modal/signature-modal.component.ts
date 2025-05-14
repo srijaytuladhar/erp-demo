@@ -69,10 +69,13 @@ export class SignatureModalComponent{
         this.signature = data.base64SignatureImage;
         if (this.signature !== null) {
           this.isProfileValid = true;
+          console.log(this.isProfileValid)
         }
       },
       (err)=>{
         this.isProfileValid = false;
+          console.log(this.isProfileValid)
+
         // this.util.toastr('Error fetching UserProfile Details', true);
       });
   }

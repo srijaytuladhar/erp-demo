@@ -48,3 +48,9 @@ h6 {
   max-width: 300px;
   margin: 0 auto;
 }
+
+.search-input {
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+  }

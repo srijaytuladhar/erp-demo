@@ -58,7 +58,9 @@ export class ProductRequestComponent implements OnInit {
             specification: entry.specification,
             quantity: entry.quantity,
             rate: entry.rate,
-            totalAmount: entry.totalAmount
+            totalAmount: entry.totalAmount,
+            budgetLine: entry.budgetLine,
+            requestedBy: entry.requestedBy
           };
   
           groupedMap.get(id)!.items.push(item);

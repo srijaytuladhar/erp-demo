@@ -34,11 +34,11 @@
                 <td><span class="badge {{request.status === 'APPROVED' ? 'bg-success' : request.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{request.status}}</span></td>
                 <td>{{ item.description }}</td>
                 <td>{{ item.specification }}</td>
-                <td>{{ 'TODO' }}</td>
+                <td>{{ item.requestedBy }}</td>
                 <td>{{ item.quantity }}</td>
                 <td>{{ item.rate }}</td>
-                <td>{{ item.totalAmount }}</td>
-                <td>{{ 'TODO' }}</td>
+                <td>{{ item.totalAmount ? + item.totalAmount : 'N/A' }}</td>
+                <td>{{ item.budgetLine ? item.budgetLine : 'N/A' }}</td>
               </tr>
             </ng-container>
           </ng-container>

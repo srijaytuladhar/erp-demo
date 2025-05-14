@@ -1,10 +1,12 @@
-<div *ngIf="!isBtnClicked && data.isApproveReject" class="dialog">
+<div *ngIf="!isBtnClicked && data.isApproveReject && isProfileValid" class="dialog">
   <section *ngIf="isProfileValid">
     <h6>Please proceed forward by approving or rejecting the requested form.</h6><br>
     <button class="btn btn-success" (click)="toggleApprove(true)">Approve</button>&nbsp;
     <button class="btn btn-danger ml-4" (click)="toggleApprove(false)">Reject</button>
   </section>
-  <section *ngIf="!isProfileValid">
+  
+</div>
+<section *ngIf="!isProfileValid" class="dialog">
     <mat-dialog-content>
       <h5>Profile setup required before taking actions.</h5>
     <h6>Make sure you have uploaded your signature.</h6> 
@@ -13,8 +15,7 @@
       <button mat-button (click)="closeDialog()">Okay</button>
     </mat-dialog-actions>
   </section>
-</div>
-<form [formGroup]="data.formGroup" *ngIf="isBtnClicked || !data.isApproveReject">
+<form [formGroup]="data.formGroup" *ngIf="(isBtnClicked || !data.isApproveReject) && isProfileValid">
   <div *ngIf="isApprove || !data.isApproveReject">
   <mat-vertical-stepper [linear]="true">
 
@@ -27,7 +28,7 @@
           (selectionChange)="onMemberSelected($event)"
         >
           <!-- Search Input (spacebar + Ctrl+A safe) -->
-            <input
+            <input style="width: 100%;"
               [formControl]="searchControl"
               placeholder="Search team member"
               class="search-input"

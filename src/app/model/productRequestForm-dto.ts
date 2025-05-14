@@ -17,5 +17,6 @@ export class ItemsDto{
        quantity: number;
        rate: number;
        totalAmount: number;
-    
+       budgetLine: string;
+       requestedBy: string;
 }
