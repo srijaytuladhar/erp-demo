@@ -11,9 +11,14 @@ import { Router } from '@angular/router';
 import { UtilService } from '../../service/util.service';
 import { ItemsDto, ProductRequestFormDto } from '../../model/productRequestForm-dto';
 import { faEye } from '@fortawesome/free-solid-svg-icons';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatTooltipModule } from '@angular/material/tooltip';
 @Component({
   selector: 'app-product-request',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [MatIconModule, MatTooltipModule,CommonModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule,MatBadgeModule,MatButtonModule,
+    MatMenuModule,  MatCardModule],
   templateUrl: './product-request.component.html',
   styleUrl: './product-request.component.css',
   providers:[ProductFormService]

@@ -19,7 +19,17 @@
     </thead>
     <tbody class="table-group-divider">
         <tr *ngFor="let s of storeList">
-            <td><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="visibility" (click)="routeToView()"></mat-icon>
+            <td>
+                <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="More options">
+                <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="routeToView(s.id)">
+                    <mat-icon>visibility</mat-icon>
+                    <span>View</span>
+                </button>
+                </mat-menu>
+            </td>
             <td>{{ s.id}}</td>
             <td>{{ s.stage}}</td>
             <td>{{ s.status}}</td>

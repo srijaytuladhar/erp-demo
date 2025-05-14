@@ -8,10 +8,16 @@ import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { StoreRequisitionDto } from '../../model/store-requistion-dto';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-store-requisition',
-  imports: [MatIconModule, MatTooltipModule,CommonModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule],
+  imports: [MatIconModule, MatTooltipModule,CommonModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule,MatBadgeModule,MatButtonModule,
+    MatMenuModule,  MatCardModule
+  ],
   templateUrl: './store-requisition.component.html',
   styleUrl: './store-requisition.component.css',
   providers:[StoreRequisitionService]
@@ -43,7 +49,7 @@ export class StoreRequisitionComponent implements OnInit {
     this.router.navigate(['/home/create-store-requisition']);
   }
 
-  routeToView() {
-    this.router.navigate(['/home/store-requisition/1']);
+  routeToView(id:number) {
+    this.router.navigate(['/home/store-requisition/',id]);
   }
 }
