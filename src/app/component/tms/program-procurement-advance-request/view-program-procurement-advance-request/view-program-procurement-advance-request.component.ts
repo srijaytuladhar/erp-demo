@@ -43,7 +43,8 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
         this.programProcurementAdvanceRequest=res;
         this.mapRejected.stage = res.stage;
         // for stage progress
-        StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
+        this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
+        console.log('tag', this.progressMap)
         if (res.status === 'REJECTED') {
           this.mapRejected.flag = true;
         }
@@ -60,6 +61,10 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
     return StageProgressUtil.showStageDiv(index, this.progressMap);
   }
 
+  isRejected(index):boolean {
+    return this.progressMap[index].rejected;
+  }
+
   goBack() {
     this.router.navigate(['/home/program-procurement-advance-request']);
   }
@@ -71,11 +76,11 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
   mapRejected: {stage: string, flag: boolean} = {stage: '', flag: false};
 
 
-  isRejected(stage: string): boolean {
-    if (this.mapRejected.stage === stage && this.mapRejected.flag) {
-      return true;
-    } return false;
-  }
+  // isRejected(stage: string): boolean {
+  //   if (this.mapRejected.stage === stage && this.mapRejected.flag) {
+  //     return true;
+  //   } return false;
+  // }
 }
 
 interface ProgressStep {

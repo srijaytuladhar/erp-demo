@@ -59,11 +59,18 @@
             </ng-container>
         </div>
         <div class="mt-4" *ngIf="showStageDiv(3)">
-            <b>Approved by (Executive Director/Manager): </b>
-            <ng-container *ngIf="programProcurementAdvanceRequest.approvedBy !== 'N/A'; else pendingApproval">
+            <div *ngIf="!isRejected(3)">
+                <ng-container *ngIf="programProcurementAdvanceRequest.approvedBy !== 'N/A'; else pendingApproval">
+                <b>Approved by (Executive Director/Manager): </b>
                 <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.approvedBySignature"class="user-signature" />
                 <span style="margin-left: 20px;">Date: <b>{{ programProcurementAdvanceRequest.approvedDate }}</b></span>
             </ng-container>
+            </div>
+            
+            <div *ngIf="isRejected(3)">
+                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{programProcurementAdvanceRequest.approvedBy}}</strong>
+                <p><strong>Remarks: </strong>TODO REMARKS....</p>
+            </div>
           </div>
     </div>
 </div>
@@ -71,5 +78,8 @@
 <app-pdf-download></app-pdf-download>
 
 <ng-template #pendingApproval>
-    <span style="margin-left: 10px;"><strong>PENDING (Sent for Approval)</strong></span>
+    <span><strong>PENDING (Sent for Approval)</strong></span>
+</ng-template>
+<ng-template #rejectedApproval>
+    <span><strong class="text-danger">REJECTED BY: </strong></span>
 </ng-template>
