@@ -36,21 +36,21 @@
         </table>
     </div>
     <div class="mt-5">
-        <div class="mt-4">
+        <div class="mt-4" *ngIf="showStageDiv(0)">
             <b>Signature (Person Requesting Advance):</b>
             <ng-container *ngIf="programProcurementAdvanceRequest.submittedBy !== 'N/A'"> 
                 <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.submittedBySignature" class="user-signature" /> 
                 <span style="margin-left: 20px;">Date: <b>{{programProcurementAdvanceRequest.submittedDate}}</b></span>
             </ng-container>
         </div>
-        <div class="mt-4">
+        <div class="mt-4" *ngIf="showStageDiv(1)">
             <b>Verified by (Line Manager): </b>
             <ng-container *ngIf="programProcurementAdvanceRequest.verifiedBy !== 'N/A'; else pendingApproval">
                 <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.verifiedBySignature" class="user-signature" /> 
                 <span style="margin-left: 20px;">Date: <b>{{programProcurementAdvanceRequest.verifiedDate}}</b></span><br>
             </ng-container>
         </div>
-        <div class="mt-4">
+        <div class="mt-4" *ngIf="showStageDiv(2)">
             <b>Checked by (Finance & Operations Department): </b>
             <ng-container *ngIf="programProcurementAdvanceRequest.checkedBy !== 'N/A'; else pendingApproval">
                 <!-- <span class="text-danger" style="font-size: 2em;">REJECTED</span> -->
@@ -58,7 +58,7 @@
                 <span style="margin-left: 20px;">Date: <b>{{programProcurementAdvanceRequest.checkedDate}}</b></span><br>
             </ng-container>
         </div>
-        <div class="mt-4">
+        <div class="mt-4" *ngIf="showStageDiv(3)">
             <b>Approved by (Executive Director/Manager): </b>
             <ng-container *ngIf="programProcurementAdvanceRequest.approvedBy !== 'N/A'; else pendingApproval">
                 <img [src]="'data:image/png;base64,' + programProcurementAdvanceRequest.approvedBySignature"class="user-signature" />
