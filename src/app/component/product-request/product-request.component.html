@@ -24,11 +24,18 @@
           <ng-container *ngFor="let request of productRequestList">
             <ng-container *ngFor="let item of request.items">
               <tr>
+
                 <td>
-                  <button mat-icon-button (click)="routeToView(request.id)" [title]="'View'" style="cursor:pointer;">
-                    <fa-icon [icon]="faEye"></fa-icon>
+                  <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="More options">
+                  <mat-icon>more_vert</mat-icon>
                   </button>
-                </td>
+                  <mat-menu #menu="matMenu">
+                  <button mat-icon-button (click)="routeToView(request.id)" [title]="'View'" style="cursor:pointer;">
+                    <mat-icon>visibility</mat-icon>
+                    <span>View</span>
+                  </button>
+                </mat-menu>
+              </td>
                 <td>{{ request.id }}</td>
                 <td><label class="badge bg-light text-dark">{{request.stage}}</label></td>
                 <td><span class="badge {{request.status === 'APPROVED' ? 'bg-success' : request.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{request.status}}</span></td>

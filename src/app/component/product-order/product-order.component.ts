@@ -7,15 +7,19 @@ import { MatIconModule } from '@angular/material/icon';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ProductOrderService } from '../../service/product-order.service';
 import { ProductDto, ProductOrderFormDto } from '../../model/productOrder-dto';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { faPen, faTrash, faEye } from '@fortawesome/free-solid-svg-icons';
 import { Router } from '@angular/router';
 import { UtilService } from '../../service/util.service';
 import { DialogUtilService } from '../utils/dialog-util.service';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-product-order',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
+  imports: [MatIconModule, MatTooltipModule,CommonModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule,MatBadgeModule,MatButtonModule,
+    MatMenuModule,  MatCardModule],
   templateUrl: './product-order.component.html',
   styleUrl: './product-order.component.css',
   providers:[ProductOrderService,DialogUtilService]
