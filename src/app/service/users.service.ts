@@ -13,10 +13,6 @@ export class UsersService {
 
 
   fetchAllUsers() {
-    // const headers = new HttpHeaders({
-    //   'Authorization': 'Bearer ' + localStorage.getItem('token'),
-    //   'Content-Type': 'application/json'
-    // });
       return this._http.get<UsersDto[]>(PathConstant.API_ENDPOINT + 'users');
     }
   
@@ -35,4 +31,8 @@ export class UsersService {
   getUserById(id:number):Observable<UsersDto>{
     return this._http.get<UsersDto>(PathConstant.API_ENDPOINT + `users/get-user/${id}`)
   }
+  getRoles(): Observable<string[]> {
+  return this._http.get<string[]>(PathConstant.API_ENDPOINT + 'users/create-users/roles');
+}
+
 }
