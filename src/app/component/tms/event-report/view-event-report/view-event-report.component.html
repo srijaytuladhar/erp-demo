@@ -19,8 +19,8 @@
         </div>
     </div>
     <div class="container mt-5">
-      <div class="row">
-        <div class="col-md-4">
+      <div class="row gy-4">
+        <div class="col-md-6">
           <h5>Submitted By:</h5>
           <div *ngIf="eventReport.submittedBy !== 'N/A'">
             <p><strong>Name:</strong> {{eventReport.submittedBy}}</p>
@@ -28,20 +28,32 @@
             <p><strong>Date:</strong> {{ eventReport.submittedDate }}</p>
           </div>
         </div>
-        <div class="col-md-4">
-          <h5>Verified By (Line Manager):</h5>
-          <div *ngIf="eventReport.verifiedBy !== 'N/A'; else pendingApproval">
-            <p><strong>Name:</strong> {{eventReport.verifiedBy}}</p>
-            <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + eventReport.verifiedBySignature"class="user-signature" /></p>
-            <p><strong>Date:</strong> {{ eventReport.verifiedDate }}</p>
+        <div class="col-md-6" *ngIf="showStageDiv(1)">
+          <div *ngIf="!isRejected(1)">
+            <h5>Verified By (Line Manager):</h5>
+            <div *ngIf="eventReport.verifiedBy !== 'N/A'; else pendingApproval">
+              <p><strong>Name:</strong> {{eventReport.verifiedBy}}</p>
+              <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + eventReport.verifiedBySignature"class="user-signature" /></p>
+              <p><strong>Date:</strong> {{ eventReport.verifiedDate }}</p>
+            </div>
+          </div>
+          <div *ngIf="isRejected(1)">
+              <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{eventReport.verifiedBy}}</strong>
+              <p><strong>Remarks: </strong>{{eventReport.rejectedRemarks}}</p>
           </div>
         </div>
-        <div class="col-md-4">
-        <h5>Approved By (Manager):</h5>
-          <div *ngIf="eventReport.approvedBy !== 'N/A'; else pendingApproval">
-            <p><strong>Name:</strong> {{eventReport.approvedBy}}</p>
-            <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + eventReport.approvedBySignature"class="user-signature" /></p>
-            <p><strong>Date:</strong> {{ eventReport.approvedDate }}</p>
+        <div class="col-md-6" *ngIf="showStageDiv(3)">
+          <div *ngIf="!isRejected(3)">
+            <h5>Approved By (Manager):</h5>
+            <div *ngIf="eventReport.approvedBy !== 'N/A'; else pendingApproval">
+              <p><strong>Name:</strong> {{eventReport.approvedBy}}</p>
+              <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + eventReport.approvedBySignature"class="user-signature" /></p>
+              <p><strong>Date:</strong> {{ eventReport.approvedDate }}</p>
+            </div>
+          </div>
+          <div *ngIf="isRejected(3)">
+              <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{eventReport.approvedBy}}</strong>
+              <p><strong>Remarks: </strong>{{eventReport.rejectedRemarks}}</p>
           </div>
         </div>
       </div>
@@ -53,4 +65,8 @@
 
 <ng-template #pendingApproval>
   <span><strong>PENDING (Sent for Approval)</strong></span>
+</ng-template>
+
+<ng-template #rejectedApproval>
+    <span><strong class="text-danger">REJECTED BY: </strong></span>
 </ng-template>

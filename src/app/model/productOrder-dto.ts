@@ -11,6 +11,20 @@ export class ProductOrderFormDto{
     stage: string;
     status: string;
     products:ProductDto[];
+
+    submittedBy?: string;
+    submittedBySignature?: string;
+    submittedDate?: string;
+
+    verifiedBy?: string;
+    verifiedBySignature?: string;
+    verifiedDate?: string;
+
+    approvedBy?: string;
+    approvedBySignature?: string;
+    approvedDate?: string;
+
+    rejectedRemarks?: string;
 }
 
 export class ProductDto{

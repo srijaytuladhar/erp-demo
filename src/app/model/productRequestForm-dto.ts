@@ -8,6 +8,19 @@ export class ProductRequestFormDto{
     status:string;
     items:ItemsDto[];
 
+    submittedBy?: string;
+    submittedBySignature?: string;
+    submittedDate?: string;
+
+    verifiedBy?: string;
+    verifiedBySignature?: string;
+    verifiedDate?: string;
+
+    approvedBy?: string;
+    approvedBySignature?: string;
+    approvedDate?: string;
+
+    rejectedRemarks?: string;
 }
 
 export class ItemsDto{

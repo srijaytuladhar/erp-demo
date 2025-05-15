@@ -19,10 +19,19 @@
       <tbody class="table-group-divider">
         <tr *ngFor="let user of userList">
           <td>
-         
-            <button class="btn btn-secondary" (click)="editUser(user.userid)"><fa-icon [icon]="faPen"></fa-icon></button>
-            <!-- <button class="btn btn-danger"><fa-icon [icon]="faDelete"></fa-icon></button> -->
-
+             <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="editUser(user.userid)">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+              </button>
+              <button mat-menu-item (click)="deleteUser(user.userid)">
+                <mat-icon>delete</mat-icon>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
           </td>
           <td>{{user.userid ? user.userid : 'N/A'}}</td>
           <td>{{user.username}}</td>

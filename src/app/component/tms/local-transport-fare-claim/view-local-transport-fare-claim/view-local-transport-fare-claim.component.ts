@@ -10,6 +10,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { LogoComponent } from "../../../common/logo/logo.component";
 import { AmountUtilService } from '../../../utils/amount-utils/amount-util.service';
+import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
 
 @Component({
   selector: 'app-view-local-transport-fare-claim',
@@ -32,12 +33,15 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
 
   }
 
+  progressMap = StageProgressUtil.progressMap;
+
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.localTransportFareClaimService.fetchById(Number(idParam)).subscribe(
       res =>{
         this.localTransportFareClaim=res;
         this.amountInWords = this.amountUtil.amountInWords(Number(this.localTransportFareClaim.totalAmount), false);
+        this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
       },err =>{
           this.util.toastr(err.error.message, true);
       }
@@ -46,6 +50,14 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
 
   goBack() {
     this.router.navigate(['/home/local-transport-fare-claim']);
+  }
+
+  showStageDiv(index): boolean {
+    return StageProgressUtil.showStageDiv(index, this.progressMap);
+  }
+
+  isRejected(index):boolean {
+    return this.progressMap[index].rejected;
   }
 
 }

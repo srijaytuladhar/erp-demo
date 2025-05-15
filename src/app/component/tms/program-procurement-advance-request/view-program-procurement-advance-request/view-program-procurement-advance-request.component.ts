@@ -57,7 +57,6 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
 
   // for stage progress
   showStageDiv(index): boolean {
-    console.log('indexing.... ' + index);
     return StageProgressUtil.showStageDiv(index, this.progressMap);
   }
 

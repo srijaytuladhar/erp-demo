@@ -35,4 +35,5 @@ export class LocalTransportFareClaimDto {
 
     stage: string;
     status: string;
+    rejectedRemarks: string;
 }

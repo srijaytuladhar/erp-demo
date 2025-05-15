@@ -34,6 +34,7 @@ export interface TravelExpenseDto {
 
     stage: string;
     status: string;
+    rejectedRemarks: string;
 }
 
 export interface AccommodationDto {
