@@ -24,16 +24,15 @@
           <ng-container *ngFor="let request of productRequestList">
             <ng-container *ngFor="let item of request.items">
               <tr>
-
                 <td>
-                  <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="More options">
-                  <mat-icon>more_vert</mat-icon>
-                  </button>
-                  <mat-menu #menu="matMenu">
-                  <button mat-icon-button (click)="routeToView(request.id)" [title]="'View'" style="cursor:pointer;">
+                   <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="More options">
+                <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="routeToView(request.id)">
                     <mat-icon>visibility</mat-icon>
                     <span>View</span>
-                  </button>
+                </button>
                 </mat-menu>
               </td>
                 <td>{{ request.id }}</td>
