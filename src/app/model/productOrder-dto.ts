@@ -7,11 +7,13 @@ export class ProductOrderFormDto{
     vat?: number;
     grandTotal?: number;
     amountWords?:string;
+    assignedTeamMember?: number;
 
     stage: string;
     status: string;
     products:ProductDto[];
 
+    submittedById?: number;
     submittedBy?: string;
     submittedBySignature?: string;
     submittedDate?: string;

@@ -15,13 +15,14 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { DialogUtilService } from '../utils/dialog-util.service';
 @Component({
   selector: 'app-product-request',
   imports: [MatIconModule, MatTooltipModule,CommonModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule,MatBadgeModule,MatButtonModule,
     MatMenuModule,  MatCardModule],
   templateUrl: './product-request.component.html',
   styleUrl: './product-request.component.css',
-  providers:[ProductFormService]
+  providers:[ProductFormService, DialogUtilService]
 })
 export class ProductRequestComponent implements OnInit {
 
@@ -35,10 +36,15 @@ export class ProductRequestComponent implements OnInit {
   constructor(
     private router:Router,
     private productRequestServices:ProductFormService,
-    private util:UtilService
+    private util:UtilService,
+    private dialogUtilService: DialogUtilService
   ){}
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     this.productRequestServices.fetchProductList().subscribe(
       res => {
         const groupedMap = new Map<number, ProductRequestFormDto>();
@@ -55,10 +61,12 @@ export class ProductRequestComponent implements OnInit {
               dateOfRequirement: entry.dateOfRequirement,
               stage: entry.stage,
               status:entry.status,
+              submittedById: entry.submittedById,
+              assignedTeamMember: entry.assignedTeamMember,
               items: []
             });
           }
-            const item: ItemsDto = {
+          const item: ItemsDto = {
             description: entry.description,
             specification: entry.specification,
             quantity: entry.quantity,
@@ -85,6 +93,24 @@ export class ProductRequestComponent implements OnInit {
 
   routeToView(id: number): void {
     this.router.navigate([`/home/pr-form/view/${id}`]);
+  }
+
+  approveRejectAction(productRequestDto: ProductRequestFormDto) {
+    this.dialogUtilService.accept(productRequestDto, 'PRODUCT_REQUEST').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
+  }
+  
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssigned(productRequest: ProductRequestFormDto): boolean {
+    return this.isLoggedInUser() !== productRequest.submittedById && this.isLoggedInUser() === productRequest.assignedTeamMember && productRequest.status === 'PENDING';
   }
 
 }

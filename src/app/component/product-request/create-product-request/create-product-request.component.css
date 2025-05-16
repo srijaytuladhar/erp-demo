@@ -1,5 +1,10 @@
 .form-actions {
     text-align: left;
     margin-top: 20px;
-  }
+}
+
+.product-request-form mat-form-field {
+    width: 100%;
+    max-width: 400px;
+}
   

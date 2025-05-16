@@ -7,7 +7,9 @@ export class ProductRequestFormDto{
     stage:string;
     status:string;
     items:ItemsDto[];
+    assignedTeamMember?: number;
 
+    submittedById?: number;
     submittedBy?: string;
     submittedBySignature?: string;
     submittedDate?: string;
