@@ -11,13 +11,13 @@
           <a mat-list-item *ngIf="isSuperAdmin()" (click)="route('/home/user')"><label class="item">Users</label></a>
           <a mat-list-item *ngIf="isSuperAdmin()" (click)="route('/home/categories')"><label class="item">Categories</label></a>
           <a mat-list-item *ngIf="isSuperAdmin()" (click)="route('/home/projects')"><label class="item">Projects</label></a>
+          <a mat-list-item *ngIf="isSuperAdmin()" (click)="route('/home/items')"><label class="item"></label>Items</a>
         </mat-expansion-panel>
 
         <mat-expansion-panel>
           <mat-expansion-panel-header>
             <mat-panel-title>IMS</mat-panel-title>
           </mat-expansion-panel-header>
-          <a mat-list-item (click)="route('/home/items')">Items</a>
           <a mat-list-item (click)="route('/home/store-requisition')">Store Requisition</a>
           <a mat-list-item (click)="route('/home/pr-form')">PR Form</a>
           <a mat-list-item (click)="route('/home/po-form')">PO Form</a>
