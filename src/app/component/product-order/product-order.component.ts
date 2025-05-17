@@ -22,26 +22,30 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatMenuModule,  MatCardModule],
   templateUrl: './product-order.component.html',
   styleUrl: './product-order.component.css',
-  providers:[ProductOrderService,DialogUtilService]
+  providers:[ProductOrderService, DialogUtilService]
 })
 export class ProductOrderComponent implements OnInit {
 
   productOrderList: ProductOrderFormDto[]=[];
   productOrder:FormGroup;
 
-    faPen=faPen;
-    faDelete = faTrash;
-    faEye = faEye;
+  faPen=faPen;
+  faDelete = faTrash;
+  faEye = faEye;
 
 
-    constructor(
-      private router:Router,
-      private productOrderServices:ProductOrderService,
-      private util:UtilService,
-      private dialogUtilService: DialogUtilService,
-    ){}
+  constructor(
+    private router:Router,
+    private productOrderServices:ProductOrderService,
+    private util:UtilService,
+    private dialogUtilService: DialogUtilService,
+  ){}
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     this.productOrderServices.fetchProductOrderList().subscribe(
       res=>{
         const groupedMap=new Map<number, ProductOrderFormDto>();
@@ -55,6 +59,8 @@ export class ProductOrderComponent implements OnInit {
               phoneNumber:entry.phoneNumber,
               stage: entry.stage,
               status: entry.status,
+              assignedTeamMember: entry.assignedTeamMember,
+              submittedById: entry.submittedById,
               products:[]
 
             });
@@ -69,13 +75,13 @@ export class ProductOrderComponent implements OnInit {
           groupedMap.get(id)!.products.push(product);
         });
         this.productOrderList=Array.from(groupedMap.values());
-        console.log('Group Request:',this.productOrderList);
       },
       err =>{
         this.util.toastr(err.error.message,true);
       }
     );
   }
+
   makeRequest(){
     this.router.navigate(['/home/po-form/request' ]);
   }
@@ -83,19 +89,21 @@ export class ProductOrderComponent implements OnInit {
     this.router.navigate([`/home/po-form/view/${id}`]);
   }
 
-  isAssigned(productOrder:any):boolean{
-    return this.isLoggedInUser() !== productOrder.submittedById && productOrder.status === 'PENDING';
-  }
-   isLoggedInUser(): number {
+  isLoggedInUser(): number {
     return Number(sessionStorage.getItem("userId"));
   }
-   approveRejectAction(productOrder: ProductDto) {
-      this.dialogUtilService.accept(productOrder, 'PRODUCT_ORDER').subscribe(
-        result => {
-          if (result) {
-            this. ngOnInit();
-          }
+
+  isAssigned(productOrder: ProductOrderFormDto): boolean {
+    return this.isLoggedInUser() !== productOrder.submittedById && this.isLoggedInUser() === productOrder.assignedTeamMember && productOrder.status === 'PENDING';
+  }
+  
+  approveRejectAction(productOrder: ProductOrderFormDto) {
+    this.dialogUtilService.accept(productOrder, 'PRODUCT_ORDER').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
         }
-      );
-    }
+      }
+    );
+  }
 }

@@ -6,8 +6,6 @@
   <h4>Create Purchase Request Form:</h4>
 
   <form [formGroup]="productForm" (ngSubmit)="saveProductRequest()" class="product-request-form mt-4">
- 
-
     <mat-form-field>
         <mat-label>Project Name</mat-label>
         <input matInput type="text" placeholder="Enter project name" formControlName="nameOfProject">
@@ -22,7 +20,7 @@
       <mat-label>Budget Line</mat-label>
       <input matInput type="text" placeholder="Enter Budget Line" formControlName="budgetLine">
     </mat-form-field><br>
-      <mat-form-field appearance="fill">
+      <mat-form-field>
       <mat-label>Requirement Date</mat-label>
       <input matInput [matDatepicker]="picker" formControlName="dateOfRequirement" placeholder="Choose a date">
       <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
