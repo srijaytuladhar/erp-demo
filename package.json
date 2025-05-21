@@ -26,6 +26,8 @@
     "html2canvas": "^1.4.1",
     "jspdf": "^3.0.1",
     "number-to-words": "^1.2.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^5.2.133",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"

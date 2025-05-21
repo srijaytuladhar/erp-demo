@@ -4,3 +4,24 @@
 .user-signature {
     height: 100px;
 }
+.pdf-page-container {
+  position: relative;
+}
+
+.pdf-page-container canvas {
+  border: 1px solid #ccc;
+}
+
+.pdf-page-container img {
+  position: absolute;
+  width: 100px;
+  cursor: move;
+}
+
+.draggable-signature {
+  position: absolute;
+  z-index: 10;
+  width: 100px;
+  height: 50px;
+  object-fit: contain; /* keeps aspect ratio inside fixed size */
+}
