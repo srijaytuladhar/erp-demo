@@ -3,6 +3,7 @@
       <mat-toolbar color="primary">Menu</mat-toolbar>
       <mat-nav-list>
         <a mat-list-item (click)="route('/home/dashboard')"><label class="item">Dashboard</label></a>
+        <a mat-list-item (click)="route('/home/ticket-management')"><label class="item">Tickets</label></a>
         <mat-accordion>
         <mat-expansion-panel *ngIf="isSuperAdmin()">
           <mat-expansion-panel-header>

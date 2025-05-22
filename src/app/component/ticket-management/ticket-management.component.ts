@@ -1,0 +1,71 @@
+import { Component } from '@angular/core';
+import { TicketManagementService } from '../../service/ticket-management.service';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatListModule } from '@angular/material/list';
+import { MatSelectModule } from '@angular/material/select';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import {MatTooltipModule} from '@angular/material/tooltip';
+import { UtilService } from '../../service/util.service';
+
+@Component({
+  selector: 'app-ticket-management',
+  imports: [CommonModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatListModule, MatSelectModule, MatDatepickerModule, MatTooltipModule],
+  providers:[TicketManagementService, provideNativeDateAdapter(), UtilService],
+  templateUrl: './ticket-management.component.html',
+  styleUrl: './ticket-management.component.css'
+})
+export class TicketManagementComponent {
+  tickets: any[] = [];
+  ticketForm!: FormGroup;
+  constructor(private ticketService: TicketManagementService, private fb: FormBuilder, private util: UtilService) {}
+  statuses: string[] = ['OPEN', 'INPROGRESS', 'HOLD', 'CLOSED'];
+  showCreate = false;
+  ngOnInit() {
+    this.ticketForm = this.fb.group({
+      subject: ['', Validators.required],
+      description: ['', Validators.required],
+      assignedTo: [''],
+      dueDate: [''],
+      attachmentUrl: ['']
+    });
+    this.loadTickets();
+  }
+
+  showTicket() {
+    this.showCreate = !this.showCreate;
+  }
+
+  loadTickets() {
+    this.ticketService.getTickets().subscribe(data => this.tickets = data);
+  }
+
+  submitTicket() {
+    if (this.ticketForm.valid) {
+      this.ticketService.createTicket(this.ticketForm.value).subscribe(
+        res => {
+          console.log(res);
+            this.loadTickets();
+            this.showTicket();
+            this.ticketForm.reset();
+        }, err => {
+          this.util.toastr(err.error.message, true);
+        }
+      )
+     
+    }
+  }
+
+  updateStatus(id: number, status: string) {
+    this.ticketService.updateStatus(id, status).subscribe(() => this.loadTickets());
+  }
+
+  getTicketsByStatus(status: string) {
+    return this.tickets.filter(t => t.status === status);
+  }
+  
+}

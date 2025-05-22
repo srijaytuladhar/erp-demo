@@ -41,6 +41,7 @@ import { AdminProjectComponent } from './component/admin/admin-project/admin-pro
 import { AdminCategoryComponent } from './component/admin/admin-category/admin-category.component';
 import { CreateProjectComponent } from './component/admin/admin-project/create-project/create-project.component';
 import { CreateCategoryComponent } from './component/admin/admin-category/create-category/create-category.component';
+import { TicketManagementComponent } from './component/ticket-management/ticket-management.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -49,6 +50,10 @@ export const routes: Routes = [
     path: 'home',
     component: HomeComponent,
     children: [
+        // misc
+        { path: 'dashboard', component: DashboardComponent },
+        { path: 'ticket-management', component: TicketManagementComponent },
+
         // for ADMIN
         { path:'user', component:UserComponent },
         { path:'users/create', component:UserCreateComponent },
@@ -60,7 +65,6 @@ export const routes: Routes = [
         // for IMS
         { path: 'items', component: ItemsComponent },
         { path: 'profile', component: UserProfileComponent },
-        { path: 'dashboard', component: DashboardComponent },
         { path: 'items/create', component: CreateItemComponent },
         { path:'store-requisition', component:StoreRequisitionComponent },
         { path:'create-store-requisition', component:CreateStoreRequisitionComponent },
