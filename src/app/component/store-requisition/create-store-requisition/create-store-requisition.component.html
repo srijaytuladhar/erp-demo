@@ -1,53 +1,70 @@
+<h2>Create Store Requisition</h2>
 
-  <h2>Create Store Requisition</h2>
+<button color="accent" class="btn btn-secondary" (click)="route()">Go Back</button>
 
-<button class="btn btn-secondary" (click)="route()">Go Back</button>
 <div class="mt-5">
   <h4>Create Store Requisition Request Form:</h4>
 
-  <form [formGroup]="storeForm" (ngSubmit)="saveStore()" class="product-request-form mt-4">
- 
+  <form [formGroup]="storeForm" (ngSubmit)="saveStore()" class="product-request-form mt-4" style="max-width: 800px;">
 
-    <mat-form-field>
-        <mat-label>Project Name</mat-label>
-        <input matInput type="text" placeholder="Enter project name" formControlName="usedProject">
-    </mat-form-field><br>
+    <!-- Project Name -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Project Name</mat-label>
+      <input matInput type="text" placeholder="Enter project name" formControlName="usedProject">
+    </mat-form-field>
 
-    <mat-form-field>
-        <mat-label>Purpose</mat-label>
-        <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
-    </mat-form-field><br>
+    <!-- Purpose -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Purpose</mat-label>
+      <textarea matInput placeholder="Enter purpose" formControlName="purpose" rows="3"></textarea>
+    </mat-form-field>
 
-      <div formArrayName="items">
-        <table>
-          <tr>
-              <div *ngFor=" let item of items.controls; let i=index"[formGroupName]="i">
-                <td>
-                <select class="form-control" id="item" formControlName="name">
-                  <option value="" disabled>Select category </option>
-                  <option *ngFor="let i of itemList" [value]="i.name">{{ i.name }} | Remaining: {{ i.stock}}</option>
-                </select>
-                <div *ngIf="items.at(i).get('name')?.invalid && items.at(i).get('name')?.touched" class="text-danger">
-                  Please select an category.
-                </div>
-                
-              <input class="form-control"type="number"placeholder="stock"formControlName="quantity"/>  <br>
-              <div *ngIf="items.at(i).get('quantity')?.invalid && items.at(i).get('quantity')?.touched" class="text-danger">
-                Please enter a valid stock.
-              </div>
-            </td>
-            <td>
-                  <label type="button" class="btn btn-sm btn-success" (click)="addItem()"><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="add"></mat-icon></label>
-              <label type="button" class="btn btn-sm btn-danger" (click)="removeItem(i)"><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="remove"></mat-icon>
-              </label> <br> <br>
-            </td>
+    <!-- Items -->
+    <div formArrayName="items" class="mt-4">
+      <h6>Items</h6>
 
-              </div>
+      <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="d-flex flex-wrap gap-3 mb-3">
 
-          </tr>
-        </table>
-     <button class="btn btn-success" type="submit">
+        <!-- Item Category -->
+        <mat-form-field appearance="outline" class="flex-fill">
+          <mat-label>Item Category</mat-label>
+          <mat-select formControlName="name">
+            <mat-option value="" disabled>Select category</mat-option>
+            <mat-option *ngFor="let i of itemList" [value]="i.name">
+              {{ i.name }} | Remaining: {{ i.stock }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="items.at(i).get('name')?.invalid && items.at(i).get('name')?.touched">
+            Please select a category.
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Quantity -->
+        <mat-form-field appearance="outline" class="flex-fill">
+          <mat-label>Quantity</mat-label>
+          <input matInput type="number" placeholder="Enter quantity" formControlName="quantity">
+          <mat-error *ngIf="items.at(i).get('quantity')?.invalid && items.at(i).get('quantity')?.touched">
+            Please enter a valid quantity.
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Remove Button -->
+        <button mat-icon-button color="warn" type="button" (click)="removeItem(i)">
+          <mat-icon class="text-danger">remove_circle</mat-icon>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Add & Submit Buttons -->
+    <div class="mt-2 d-flex gap-3">
+      <button mat-raised-button color="primary" type="button" (click)="addItem()">
+        <mat-icon>add</mat-icon> Add Item
+      </button>
+      
+    </div>
+    <button color="accent" class="mt-4 btn btn-success" type="submit" [disabled]="storeForm.invalid">
         Create
       </button>
-      </div>
-    
+  </form>
+</div>

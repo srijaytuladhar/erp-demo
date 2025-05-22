@@ -132,7 +132,7 @@ saveStore() {
     if (items.length > 1) {
       items.removeAt(index);
     } else {
-      alert('At least one item is required.');
+      this.util.toastr('At least one item is required.', true)
     }
   }
   
