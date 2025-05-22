@@ -13,6 +13,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatMenuModule } from '@angular/material/menu';
 import {MatBadgeModule} from '@angular/material/badge';
+import { DialogComponent } from '../../utils/dialog/dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-travel-approval-plan',
@@ -74,5 +76,15 @@ export class TravelApprovalPlanComponent implements OnInit{
 
   isLoggedInUser(): number {
     return Number(sessionStorage.getItem("userId"));
+  }
+
+  deleteAction(id: number) {
+    this.dialogUtilService.openDeleteDialog(id, 'TRAVEL_APPROVAL_PLAN').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 }

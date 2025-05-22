@@ -75,4 +75,14 @@ export class LocalTransportFareClaimComponent implements OnInit{
   isAssigned(localTransportFareClaim: any): boolean {
     return this.isLoggedInUser() !== localTransportFareClaim.submittedById && this.isLoggedInUser() === localTransportFareClaim.assignedTeamMember && localTransportFareClaim.status === 'PENDING';
   }
+
+  deleteAction(id: number) {
+    this.dialogUtilService.openDeleteDialog(id, 'LOCAL_TRANSPORT').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
+  }
 }

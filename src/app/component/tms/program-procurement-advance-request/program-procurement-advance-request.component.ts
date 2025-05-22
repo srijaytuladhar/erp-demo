@@ -79,4 +79,14 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   isAssigned(programProcurementAdvanceRequest: any): boolean {
     return this.isLoggedInUser() !== programProcurementAdvanceRequest.submittedById && this.isLoggedInUser() === programProcurementAdvanceRequest.assignedTeamMember && programProcurementAdvanceRequest.status === 'PENDING';
   }
+
+  deleteAction(id: number) {
+    this.dialogUtilService.openDeleteDialog(id, 'PROGRAM_PROCUREMENT').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
+  }
 }

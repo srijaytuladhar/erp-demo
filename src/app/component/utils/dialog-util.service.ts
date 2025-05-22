@@ -8,6 +8,7 @@ import { UtilService } from '../../service/util.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { PathConstant } from '../../config/path-constant';
 import { ServerResponse } from '../../model/server-response-dto';
+import { DialogComponent } from './dialog/dialog.component';
 
 @Injectable({
   providedIn: 'root'
@@ -84,6 +85,37 @@ export class DialogUtilService {
     });
 
     return dialogRef.afterClosed();
+  }
+
+  openDeleteDialog(id: number, featureName: string): Observable<boolean> {
+    return new Observable<boolean>((observer) => {
+    const dialogRef = this.dialog.open(DialogComponent, {
+      data: {
+        title: 'Confirm',
+        message: 'Do you want to delete this request?'
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === true) {
+        const payload = {
+          action: 'DELETE',
+          id: id
+        };
+        this.acceptReject(payload, featureName).subscribe(
+          res => {
+            this.util.toastr("Request deleted successfully", false);
+            observer.next(true);
+            observer.complete();
+          },
+          err => {
+            this.util.toastr("Error", true);
+            observer.error(err);
+          }
+      );
+      }
+    });
+  })
   }
 
   acceptReject(payload: any, feature: string){

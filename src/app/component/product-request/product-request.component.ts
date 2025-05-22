@@ -113,4 +113,13 @@ export class ProductRequestComponent implements OnInit {
     return this.isLoggedInUser() !== productRequest.submittedById && this.isLoggedInUser() === productRequest.assignedTeamMember && productRequest.status === 'PENDING';
   }
 
+  deleteAction(id: number) {
+    this.dialogUtilService.openDeleteDialog(id, 'PRODUCT_REQUEST').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
+  }
 }

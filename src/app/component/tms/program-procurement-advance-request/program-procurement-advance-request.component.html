@@ -40,6 +40,10 @@
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>
+              <button mat-menu-item *ngIf="isLoggedInUser() === programProcurementAdvanceRequest.submittedById" (click)="deleteAction(programProcurementAdvanceRequest.id)">
+                <mat-icon>delete</mat-icon>
+                <span>Delete</span>
+              </button>
             </mat-menu>
           </td>
           <td>{{programProcurementAdvanceRequest.id}}</td>
