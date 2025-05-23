@@ -106,4 +106,14 @@ export class ProductOrderComponent implements OnInit {
       }
     );
   }
+
+  deleteAction(id: number) {
+    this.dialogUtilService.openDeleteDialog(id, 'PRODUCT_ORDER').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
+  }
 }

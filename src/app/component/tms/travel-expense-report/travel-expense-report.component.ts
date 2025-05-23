@@ -75,4 +75,14 @@ export class TravelExpenseReportComponent implements OnInit{
   isAssigned(travelExpense: any): boolean {
     return this.isLoggedInUser() !== travelExpense.submittedById && this.isLoggedInUser() === travelExpense.assignedTeamMember && travelExpense.status === 'PENDING';
   }
+
+  deleteAction(id: number) {
+    this.dialogUtilService.openDeleteDialog(id, 'TRAVEL_EXPENSE').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
+  }
 }

@@ -40,6 +40,10 @@
                       <mat-icon>check_circle</mat-icon>
                       <span>Approve / Reject</span>
                     </button>
+                    <button mat-menu-item *ngIf="isLoggedInUser() === request.submittedById" (click)="deleteAction(request.id)">
+                      <mat-icon>delete</mat-icon>
+                      <span>Delete</span>
+                    </button>
                   </mat-menu>
                 </td>
                 <td>{{ request.id }}</td>
