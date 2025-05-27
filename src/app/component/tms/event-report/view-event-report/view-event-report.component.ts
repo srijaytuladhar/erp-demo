@@ -10,13 +10,15 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { LogoComponent } from "../../../common/logo/logo.component";
 import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-view-event-report',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent, MatButtonModule],
   templateUrl: './view-event-report.component.html',
   styleUrl: './view-event-report.component.css',
-  providers: [EventReportService, UtilService]
+  providers: [EventReportService, UtilService, DialogUtilService]
 })
 export class ViewEventReportComponent implements OnInit{
 
@@ -26,6 +28,7 @@ export class ViewEventReportComponent implements OnInit{
     private route: ActivatedRoute,
     private util: UtilService, 
     private router: Router,
+    private dialogUtilService: DialogUtilService,
     private eventReportService: EventReportService
   ){
 
@@ -34,6 +37,10 @@ export class ViewEventReportComponent implements OnInit{
   progressMap = StageProgressUtil.progressMap;
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.eventReportService.fetchById(Number(idParam)).subscribe(
       res =>{
@@ -54,7 +61,24 @@ export class ViewEventReportComponent implements OnInit{
   }
 
   isRejected(index):boolean {
-    console.log(this.progressMap)
     return this.progressMap[index].rejected;
+  }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssignedUser(eventReport: EventReportDto): boolean {
+    return this.isLoggedInUser() !== eventReport.submittedById && this.isLoggedInUser() === eventReport.assignedTeamMember && eventReport.status === 'PENDING';
+  }
+
+  approveRejectAction(eventReport: EventReportDto) {
+    this.dialogUtilService.accept(eventReport, 'EVENT_REPORT').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 }

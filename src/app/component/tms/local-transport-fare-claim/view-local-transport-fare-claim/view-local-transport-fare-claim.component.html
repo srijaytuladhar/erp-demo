@@ -39,7 +39,7 @@
         <div class="col-md-6" *ngIf="showStageDiv(1)">
           <div *ngIf="!isRejected(1)">
             <h5>Certified by (Line Manager):</h5>
-            <div *ngIf="localTransportFareClaim.verifiedBy !== 'N/A'; else pendingApproval">
+            <div *ngIf="localTransportFareClaim.verifiedBy !== 'N/A'; else checkAssigned">
               <p><strong>Name:</strong> {{localTransportFareClaim.verifiedBy}}</p>
               <p><strong>Signature:</strong>
                 <img [src]="'data:image/png;base64,' + localTransportFareClaim.verifiedBySignature" class="user-signature" /><br />
@@ -55,7 +55,7 @@
         <div class="col-md-6" *ngIf="showStageDiv(2)">
           <div *ngIf="!isRejected(2)">
             <h5>Checked by (Finance):</h5>
-            <div *ngIf="localTransportFareClaim.checkedBy !== 'N/A'; else pendingApproval">
+            <div *ngIf="localTransportFareClaim.checkedBy !== 'N/A'; else checkAssigned">
               <p><strong>Name:</strong> {{localTransportFareClaim.checkedBy}}</p>
               <p><strong>Signature:</strong>
                 <img [src]="'data:image/png;base64,' + localTransportFareClaim.checkedBySignature" class="user-signature" /><br />
@@ -71,7 +71,7 @@
         <div class="col-md-6" *ngIf="showStageDiv(3)">
           <div *ngIf="!isRejected(3)">
             <h5>Approved by (Executive Director/Manager):</h5>
-            <div *ngIf="localTransportFareClaim.approvedBy !== 'N/A'; else pendingApproval">
+            <div *ngIf="localTransportFareClaim.approvedBy !== 'N/A'; else checkAssigned">
               <p><strong>Name:</strong> {{localTransportFareClaim.approvedBy}}</p>
               <p><strong>Signature:</strong>
                 <img [src]="'data:image/png;base64,' + localTransportFareClaim.approvedBySignature" class="user-signature" /><br />
@@ -93,6 +93,14 @@
 </div>
 
 <app-pdf-download></app-pdf-download>
+
+<ng-template #checkAssigned>
+  <ng-container *ngIf="isAssignedUser(localTransportFareClaim); else pendingApproval">
+    <button mat-flat-button (click)="approveRejectAction(localTransportFareClaim)">
+      Approve / Reject
+    </button>
+  </ng-container>
+</ng-template>
 
 <ng-template #pendingApproval>
   <span><strong>PENDING (Sent for Approval)</strong></span>

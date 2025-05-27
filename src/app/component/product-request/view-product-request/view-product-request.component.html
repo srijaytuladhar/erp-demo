@@ -54,7 +54,7 @@
             <div class="col-md-6" *ngIf="showStageDiv(1)">
             <div *ngIf="!isRejected(1)">
                 <h5>Review By:</h5>
-                <div *ngIf="productRequest.verifiedBy !== 'N/A'; else pendingApproval">
+                <div *ngIf="productRequest.verifiedBy !== 'N/A'; else checkAssigned">
                 <p><strong>Name:</strong> {{productRequest.verifiedBy}}</p>
                 <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + productRequest.verifiedBySignature"class="user-signature" /></p>
                 <p><strong>Date:</strong> {{ productRequest.verifiedDate }}</p>
@@ -68,9 +68,9 @@
             <div class="col-md-6" *ngIf="showStageDiv(3)">
             <div *ngIf="!isRejected(3)">
                 <h5>Approved By:</h5>
-                <div *ngIf="productRequest.approvedBy !== 'N/A'; else pendingApproval">
+                <div *ngIf="productRequest.approvedBy !== 'N/A'; else checkAssigned">
                 <p><strong>Name:</strong> {{productRequest.approvedBy}}</p>
-                <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + productRequest.approvedBySignature"class="user-signature" /></p>
+                <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + productRequest.approvedBySignature" class="user-signature" /></p>
                 <p><strong>Date:</strong> {{ productRequest.approvedDate }}</p>
                 </div>
             </div>
@@ -81,11 +81,15 @@
             </div>
         </div>
     </div>
-    <!-- <div class="mt-5">
-        <p><b>Submitted by:------- &nbsp;&nbsp;&nbsp;&nbsp;  Review by:---------- &nbsp;&nbsp;&nbsp;&nbsp;   Approved by:------------</b></p>
-        <p><b>Date:---------------- &nbsp;&nbsp;&nbsp;&nbsp;  Date:------------------- &nbsp;&nbsp;&nbsp;&nbsp;   Date:-----------------</b></p> -->
-
 </div>
+
+<ng-template #checkAssigned>
+  <ng-container *ngIf="isAssignedUser(productRequest); else pendingApproval">
+    <button mat-flat-button (click)="approveRejectAction(productRequest)">
+      Approve / Reject
+    </button>
+  </ng-container>
+</ng-template>
 
 <ng-template #pendingApproval>
   <span><strong>PENDING (Sent for Approval)</strong></span>

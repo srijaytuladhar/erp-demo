@@ -7,7 +7,7 @@ export interface TravelExpenseDto {
     purpose: string;
     advance: number;
     surplusDeficit: number;
-    assignedTeamMember: string;
+    assignedTeamMember: number;
   
     accommodations: AccommodationDto[];
     perDiems: PerDiemDto[];

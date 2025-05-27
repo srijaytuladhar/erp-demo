@@ -11,13 +11,15 @@ import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-
 import { AmountUtilService } from '../../../utils/amount-utils/amount-util.service';
 import { LogoComponent } from "../../../common/logo/logo.component";
 import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-view-program-procurement-advance-request',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent, MatButtonModule],
   templateUrl: './view-program-procurement-advance-request.component.html',
   styleUrl: './view-program-procurement-advance-request.component.css',
-  providers:[ProgramProcurementAdvanceRequestService, UtilService]
+  providers:[ProgramProcurementAdvanceRequestService, UtilService, DialogUtilService]
 })
 export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
   grandTotal: number = 0;
@@ -27,6 +29,7 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
     private route: ActivatedRoute,
     private util: UtilService, 
     private router: Router,
+    private dialogUtilService: DialogUtilService,
     private programProcurementAdvanceRequestService: ProgramProcurementAdvanceRequestService,
     private amountUtil: AmountUtilService
   ){
@@ -36,26 +39,22 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
   progressMap = StageProgressUtil.progressMap;
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.programProcurementAdvanceRequestService.fetchById(Number(idParam)).subscribe(
       res =>{ 
         this.grandTotal = res.expenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
         this.programProcurementAdvanceRequest=res;
-        this.mapRejected.stage = res.stage;
-        // for stage progress
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
-        console.log('tag', this.progressMap)
-        if (res.status === 'REJECTED') {
-          this.mapRejected.flag = true;
-        }
       },err =>{
           this.util.toastr(err.error.message, true);
       }
     );
-
   }
 
-  // for stage progress
   showStageDiv(index): boolean {
     return StageProgressUtil.showStageDiv(index, this.progressMap);
   }
@@ -72,18 +71,21 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
     return this.amountUtil.amountInWords(this.grandTotal, false);
   }
 
-  mapRejected: {stage: string, flag: boolean} = {stage: '', flag: false};
-
-
-  // isRejected(stage: string): boolean {
-  //   if (this.mapRejected.stage === stage && this.mapRejected.flag) {
-  //     return true;
-  //   } return false;
-  // }
-}
-
-interface ProgressStep {
-  stage: string;
-  current: boolean;
-  rejected: boolean;
+  isLoggedInUser(): number {
+      return Number(sessionStorage.getItem("userId"));
+    }
+  
+    isAssignedUser(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto): boolean {
+      return this.isLoggedInUser() !== programProcurementAdvanceRequest.submittedById && this.isLoggedInUser() === programProcurementAdvanceRequest.assignedTeamMember && programProcurementAdvanceRequest.status === 'PENDING';
+    }
+  
+    approveRejectAction(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
+      this.dialogUtilService.accept(programProcurementAdvanceRequest, 'PROGRAM_PROCUREMENT').subscribe(
+        result => {
+          if (result) {
+            this.fetchAll();
+          }
+        }
+      );
+    }
 }

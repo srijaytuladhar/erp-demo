@@ -11,13 +11,15 @@ import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-
 import { DummyData } from '../../../../config/dummy-data';
 import { LogoComponent } from "../../../common/logo/logo.component";
 import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-view-travel-approval-plan',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent, MatButtonModule],
   templateUrl: './view-travel-approval-plan.component.html',
   styleUrl: './view-travel-approval-plan.component.css',
-  providers:[TravelApprovalPlanService, UtilService]
+  providers:[TravelApprovalPlanService, UtilService, DialogUtilService]
 })
 export class ViewTravelApprovalPlanComponent implements OnInit{
  
@@ -28,6 +30,7 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
     private route: ActivatedRoute,
     private util:UtilService, 
     private router:Router,
+    private dialogUtilService: DialogUtilService,
     private travelApprovalPlanService:TravelApprovalPlanService,
   ){
 
@@ -36,6 +39,10 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
   progressMap = StageProgressUtil.progressMap;
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.travelApprovalPlanService.fetchById(Number(idParam)).subscribe(
       res =>{
@@ -57,6 +64,24 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
 
   isRejected(index):boolean {
     return this.progressMap[index].rejected;
+  }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssignedUser(travelApprovalPlan: TravelApprovalPlanDto): boolean {
+    return this.isLoggedInUser() !== travelApprovalPlan.submittedById && this.isLoggedInUser() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING';
+  }
+
+  approveRejectAction(travelApprovalPlan: TravelApprovalPlanDto) {
+    this.dialogUtilService.accept(travelApprovalPlan, 'TRAVEL_APPROVAL_PLAN').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 
 }

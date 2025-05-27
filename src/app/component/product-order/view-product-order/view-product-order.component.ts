@@ -10,13 +10,15 @@ import { UtilService } from '../../../service/util.service';
 import { LogoComponent } from "../../common/logo/logo.component";
 import { AmountUtilService } from '../../utils/amount-utils/amount-util.service';
 import { StageProgressUtil } from '../../common/stage-progress/stage-progress-util';
+import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-view-product-order',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, MatButtonModule],
   templateUrl: './view-product-order.component.html',
   styleUrl: './view-product-order.component.css',
-  providers:[ProductOrderService]
+  providers:[ProductOrderService, DialogUtilService]
 })
 export class ViewProductOrderComponent implements OnInit {
 
@@ -29,16 +31,20 @@ export class ViewProductOrderComponent implements OnInit {
     public productOrderServices:ProductOrderService,
     private util: UtilService,
     private route:ActivatedRoute,
+    private dialogUtilService: DialogUtilService,
     private amountUtil: AmountUtilService
   ) {}
 
   progressMap = StageProgressUtil.progressMap;
 
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     const idParam=this.route.snapshot.paramMap.get('id')
     this.productOrderServices.fetchById(Number(idParam)).subscribe(
       res=>{
-
         this.viewDto=res;
         this.viewDto.amountWords = this.amountUtil.amountInWords(this.viewDto.grandTotal, false)
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
@@ -60,7 +66,24 @@ export class ViewProductOrderComponent implements OnInit {
   }
 
   isRejected(index):boolean {
-    console.log(this.progressMap)
     return this.progressMap[index].rejected;
+  }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssignedUser(productOrder: ProductOrderFormDto): boolean {
+    return this.isLoggedInUser() !== productOrder.submittedById && this.isLoggedInUser() === productOrder.assignedTeamMember && productOrder.status === 'PENDING';
+  }
+
+  approveRejectAction(eventReport: ProductOrderFormDto) {
+    this.dialogUtilService.accept(eventReport, 'PRODUCT_ORDER').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 }
