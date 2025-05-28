@@ -11,6 +11,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import { UtilService } from '../../service/util.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-ticket-management',
@@ -22,7 +23,7 @@ import { UtilService } from '../../service/util.service';
 export class TicketManagementComponent {
   tickets: any[] = [];
   ticketForm!: FormGroup;
-  constructor(private ticketService: TicketManagementService, private fb: FormBuilder, private util: UtilService) {}
+  constructor(private ticketService: TicketManagementService, private fb: FormBuilder, private util: UtilService, private router:Router) {}
   statuses: string[] = ['OPEN', 'INPROGRESS', 'HOLD', 'CLOSED'];
   showCreate = false;
   ngOnInit() {
@@ -67,5 +68,10 @@ export class TicketManagementComponent {
   getTicketsByStatus(status: string) {
     return this.tickets.filter(t => t.status === status);
   }
+
+  goView(id){
+    this.router.navigate(['/home/ticket-management/view/' + id]);
+  }
+  
   
 }

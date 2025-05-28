@@ -42,6 +42,7 @@ import { AdminCategoryComponent } from './component/admin/admin-category/admin-c
 import { CreateProjectComponent } from './component/admin/admin-project/create-project/create-project.component';
 import { CreateCategoryComponent } from './component/admin/admin-category/create-category/create-category.component';
 import { TicketManagementComponent } from './component/ticket-management/ticket-management.component';
+import { ViewTicketsComponent } from './component/ticket-management/view-tickets/view-tickets.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -53,6 +54,7 @@ export const routes: Routes = [
         // misc
         { path: 'dashboard', component: DashboardComponent },
         { path: 'ticket-management', component: TicketManagementComponent },
+        { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
 
         // for ADMIN
         { path:'user', component:UserComponent },

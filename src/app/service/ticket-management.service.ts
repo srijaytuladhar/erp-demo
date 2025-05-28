@@ -21,7 +21,7 @@ export class TicketManagementService {
   }
 
   getTicket(id: number): Observable<any> {
-    return this.http.get(`${this.baseUrl}${id}`);
+    return this.http.get(`${this.baseUrl}api/ticket/${id}`);
   }
 
   updateStatus(id: number, status: string): Observable<any> {
