@@ -10,49 +10,74 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from "../../../utils/pdf-utils/pdf-download/pdf-download.component";
 import { LogoComponent } from "../../../common/logo/logo.component";
 import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
+import { MatButtonModule } from '@angular/material/button';
+import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-view-travel-expense-report',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent, MatButtonModule],
   templateUrl: './view-travel-expense-report.component.html',
   styleUrl: './view-travel-expense-report.component.css',
-   providers:[TravelExpenseReportService, UtilService]
+   providers:[TravelExpenseReportService, UtilService, DialogUtilService]
 })
 export class ViewTravelExpenseReportComponent {
   travelExpense: TravelExpenseDto;
   
-    constructor(
-      private route: ActivatedRoute,
-      private util:UtilService, 
-      private router:Router,
-      private travelExpenseReportService:TravelExpenseReportService
-    ){
-  
-    }
+  constructor(
+    private route: ActivatedRoute,
+    private util:UtilService, 
+    private router:Router,
+    private dialogUtilService: DialogUtilService,
+    private travelExpenseReportService:TravelExpenseReportService
+  ){
 
-    progressMap = StageProgressUtil.progressMap;
-  
-    ngOnInit(): void {
-      const idParam = this.route.snapshot.paramMap.get('id');
-      this.travelExpenseReportService.fetchById(Number(idParam)).subscribe(
-        res =>{
-          this.travelExpense=res;
-          this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
-        },err =>{
-            this.util.toastr(err.error.message, true);
+  }
+
+  progressMap = StageProgressUtil.progressMap;
+
+  ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
+    const idParam = this.route.snapshot.paramMap.get('id');
+    this.travelExpenseReportService.fetchById(Number(idParam)).subscribe(
+      res =>{
+        this.travelExpense=res;
+        this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
+      },err =>{
+          this.util.toastr(err.error.message, true);
+      }
+    );
+  }
+
+  goBack() {
+    this.router.navigate(['/home/travel-expense']);
+  }
+
+  showStageDiv(index): boolean {
+    return StageProgressUtil.showStageDiv(index, this.progressMap);
+  }
+
+  isRejected(index):boolean {
+    return this.progressMap[index].rejected;
+  }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssignedUser(travelExpense: TravelExpenseDto): boolean {
+    return this.isLoggedInUser() !== travelExpense.submittedById && this.isLoggedInUser() === travelExpense.assignedTeamMember && travelExpense.status === 'PENDING';
+  }
+
+  approveRejectAction(travelExpense: TravelExpenseDto) {
+    this.dialogUtilService.accept(travelExpense, 'TRAVEL_EXPENSE').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
         }
-      );
-    }
-  
-    goBack() {
-      this.router.navigate(['/home/travel-expense']);
-    }
-
-    showStageDiv(index): boolean {
-      return StageProgressUtil.showStageDiv(index, this.progressMap);
-    }
-
-    isRejected(index):boolean {
-      return this.progressMap[index].rejected;
-    }
+      }
+    );
+  }
 }

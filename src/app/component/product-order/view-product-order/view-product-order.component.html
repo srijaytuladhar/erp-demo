@@ -45,26 +45,26 @@
             </tr>
 
 
- <tr>
-    <td colspan="4" class="text-end" style="padding: 10px 20px;"><b>Sub-Total</b></td>
-    <td><b>{{ viewDto?.subTotal | number:'1.2-2' }}</b></td>
-</tr>
+            <tr>
+                <td colspan="4" class="text-end" style="padding: 10px 20px;"><b>Sub-Total</b></td>
+                <td><b>{{ viewDto?.subTotal | number:'1.2-2' }}</b></td>
+            </tr>
 
 
-<tr>
-    <td colspan="4" class="text-end" style="padding: 10px 20px;"><b>Value Added Tax (VAT) 13%</b></td>
-    <td><b>{{ viewDto?.vat | number:'1.2-2' }}</b></td>
-</tr>
+            <tr>
+                <td colspan="4" class="text-end" style="padding: 10px 20px;"><b>Value Added Tax (VAT) 13%</b></td>
+                <td><b>{{ viewDto?.vat | number:'1.2-2' }}</b></td>
+            </tr>
 
 
-<tr>
-    <td colspan="4" class="text-end" style="padding: 10px 20px;"><b>Grand Total</b></td>
-    <td><b>{{ viewDto?.grandTotal | number:'1.2-2' }}</b></td>
-</tr>
-<tr>
-    <td colspan="4" class="text-start"><b>Amount in words</b></td>
-    <td><b>{{ viewDto?.amountWords  }}</b></td>
-</tr>
+            <tr>
+                <td colspan="4" class="text-end" style="padding: 10px 20px;"><b>Grand Total</b></td>
+                <td><b>{{ viewDto?.grandTotal | number:'1.2-2' }}</b></td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-start"><b>Amount in words</b></td>
+                <td><b>{{ viewDto?.amountWords  }}</b></td>
+            </tr>
         </tbody>
     </table>
 </div>
@@ -84,7 +84,7 @@
         <div class="col-md-6" *ngIf="showStageDiv(1)">
         <div *ngIf="!isRejected(1)">
             <h5>Review By:</h5>
-            <div *ngIf="viewDto.verifiedBy !== 'N/A'; else pendingApproval">
+            <div *ngIf="viewDto.verifiedBy !== 'N/A'; else checkAssigned">
             <p><strong>Name:</strong> {{viewDto.verifiedBy}}</p>
             <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.verifiedBySignature"class="user-signature" /></p>
             <p><strong>Date:</strong> {{ viewDto.verifiedDate }}</p>
@@ -98,7 +98,7 @@
         <div class="col-md-6" *ngIf="showStageDiv(3)">
         <div *ngIf="!isRejected(3)">
             <h5>Approved By:</h5>
-            <div *ngIf="viewDto.approvedBy !== 'N/A'; else pendingApproval">
+            <div *ngIf="viewDto.approvedBy !== 'N/A'; else checkAssigned">
             <p><strong>Name:</strong> {{viewDto.approvedBy}}</p>
             <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.approvedBySignature"class="user-signature" /></p>
             <p><strong>Date:</strong> {{ viewDto.approvedDate }}</p>
@@ -111,6 +111,14 @@
         </div>
     </div>
 </div>
+
+<ng-template #checkAssigned>
+  <ng-container *ngIf="isAssignedUser(viewDto); else pendingApproval">
+    <button mat-flat-button (click)="approveRejectAction(viewDto)">
+      Approve / Reject
+    </button>
+  </ng-container>
+</ng-template>
 
 <ng-template #pendingApproval>
   <span><strong>PENDING (Sent for Approval)</strong></span>

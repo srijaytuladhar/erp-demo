@@ -31,7 +31,7 @@
         <div class="col-md-6" *ngIf="showStageDiv(1)">
           <div *ngIf="!isRejected(1)">
             <h5>Verified By (Line Manager):</h5>
-            <div *ngIf="eventReport.verifiedBy !== 'N/A'; else pendingApproval">
+            <div *ngIf="eventReport.verifiedBy !== 'N/A'; else checkAssigned">
               <p><strong>Name:</strong> {{eventReport.verifiedBy}}</p>
               <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + eventReport.verifiedBySignature"class="user-signature" /></p>
               <p><strong>Date:</strong> {{ eventReport.verifiedDate }}</p>
@@ -45,7 +45,7 @@
         <div class="col-md-6" *ngIf="showStageDiv(3)">
           <div *ngIf="!isRejected(3)">
             <h5>Approved By (Manager):</h5>
-            <div *ngIf="eventReport.approvedBy !== 'N/A'; else pendingApproval">
+            <div *ngIf="eventReport.approvedBy !== 'N/A'; else checkAssigned">
               <p><strong>Name:</strong> {{eventReport.approvedBy}}</p>
               <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + eventReport.approvedBySignature"class="user-signature" /></p>
               <p><strong>Date:</strong> {{ eventReport.approvedDate }}</p>
@@ -62,6 +62,14 @@
 </div>
 
 <app-pdf-download></app-pdf-download>
+
+<ng-template #checkAssigned>
+  <ng-container *ngIf="isAssignedUser(eventReport); else pendingApproval">
+    <button mat-flat-button (click)="approveRejectAction(eventReport)">
+      Approve / Reject
+    </button>
+  </ng-container>
+</ng-template>
 
 <ng-template #pendingApproval>
   <span><strong>PENDING (Sent for Approval)</strong></span>

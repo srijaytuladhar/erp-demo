@@ -9,30 +9,35 @@ import { ProductRequestFormDto } from '../../../model/productRequestForm-dto';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LogoComponent } from "../../common/logo/logo.component";
 import { StageProgressUtil } from '../../common/stage-progress/stage-progress-util';
+import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-view-product-request',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, MatButtonModule],
   templateUrl: './view-product-request.component.html',
   styleUrl: './view-product-request.component.css',
-  providers:[ProductFormService,UtilService],
+  providers:[ProductFormService, UtilService, DialogUtilService],
 })
 export class ViewProductRequestComponent implements OnInit {
 
-  productRequest: ProductRequestFormDto;
-  productRequestList:ProductRequestFormDto [] = [];
-
+  productRequest: ProductRequestFormDto  = new ProductRequestFormDto();
 
   constructor(
     private router:Router,
     private route:ActivatedRoute,
     private util:UtilService,
+    private dialogUtilService: DialogUtilService,
     private productRequestServices:ProductFormService
   ){}
 
   progressMap = StageProgressUtil.progressMap;
 
- ngOnInit(): void {
+  ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     const idParam=this.route.snapshot.paramMap.get('id')
     this.productRequestServices.fetchById(Number(idParam)).subscribe(
       res =>{
@@ -53,8 +58,26 @@ export class ViewProductRequestComponent implements OnInit {
   }
 
   isRejected(index):boolean {
-    console.log(this.progressMap)
     return this.progressMap[index].rejected;
+  }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssignedUser(productRequest: ProductRequestFormDto): boolean {
+    return this.isLoggedInUser() !== productRequest.submittedById && this.isLoggedInUser() === productRequest.assignedTeamMember && productRequest.status === 'PENDING';
+  }
+
+  approveRejectAction(productRequest: ProductRequestFormDto) {
+    console.log(productRequest)
+    this.dialogUtilService.accept(productRequest, 'PRODUCT_REQUEST').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
   
 }

@@ -52,15 +52,12 @@
         <div class="col-md-6">
           <div *ngIf="!isRejected(3)">
             <h5>Verified By:</h5>
-            <div *ngIf="travelApprovalPlan.approvedBy !== 'N/A'">
+            <div *ngIf="travelApprovalPlan.approvedBy !== 'N/A'; else checkAssigned">
               <p><strong>Name:</strong> {{travelApprovalPlan.approvedBy}}</p>
               <p><strong>Signature:</strong>
                 <img [src]="'data:image/png;base64,' + travelApprovalPlan.approvedBySignature" class="user-signature" /><br />
               </p>
               <p><strong>Date:</strong>  {{travelApprovalPlan.approvedDate}}</p>
-            </div>
-            <div *ngIf="travelApprovalPlan.approvedBy === 'N/A'">
-              <p><strong>PENDING (Sent for Approval)</strong></p>
             </div>
           </div>
           <div *ngIf="isRejected(3)">
@@ -74,6 +71,18 @@
 
 
 <app-pdf-download></app-pdf-download>
+
+<ng-template #checkAssigned>
+  <ng-container *ngIf="isAssignedUser(travelApprovalPlan); else pendingApproval">
+    <button mat-flat-button (click)="approveRejectAction(travelApprovalPlan)">
+      Approve / Reject
+    </button>
+  </ng-container>
+</ng-template>
+
+<ng-template #pendingApproval>
+  <span><strong>PENDING (Sent for Approval)</strong></span>
+</ng-template>
 
 <ng-template #rejectedApproval>
     <span><strong class="text-danger">REJECTED BY: </strong></span>
