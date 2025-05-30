@@ -1,6 +1,32 @@
-<h2>Dashboard</h2>
+<!-- <h2>Dashboard</h2> -->
 
-<mat-progress-bar mode="buffer"></mat-progress-bar>
+<!-- <mat-progress-bar mode="buffer"></mat-progress-bar>
 <mat-card appearance="outlined"  class="mt-4">
     <mat-card-content>Coming Soon....</mat-card-content>
-</mat-card>
+</mat-card> -->
+
+
+<div class="container">
+  <!-- Search Bar -->
+ <div class="search-bar-container">
+  <mat-form-field appearance="outline">
+    <mat-label>Search Task Here</mat-label>
+    <input matInput placeholder="Search Task Here" />
+    <mat-icon matPrefix>search</mat-icon>
+  </mat-form-field>
+</div>
+  <!-- Card Grid -->
+  <div class="card-grid">
+    <mat-card class="task-card" *ngFor="let task of tasks">
+      <mat-progress-bar *ngIf="task.soon" mode="buffer" class="mb-4"></mat-progress-bar>
+      <div class="card-header">
+        <mat-icon>{{ task.icon }}</mat-icon>
+        <h4>{{ task.title }}</h4>
+      </div>
+      <p>{{ task.count }} {{ task.unit }}</p>
+      <small *ngIf="task.delta">
+        {{ task.delta }} more than last week
+      </small>
+    </mat-card>
+  </div>
+</div>

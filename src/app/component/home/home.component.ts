@@ -61,6 +61,6 @@ export class HomeComponent implements OnInit {
   }
 
   isSuperAdmin(): boolean {
-    return sessionStorage.getItem('role') === 'ADMIN'
+    return sessionStorage.getItem('role') === 'ADMIN' || sessionStorage.getItem('role') === 'SUPER_ADMIN'; 
   }
 }

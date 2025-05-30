@@ -7,7 +7,7 @@
         <mat-accordion>
         <mat-expansion-panel *ngIf="isSuperAdmin()">
           <mat-expansion-panel-header>
-            <mat-panel-title>Super Admin</mat-panel-title>
+            <mat-panel-title>Admin Panel</mat-panel-title>
           </mat-expansion-panel-header>
           <a mat-list-item *ngIf="isSuperAdmin()" (click)="route('/home/user')"><label class="item">Users</label></a>
           <a mat-list-item *ngIf="isSuperAdmin()" (click)="route('/home/categories')"><label class="item">Categories</label></a>

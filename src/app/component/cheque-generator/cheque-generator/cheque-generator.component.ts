@@ -55,8 +55,27 @@ export class ChequeGeneratorComponent implements OnInit {
     if (amount === '' || amount === undefined || amount === null) {
       return 'NPR XXX';
     } else {
-      return 'NPR ' + amount;
+      const formattedAmount = this.formatIndianNumberingSystem(+amount);
+      return 'NPR ' + formattedAmount;
     }
+  }
+
+  formatIndianNumberingSystem(x: number): string {
+    const parts = x.toString().split('.');
+    let integerPart = parts[0];
+    const decimalPart = parts.length > 1 ? '.' + parts[1] : '';
+
+    // Format integer part using Indian system (lakh, crore)
+    let lastThree = integerPart.slice(-3);
+    const otherNumbers = integerPart.slice(0, -3);
+
+    if (otherNumbers !== '') {
+      lastThree = ',' + lastThree;
+    }
+
+    const formatted = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree;
+
+    return formatted + decimalPart;
   }
 
   test() {

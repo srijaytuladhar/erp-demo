@@ -1,0 +1,68 @@
+
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1300px;
+}
+
+.task-card {
+  background-color: var(--bg-card);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+.task-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+  background-color: #eef2ff;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+mat-icon {
+  font-size: 28px;
+  color: var(--primary-color);
+}
+
+.task-card p {
+  margin: 4px 0;
+  color: var(--text-dark);
+}
+
+.task-card small {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.search-bar {
+  width: 100%;
+  max-width: 400px;
+  margin: 32px auto;
+}
+
+.search-bar-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0;
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+  max-width: 400px;
+}

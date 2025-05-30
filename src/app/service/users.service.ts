@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { UsersDto } from '../model/users-dto';
 import { Observable } from 'rxjs';
 import { PathConstant } from '../config/path-constant';
+import { ServerResponse } from '../model/server-response-dto';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,7 @@ export class UsersService {
     }
   
   createUser(user:UsersDto){
-    return this._http.post<String>(PathConstant.API_ENDPOINT + 'users/create-users',user,{responseType:'text' as 'json'});
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'users/create-users',user);
 
   }
   updateUser(user:UsersDto):Observable<String>{
