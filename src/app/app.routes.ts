@@ -43,6 +43,7 @@ import { CreateProjectComponent } from './component/admin/admin-project/create-p
 import { CreateCategoryComponent } from './component/admin/admin-category/create-category/create-category.component';
 import { TicketManagementComponent } from './component/ticket-management/ticket-management.component';
 import { ViewTicketsComponent } from './component/ticket-management/view-tickets/view-tickets.component';
+import { DocusignComponent } from './component/docusign/docusign.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -53,6 +54,7 @@ export const routes: Routes = [
     children: [
         // misc
         { path: 'dashboard', component: DashboardComponent },
+        { path: 'docusign', component: DocusignComponent },
         { path: 'ticket-management', component: TicketManagementComponent },
         { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
 

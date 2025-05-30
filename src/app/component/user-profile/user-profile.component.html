@@ -100,32 +100,3 @@
     </div>
     </form>
 </mat-expansion-panel>
-
-<mat-expansion-panel>
-  <mat-expansion-panel-header>
-    <mat-panel-title> Sign PDF Document </mat-panel-title>
-  </mat-expansion-panel-header>
-  <div>
-    <label>Select PDF</label>
-    <input type="file" accept="application/pdf" (change)="onPdfSelected($event)" />
-  </div>
-
-  <div *ngFor="let page of pdfPages; let i = index" class="pdf-page-wrapper">
-  <div class="pdf-page" [style.position]="'relative'">
-    <canvas [id]="'pdf-canvas-' + i"></canvas>
-
-    <img
-      *ngIf="base64SignatureImage"
-      [src]="'data:image/png;base64,' + base64SignatureImage"
-      class="draggable-signature"
-      draggable="true"
-      (dragstart)="onDragStart($event, i)"
-      (dragend)="onDragEnd($event, i)"
-      [style.top.px]="signaturePositions[i]?.y"
-      [style.left.px]="signaturePositions[i]?.x"
-    />
-  </div>
-</div>
-
-  <button class="btn btn-success" (click)="submitSignedPdf()">Submit Signed PDF</button>
-</mat-expansion-panel>
