@@ -26,7 +26,18 @@ export class UserCreateComponent implements OnInit {
 
   userForm:FormGroup
   userRole:UsersDto[]=[];
-  roles:string[]=[];
+  roles:any[]=[
+    { id: 'SUPER_ADMIN', value: 'Super Admin'},
+    { id: 'ADMIN', value: 'Admin'},
+    { id: 'USER', value: 'User'},
+  ];
+  department:any[]=[
+    { id: 1, value: 'Finance'},
+    { id: 2, value: 'Operations'},
+    { id: 3, value: 'People and Culture'},
+    { id: 4, value: 'Information System'},
+    { id: 5, value: 'Research'},
+  ];
 
   constructor(
     private fb:FormBuilder,
@@ -38,20 +49,20 @@ export class UserCreateComponent implements OnInit {
     this.userForm=this.fb.group({
       username:['',Validators.required],
       password:['',Validators.required],
-      created_date:['',Validators.required],
-      created_by:['',Validators.required],
       date_joined:['',Validators.required],
       position:['',Validators.required],
       email:['',Validators.required],
       fullName:['',Validators.required],     
+      department:['',Validators.required],     
+      role:['',Validators.required],     
     });
   
   }
   ngOnInit(): void {
-    this.userServices.getRoles().subscribe({
-    next: (data) => this.roles = data,
-    error: () => this.util.toastr('Failed to load roles', true)
-  });
+  //   this.userServices.getRoles().subscribe({
+  //   next: (data) => this.roles = data,
+  //   error: () => this.util.toastr('Failed to load roles', true)
+  // });
   }
 
   goBack(){
