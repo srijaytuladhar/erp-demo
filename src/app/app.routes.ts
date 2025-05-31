@@ -44,6 +44,7 @@ import { CreateCategoryComponent } from './component/admin/admin-category/create
 import { TicketManagementComponent } from './component/ticket-management/ticket-management.component';
 import { ViewTicketsComponent } from './component/ticket-management/view-tickets/view-tickets.component';
 import { DocusignComponent } from './component/docusign/docusign.component';
+import { SendDocusignComponent } from './component/docusign/send-docusign/send-docusign.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -55,6 +56,7 @@ export const routes: Routes = [
         // misc
         { path: 'dashboard', component: DashboardComponent },
         { path: 'docusign', component: DocusignComponent },
+        { path: 'docusign/send', component: SendDocusignComponent },
         { path: 'ticket-management', component: TicketManagementComponent },
         { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
 

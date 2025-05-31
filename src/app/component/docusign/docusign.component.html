@@ -1,28 +1,32 @@
-<h2>Sign PDF Document</h2>
-<div class="mt-5">
-    <h5>Select PDF file to annotate:</h5>
-    <input class="form-control" type="file" accept="application/pdf" (change)="onPdfSelected($event)" />
+<h2>Docusign</h2>
+
+<button class="btn btn-success mt-4" (click)="routeToCreatePage()">Send Docusign</button>
+
+<h4 class="mt-4">List of Docusign</h4>
+
+<div *ngIf="docusignList.length > 0">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">ID</th> 
+        <th scope="col">Email</th>
+        <th scope="col">Status</th>
+        <th scope="col">Created Date</th>
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+      <tr *ngFor="let docusign of docusignList">
+        <td>{{docusign.id}}</td>
+        <td>{{docusign.email}}</td>
+        <td><span class="badge {{docusign.status === 'APPROVED' ? 'bg-success' : docusign.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{docusign.status}}</span></td>
+        <td>{{docusign.createdDate}}</td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 
-<div *ngIf="pdfPages.length > 0" style="margin-top: 20px;">
-    <div *ngFor="let page of pdfPages; let i = index" style="position: relative; margin-bottom: 20px;">
-        <canvas #pdfCanvas [id]="'pdf-canvas-' + i" style="border: 1px solid #ccc; position: absolute; top: 0; left: 0; z-index: 0;"></canvas>
-        <canvas [id]="'fabric-canvas-' + i" style="position: absolute; top: 0; left: 0; z-index: 1;"></canvas>
-    </div>
-</div>
 
-<div
-    *ngIf="showAnnotationMenu"
-    [style.position]="'fixed'"
-    [style.left.px]="menuX"
-    [style.top.px]="menuY"
-    style="background: white; border: 1px solid #ccc; padding: 10px; z-index: 1000; box-shadow: 0 2px 6px rgba(0,0,0,0.2);"
-    (mouseleave)="closeMenu()"
->
-    <div style="font-weight: bold; margin-bottom: 5px;">Add</div>
-    <button mat-flat-button class="m-2" (click)="setAnnotationMode('text')">Text</button>
-    <button mat-flat-button class="m-2" (click)="setAnnotationMode('date')">Date</button>
-    <button mat-flat-button (click)="setAnnotationMode('image')">Image</button>
-</div>
-
-<button mat-flat-button style="margin-top: 20px;" (click)="submitAnnotatedPdf()" [disabled]="!this.originalPdfFile">Download Annotated PDF</button>
+<mat-card appearance="outlined" *ngIf="docusignList.length == 0" class="mt-4">
+  <!-- <mat-progress-bar mode="indeterminate"></mat-progress-bar> -->
+  <mat-card-content>No Data Found</mat-card-content>
+</mat-card>
