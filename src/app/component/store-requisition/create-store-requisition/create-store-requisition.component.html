@@ -8,10 +8,11 @@
   <form [formGroup]="storeForm" (ngSubmit)="saveStore()" class="product-request-form mt-4" style="max-width: 800px;">
 
     <!-- Project Name -->
-    <mat-form-field appearance="outline" class="w-100">
-      <mat-label>Project Name</mat-label>
-      <input matInput type="text" placeholder="Enter project name" formControlName="usedProject">
-    </mat-form-field>
+    <app-projects 
+      controlName="usedProject" 
+      label="Select Project" 
+      [multiple]="false">
+    </app-projects><br>
 
     <!-- Purpose -->
     <mat-form-field appearance="outline" class="w-100">

@@ -6,10 +6,12 @@
   <h4>Create Purchase Request Form:</h4>
 
   <form [formGroup]="productForm" (ngSubmit)="saveProductRequest()" class="product-request-form mt-4">
-    <mat-form-field>
-        <mat-label>Project Name</mat-label>
-        <input matInput type="text" placeholder="Enter project name" formControlName="nameOfProject">
-    </mat-form-field><br>
+
+    <app-projects 
+      controlName="nameOfProject" 
+      label="Select Project" 
+      [multiple]="false">
+    </app-projects><br>
 
     <mat-form-field>
         <mat-label>Purpose</mat-label>

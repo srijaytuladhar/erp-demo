@@ -13,12 +13,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 
 @Component({
   selector: 'app-create-travel-expense-report',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-travel-expense-report.component.html',
   styleUrl: './create-travel-expense-report.component.css',
   providers: [provideNativeDateAdapter(), TravelExpenseReportService, UtilService, DialogUtilService]
@@ -63,9 +64,10 @@ export class CreateTravelExpenseReportComponent implements OnInit{
 
   addAccommodation() {
     this.accommodations.push(this.fb.group({
-      date: [null, Validators.required],
-      noOfNights: [0, Validators.required],
+      accomodationStartDate: [null, Validators.required],
+      accomodationEndDate: [null, Validators.required],
       ratePerNight: [0, Validators.required],
+      vatApplicable: [false],
       remarks: ['', null]
     }));
   }

@@ -48,7 +48,7 @@
       <h3>Accommodation</h3>
       <div formArrayName="accommodations">
         <div *ngFor="let acc of accommodations.controls; let i = index" [formGroupName]="i" class="entry-row">
-            <mat-form-field>
+            <!-- <mat-form-field>
                 <mat-label>Select a date</mat-label>
                 <input matInput [matDatepicker]="picker" formControlName="date" readonly>
                 <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
@@ -57,11 +57,25 @@
             <mat-form-field>
                 <mat-label>No of nights</mat-label>
                 <input matInput type="number" placeholder="Enter number of nights" formControlName="noOfNights">
+            </mat-form-field> -->
+            <mat-form-field class="mt-2 mb-3">
+              <mat-label>Accomodation Date Range</mat-label>
+              <mat-date-range-input [rangePicker]="picker">
+                <input matStartDate placeholder="Start date" formControlName="accomodationStartDate">
+                <input matEndDate placeholder="End date" formControlName="accomodationEndDate">
+              </mat-date-range-input>
+              <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-date-range-picker #picker></mat-date-range-picker>
             </mat-form-field>
+
             <mat-form-field>
                 <mat-label>Rate per night</mat-label>
                 <input matInput type="number" placeholder="Enter rate per night" formControlName="ratePerNight">
             </mat-form-field>
+
+            <mat-checkbox formControlName="vatApplicable">VAT</mat-checkbox>
+
             <mat-form-field>
                 <mat-label>Remarks</mat-label>
                 <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">

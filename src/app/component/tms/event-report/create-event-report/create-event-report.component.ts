@@ -15,10 +15,11 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
+import { ProjectsComponent } from '../../../common/projects/projects.component';
 
 @Component({
   selector: 'app-create-event-report',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule, ProjectsComponent],
   templateUrl: './create-event-report.component.html',
   styleUrl: './create-event-report.component.css',
   providers: [provideNativeDateAdapter(), EventReportService, UtilService, DialogUtilService]

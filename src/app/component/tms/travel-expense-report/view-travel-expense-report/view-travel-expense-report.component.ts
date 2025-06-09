@@ -80,4 +80,29 @@ export class ViewTravelExpenseReportComponent {
       }
     );
   }
+
+  get accommodationTotal(): number {
+    return this.travelExpense.accommodations
+      .reduce((sum, accommodation) => sum + (accommodation.total || 0), 0);
+  }
+
+  get accommodationGrandTotal(): number {
+    return this.travelExpense.accommodations
+      .reduce((sum, accommodation) => sum + (accommodation.grandTotal || 0), 0);
+  }
+
+  get perDiemTotal(): number {
+    return this.travelExpense.perDiems
+      .reduce((sum, perDiem) => sum + (perDiem.totalPerDiem || 0), 0);
+  }
+
+  get transportationTotal(): number {
+    return this.travelExpense.transportations
+      .reduce((sum, otherExpense) => sum + (otherExpense.total || 0), 0);
+  }
+
+  get otherExpenseTotal(): number {
+    return this.travelExpense.otherExpenses
+      .reduce((sum, otherExpense) => sum + (otherExpense.total || 0), 0);
+  }
 }

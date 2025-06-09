@@ -17,10 +17,11 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { UsersService } from '../../../service/users.service';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { ItemsService } from '../../../service/items.service';
+import { ProjectsComponent } from '../../common/projects/projects.component';
 
 @Component({
   selector: 'app-product-request-form',
-  imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule, ProjectsComponent],
   templateUrl: './create-product-request.component.html',
   styleUrl: './create-product-request.component.css',
   providers:[ProductFormService, UtilService,provideNativeDateAdapter(),UsersService,DialogUtilService,ItemsService],

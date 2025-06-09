@@ -38,7 +38,8 @@ export interface TravelExpenseDto {
 }
 
 export interface AccommodationDto {
-    date: Date;
+    accomodationStartDate: Date;
+    accomodationEndDate: Date;
     noOfNights: number;
     ratePerNight: number;
     total: number;
