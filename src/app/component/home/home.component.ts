@@ -14,6 +14,7 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 import { MatListModule } from '@angular/material/list';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { DialogComponent } from '../utils/dialog/dialog.component';
 
 @Component({
   selector: 'app-home',
@@ -30,6 +31,7 @@ export class HomeComponent implements OnInit {
 
   constructor(
     private router:Router,
+    private dialog: MatDialog,
     private breakpointObserver: BreakpointObserver
   ) {
     this.breakpointObserver.observe([Breakpoints.Handset])
@@ -46,10 +48,20 @@ export class HomeComponent implements OnInit {
     this.name = sessionStorage.getItem('name');
   }
 
-  logout() {
-// href="/login"
-    sessionStorage.clear();
-    this.router.navigate(['/login']);
+  logout(): void {
+    const dialogRef = this.dialog.open(DialogComponent, {
+      data: {
+        title: 'Confirm',
+        message: 'Are you sure you want to log out?'
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(confirmed => {
+      if (confirmed) {
+        sessionStorage.clear();
+        this.router.navigate(['/login']);
+      }
+    });
   }
 
   profile() {

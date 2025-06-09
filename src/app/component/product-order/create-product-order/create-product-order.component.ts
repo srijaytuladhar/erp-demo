@@ -46,7 +46,10 @@ export class CreateProductOrderComponent implements OnInit {
       vendor:['',Validators.required],
       address:['',Validators.required],
       email:['',Validators.required],
-      phoneNumber:['',Validators.required],
+      phoneNumber:['',[
+        Validators.required,
+        Validators.pattern(/^\d{10}$/)
+      ]],
       assignedTeamMember: [null],
 
       products:this.fb.array([])

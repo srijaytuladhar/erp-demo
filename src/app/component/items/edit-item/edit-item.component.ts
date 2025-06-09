@@ -70,7 +70,10 @@ constructor(
     this.util.toastr('Please fill in all required fields', true);
   }
 }
-
+  
+  goBack(){
+    this.router.navigate(['/home/items']);
+  }
 }
 
 

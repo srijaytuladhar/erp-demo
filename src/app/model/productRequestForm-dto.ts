@@ -26,12 +26,11 @@ export class ProductRequestFormDto{
 }
 
 export class ItemsDto{
- 
-       description: string;
-       specification: string;
-       quantity: number;
-       rate: number;
-       totalAmount: number;
-       budgetLine: string;
-       requestedBy: string;
+    items: string;
+    specification: string;
+    quantity: number;
+    rate: number;
+    totalAmount: number;
+    budgetLine: string;
+    requestedBy: string;
 }

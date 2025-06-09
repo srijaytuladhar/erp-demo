@@ -12,10 +12,11 @@ import { AmountUtilService } from '../../utils/amount-utils/amount-util.service'
 import { StageProgressUtil } from '../../common/stage-progress/stage-progress-util';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatButtonModule } from '@angular/material/button';
+import { PdfDownloadComponent } from '../../utils/pdf-utils/pdf-download/pdf-download.component';
 
 @Component({
   selector: 'app-view-product-order',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, MatButtonModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, MatButtonModule, PdfDownloadComponent],
   templateUrl: './view-product-order.component.html',
   styleUrl: './view-product-order.component.css',
   providers:[ProductOrderService, DialogUtilService]

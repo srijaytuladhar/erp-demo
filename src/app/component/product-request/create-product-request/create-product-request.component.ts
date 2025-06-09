@@ -104,7 +104,7 @@ get items():FormArray {
 }
 addProductDetails():void{
   const productList=this.fb.group({
-    description:['',Validators.required],
+    items:['',Validators.required],
     specification:['',Validators.required],
     quantity:['', Validators.required],
     rate:['', Validators.required]  

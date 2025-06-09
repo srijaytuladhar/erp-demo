@@ -67,7 +67,7 @@ export class ProductRequestComponent implements OnInit {
             });
           }
           const item: ItemsDto = {
-            description: entry.description,
+            items: entry.items,
             specification: entry.specification,
             quantity: entry.quantity,
             rate: entry.rate,
