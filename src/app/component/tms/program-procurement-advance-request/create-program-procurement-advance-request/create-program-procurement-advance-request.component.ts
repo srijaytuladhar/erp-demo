@@ -90,4 +90,8 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
     this.router.navigate(['/home/program-procurement-advance-request']);
   }
 
+  removeExpense(index: number): void {
+    this.expenses.removeAt(index);
+  }
+
 }

@@ -6,20 +6,22 @@
   <h4>Create Event Report Form:</h4>
 
   <form [formGroup]="eventReportForm" (ngSubmit)="saveEventReport()" class="event-report-form mt-4">
-    <mat-form-field>
-        <mat-label>Project Name</mat-label>
-        <input matInput type="text" placeholder="Enter project name" formControlName="projectName">
-    </mat-form-field><br>
+
+    <app-projects 
+      controlName="projectName" 
+      label="Select Project" 
+      [multiple]="false">
+    </app-projects><br>
 
     <mat-form-field>
         <mat-label>Event Title</mat-label>
         <input matInput type="text" placeholder="Enter event title" formControlName="eventTitle">
     </mat-form-field><br>
 
-    <mat-form-field>
+    <!-- <mat-form-field>
         <mat-label>COA / Alt-COA</mat-label>
         <textarea matInput placeholder="Enter COA / Alt-COA" formControlName="coa"></textarea>
-    </mat-form-field><br>
+    </mat-form-field><br> -->
 
     <mat-form-field>
         <mat-label>Select a date</mat-label>

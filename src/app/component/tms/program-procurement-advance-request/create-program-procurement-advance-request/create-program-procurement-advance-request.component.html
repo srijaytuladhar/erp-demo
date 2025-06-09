@@ -62,6 +62,10 @@
             <mat-label>Amount</mat-label>
             <input matInput formControlName="amount" type="number" />
           </mat-form-field>
+
+          <button mat-mini-fab *ngIf="i>0" class="custom-red-button delete-button" type="button" (click)="removeExpense(i)">
+            <mat-icon>delete</mat-icon>
+          </button>
         </div>
   
         <button mat-raised-button color="primary" type="button" (click)="addExpense()">

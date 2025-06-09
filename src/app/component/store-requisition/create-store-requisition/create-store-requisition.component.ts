@@ -18,10 +18,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { DialogUtilService } from '../../utils/dialog-util.service';
+import { ProjectsComponent } from '../../common/projects/projects.component';
 
 @Component({
   selector: 'app-create-store-requisition',
-  imports: [HttpClientModule,ReactiveFormsModule,CommonModule,FormsModule, MatIconModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [HttpClientModule,ReactiveFormsModule,CommonModule,FormsModule, MatIconModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule,ProjectsComponent],
   templateUrl: './create-store-requisition.component.html',
   styleUrl: './create-store-requisition.component.css',
   providers:[StoreRequisitionService,ItemsService,UtilService,UsersService,DialogUtilService]
