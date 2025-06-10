@@ -28,7 +28,7 @@ export class LoginComponent {
         sessionStorage.setItem('role', res.role);
         sessionStorage.setItem('name', res.name);
         sessionStorage.setItem('userId', res.userId);
-        this.router.navigate(['/home']);
+        this.router.navigate(['/home/dashboard']);
       },
       (error) => {
         this.openSnackBar('Invalid Username or Password', 'Close');

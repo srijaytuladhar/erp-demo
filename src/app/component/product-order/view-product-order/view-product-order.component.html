@@ -1,11 +1,10 @@
- <h2>View Product Order</h2>
+ <h2>View Purchase Order</h2>
 
 <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
-<div class="mt-5 mb-5 p-4">
-    <img src="">
+<div class="mt-5 mb-5 border p-4" id="download">
     <app-logo></app-logo>
-    <h4 class="mb-5 text-center text"><u>PRODUCT ORDER FORM</u></h4>
+    <h4 class="mb-5 text-center text"><u>PURCHASE ORDER FORM</u></h4>
 
     <div class="container d-flex justify-content-between">
 
@@ -67,50 +66,52 @@
             </tr>
         </tbody>
     </table>
-</div>
 
-<div class="container mt-5">
-    <div class="row gy-4">
-        <div class="col-md-6">
-            <h5>Submitted By:</h5>
-            <div *ngIf="viewDto.submittedBy !== 'N/A'">
-                <p><strong>Name:</strong> {{viewDto.submittedBy}}</p>
-                <p><strong>Signature:</strong>
-                <img [src]="'data:image/png;base64,' + viewDto.submittedBySignature" class="user-signature" /><br />
-                </p>
-                <p><strong>Date:</strong>  {{viewDto.submittedDate}}</p>
+    <div class="container mt-5">
+        <div class="row gy-4">
+            <div class="col-md-6">
+                <h5>Submitted By:</h5>
+                <div *ngIf="viewDto.submittedBy !== 'N/A'">
+                    <p><strong>Name:</strong> {{viewDto.submittedBy}}</p>
+                    <p><strong>Signature:</strong>
+                    <img [src]="'data:image/png;base64,' + viewDto.submittedBySignature" class="user-signature" /><br />
+                    </p>
+                    <p><strong>Date:</strong>  {{viewDto.submittedDate}}</p>
+                </div>
             </div>
-        </div>
-        <div class="col-md-6" *ngIf="showStageDiv(1)">
-        <div *ngIf="!isRejected(1)">
-            <h5>Review By:</h5>
-            <div *ngIf="viewDto.verifiedBy !== 'N/A'; else checkAssigned">
-            <p><strong>Name:</strong> {{viewDto.verifiedBy}}</p>
-            <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.verifiedBySignature"class="user-signature" /></p>
-            <p><strong>Date:</strong> {{ viewDto.verifiedDate }}</p>
+            <div class="col-md-6" *ngIf="showStageDiv(1)">
+            <div *ngIf="!isRejected(1)">
+                <h5>Review By:</h5>
+                <div *ngIf="viewDto.verifiedBy !== 'N/A'; else checkAssigned">
+                <p><strong>Name:</strong> {{viewDto.verifiedBy}}</p>
+                <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.verifiedBySignature" class="user-signature" /></p>
+                <p><strong>Date:</strong> {{ viewDto.verifiedDate }}</p>
+                </div>
             </div>
-        </div>
-        <div *ngIf="isRejected(1)">
-            <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{viewDto.verifiedBy}}</strong>
-            <p><strong>Remarks: </strong>{{viewDto.rejectedRemarks}}</p>
-        </div>
-        </div>
-        <div class="col-md-6" *ngIf="showStageDiv(3)">
-        <div *ngIf="!isRejected(3)">
-            <h5>Approved By:</h5>
-            <div *ngIf="viewDto.approvedBy !== 'N/A'; else checkAssigned">
-            <p><strong>Name:</strong> {{viewDto.approvedBy}}</p>
-            <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.approvedBySignature"class="user-signature" /></p>
-            <p><strong>Date:</strong> {{ viewDto.approvedDate }}</p>
+            <div *ngIf="isRejected(1)">
+                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{viewDto.verifiedBy}}</strong>
+                <p><strong>Remarks: </strong>{{viewDto.rejectedRemarks}}</p>
             </div>
-        </div>
-        <div *ngIf="isRejected(3)">
-            <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{viewDto.approvedBy}}</strong>
-            <p><strong>Remarks: </strong>{{viewDto.rejectedRemarks}}</p>
-        </div>
+            </div>
+            <div class="col-md-6" *ngIf="showStageDiv(3)">
+            <div *ngIf="!isRejected(3)">
+                <h5>Approved By:</h5>
+                <div *ngIf="viewDto.approvedBy !== 'N/A'; else checkAssigned">
+                <p><strong>Name:</strong> {{viewDto.approvedBy}}</p>
+                <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.approvedBySignature" class="user-signature" /></p>
+                <p><strong>Date:</strong> {{ viewDto.approvedDate }}</p>
+                </div>
+            </div>
+            <div *ngIf="isRejected(3)">
+                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{viewDto.approvedBy}}</strong>
+                <p><strong>Remarks: </strong>{{viewDto.rejectedRemarks}}</p>
+            </div>
+            </div>
         </div>
     </div>
 </div>
+
+<app-pdf-download></app-pdf-download>
 
 <ng-template #checkAssigned>
   <ng-container *ngIf="isAssignedUser(viewDto); else pendingApproval">

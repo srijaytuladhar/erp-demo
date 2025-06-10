@@ -1,6 +1,6 @@
 <h2>Edit Item</h2>
 
-<button class="btn btn-success mt-4">Go Back</button>
+<button class="btn btn-success mt-4" (click)="goBack()">Go Back</button>
 <form [formGroup]="editForm" (ngSubmit)="onUpdate()">
   <div class="mb-3 mt-4">
     <input type="text" id="name" formControlName="name" class="form-control">

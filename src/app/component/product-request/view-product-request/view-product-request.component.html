@@ -2,7 +2,7 @@
 
 <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
-<div class="mt-5 mb-5 border p-4">
+<div class="mt-5 mb-5 border p-4" id="download">
     <img src="">
     <app-logo></app-logo>
     <h4 class="mb-5 text-center text"><u>PRODUCT REQUEST FORM </u></h4>
@@ -16,7 +16,7 @@
             <thead>
                 <tr>
                 <th scope="col">SN</th>
-                <th scope="col">Description</th>
+                <th scope="col">Items</th>
                 <th scope="col">Quality/Specification</th>
                 <th scope="col">Quality</th>
                 <th scope="col">Rate</th>
@@ -29,7 +29,7 @@
                 <tr *ngFor="let item of productRequest?.items; let i= index">
                
                   <td>{{ i +1 }}</td>
-                  <td>{{item.description}}</td>
+                  <td>{{item.items}}</td>
                   <td>{{item.specification}}</td>
                   <td>{{item.quantity}}</td>
                   <td>{{item.rate}}</td>
@@ -82,6 +82,8 @@
         </div>
     </div>
 </div>
+
+<app-pdf-download></app-pdf-download>
 
 <ng-template #checkAssigned>
   <ng-container *ngIf="isAssignedUser(productRequest); else pendingApproval">
