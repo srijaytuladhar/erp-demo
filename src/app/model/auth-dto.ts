@@ -3,4 +3,5 @@ export class AuthDto {
     role: string;
     name: string;
     userId: string;
+    department: string;
 }

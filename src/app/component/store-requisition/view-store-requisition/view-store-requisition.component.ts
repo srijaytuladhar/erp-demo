@@ -8,42 +8,79 @@ import { HttpClientModule } from '@angular/common/http';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { UtilService } from '../../../service/util.service';
 import { LogoComponent } from "../../common/logo/logo.component";
+import { DialogUtilService } from '../../utils/dialog-util.service';
+import { StageProgressUtil } from '../../common/stage-progress/stage-progress-util';
+import { PdfDownloadComponent } from '../../utils/pdf-utils/pdf-download/pdf-download.component';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-view-store-requisition',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, PdfDownloadComponent, MatButtonModule],
   templateUrl: './view-store-requisition.component.html',
   styleUrl: './view-store-requisition.component.css',
-  providers:[StoreRequisitionService]
+  providers:[StoreRequisitionService, DialogUtilService]
 })
 export class ViewStoreRequisitionComponent {
   storeList:StoreRequisitionDto[]=[];
-  viewDto:  StoreRequisitionDto;
+  viewDto:  StoreRequisitionDto= new StoreRequisitionDto();
   selectedItem: any;
   constructor(
     private router: Router,
     public storeRequisitionServices:StoreRequisitionService,
     private util: UtilService,
-    private route:ActivatedRoute
+    private route:ActivatedRoute,
+    private dialogUtilService: DialogUtilService
   ) {}
 
+  progressMap = StageProgressUtil.progressMap;
+
   ngOnInit(): void {
-    const idParam=this.route.snapshot.paramMap.get('id')
+    this.fetchAll();
+  }
+  
+  fetchAll() {
+    const idParam=this.route.snapshot.paramMap.get('id');
     this.storeRequisitionServices.fetchById(Number(idParam)).subscribe(
       res =>{
         res.items = JSON.parse(res.item);
         this.viewDto=res;
+        this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
       }, err =>{
         this.util.toastr(err.error.message,true);
       }
     )
   }
-  
 
   goBack() {
     this.router.navigate(['/home/store-requisition']);
   }
   viewItem(storeid: number) {
     this.selectedItem = this.storeList.find(item => item.id === storeid);
+  }
+
+  showStageDiv(index): boolean {
+    return StageProgressUtil.showStageDiv(index, this.progressMap);
+  }
+
+  isRejected(index):boolean {
+    return this.progressMap[index].rejected;
+  }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssignedUser(storeRequisition: StoreRequisitionDto): boolean {
+    return this.isLoggedInUser() !== storeRequisition.submittedById && sessionStorage.getItem('department') === 'Operations' && storeRequisition.status === 'PENDING';
+  }
+
+  approveRejectAction(storeRequisition: StoreRequisitionDto) {
+    this.dialogUtilService.accept(storeRequisition, 'STORE_REQUISITION').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 }

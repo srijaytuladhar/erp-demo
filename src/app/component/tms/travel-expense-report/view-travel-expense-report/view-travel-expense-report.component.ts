@@ -93,7 +93,7 @@ export class ViewTravelExpenseReportComponent {
 
   get perDiemTotal(): number {
     return this.travelExpense.perDiems
-      .reduce((sum, perDiem) => sum + (perDiem.totalPerDiem || 0), 0);
+      .reduce((sum, perDiem) => sum + (perDiem.totalPerDiemAmount || 0), 0);
   }
 
   get transportationTotal(): number {
@@ -105,4 +105,13 @@ export class ViewTravelExpenseReportComponent {
     return this.travelExpense.otherExpenses
       .reduce((sum, otherExpense) => sum + (otherExpense.total || 0), 0);
   }
+
+  get travelExpenseGrandtotal(): number {
+    return this.accommodationGrandTotal + this.perDiemTotal + this.transportationTotal + this.otherExpenseTotal; 
+  }
+
+  get surplusDeficit(): number {
+    return this.travelExpenseGrandtotal - this.travelExpense.advance;
+  }
+
 }

@@ -82,6 +82,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       toLocation: ['', Validators.required],
       perDiemRate: [0, Validators.required],
       totalPerDiem: [0, Validators.required],
+      halfDay:[false],
       remarks: ['', null]
     }));
   }

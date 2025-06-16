@@ -19,7 +19,7 @@
   <div *ngIf="isApprove || !data.isApproveReject">
   <mat-vertical-stepper [linear]="true">
 
-    <mat-step *ngIf="data.stage !== 'APPROVE'" [completed]="selectedMember" label="Assign Team Member">
+    <mat-step *ngIf="data.stage !== 'APPROVE' && !data.hideAssignStep" [completed]="selectedMember" label="Assign Team Member">
       <mat-form-field class="p-0">
         <mat-label>Assign team member</mat-label>
         <mat-select
@@ -57,7 +57,7 @@
 
     <mat-step [completed]="selectedSignature" label="Select Signature">
       <h5>By selecting your signature, you are approving this action.</h5>
-      <div class="signature-options" *ngIf="selectedMember || data.stage === 'APPROVE'">
+      <div class="signature-options" *ngIf="selectedMember || data.stage === 'APPROVE' || data.hideAssignStep">
         <div class="signature-img" (click)="selectSignature(signature)">
           <img [src]="'data:image/png;base64,' + signature" [class.selected]="signature === selectedSignature" /><br />
         </div>

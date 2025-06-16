@@ -1,0 +1,8 @@
+.store-requisition-form mat-form-field {
+    width: 100%;
+    max-width: 400px;
+}
+
+.section mat-form-field {
+  margin-right: 5px;
+}
