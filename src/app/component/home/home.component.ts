@@ -15,6 +15,7 @@ import { MatListModule } from '@angular/material/list';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DialogComponent } from '../utils/dialog/dialog.component';
+import { DummyData } from '../../config/dummy-data';
 
 @Component({
   selector: 'app-home',
@@ -28,6 +29,7 @@ export class HomeComponent implements OnInit {
   accordion = viewChild.required(MatAccordion);
   counter = 0;
   isHandset: boolean = false;
+  profileImageBase64: string = DummyData.USER;
 
   constructor(
     private router:Router,
@@ -46,6 +48,10 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.name = sessionStorage.getItem('name');
+    const profileImage = sessionStorage.getItem('profileImage');
+    if(profileImage && profileImage !== 'null') {
+      this.profileImageBase64 = profileImage;
+    }
   }
 
   logout(): void {

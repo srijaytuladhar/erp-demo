@@ -18,7 +18,7 @@
     </mat-form-field><br>
 
     <mat-form-field>
-      <mat-label>Types of Travel</mat-label>
+      <mat-label>Type of Travel</mat-label>
       <mat-select formControlName="typesOfTravel">
         <mat-option value="National">National</mat-option>
         <mat-option value="International">International</mat-option>
@@ -65,7 +65,7 @@
       </mat-radio-group>
     </div>
 
-    <div *ngIf="travelApprovalPlanForm.controls['shared'].value === 'true'" class="mt-2">
+    <div *ngIf="travelApprovalPlanForm.controls['shared'].value === 'true'" class="shared-member mt-2">
       <app-assign-member 
         controlName="selectedMember" 
         label="Shared members" 

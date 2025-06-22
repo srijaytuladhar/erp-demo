@@ -4,4 +4,5 @@ export class AuthDto {
     name: string;
     userId: string;
     department: string;
+    profileImage: string;
 }

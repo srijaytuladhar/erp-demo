@@ -29,6 +29,7 @@ export class LoginComponent {
         sessionStorage.setItem('name', res.name);
         sessionStorage.setItem('userId', res.userId);
         sessionStorage.setItem('department', res.department);
+        sessionStorage.setItem('profileImage', res.profileImage)
         this.router.navigate(['/home/dashboard']);
       },
       (error) => {

@@ -11,10 +11,11 @@
     <textarea matInput formControlName="description"></textarea>
   </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Assign To Username</mat-label>
-    <input matInput formControlName="assignedTo" type="number">
-  </mat-form-field>
+  <app-assign-member
+    controlName="assignedTo" 
+    label="Assign member" 
+    [multiple]="false">
+  </app-assign-member>
 
   <mat-form-field>
     <mat-label>Select Due Date</mat-label>

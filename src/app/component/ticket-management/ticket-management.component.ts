@@ -12,10 +12,11 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import { UtilService } from '../../service/util.service';
 import { Router } from '@angular/router';
+import { AssignMemberComponent } from '../common/assign-member/assign-member.component';
 
 @Component({
   selector: 'app-ticket-management',
-  imports: [CommonModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatListModule, MatSelectModule, MatDatepickerModule, MatTooltipModule],
+  imports: [CommonModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatListModule, MatSelectModule, MatDatepickerModule, MatTooltipModule, AssignMemberComponent],
   providers:[TicketManagementService, provideNativeDateAdapter(), UtilService],
   templateUrl: './ticket-management.component.html',
   styleUrl: './ticket-management.component.css'
