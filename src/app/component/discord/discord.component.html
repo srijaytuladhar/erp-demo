@@ -1,0 +1,115 @@
+<div class="teams-layout">
+  <!-- Left App Navigation Sidebar -->
+  <nav class="app-sidebar" hidden>
+    <div class="app-icon" title="Chat">💬</div>
+    <div class="app-icon" title="Teams">👥</div>
+    <div class="app-icon" title="Calendar">📅</div>
+    <div class="app-icon" title="Calls">📞</div>
+  </nav>
+
+  <!-- Teams/Channels Sidebar -->
+  <aside class="team-sidebar">
+    <header class="sidebar-header">Teams</header>
+    <ul class="team-list">
+      <li>Team H</li>
+      <li>Team B</li>
+      <li>Team C</li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="main-header">Chat with Team A</header>
+
+    <section class="chat-content" id="chatContent">
+  <!-- Received messages -->
+  <div class="message received">
+    <div class="avatar">A</div>
+    <div class="message-body">
+      <div class="message-text">Hello Team!</div>
+      <div class="message-time">10:00 AM</div>
+    </div>
+  </div>
+
+  <div class="message received">
+    <div class="avatar">B</div>
+    <div class="message-body">
+      <div class="message-text">Hi Alice!</div>
+      <div class="message-time">10:01 AM</div>
+    </div>
+  </div>
+
+  <!-- Sent messages -->
+  <div class="message sent">
+    <div class="avatar">Y</div>
+    <div class="message-body">
+      <div class="message-text">Hey everyone, I’m here!</div>
+      <div class="message-time-sent">10:02 AM</div>
+    </div>
+  </div>
+</section>
+
+
+    <form class="input-section" id="chatForm">
+      <input
+        type="text"
+        id="messageInput"
+        placeholder="Type a message"
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Send</button>
+    </form>
+  </main>
+</div>
+
+<script>
+  // Simple JS for sending messages
+  const chatForm = document.getElementById('chatForm');
+const messageInput = document.getElementById('messageInput');
+const chatContent = document.getElementById('chatContent');
+
+chatForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const msg = messageInput.value.trim();
+  if (!msg) return;
+
+  const now = new Date();
+  const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  // Create message container
+  const messageDiv = document.createElement('div');
+  messageDiv.classList.add('message', 'sent');
+
+  // Create avatar
+  const avatarDiv = document.createElement('div');
+  avatarDiv.classList.add('avatar');
+  avatarDiv.textContent = 'Y'; // 'You' avatar initial
+
+  // Create message body
+  const messageBodyDiv = document.createElement('div');
+  messageBodyDiv.classList.add('message-body');
+
+  // Message text
+  const messageTextDiv = document.createElement('div');
+  messageTextDiv.classList.add('message-text');
+  messageTextDiv.textContent = msg;
+
+  // Timestamp
+  const messageTimeDiv = document.createElement('div');
+  messageTimeDiv.classList.add('message-time');
+  messageTimeDiv.textContent = time;
+
+  // Append message text and time to body
+  messageBodyDiv.appendChild(messageTextDiv);
+  messageBodyDiv.appendChild(messageTimeDiv);
+
+  // Append avatar and body to container
+  messageDiv.appendChild(avatarDiv);
+  messageDiv.appendChild(messageBodyDiv);
+
+  chatContent.appendChild(messageDiv);
+  messageInput.value = '';
+  chatContent.scrollTop = chatContent.scrollHeight;
+});
+</script>
