@@ -45,6 +45,7 @@ import { TicketManagementComponent } from './component/ticket-management/ticket-
 import { ViewTicketsComponent } from './component/ticket-management/view-tickets/view-tickets.component';
 import { DocusignComponent } from './component/docusign/docusign.component';
 import { SendDocusignComponent } from './component/docusign/send-docusign/send-docusign.component';
+import { DiscordComponent } from './component/discord/discord.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -56,6 +57,7 @@ export const routes: Routes = [
         // misc
         { path: 'dashboard', component: DashboardComponent },
         { path: 'docusign', component: DocusignComponent },
+        { path: 'discord', component: DiscordComponent },
         { path: 'docusign/send', component: SendDocusignComponent },
         { path: 'ticket-management', component: TicketManagementComponent },
         { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
