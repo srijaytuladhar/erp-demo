@@ -12,6 +12,8 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatCardModule } from '@angular/material/card';
+import { UtilService } from '../../service/util.service';
+import { DialogUtilService } from '../utils/dialog-util.service';
 
 @Component({
   selector: 'app-store-requisition',
@@ -20,29 +22,30 @@ import { MatCardModule } from '@angular/material/card';
   ],
   templateUrl: './store-requisition.component.html',
   styleUrl: './store-requisition.component.css',
-  providers:[StoreRequisitionService]
+  providers:[StoreRequisitionService, DialogUtilService]
 })
 export class StoreRequisitionComponent implements OnInit {
-
-
-
   storeList:StoreRequisitionDto[]=[];
   constructor(
     private router: Router,
+    private util: UtilService,
+    private dialogUtilService: DialogUtilService,
     public storeRequisitionServices:StoreRequisitionService
   ) {
 
   }
   ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
     this.storeRequisitionServices.fetchAllStore().subscribe(
-      res =>{
-        this.storeList=res;
-      },err =>{
-
+      res => { 
+          this.storeList = res;
+      }, err => {
+        this.util.toastr(err.error.message, true);
       }
-
     );
-
   }
 
   routeToCreate() {
@@ -51,5 +54,33 @@ export class StoreRequisitionComponent implements OnInit {
 
   routeToView(id) {
     this.router.navigate(['/home/store-requisition/' + id]);
+  }
+
+  approveRejectAction(storeRequisition: StoreRequisitionDto) {
+    this.dialogUtilService.accept(storeRequisition, 'STORE_REQUISITION').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
+  }
+
+  isLoggedInUser(): number {
+    return Number(sessionStorage.getItem("userId"));
+  }
+
+  isAssigned(storeRequisition: any): boolean {
+    return this.isLoggedInUser() !== storeRequisition.submittedById && sessionStorage.getItem('department') === 'Operations' && storeRequisition.status === 'PENDING';
+  }
+
+  deleteAction(id: number) {
+    this.dialogUtilService.openDeleteDialog(id, 'STORE_REQUISITION').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
+        }
+      }
+    );
   }
 }

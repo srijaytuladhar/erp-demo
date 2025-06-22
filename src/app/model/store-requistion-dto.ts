@@ -10,7 +10,23 @@ export class StoreRequisitionDto{
     stage:string;
     status:string;
     items:ItemDto[]; 
-    assignedTeamMember:string
+    assignedTeamMember:number
+
+    submittedById: number;
+    submittedBy: string;
+    submittedBySignature: string;
+    submittedDate: string;
+
+    verifiedBy: string;
+    verifiedBySignature: string;
+    verifiedDate: string;
+
+
+    approvedBy: string;
+    approvedBySignature: string;
+    approvedDate: string;
+
+    rejectedRemarks: string;
 
 }
 

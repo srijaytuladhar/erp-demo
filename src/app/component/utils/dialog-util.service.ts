@@ -71,7 +71,7 @@ export class DialogUtilService {
   });
   }
 
-  openSignatureDialog(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean): Observable<any> {
+  openSignatureDialog(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean, hideAssignStep: boolean = false): Observable<any> {
     const dialogRef = this.dialog.open(SignatureModalComponent, {
       width: '500px',
       scrollStrategy: this.overlay.scrollStrategies.noop(),
@@ -80,7 +80,8 @@ export class DialogUtilService {
         formGroup: formGroup,
         multiple: multiple,
         stage: stage,
-        isApproveReject: isApproveReject
+        isApproveReject: isApproveReject,
+        hideAssignStep: hideAssignStep
       }
     });
 

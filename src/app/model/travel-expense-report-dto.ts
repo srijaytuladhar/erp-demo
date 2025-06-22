@@ -51,8 +51,10 @@ export interface AccommodationDto {
 export interface PerDiemDto {
     fromLocation: string;
     toLocation: string;
+    halfDay: boolean;
     perDiemRate: number;
     totalPerDiem: number;
+    totalPerDiemAmount: number;
     remarks: string;
 }
 

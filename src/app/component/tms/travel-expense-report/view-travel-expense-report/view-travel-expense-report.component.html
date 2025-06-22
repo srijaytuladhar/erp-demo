@@ -11,6 +11,9 @@
         <p class="mt-2">Designation: <b>{{travelExpense.designation}}</b></p> 
         <p class="mt-2">Travel Dates: <b>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</b></p>
         <p class="mt-2">Purpose: <b>{{travelExpense.purpose}}</b></p>
+        <p class="mt-2">GrandTotal: <b>{{ travelExpenseGrandtotal | number:'1.2-2' }}</b></p>
+        <p class="mt-2">Advance: <b>{{ travelExpense.advance }}</b></p>
+        <p class="mt-2">Surplus/Deficit: <b>{{ surplusDeficit | number:'1.2-2' }}</b></p>
         <div *ngIf="travelExpense.accommodations.length > 0">
             <h3>Accommodation</h3>
             <div class="table-responsive">
@@ -57,8 +60,10 @@
                     <tr>
                     <th>From</th>
                     <th>To</th>
+                    <th>Half Day</th>
                     <th>Rate</th>
-                    <th>Total</th>
+                    <th>Total Per Diem</th>
+                    <th>Total Amount</th>
                     <th>Remarks</th>
                     </tr>
                 </thead>
@@ -66,12 +71,14 @@
                     <tr *ngFor="let perDiem of travelExpense.perDiems">
                         <td>{{ perDiem.fromLocation }}</td>
                         <td>{{ perDiem.toLocation }}</td>
+                        <td>{{ perDiem.halfDay }}</td>
                         <td>{{ perDiem.perDiemRate }}</td>
                         <td>{{ perDiem.totalPerDiem }}</td>
+                        <td>{{ perDiem.totalPerDiemAmount }}</td>
                         <td>{{ perDiem.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
-                        <td colspan="3" class="text-right">Per Diem Total:</td>
+                        <td colspan="5" class="text-right">Per Diem Total:</td>
                         <td>{{ perDiemTotal | number:'1.2-2' }}</td>
                     </tr>
                 </tbody>

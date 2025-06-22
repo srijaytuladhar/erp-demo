@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { StoreRequisitionService } from '../../../service/store-requisition.service';
 import { HttpClientModule } from '@angular/common/http';
@@ -32,7 +32,6 @@ export class CreateStoreRequisitionComponent implements OnInit{
   storeForm:FormGroup
   itemList: ItemsDto[]=[];
   userList:UsersDto[]=[];
-
     
  
 
@@ -83,37 +82,31 @@ export class CreateStoreRequisitionComponent implements OnInit{
     );
   }
 
-
-  
   goBack(){
-    this.router.navigate(['/home/store-requision']);
-  }
-
-saveStore() {
-  if (this.storeForm.valid) {
-    this.dialogUtilService.openSignatureDialog(this.storeForm, 'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
-      if (selectedSignature) {
-        const newStore: StoreRequisitionDto = this.storeForm.value;
-        this.storeRequisitionServices.saveStoreRequisition(newStore).subscribe(
-          res => {
-            this.util.toastr('Store Requisition saved successfully', false);
-            this.storeForm.reset();
-            this.goBack();
-          },
-          err => {
-            this.util.toastr(err.error.message, true);
-          }
-        );
-      }
-    });
-  } else {
-    this.storeForm.markAllAsTouched();
-    this.util.toastr('Please fill all the fields', true);
-  }
-}
-
-  route() {
     this.router.navigate(['/home/store-requisition']);
+  }
+
+  saveStore() {
+    if (this.storeForm.valid) {
+      this.dialogUtilService.openSignatureDialog(this.storeForm, 'assignedTeamMember', false, null, false, true).subscribe(selectedSignature => {
+        if (selectedSignature) {
+          const newStore: StoreRequisitionDto = this.storeForm.value;
+          this.storeRequisitionServices.saveStoreRequisition(newStore).subscribe(
+            res => {
+              this.util.toastr('Store Requisition saved successfully', false);
+              this.storeForm.reset();
+              this.goBack();
+            },
+            err => {
+              this.util.toastr(err.error.message, true);
+            }
+          );
+        }
+      });
+    } else {
+      this.storeForm.markAllAsTouched();
+      this.util.toastr('Please fill all the fields', true);
+    }
   }
 
   addItem(){
@@ -135,6 +128,29 @@ saveStore() {
     } else {
       this.util.toastr('At least one item is required.', true)
     }
+  }
+
+  onCategoryChange(index: number): void {
+    const selectedItemName = this.items.at(index).get('name')?.value;
+    const selectedItem = this.itemList.find(i => i.name === selectedItemName);
+
+    if (selectedItem) {
+      const quantityControl = this.items.at(index).get('quantity');
+      quantityControl?.setValidators([
+        Validators.required,
+        this.quantityNotGreaterThanStock(selectedItem.stock)
+      ]);
+      quantityControl?.updateValueAndValidity();
+    }
+  }
+
+  quantityNotGreaterThanStock(stock: number): ValidatorFn {
+    return (control: AbstractControl) => {
+      const quantity = control.value;
+      return quantity != null && quantity > stock
+        ? { quantityExceedsStock: true }
+        : null;
+    };
   }
   
 }

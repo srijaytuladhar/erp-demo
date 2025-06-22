@@ -28,6 +28,7 @@ export class LoginComponent {
         sessionStorage.setItem('role', res.role);
         sessionStorage.setItem('name', res.name);
         sessionStorage.setItem('userId', res.userId);
+        sessionStorage.setItem('department', res.department);
         this.router.navigate(['/home/dashboard']);
       },
       (error) => {

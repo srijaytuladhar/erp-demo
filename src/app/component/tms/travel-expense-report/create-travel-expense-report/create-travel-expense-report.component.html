@@ -38,10 +38,10 @@
         <input matInput type="number" placeholder="Enter advance" formControlName="advance">
       </mat-form-field><br>
 
-      <mat-form-field>
+      <!-- <mat-form-field>
         <mat-label>Surplus / Deficit</mat-label>
         <input matInput type="number" placeholder="Enter surplus deficit" formControlName="surplusDeficit">
-      </mat-form-field><br>
+      </mat-form-field><br> -->
     </div>
   
     <div class="section">
@@ -104,6 +104,7 @@
                 <mat-label>To Location</mat-label>
                 <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
             </mat-form-field>
+            <mat-checkbox formControlName="halfDay" class="p-0">HALF DAY</mat-checkbox>
             <mat-form-field>
                 <mat-label>Rate Per Diem</mat-label>
                 <input matInput type="number" placeholder="Enter rate per diem" formControlName="perDiemRate">
