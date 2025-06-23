@@ -5,7 +5,7 @@
     [multiple]="multiple"
   >
     <mat-option *ngFor="let project of projectList" [value]="project.projectName">
-      {{ project.projectName }}
+      {{ project.projectName }} - {{project.projectCode}}
     </mat-option>
   </mat-select>
 </mat-form-field>

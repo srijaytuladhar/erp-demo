@@ -11,11 +11,13 @@
         <input matInput type="text" placeholder="Enter name" formControlName="name">
     </mat-form-field><br>
 
-    <app-assign-member 
-        controlName="selectedMember" 
-        label="Select team member" 
-        [multiple]="true">
-    </app-assign-member><br>
+    <div class="select-member">
+        <app-assign-member 
+            controlName="selectedMember" 
+            label="Select team member" 
+            [multiple]="true">
+        </app-assign-member>
+    </div>
 
     <mat-form-field>
         <mat-label>Vehicle No</mat-label>

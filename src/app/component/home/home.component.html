@@ -56,7 +56,7 @@
           <mat-icon>menu</mat-icon>
         </button>
         <span class="flex-spacer"></span>
-        <span class="welcome">Welcome, <b (click)="profile()" class="profile">{{name}}</b></span>
+        <span class="welcome">Welcome, <b (click)="profile()" class="profile">{{name}}</b><img [src]="'data:image/png;base64,' + profileImageBase64" class="user-profile"></span>
       </mat-toolbar>
   
       <div class="content">

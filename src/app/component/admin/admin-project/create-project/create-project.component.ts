@@ -30,7 +30,8 @@ projectForm: FormGroup;
 
   ngOnInit(): void {
     this.projectForm = this.fb.group({
-      projectName: ['', Validators.required]
+      projectName: ['', Validators.required],
+      projectCode: ['', Validators.required]
     });
   }
 
