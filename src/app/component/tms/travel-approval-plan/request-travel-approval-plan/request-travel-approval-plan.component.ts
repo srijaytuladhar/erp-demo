@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UtilService } from '../../../../service/util.service';
 import { CommonModule } from '@angular/common';
@@ -55,14 +55,64 @@ export class RequestTravelApprovalPlanComponent {
       travelEndDate:[null, Validators.required],
       lodgingStartDate:[null, Validators.required],
       lodgingEndDate:[null, Validators.required],
-      numberOfNightOrDay:[null,Validators.required],
+      // numberOfNightOrDay:[null,Validators.required],
       vehicle:[null,null],
       vehicleStartDate:[null, Validators.required],
       vehicleEndDate:[null, Validators.required],
       fromLocation:[null,Validators.required],
       toLocation:[null,Validators.required],
       assignedTeamMember:[null]
-    });
+    }, { validators: this.dateRangeValidator });
+  }
+
+  dateRangeValidator(formGroup: AbstractControl): ValidationErrors | null {
+    const travelStartControl = formGroup.get('travelStartDate');
+    const travelEndControl = formGroup.get('travelEndDate');
+    const lodgingStartControl = formGroup.get('lodgingStartDate');
+    const lodgingEndControl = formGroup.get('lodgingEndDate');
+    const vehicleStartControl = formGroup.get('vehicleStartDate');
+    const vehicleEndControl = formGroup.get('vehicleEndDate');
+
+    const parseDate = (value: any): Date | null => {
+      if (!value) return null;
+      const d = new Date(value);
+      return isNaN(d.getTime()) ? null : d;
+    };
+
+    const travelStart = parseDate(travelStartControl?.value);
+    const travelEnd = parseDate(travelEndControl?.value);
+    const lodgingStart = parseDate(lodgingStartControl?.value);
+    const lodgingEnd = parseDate(lodgingEndControl?.value);
+    const vehicleStart = parseDate(vehicleStartControl?.value);
+    const vehicleEnd = parseDate(vehicleEndControl?.value);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    // Clear previous errors
+    travelStartControl?.setErrors(null);
+    lodgingStartControl?.setErrors(null);
+    vehicleStartControl?.setErrors(null);
+
+    if (travelStart && travelStart < today) {
+      travelStartControl?.setErrors({ pastDate: 'Travel date range must be in the future.' });
+    }
+
+    if (
+      travelStart && travelEnd && lodgingStart && lodgingEnd &&
+      (lodgingStart < travelStart || lodgingEnd > travelEnd)
+    ) {
+      lodgingStartControl?.setErrors({ outOfTravelRange: 'Lodging dates must be within the travel date range.' });
+    }
+
+    if (
+      travelStart && travelEnd && vehicleStart && vehicleEnd &&
+      (vehicleStart < travelStart || vehicleEnd > travelEnd)
+    ) {
+      vehicleStartControl?.setErrors({ outOfTravelRange: 'Vehicle dates must be within the travel date range.' });
+    }
+
+    return null;
   }
 
   saveRequestTravelForm(): void {

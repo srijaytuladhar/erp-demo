@@ -78,10 +78,11 @@ export class CreateTravelExpenseReportComponent implements OnInit{
   
   addPerDiem() {
     this.perDiems.push(this.fb.group({
+      perDiemStartDate: [null, Validators.required],
+      perDiemEndDate: [null, Validators.required],
       fromLocation: ['', Validators.required],
       toLocation: ['', Validators.required],
       perDiemRate: [0, Validators.required],
-      totalPerDiem: [0, Validators.required],
       halfDay:[false],
       remarks: ['', null]
     }));

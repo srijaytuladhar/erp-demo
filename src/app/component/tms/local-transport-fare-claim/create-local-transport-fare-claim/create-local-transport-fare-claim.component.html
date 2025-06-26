@@ -29,10 +29,11 @@
         <input matInput type="text" placeholder="Enter purpose of visit" formControlName="purposeOfVisit">
     </mat-form-field><br>
 
-    <mat-form-field>
-        <mat-label>Project Name/No/Activity</mat-label>
-        <input matInput type="text" placeholder="Enter project name" formControlName="projectName">
-    </mat-form-field><br>
+    <app-projects 
+      controlName="projectName" 
+      label="Select Project" 
+      [multiple]="false">
+    </app-projects><br>
 
     <mat-form-field>
         <mat-label>Select a date</mat-label>

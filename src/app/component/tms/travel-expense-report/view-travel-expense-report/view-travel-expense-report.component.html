@@ -58,6 +58,8 @@
                 <table class="table table-bordered">
                 <thead>
                     <tr>
+                    <th>Start Date</th>
+                    <th>End Date</th>
                     <th>From</th>
                     <th>To</th>
                     <th>Half Day</th>
@@ -69,6 +71,8 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let perDiem of travelExpense.perDiems">
+                        <td>{{ perDiem.perDiemStartDate }}</td>
+                        <td>{{ perDiem.perDiemEndDate }}</td>
                         <td>{{ perDiem.fromLocation }}</td>
                         <td>{{ perDiem.toLocation }}</td>
                         <td>{{ perDiem.halfDay }}</td>
@@ -78,7 +82,7 @@
                         <td>{{ perDiem.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
-                        <td colspan="5" class="text-right">Per Diem Total:</td>
+                        <td colspan="7" class="text-right">Per Diem Total:</td>
                         <td>{{ perDiemTotal | number:'1.2-2' }}</td>
                     </tr>
                 </tbody>

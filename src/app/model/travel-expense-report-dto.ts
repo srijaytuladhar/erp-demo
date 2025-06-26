@@ -49,6 +49,8 @@ export interface AccommodationDto {
 }
 
 export interface PerDiemDto {
+    perDiemStartDate: Date;
+    perDiemEndDate: Date;
     fromLocation: string;
     toLocation: string;
     halfDay: boolean;
