@@ -31,6 +31,8 @@ export class AmountUtilService {
     const paisaPart = paisa ? ' and ' + convertToWords(paisa) + ' paisa' : '';
     let words = '';
     words =  (rupeesPart + paisaPart).trim();
+    words = words.charAt(0).toUpperCase() + words.slice(1).toLowerCase();
+
     if (linebreak) {
       return this.insertLineBreaks(words.trim());
     } else {

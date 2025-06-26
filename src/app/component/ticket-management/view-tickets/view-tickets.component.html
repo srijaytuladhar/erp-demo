@@ -5,37 +5,37 @@
 
   <mat-form-field appearance="outline">
     <mat-label>Subject</mat-label>
-    <input matInput [value]="ticketDto.subject" disabled>
+    <input matInput [value]="ticketDto.subject" readonly>
   </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>Description</mat-label>
-    <textarea matInput [value]="ticketDto.description"></textarea>
+    <textarea matInput [value]="ticketDto.description" rows="10" readonly></textarea>
   </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>Status</mat-label>
-    <input matInput [value]="ticketDto.status" >
+    <input matInput [value]="ticketDto.status" readonly>
   </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>Assigned To</mat-label>
-    <input matInput [value]="ticketDto.assignedTo" >
+    <input matInput [value]="getUsername(ticketDto.assignedUser)" readonly>
   </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>Due Date</mat-label>
-    <input matInput [value]="ticketDto.dueDate | date:'mediumDate'" >
+    <input matInput [value]="ticketDto.dueDate | date:'mediumDate'" readonly>
   </mat-form-field>
 
   <mat-form-field appearance="outline">
-    <mat-label>Created By</mat-label>
-    <input matInput [value]="ticketDto.createdBy" disabled>
+    <mat-label>Assigned By</mat-label>
+    <input matInput [value]="getUsername(ticketDto.assignedBy)" readonly>
   </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>Created At</mat-label>
-    <input matInput [value]="ticketDto.createdAt | date:'mediumDate'" >
+    <input matInput [value]="ticketDto.createdAt | date:'mediumDate'" readonly>
   </mat-form-field>
 
   <ng-container *ngIf="ticketDto.attachmentUrl">

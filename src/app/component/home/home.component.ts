@@ -81,4 +81,9 @@ export class HomeComponent implements OnInit {
   isSuperAdmin(): boolean {
     return sessionStorage.getItem('role') === 'ADMIN' || sessionStorage.getItem('role') === 'SUPER_ADMIN'; 
   }
+
+  isFinance(): boolean {
+    return this.isSuperAdmin() || sessionStorage.getItem('department')=== 'Finance';
+  }
+
 }

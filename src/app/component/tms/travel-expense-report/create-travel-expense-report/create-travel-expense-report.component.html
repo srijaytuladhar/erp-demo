@@ -92,6 +92,7 @@
       </div>
     </div>
   
+    <hr>
     <div class="section">
       <h3>Per Diem</h3>
       <div formArrayName="perDiems">
@@ -129,6 +130,7 @@
       </div>
     </div>
   
+    <hr>
     <div class="section">
       <h3>Transportation</h3>
       <div formArrayName="transportations">
@@ -171,8 +173,9 @@
       </div>
     </div>
 
+    <hr>
     <div class="section">
-      <h3>Other Expenses</h3>
+      <h3>Other Expenses (Fuel, Parking, Stationery, etc.)</h3>
       <div formArrayName="otherExpenses">
         <div *ngFor="let others of otherExpenses.controls; let i = index" [formGroupName]="i" class="entry-row">
             <mat-form-field>

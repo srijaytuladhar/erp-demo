@@ -10,6 +10,7 @@ import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-view-tickets',
@@ -31,20 +32,30 @@ export class ViewTicketsComponent implements OnInit {
 
   constructor(
     private router:Router,
-    private service: TicketManagementService
+    private service: TicketManagementService,
+    private route: ActivatedRoute
   ) {
 
   }
   ngOnInit(): void {
-    this.fetchTicket();
+    const ticketId = this.route.snapshot.paramMap.get('id');
+    this.fetchTicket(ticketId);
   }
 
   goBack(){
     this.router.navigate(['/home/ticket-management/']);
   }
 
-  fetchTicket() {
-    this.service.getTicket(1).subscribe(
+  getUsername(username: string): string {
+    if (sessionStorage.getItem('name') === username) {
+      return 'You';
+    } else {
+      return username;
+    }
+  }
+
+  fetchTicket(id) {
+    this.service.getTicket(id).subscribe(
       res => {
         this.ticketDto = res;
           console.log(res);

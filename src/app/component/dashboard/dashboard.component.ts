@@ -15,8 +15,8 @@ import { CommonModule } from '@angular/common';
 export class DashboardComponent {
 
  tasks = [
-  { title: 'IMS', count: 240, unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false },
-  { title: 'TMS', count: 10, unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false},
+  { title: 'IMS (Inventory Management System)', count: 240, unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false },
+  { title: 'TMS (Travel Management System)', count: 10, unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false},
   { title: 'Ticketing system', count: 20, unit: 'ticket assigned to you', delta: '12', icon: 'confirmation_number', soon: false },
   { title: 'Payment Process Automation', count: null, unit: 'Coming soon....', icon: 'payments', soon: true },
   { title: 'Payroll Calculation', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },

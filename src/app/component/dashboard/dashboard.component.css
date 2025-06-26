@@ -5,12 +5,12 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   width: 100%;
-  max-width: 1300px;
 }
 
 .task-card {
+  border: #ED2E84 solid 5px;
   background-color: var(--bg-card);
-  padding: 20px;
+  padding: 40px;
   border-radius: 16px;
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;

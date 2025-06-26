@@ -1,5 +1,5 @@
 <h2 class="mb-4">Ticket Management</h2>
-<button (click)="showTicket()" class="mt-2 btn btn-success mb-4">Create Ticket</button>
+<button (click)="showTicket()" class="mt-2 btn {{ !showCreate ? 'btn-success' : 'btn-secondary' }} mb-4">{{ !showCreate ? 'Create Ticket' : 'Go Back' }}</button>
 <form *ngIf="showCreate" [formGroup]="ticketForm" (ngSubmit)="submitTicket()" class="ticket-form mt-4" style="display: flex; flex-direction: column; gap: 16px; max-width: 600px; margin-bottom: 32px;">
   <mat-form-field appearance="outline">
     <mat-label>Subject</mat-label>
@@ -72,7 +72,7 @@
         <mat-label>Status</mat-label>
         <mat-select [value]="ticket.status" (selectionChange)="updateStatus(ticket.id, $event.value)">
           <mat-option value="OPEN">Open</mat-option>
-          <mat-option value="INPROGRESS">In Progress</mat-option>
+          <mat-option value="IN-PROGRESS">In Progress</mat-option>
           <mat-option value="HOLD">Hold</mat-option>
           <mat-option value="CLOSED">Closed</mat-option>
         </mat-select>

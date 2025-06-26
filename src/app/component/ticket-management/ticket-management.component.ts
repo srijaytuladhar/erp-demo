@@ -25,7 +25,7 @@ export class TicketManagementComponent {
   tickets: any[] = [];
   ticketForm!: FormGroup;
   constructor(private ticketService: TicketManagementService, private fb: FormBuilder, private util: UtilService, private router:Router) {}
-  statuses: string[] = ['OPEN', 'INPROGRESS', 'HOLD', 'CLOSED'];
+  statuses: string[] = ['OPEN', 'IN-PROGRESS', 'HOLD', 'CLOSED'];
   showCreate = false;
   ngOnInit() {
     this.ticketForm = this.fb.group({

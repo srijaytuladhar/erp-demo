@@ -3,7 +3,7 @@
 }
 
 .sidenav {
-  width: 250px;
+  width: 300px;
 }
 
 .content {
@@ -18,16 +18,26 @@
   cursor: pointer;
 }
 
-
-mat-sidenav, mat-sidenav, mat-expansion-panel {
+.home {
+  margin-top: 0px;
 }
 
-mat-toolbar {
+.home-label{
+  margin-top: -10px;
+  padding-left: 20px;
+}
+
+mat-sidenav, mat-sidenav, mat-expansion-panel {
+  background-color: #ED2E84;
+}
+
+.menu {
+  background-color: #ED2E84;
     /* border-bottom: 1px solid #bdc3c7; */
 }
 
 mat-sidenav {
-    border-right: 1px solid #bdc3c7;
+    border-right: 1px solid #ED2E84;
 }
 
 mat-sidenav-content {
@@ -52,4 +62,15 @@ mat-sidenav-content {
   width: 40px;
   border-radius: 50%;
   margin-left: 10px;
+}
+
+label, a mat-list-item, mat-expansion-panel, a, mat-panel-title {
+  color: white
+}
+.mat-expansion-indicator{
+  color: white;
+}
+ 
+.user-profile:hover {
+  cursor: pointer;
 }
