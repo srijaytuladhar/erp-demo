@@ -22,8 +22,8 @@
         </tr>
       </thead>
       <tbody class="table-group-divider">
-        <tr *ngFor="let eventReport of eventReportList">
-          <td>
+        <tr *ngFor="let eventReport of eventReportList" (click)="routeToView(eventReport.id)">
+          <td (click)="$event.stopPropagation()">
             <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(eventReport)">
               <mat-icon>more_vert</mat-icon>
             </button>

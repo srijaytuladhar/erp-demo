@@ -52,6 +52,8 @@ export class GoodsReceiveNoteComponent implements OnInit {
             if(!groupedMap.has(id)){
               groupedMap.set(id,{
                 id:entry.id,
+                vendorName: entry.vendorName,
+                vendorPanVat: entry.vendorPanVat,
                 address:entry.address,
                 email:entry.email,
                 phoneNumber:entry.phoneNumber,

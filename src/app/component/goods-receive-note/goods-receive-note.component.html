@@ -10,6 +10,8 @@
         <tr>
           <th scope="col">Action</th>
           <th scope="col">ID</th> 
+          <th scope="col">Vendor Name</th> 
+          <th scope="col">Vendor PAN/VAT</th> 
           <th scope="col">Address</th>
           <th scope="col">Email</th>
           <th scope="col">Phone Number</th>
@@ -17,13 +19,15 @@
         <tbody class="table-group-divider">
           <ng-container *ngFor="let request of productOrderList">
             <ng-container *ngFor="let product of request.products">
-              <tr>
-                <td>
-                  <button mat-icon-button (click)="routeToView(request.id)" [title]="'View'" style="cursor:pointer;">
+              <tr (click)="routeToView(request.id)">
+                <td (click)="$event.stopPropagation()">
+                  <button mat-icon-button (click)="routeToView(request.id)" [title]="'View'" style="cursor:pointer;" class="pt-0">
                     <fa-icon [icon]="faEye"></fa-icon>
                   </button>
                 </td>
                 <td>{{ request.id }}</td>
+                <td>{{ request.vendorName }}</td>
+                <td>{{ request.vendorPanVat }}</td>
                 <td>{{ request.address }}</td>
                 <td>{{ request.email }}</td>
                 <td>{{ request.phoneNumber }}</td>

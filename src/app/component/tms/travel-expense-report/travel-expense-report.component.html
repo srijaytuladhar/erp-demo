@@ -22,8 +22,8 @@
         </tr>
       </thead>
       <tbody class="table-group-divider">
-        <tr *ngFor="let travelExpense of travelExpenseReportList">
-          <td>
+        <tr *ngFor="let travelExpense of travelExpenseReportList" (click)="routeToView(travelExpense.id)">
+          <td (click)="$event.stopPropagation()">
             <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(travelExpense)">
               <mat-icon>more_vert</mat-icon>
             </button>

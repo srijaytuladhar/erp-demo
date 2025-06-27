@@ -18,8 +18,8 @@
         </tr>
         <tbody class="table-group-divider">
           <ng-container *ngFor="let request of productOrderList">
-              <tr>
-                <td>
+              <tr (click)="routeToView(request.id)">
+                <td (click)="$event.stopPropagation()">
                     <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(request)">
                       <mat-icon>more_vert</mat-icon>
                     </button>
