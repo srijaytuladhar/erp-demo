@@ -17,10 +17,11 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { UsersService } from '../../../../service/users.service';
 import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
+import { ProjectsComponent } from '../../../common/projects/projects.component';
 
 @Component({
   selector: 'app-create-local-transport-fare-claim',
-  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [AssignMemberComponent, ProjectsComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-local-transport-fare-claim.component.html',
   styleUrl: './create-local-transport-fare-claim.component.css',
   providers: [provideNativeDateAdapter(), LocalTransportFareClaimService, UtilService, UsersService, DialogUtilService]

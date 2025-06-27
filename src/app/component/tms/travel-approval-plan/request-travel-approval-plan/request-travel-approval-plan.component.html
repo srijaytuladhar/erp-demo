@@ -47,6 +47,9 @@
       <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
       <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-date-range-picker #picker></mat-date-range-picker>
+      <mat-error *ngIf="travelApprovalPlanForm.get('travelStartDate')?.errors?.['pastDate']">
+        {{ travelApprovalPlanForm.get('travelStartDate')?.errors?.['pastDate'] }}
+      </mat-error>
     </mat-form-field>
 
     <div>
@@ -82,12 +85,15 @@
       <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
       <mat-datepicker-toggle matIconSuffix [for]="lodgingPicker"></mat-datepicker-toggle>
       <mat-date-range-picker #lodgingPicker></mat-date-range-picker>
+      <mat-error *ngIf="travelApprovalPlanForm.get('lodgingStartDate')?.errors?.['outOfTravelRange']">
+        {{ travelApprovalPlanForm.get('lodgingStartDate')?.errors?.['outOfTravelRange'] }}
+      </mat-error>
     </mat-form-field><br>
 
-    <mat-form-field>
+    <!-- <mat-form-field>
       <mat-label>Number of nights/days</mat-label>
       <input matInput type="number" placeholder="Enter number of nights/days" formControlName="numberOfNightOrDay">
-    </mat-form-field><br>
+    </mat-form-field><br> -->
 
     <mat-form-field>
       <mat-label>Vehicle</mat-label>
@@ -103,6 +109,9 @@
       <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>  
       <mat-datepicker-toggle matIconSuffix [for]="vehiclePicker"></mat-datepicker-toggle>
       <mat-date-range-picker #vehiclePicker></mat-date-range-picker>
+      <mat-error *ngIf="travelApprovalPlanForm.get('vehicleStartDate')?.errors?.['outOfTravelRange']">
+        {{ travelApprovalPlanForm.get('vehicleStartDate')?.errors?.['outOfTravelRange'] }}
+      </mat-error>
     </mat-form-field><br>
 
     <mat-form-field>

@@ -38,26 +38,12 @@
         <input matInput type="number" placeholder="Enter advance" formControlName="advance">
       </mat-form-field><br>
 
-      <!-- <mat-form-field>
-        <mat-label>Surplus / Deficit</mat-label>
-        <input matInput type="number" placeholder="Enter surplus deficit" formControlName="surplusDeficit">
-      </mat-form-field><br> -->
     </div>
   
     <div class="section">
       <h3>Accommodation</h3>
       <div formArrayName="accommodations">
         <div *ngFor="let acc of accommodations.controls; let i = index" [formGroupName]="i" class="entry-row">
-            <!-- <mat-form-field>
-                <mat-label>Select a date</mat-label>
-                <input matInput [matDatepicker]="picker" formControlName="date" readonly>
-                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-                <mat-datepicker #picker></mat-datepicker>
-            </mat-form-field>
-            <mat-form-field>
-                <mat-label>No of nights</mat-label>
-                <input matInput type="number" placeholder="Enter number of nights" formControlName="noOfNights">
-            </mat-form-field> -->
             <mat-form-field class="mt-2 mb-3">
               <mat-label>Accomodation Date Range</mat-label>
               <mat-date-range-input [rangePicker]="picker">
@@ -97,6 +83,16 @@
       <h3>Per Diem</h3>
       <div formArrayName="perDiems">
         <div *ngFor="let pd of perDiems.controls; let i = index" [formGroupName]="i" class="entry-row">
+            <mat-form-field class="mt-2 mb-3">
+              <mat-label>Per Diem Date Range</mat-label>
+              <mat-date-range-input [rangePicker]="picker">
+                <input matStartDate placeholder="Start date" formControlName="perDiemStartDate">
+                <input matEndDate placeholder="End date" formControlName="perDiemEndDate">
+              </mat-date-range-input>
+              <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
             <mat-form-field>
                 <mat-label>From Location</mat-label>
                 <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
@@ -110,10 +106,10 @@
                 <mat-label>Rate Per Diem</mat-label>
                 <input matInput type="number" placeholder="Enter rate per diem" formControlName="perDiemRate">
             </mat-form-field>
-            <mat-form-field>
+            <!-- <mat-form-field>
                 <mat-label>Total Per Diem</mat-label>
                 <input matInput type="number" placeholder="Enter total per diem" formControlName="totalPerDiem">
-            </mat-form-field>
+            </mat-form-field> -->
             <mat-form-field>
                 <mat-label>Remarks</mat-label>
                 <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
