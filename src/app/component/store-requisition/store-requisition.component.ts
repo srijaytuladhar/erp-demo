@@ -74,6 +74,9 @@ export class StoreRequisitionComponent implements OnInit {
     return this.isLoggedInUser() !== storeRequisition.submittedById && sessionStorage.getItem('department') === 'Operations' && storeRequisition.status === 'PENDING';
   }
 
+  isOperations(): boolean {
+    return sessionStorage.getItem('department') === 'Operations';
+  }
   deleteAction(id: number) {
     this.dialogUtilService.openDeleteDialog(id, 'STORE_REQUISITION').subscribe(
       result => {

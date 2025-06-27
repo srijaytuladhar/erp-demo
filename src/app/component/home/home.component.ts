@@ -16,14 +16,21 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DialogComponent } from '../utils/dialog/dialog.component';
 import { DummyData } from '../../config/dummy-data';
+import { DashboardService } from '../../service/dashboard.service';
+import { NotificationBadgeDto } from '../../model/notification-badge-dto';
+import { HttpClientModule } from '@angular/common/http';
+import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterOutlet, MatTooltipModule, MatListModule, MatSidenavModule, MatToolbarModule, MatBadgeModule, MatSidenavModule, MatButtonModule, MatExpansionModule, MatFormFieldModule, MatIconModule, MatMenuModule, MatInputModule],
+  imports: [CommonModule, RouterOutlet, HttpClientModule, MatTooltipModule, MatListModule, MatSidenavModule, MatToolbarModule, MatBadgeModule, MatSidenavModule, MatButtonModule, MatExpansionModule, MatFormFieldModule, MatIconModule, MatMenuModule, MatInputModule],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrl: './home.component.css',
+  providers: [DashboardService]
 })
 export class HomeComponent implements OnInit {
+  private interval!: Subscription;
+
   name: string = '';
   showFiller = true;
   accordion = viewChild.required(MatAccordion);
@@ -34,7 +41,8 @@ export class HomeComponent implements OnInit {
   constructor(
     private router:Router,
     private dialog: MatDialog,
-    private breakpointObserver: BreakpointObserver
+    private breakpointObserver: BreakpointObserver,
+    private dashboardService: DashboardService,
   ) {
     this.breakpointObserver.observe([Breakpoints.Handset])
       .subscribe(result => {
@@ -52,6 +60,30 @@ export class HomeComponent implements OnInit {
     if(profileImage && profileImage !== 'null') {
       this.profileImageBase64 = profileImage;
     }
+    this.fetchNotificationBadge();
+
+    this.interval = interval(5000).subscribe(() => {
+      this.fetchNotificationBadge();
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.interval) {
+      this.interval.unsubscribe();
+    }
+  }
+
+  badge: NotificationBadgeDto = new NotificationBadgeDto();
+
+  fetchNotificationBadge() {
+    this.dashboardService.fetchNotificationBadge().subscribe(
+      res => {
+        this.badge = res;
+        sessionStorage.setItem('badge', JSON.stringify(this.badge));
+      }, err => {
+
+      }
+    )
   }
 
   logout(): void {

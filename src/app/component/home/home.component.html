@@ -18,25 +18,25 @@
           <a mat-list-item *ngIf="isSuperAdmin()" (click)="route('/home/items')"><label class="item">Items</label></a>
         </mat-expansion-panel>
 
-        <mat-expansion-panel style="color: white">
+        <mat-expansion-panel style="color: white" expanded="">
           <mat-expansion-panel-header>
             <mat-panel-title>Inventory Management System</mat-panel-title>
           </mat-expansion-panel-header>
-          <a mat-list-item (click)="route('/home/store-requisition')"><label>Store Requisition</label></a>
-          <a mat-list-item (click)="route('/home/pr-form')"><label>Purchase Request</label></a>
-          <a mat-list-item (click)="route('/home/po-form')"><label>Purchase Order</label></a>
-          <a mat-list-item (click)="route('/home/grn-form')"><label>Good Receipts Note</label></a>
+          <a mat-list-item (click)="route('/home/store-requisition')"><label class="label-badge">Store Requisition <span class="circle-badge" *ngIf="badge.storeRequisition">{{badge.storeRequisition}}</span></label></a>
+          <a mat-list-item (click)="route('/home/pr-form')"><label class="label-badge">Purchase Request <span class="circle-badge" *ngIf="badge.purchaseRequest">{{badge.purchaseRequest}}</span></label></a>
+          <a mat-list-item (click)="route('/home/po-form')"><label class="label-badge">Purchase Order <span class="circle-badge" *ngIf="badge.purchaseOrder">{{badge.purchaseOrder}}</span></label></a>
+          <a mat-list-item (click)="route('/home/grn-form')"><label class="label-badge">Good Receipts Note</label></a>
         </mat-expansion-panel>
   
-        <mat-expansion-panel>
+        <mat-expansion-panel expanded="">
           <mat-expansion-panel-header>
             <mat-panel-title>Travel Management System</mat-panel-title>
           </mat-expansion-panel-header>
-          <a mat-list-item (click)="route('/home/travel-approval-plan')"><label>Travel Approval Plan</label></a>
-          <a mat-list-item (click)="route('/home/program-procurement-advance-request')"><label>Program Procurement</label></a>
-          <a mat-list-item (click)="route('/home/event-report')"><label>Event Report</label></a>
-          <a mat-list-item (click)="route('/home/local-transport-fare-claim')"><label>Local Transport Fare</label></a>
-          <a mat-list-item (click)="route('/home/travel-expense')"><label>Travel Expense</label></a>
+          <a mat-list-item (click)="route('/home/travel-approval-plan')"><label class="label-badge">Travel Approval Plan <span class="circle-badge" *ngIf="badge.travelApprovalPlan">{{badge.travelApprovalPlan}}</span></label></a>
+          <a mat-list-item (click)="route('/home/program-procurement-advance-request')"><label class="label-badge">Program Procurement <span class="circle-badge" *ngIf="badge.programProcurement">{{badge.programProcurement}}</span></label></a>
+          <a mat-list-item (click)="route('/home/event-report')"><label class="label-badge">Event Report <span class="circle-badge" *ngIf="badge.eventReport">{{badge.eventReport}}</span></label></a>
+          <a mat-list-item (click)="route('/home/local-transport-fare-claim')"><label class="label-badge">Local Transport Fare <span class="circle-badge" *ngIf="badge.localTransportFare">{{badge.localTransportFare}}</span></label></a>
+          <a mat-list-item (click)="route('/home/travel-expense')"><label class="label-badge">Travel Expense <span class="circle-badge" *ngIf="badge.travelExpense">{{badge.travelExpense}}</span></label></a>
         </mat-expansion-panel>
 
         <!-- <mat-expansion-panel *ngIf="isFinance()">

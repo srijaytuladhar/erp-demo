@@ -74,3 +74,24 @@ label, a mat-list-item, mat-expansion-panel, a, mat-panel-title {
 .user-profile:hover {
   cursor: pointer;
 }
+ 
+.circle-badge {
+  width: 18px;
+  height: 18px;
+  background-color: #a02416;
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  top: -3px; /* shift upward */
+}
+
+.label-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* space between text and circle */
+}
