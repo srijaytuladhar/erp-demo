@@ -6,11 +6,14 @@
   <h4>Create Purchase Order Form:</h4>
 
   <form [formGroup]="productOrderForm" (ngSubmit)="saveProductOrder()" class="product-request-form mt-4">
- 
+     <mat-form-field>
+      <mat-label>Vendor PAN/VAT</mat-label>
+      <input matInput type="text" placeholder="Enter vendor name" formControlName="vendorPanVat">
+    </mat-form-field><br>
 
     <mat-form-field>
       <mat-label>Vendor Name</mat-label>
-      <input matInput type="text" placeholder="Enter vendor name" formControlName="vendor">
+      <input matInput type="text" placeholder="Enter vendor name" formControlName="vendorName">
     </mat-form-field><br>
 
     <mat-form-field>
@@ -23,13 +26,24 @@
         <input matInput placeholder="Enter email" formControlName="email">
     </mat-form-field><br>
 
-    <mat-form-field>
+    <div class="phone-number-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Code</mat-label>
+        <mat-select formControlName="countryCode">
+          <mat-option *ngFor="let code of countryCodes" [value]="code.value">
+            {{ code.name }} ({{ code.value }})
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
         <mat-label>Phone number</mat-label>
         <input matInput type="number" placeholder="Enter phone number" formControlName="phoneNumber">
         <mat-error *ngIf="productOrderForm.get('phoneNumber')?.hasError('pattern')">
-        Must be a 10-digit number
+          Must be a 10-digit number
         </mat-error>
-    </mat-form-field><br>
+      </mat-form-field>
+    </div>
 
       
 
