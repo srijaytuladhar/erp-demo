@@ -9,6 +9,8 @@ import { CommonModule } from '@angular/common';
 import { DashboardService } from '../../service/dashboard.service';
 import { NotificationBadgeDto } from '../../model/notification-badge-dto';
 import { interval, Subscription } from 'rxjs';
+import { PathConstant } from '../../config/path-constant';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
@@ -21,7 +23,8 @@ export class DashboardComponent implements OnInit {
   badge: NotificationBadgeDto = new NotificationBadgeDto();
 
   constructor(
-    private dashboardService: DashboardService
+    private dashboardService: DashboardService,
+    private router: Router
   ) {
 
   }
@@ -38,12 +41,18 @@ export class DashboardComponent implements OnInit {
     }
   }
 
+  redirect(uri) {
+    if (uri) {
+    this.router.navigate(['/home/' + uri]);
+    }
+  }
+
   fetchNotificationBadge() {
     this.badge = JSON.parse(sessionStorage.getItem('badge') || '{}');
      this.tasks = [
-      { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false },
-      { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false},
-      { title: 'Ticketing system', count: 20, unit: 'ticket assigned to you', delta: '12', icon: 'confirmation_number', soon: false },
+      { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false, redirect: 'store-requisition' },
+      { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan'},
+      { title: 'Ticketing system', count: this.returnTicket(), unit: 'ticket assigned to you with ' + this.returnTicketProgress() + '% completion', delta: '12', icon: 'confirmation_number', soon: false, redirect: 'ticket-management' },
       { title: 'Payment Process Automation', count: null, unit: 'Coming soon....', icon: 'payments', soon: true },
       { title: 'Payroll Calculation', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
       { title: 'Digital Signature', count: null, unit: 'Coming Soon....', icon: 'draw', soon: true }
@@ -51,9 +60,9 @@ export class DashboardComponent implements OnInit {
   }
 
  tasks = [
-  { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false },
-  { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false},
-  { title: 'Ticketing system', count: 20, unit: 'ticket assigned to you', delta: '12', icon: 'confirmation_number', soon: false },
+  { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false, redirect: 'store-requisition' },
+  { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan'},
+  { title: 'Ticketing system', count: this.returnTicket(), unit: 'ticket assigned to you with ' + this.returnTicketProgress() + '% completion', delta: '12', icon: 'confirmation_number', soon: false, redirect: 'ticket-management' },
   { title: 'Payment Process Automation', count: null, unit: 'Coming soon....', icon: 'payments', soon: true },
   { title: 'Payroll Calculation', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
   { title: 'Digital Signature', count: null, unit: 'Coming Soon....', icon: 'draw', soon: true }
@@ -68,5 +77,14 @@ export class DashboardComponent implements OnInit {
       this.badge.localTransportFare + this.badge.travelExpense
     );
   }
+
+  returnTicket(): number {
+    return (this.badge.ticketManagement);
+  }
+
+  returnTicketProgress(): number {
+    return (this.badge.ticketManagementProgress);
+  }
+
 
 }

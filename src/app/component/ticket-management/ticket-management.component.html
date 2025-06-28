@@ -70,7 +70,7 @@
       <p><b>Due Date:</b> {{ ticket.dueDate }}</p>
       <mat-form-field appearance="outline" class="status-select">
         <mat-label>Status</mat-label>
-        <mat-select [value]="ticket.status" (selectionChange)="updateStatus(ticket.id, $event.value)">
+        <mat-select [value]="ticket.status" (selectionChange)="updateStatus(ticket.id, $event.value)" [disabled]="!isAssignedUSer(ticket.assignedUser)">
           <mat-option value="OPEN">Open</mat-option>
           <mat-option value="IN-PROGRESS">In Progress</mat-option>
           <mat-option value="HOLD">Hold</mat-option>

@@ -17,7 +17,7 @@
 </div>
   <!-- Card Grid -->
   <div class="card-grid">
-    <mat-card class="task-card" *ngFor="let task of tasks">
+    <mat-card class="task-card" *ngFor="let task of tasks" (click)="redirect(task.redirect)">
       <mat-progress-bar *ngIf="task.soon" mode="buffer" class="mb-4"></mat-progress-bar>
       <div class="card-header">
         <mat-icon>{{ task.icon }}</mat-icon>

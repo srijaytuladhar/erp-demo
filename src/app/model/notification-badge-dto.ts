@@ -11,4 +11,8 @@ export class NotificationBadgeDto {
     localTransportFare: number;
     travelExpense: number;
 
+    // ticket management
+    ticketManagement: number;
+    ticketManagementProgress: number;
+
 }

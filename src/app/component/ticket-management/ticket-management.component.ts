@@ -42,6 +42,10 @@ export class TicketManagementComponent {
     this.showCreate = !this.showCreate;
   }
 
+  isAssignedUSer(user: string): boolean {
+    return sessionStorage.getItem('name') === user;
+  }
+
   loadTickets() {
     this.ticketService.getTickets().subscribe(data => this.tickets = data);
   }
