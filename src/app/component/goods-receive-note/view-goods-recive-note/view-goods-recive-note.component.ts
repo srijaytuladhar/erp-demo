@@ -9,10 +9,11 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { LogoComponent } from "../../common/logo/logo.component";
 import { AmountUtilService } from '../../utils/amount-utils/amount-util.service';
+import { PdfDownloadComponent } from '../../utils/pdf-utils/pdf-download/pdf-download.component';
 
 @Component({
   selector: 'app-view-goods-recive-note',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, PdfDownloadComponent],
   templateUrl: './view-goods-recive-note.component.html',
   styleUrl: './view-goods-recive-note.component.css',
   providers:[GoodsReceiveNoteService]

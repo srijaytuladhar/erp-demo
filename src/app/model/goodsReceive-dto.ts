@@ -10,6 +10,18 @@ export class GoodsReciveNoteDto{
     grandTotal?: number;
     amountWords?:string;
     products:ProductDto[];
+
+    submittedBy?: string;
+    submittedBySignature?: string;
+    submittedDate?: string;
+
+    verifiedBy?: string;
+    verifiedBySignature?: string;
+    verifiedDate?: string;
+
+    approvedBy?: string;
+    approvedBySignature?: string;
+    approvedDate?: string;
 }
 
 export class ProductDto{
