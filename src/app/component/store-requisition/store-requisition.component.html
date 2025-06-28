@@ -15,8 +15,8 @@
     </tr>
     </thead>
     <tbody class="table-group-divider">
-        <tr *ngFor="let s of storeList">
-            <td>
+        <tr *ngFor="let s of storeList" (click)="routeToView(s.id)">
+            <td (click)="$event.stopPropagation()">
                 <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(s)">
                     <mat-icon>more_vert</mat-icon>
                 </button>

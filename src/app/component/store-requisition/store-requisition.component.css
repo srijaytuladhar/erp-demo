@@ -9,3 +9,8 @@ mat-icon:hover {
 .vert {
     margin-top: -10px;
 }
+
+tr:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}

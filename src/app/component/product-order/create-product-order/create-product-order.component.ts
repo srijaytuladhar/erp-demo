@@ -28,6 +28,10 @@ import { DialogUtilService } from '../../utils/dialog-util.service';
 export class CreateProductOrderComponent implements OnInit {
   productOrderDto:ProductOrderFormDto []=[];
   productOrderForm:FormGroup;
+  countryCodes = [
+    { name: 'NEP', value: '+977' },
+    { name: 'IND', value: '+91' },
+  ];
 
   constructor(
     private fb:FormBuilder,
@@ -43,9 +47,11 @@ export class CreateProductOrderComponent implements OnInit {
   ){}
   ngOnInit(): void {
     this.productOrderForm=this.fb.group({
-      vendor:['',Validators.required],
+      vendorPanVat: ['', Validators.required],
+      vendorName:['',Validators.required],
       address:['',Validators.required],
       email:['',Validators.required],
+      countryCode: ['', Validators.required],
       phoneNumber:['',[
         Validators.required,
         Validators.pattern(/^\d{10}$/)
@@ -78,18 +84,19 @@ export class CreateProductOrderComponent implements OnInit {
     if(this.productOrderForm.valid){
       this.dialogUtilService.openSignatureDialog(this.productOrderForm, 'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
       if (selectedSignature) {
-       
-      const formValue=this.productOrderForm.value;
-      this.productOrderFormServices.createProductOrder(formValue).subscribe(
-        res=>{
-          this.util.toastr(res.message,false);
-          this.productOrderForm.reset();
-          this.goBack();
-        },err =>{
-          this.util.toastr(err.error.message,true);
-        }
-      );
-    }
+        const formValue = { ...this.productOrderForm.value };
+        formValue.phoneNumber = formValue.countryCode + formValue.phoneNumber;
+        delete formValue.countryCode;
+        this.productOrderFormServices.createProductOrder(formValue).subscribe(
+          res=>{
+            this.util.toastr(res.message,false);
+            this.productOrderForm.reset();
+            this.goBack();
+          },err =>{
+            this.util.toastr(err.error.message,true);
+          }
+        );
+      }
   });
     }
     else{

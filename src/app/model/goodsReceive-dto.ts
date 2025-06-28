@@ -1,5 +1,7 @@
 export class GoodsReciveNoteDto{
     id:number;
+    vendorName: string;
+    vendorPanVat: string;
     address:string;
     email:string;
     phoneNumber:number;
