@@ -53,7 +53,7 @@ export class ChequeGeneratorComponent implements OnInit {
     if (amount > 999999999) {
       return 'Invalid Amount';
     }
-    return this.amountUtils.amountInWords(amount, true) + ' Only';
+    return this.amountUtils.amountInWords(amount, true) + ' only';
   }
 
   getAmount(amount: any): string {
