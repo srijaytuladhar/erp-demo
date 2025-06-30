@@ -16,10 +16,11 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { DialogUtilService } from '../utils/dialog-util.service';
+import { LoadingPageComponent } from "../common/loading-page/loading-page.component";
 @Component({
   selector: 'app-product-request',
-  imports: [MatIconModule, MatTooltipModule,CommonModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule,MatBadgeModule,MatButtonModule,
-    MatMenuModule,  MatCardModule],
+  imports: [MatIconModule, MatTooltipModule, CommonModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, MatBadgeModule, MatButtonModule,
+    MatMenuModule, MatCardModule, LoadingPageComponent],
   templateUrl: './product-request.component.html',
   styleUrl: './product-request.component.css',
   providers:[ProductFormService, DialogUtilService]
@@ -32,7 +33,7 @@ export class ProductRequestComponent implements OnInit {
   faPen=faPen;
   faDelete = faTrash;
   faEye = faEye;
-
+  isLoading = true;
   constructor(
     private router:Router,
     private productRequestServices:ProductFormService,
@@ -45,6 +46,7 @@ export class ProductRequestComponent implements OnInit {
   }
 
   fetchAll() {
+    this.isLoading = true;
     this.productRequestServices.fetchProductList().subscribe(
       res => {
         const groupedMap = new Map<number, ProductRequestFormDto>();
@@ -80,9 +82,11 @@ export class ProductRequestComponent implements OnInit {
         });
   
         this.productRequestList = Array.from(groupedMap.values());
+        this.isLoading = false;
       },
       err => {
         this.util.toastr(err.error.message, true);
+        this.isLoading = false;
       }
     );
   }

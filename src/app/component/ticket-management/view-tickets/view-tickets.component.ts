@@ -29,7 +29,7 @@ import { ActivatedRoute } from '@angular/router';
 export class ViewTicketsComponent implements OnInit {
 
   ticketDto: any;
-
+  newComment: string = '';
   constructor(
     private router:Router,
     private service: TicketManagementService,
@@ -46,6 +46,10 @@ export class ViewTicketsComponent implements OnInit {
     this.router.navigate(['/home/ticket-management/']);
   }
 
+  addComment() {
+
+  }
+  
   getUsername(username: string): string {
     if (sessionStorage.getItem('name') === username) {
       return 'You';

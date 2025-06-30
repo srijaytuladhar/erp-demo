@@ -14,18 +14,19 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatCardModule } from '@angular/material/card';
 import { UtilService } from '../../service/util.service';
 import { DialogUtilService } from '../utils/dialog-util.service';
+import { LoadingPageComponent } from "../common/loading-page/loading-page.component";
 
 @Component({
   selector: 'app-store-requisition',
-  imports: [MatIconModule, MatTooltipModule,CommonModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule,MatBadgeModule,MatButtonModule,
-    MatMenuModule,  MatCardModule
-  ],
+  imports: [MatIconModule, MatTooltipModule, CommonModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, MatBadgeModule, MatButtonModule,
+    MatMenuModule, MatCardModule, LoadingPageComponent],
   templateUrl: './store-requisition.component.html',
   styleUrl: './store-requisition.component.css',
   providers:[StoreRequisitionService, DialogUtilService]
 })
 export class StoreRequisitionComponent implements OnInit {
   storeList:StoreRequisitionDto[]=[];
+  isLoading = true;
   constructor(
     private router: Router,
     private util: UtilService,
@@ -39,11 +40,14 @@ export class StoreRequisitionComponent implements OnInit {
   }
 
   fetchAll() {
+    this.isLoading = true;
     this.storeRequisitionServices.fetchAllStore().subscribe(
       res => { 
           this.storeList = res;
+          this.isLoading = false;
       }, err => {
         this.util.toastr(err.error.message, true);
+        this.isLoading = false;
       }
     );
   }

@@ -1,9 +1,13 @@
 <h2>Purchase Request</h2>
 
+<div *ngIf="isLoading">
+  <app-loading-page></app-loading-page>
+</div>
+<div *ngIf="!isLoading">
+
 <button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
 
 <h4 class="mt-4">List of Purchase Request</h4>
-
 <div *ngIf="productRequestList.length > 0">
     <table class="table">
       <thead>
@@ -65,5 +69,5 @@
 <mat-card appearance="outlined" *ngIf="productRequestList.length == 0" class="mt-4">
     <mat-card-content>No Data Found</mat-card-content>
 </mat-card>
-
+</div>
 

@@ -1,48 +1,109 @@
-<h2 class="mb-4">Ticket</h2>
-<button (click)="goBack()" class="mt-2 btn btn-secondary mb-4">Go Back</button>
+<div style="display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap">
+  <!-- Left Side: Ticket Form -->
+  <div style="flex: 1 1 50%; max-width: 700px">
+    <h2 class="mb-4">Ticket</h2>
+    <button (click)="goBack()" class="mt-2 btn btn-secondary mb-4">
+      Go Back
+    </button>
 
-<form *ngIf="ticketDto" class="ticket-form mt-4" style="display: flex; flex-direction: column; gap: 16px; max-width: 600px; margin-bottom: 32px;">
+    <form
+      *ngIf="ticketDto"
+      class="ticket-form mt-4"
+      style="display: flex; flex-direction: column; gap: 16px"
+    >
+      <mat-form-field appearance="outline">
+        <mat-label>Subject</mat-label>
+        <input matInput [value]="ticketDto.subject" readonly />
+      </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Subject</mat-label>
-    <input matInput [value]="ticketDto.subject" readonly>
-  </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <textarea
+          matInput
+          [value]="ticketDto.description"
+          rows="10"
+          readonly
+        ></textarea>
+      </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Description</mat-label>
-    <textarea matInput [value]="ticketDto.description" rows="10" readonly></textarea>
-  </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <input matInput [value]="ticketDto.status" readonly />
+      </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Status</mat-label>
-    <input matInput [value]="ticketDto.status" readonly>
-  </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Assigned To</mat-label>
+        <input
+          matInput
+          [value]="getUsername(ticketDto.assignedUser)"
+          readonly
+        />
+      </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Assigned To</mat-label>
-    <input matInput [value]="getUsername(ticketDto.assignedUser)" readonly>
-  </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Due Date</mat-label>
+        <input
+          matInput
+          [value]="ticketDto.dueDate | date : 'mediumDate'"
+          readonly
+        />
+      </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Due Date</mat-label>
-    <input matInput [value]="ticketDto.dueDate | date:'mediumDate'" readonly>
-  </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Assigned By</mat-label>
+        <input matInput [value]="getUsername(ticketDto.assignedBy)" readonly />
+      </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Assigned By</mat-label>
-    <input matInput [value]="getUsername(ticketDto.assignedBy)" readonly>
-  </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Created At</mat-label>
+        <input
+          matInput
+          [value]="ticketDto.createdAt | date : 'mediumDate'"
+          readonly
+        />
+      </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Created At</mat-label>
-    <input matInput [value]="ticketDto.createdAt | date:'mediumDate'" readonly>
-  </mat-form-field>
+      <ng-container *ngIf="ticketDto.attachmentUrl">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <mat-icon>attach_file</mat-icon>
+          <a [href]="ticketDto.attachmentUrl" target="_blank" rel="noopener"
+            >View Attachment</a
+          >
+        </div>
+      </ng-container>
+    </form>
+  </div>
 
-  <ng-container *ngIf="ticketDto.attachmentUrl">
-    <div style="display: flex; align-items: center; gap: 8px;">
-      <mat-icon>attach_file</mat-icon>
-      <a [href]="ticketDto.attachmentUrl" target="_blank" rel="noopener">View Attachment</a>
+  <!-- Right Side: Comments Section -->
+  <!-- <div style="flex: 1 1 40%; max-width: 500px; margin-top: 100px">
+    <h3>Comments</h3>
+
+    <div
+      *ngFor="let comment of ticketDto.comments"
+      class="comment"
+      style="
+        margin-bottom: 16px;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      "
+    >
+      <div>
+        <strong>{{ getUsername(comment.user) }}</strong>
+      </div>
+      <div>{{ comment.message }}</div>
+      <div style="font-size: 0.85em; color: gray">
+        {{ comment.createdAt | date : "short" }}
+      </div>
     </div>
-  </ng-container>
 
-</form>
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>New Comment</mat-label>
+      <textarea matInput name="newComment" rows="3"></textarea>
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="addComment()">
+      Add Comment
+    </button>
+    <hr>
+  </div> -->
+</div>
