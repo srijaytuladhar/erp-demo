@@ -12,10 +12,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { ActivatedRoute } from '@angular/router';
 import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-view-tickets',
-  imports: [HttpClientModule, MatCardModule, MatButtonModule, MatGridListModule, MatIconModule, CommonModule, MatFormFieldModule, MatInputModule,
+  imports: [HttpClientModule, FormsModule, MatCardModule, MatButtonModule, MatGridListModule, MatIconModule, CommonModule, MatFormFieldModule, MatInputModule,
    MatFormFieldModule,
     MatInputModule,
     MatIconModule,
@@ -82,8 +83,7 @@ export class ViewTicketsComponent implements OnInit {
           console.log(res);
       }, err => {
 
-      }
-    )
-  }
+      }
+    )
+  }
 }
-
