@@ -60,6 +60,7 @@ export class ViewTicketsComponent implements OnInit {
         }
         this.ticketDto.comments.push(savedComment);
         this.newComment = '';
+        this.fetchTicket(commentPayload.ticketId);
       },
       error: (err) => {
         console.error('Failed to add comment', err);

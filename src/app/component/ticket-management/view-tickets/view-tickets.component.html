@@ -92,17 +92,17 @@
     <hr />
 
     <h3>Comments</h3>
-
-    <div
-      *ngFor="let comment of ticketDto.comments"
-      class="comment"
-      style="
-        margin-bottom: 16px;
-        padding: 12px;
-        border-radius: 8px;
-      "
-    >
-      <div style="max-height: 600px; overflow-y: auto">
+    
+    <div style="max-height: 600px; overflow-y: auto">
+      <div
+        *ngFor="let comment of ticketDto.comments"
+        class="comment"
+        style="
+          margin-bottom: 16px;
+          padding: 12px;
+          border-radius: 8px;
+        "
+      >
         <mat-card class="example-card mt-2" appearance="outlined" style="width: 100%">
           <mat-card-header>
             <div
