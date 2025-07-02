@@ -4,7 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ProductOrderService } from '../../../service/product-order.service';
-import { ProductOrderFormDto } from '../../../model/productOrder-dto';
+import { ProductDto, ProductOrderFormDto } from '../../../model/productOrder-dto';
 import { Router, ActivatedRoute } from '@angular/router';
 import { UtilService } from '../../../service/util.service';
 import { LogoComponent } from "../../common/logo/logo.component";
@@ -87,4 +87,5 @@ export class ViewProductOrderComponent implements OnInit {
       }
     );
   }
+
 }

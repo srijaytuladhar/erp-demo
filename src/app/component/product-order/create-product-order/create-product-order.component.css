@@ -9,3 +9,7 @@
   gap: 1%;
   width: 400px;
 }
+
+.product-order mat-form-field {
+  margin-right: 5px;
+}

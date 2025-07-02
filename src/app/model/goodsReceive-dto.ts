@@ -29,5 +29,5 @@ export class ProductDto{
     quantity:number;
     unitPrice:number;
     linePrice:number;
-
+    vatAmount: number;
 }

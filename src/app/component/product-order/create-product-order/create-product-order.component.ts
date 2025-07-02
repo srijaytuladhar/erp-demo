@@ -17,10 +17,11 @@ import { Router } from '@angular/router';
 import { ItemsService } from '../../../service/items.service';
 import { UsersService } from '../../../service/users.service';
 import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-create-product-order',
-  imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule, MatCheckboxModule],
   templateUrl: './create-product-order.component.html',
   styleUrl: './create-product-order.component.css',
   providers:[ProductOrderService,UtilService,provideNativeDateAdapter(),ItemsService,UsersService,DialogUtilService]
@@ -68,6 +69,7 @@ export class CreateProductOrderComponent implements OnInit {
       description:['',Validators.required],
       quantity:['',Validators.required],
       unitPrice:['',Validators.required],
+      vatApplicable: [false],
       linePrice: [{ value: 0, disabled: true }]
     });
     this.Products.push(productOrderList);

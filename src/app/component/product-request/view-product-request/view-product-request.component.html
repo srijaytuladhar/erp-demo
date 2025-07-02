@@ -18,7 +18,7 @@
                 <th scope="col">SN</th>
                 <th scope="col">Items</th>
                 <th scope="col">Quality/Specification</th>
-                <th scope="col">Quality</th>
+                <th scope="col">Quantity</th>
                 <th scope="col">Rate</th>
                 <th scope="col">Total Amount </th>
                  </tr>
@@ -27,14 +27,18 @@
 
             <tbody class="table-group-divider">
                 <tr *ngFor="let item of productRequest?.items; let i= index">
-               
                   <td>{{ i +1 }}</td>
                   <td>{{item.items}}</td>
                   <td>{{item.specification}}</td>
                   <td>{{item.quantity}}</td>
                   <td>{{item.rate}}</td>
                   <td>{{item.totalAmount}}</td>
-                  
+                </tr>
+                <tr style="font-weight: bold;">
+                    <td colspan="3" class="text-right">Accomodation Total:</td>
+                    <td>{{ totalQuantity | number:'1.2-2' }}</td>
+                    <td></td>
+                    <td>{{ grandTotalAmount | number:'1.2-2' }}</td>
                 </tr>
               </tbody>
         </table>

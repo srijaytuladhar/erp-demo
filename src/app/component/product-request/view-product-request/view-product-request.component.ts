@@ -80,5 +80,15 @@ export class ViewProductRequestComponent implements OnInit {
       }
     );
   }
+
+  get totalQuantity(): number {
+    return this.productRequest.items
+      .reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+  }
+
+  get grandTotalAmount(): number {
+    return this.productRequest.items
+      .reduce((sum, item) => sum + (Number(item.totalAmount) || 0), 0);
+  }
   
 }
