@@ -78,7 +78,7 @@ label, a mat-list-item, mat-expansion-panel, a, mat-panel-title {
 .circle-badge {
   width: 18px;
   height: 18px;
-  background-color: #a02416;
+  background-color: blue;
   color: white;
   border-radius: 50%;
   font-size: 11px;

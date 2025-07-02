@@ -11,6 +11,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { ActivatedRoute } from '@angular/router';
+import { NgModule } from '@angular/core';
 
 @Component({
   selector: 'app-view-tickets',
@@ -19,15 +20,14 @@ import { ActivatedRoute } from '@angular/router';
     MatInputModule,
     MatIconModule,
     MatButtonModule,
-    MatDatepickerModule
-
+    MatDatepickerModule,
   ],
   templateUrl: './view-tickets.component.html',
   styleUrl: './view-tickets.component.css',
   providers: [TicketManagementService]
 })
 export class ViewTicketsComponent implements OnInit {
-
+  list= [1,2,3,4,5,6,7,8,9];
   ticketDto: any;
   newComment: string = '';
   constructor(
@@ -49,7 +49,7 @@ export class ViewTicketsComponent implements OnInit {
   addComment() {
 
   }
-  
+
   getUsername(username: string): string {
     if (sessionStorage.getItem('name') === username) {
       return 'You';

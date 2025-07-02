@@ -11,11 +11,12 @@ import { NotificationBadgeDto } from '../../model/notification-badge-dto';
 import { interval, Subscription } from 'rxjs';
 import { PathConstant } from '../../config/path-constant';
 import { Router } from '@angular/router';
+import { LogoComponent } from "../common/logo/logo.component";
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
-  imports: [CommonModule, MatProgressBarModule, MatCardModule, MatInputModule, MatIconModule, MatFormFieldModule, MatGridListModule, MatCard]
+  imports: [CommonModule, MatProgressBarModule, MatCardModule, MatInputModule, MatIconModule, MatFormFieldModule, MatGridListModule, MatCard, LogoComponent]
 })
 export class DashboardComponent implements OnInit {
   private interval!: Subscription;

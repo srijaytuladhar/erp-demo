@@ -23,7 +23,6 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class ViewTravelApprovalPlanComponent implements OnInit{
  
-  logo = DummyData.LOGO;
   travelApprovalPlan:  TravelApprovalPlanDto;
 
   constructor(

@@ -1,5 +1,5 @@
-<h2>Cheque Generator</h2>
-<form [formGroup]="form">
+<h2>Cheque Writer</h2>
+<form [formGroup]="form" class="mt-4">
     <mat-form-field>
         <mat-label>Pay Against</mat-label>
         <input matInput type="text" placeholder="Enter Pay Against" formControlName="payAgainst">
@@ -60,7 +60,7 @@
         <p class="payee">A/C PAYEE</p>
         <p class="formattedDate">{{formattedDate}}</p>
         <p class="payAgainst">{{ form.value.payAgainst ? form.value.payAgainst : 'XXXX XXX XXXXX' }}</p>
-        <p class="amount">{{ form.value.amount > 999999999 ? 'Invalid Amount' : getAmount(form.value.amount)}}</p>
+        <p class="amount {{adjustAmountSize(form.value.amount) ? 'adjustAmount' : ''}}">{{ form.value.amount > 999999999 ? 'Invalid Amount' : getAmount(form.value.amount)}}</p>
         <p class="aountInWords" [innerHTML]="amountInWords(form.value.amount)"></p>
     
     </div>

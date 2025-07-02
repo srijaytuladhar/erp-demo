@@ -32,8 +32,8 @@ export class PdfDownloadComponent {
         const canvasHeight = canvas.height;
   
         // Convert canvas dimensions from pixels to millimeters (1px = 0.264583mm)
-        const pdfWidth = canvasWidth * 0.264583; // Width in mm
-        const pdfHeight = canvasHeight * 0.264583; // Height in mm
+        const pdfWidth = 595 * 0.264583; // Width in mm
+        const pdfHeight = 842 * 0.264583; // Height in mm
   
         // Set the PDF page size to match the content's size
         pdf.internal.pageSize.width = pdfWidth;

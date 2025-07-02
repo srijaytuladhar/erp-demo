@@ -19,3 +19,11 @@
   gap: 8px;
   font-weight: 500;
 }
+
+.example-card {
+}
+
+.example-header-image {
+  background-image: url('https://material.angular.dev/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}

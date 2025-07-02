@@ -65,6 +65,13 @@ export class ChequeGeneratorComponent implements OnInit {
     }
   }
 
+  adjustAmountSize(amount): boolean {
+    if (amount > 99999) {
+      return true;
+    }
+    return false;
+  }
+
   formatIndianNumberingSystem(x: number): string {
     const fixed = x.toFixed(2); // ensures two decimal places always
     const parts = fixed.split('.');

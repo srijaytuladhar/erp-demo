@@ -5,3 +5,8 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 * {
   overflow-wrap: break-word;
 }
+
+.view {
+    width: 1240px;
+    height: 1754px;
+}
