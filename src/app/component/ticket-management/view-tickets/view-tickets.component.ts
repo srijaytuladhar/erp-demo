@@ -47,7 +47,24 @@ export class ViewTicketsComponent implements OnInit {
   }
 
   addComment() {
+    const commentPayload = {
+      message: this.newComment,
+      ticketId: this.ticketDto.id
+    };
 
+    this.service.addComment(commentPayload).subscribe({
+      next: (savedComment) => {
+        if (!this.ticketDto.comments) {
+          this.ticketDto.comments = [];
+        }
+        this.ticketDto.comments.push(savedComment);
+        this.newComment = '';
+      },
+      error: (err) => {
+        console.error('Failed to add comment', err);
+        alert('Failed to add comment');
+      }
+    });
   }
 
   getUsername(username: string): string {
