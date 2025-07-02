@@ -52,6 +52,10 @@ export class StoreRequisitionComponent implements OnInit {
     );
   }
 
+  trimTo15(text: string): string {
+    return text.length > 15 ? text.slice(0, 15) + '…' : text;
+  }
+
   routeToCreate() {
     this.router.navigate(['/home/create-store-requisition']);
   }

@@ -40,6 +40,10 @@ export class EventReportComponent implements OnInit{
     this.fetchAll();
   }
 
+  trimTo15(text: string): string {
+    return text.length > 15 ? text.slice(0, 15) + '…' : text;
+  }
+
   fetchAll() {
     this.eventReportService.fetchAllEventReport().subscribe(
       res => { 

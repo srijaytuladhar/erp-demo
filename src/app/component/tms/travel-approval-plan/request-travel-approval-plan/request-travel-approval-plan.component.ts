@@ -57,8 +57,8 @@ export class RequestTravelApprovalPlanComponent {
       lodgingEndDate:[null, Validators.required],
       // numberOfNightOrDay:[null,Validators.required],
       vehicle:[null,null],
-      vehicleStartDate:[null, Validators.required],
-      vehicleEndDate:[null, Validators.required],
+      vehicleStartDate:[null],
+      vehicleEndDate:[null],
       fromLocation:[null,Validators.required],
       toLocation:[null,Validators.required],
       assignedTeamMember:[null]

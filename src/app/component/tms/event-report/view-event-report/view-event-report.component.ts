@@ -40,6 +40,7 @@ export class ViewEventReportComponent implements OnInit{
     this.fetchAll();
   }
 
+
   fetchAll() {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.eventReportService.fetchById(Number(idParam)).subscribe(

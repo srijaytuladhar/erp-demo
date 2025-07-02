@@ -53,8 +53,8 @@
           <!-- <td>{{eventReport.coa}}</td> -->
           <td>{{eventReport.dateOfTheEvent | date: 'yyyy-MM-dd'}}</td>
           <td>{{eventReport.location}}</td>
-          <td>{{eventReport.objective}}</td>
-          <td>{{eventReport.mainResult}}</td>
+          <td>{{trimTo15(eventReport.objective)}}</td>
+          <td>{{trimTo15(eventReport.mainResult)}}</td>
         </tr>
       </tbody>
     </table>
