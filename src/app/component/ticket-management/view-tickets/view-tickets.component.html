@@ -76,54 +76,52 @@
 
   <!-- Right Side: Comments Section -->
   <div style="flex: 1 1 40%; max-width: 600px; margin-top: 150px">
-    <h3>Comments</h3>
-
-    <div
-      *ngFor="let comment of ticketDto.comments"
-      class="comment"
-      style="
-        margin-bottom: 16px;
-        padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-      "
-    >
-      <div>
-        <strong>{{ getUsername(comment.user) }}</strong>
-      </div>
-      <div>{{ comment.message }}</div>
-      <div style="font-size: 0.85em; color: gray">
-        {{ comment.createdAt | date : "short" }}
-      </div>
-    </div>
-
     <mat-form-field appearance="outline" class="w-100">
       <mat-label>New Comment</mat-label>
-      <textarea matInput name="newComment" rows="3"></textarea>
+      <textarea
+        matInput
+        name="newComment"
+        rows="3"
+        [(ngModel)]="newComment"
+      ></textarea>
     </mat-form-field>
-    <button mat-raised-button class="bg-primary text-white" (click)="addComment()">
+
+    <button mat-raised-button color="primary" (click)="addComment()">
       Add Comment
     </button>
     <hr />
-    <div style="max-height: 600px; overflow-y: auto">
-      <mat-card
-        class="example-card mt-2"
-        appearance="outlined"
-        style="width: 100%"
-        *ngFor="let item of list"
-      >
-        <mat-card-header>
-          <div mat-card-avatar class="example-header-image"></div>
-          <mat-card-title>Srijay Tuladhar</mat-card-title>
-          <mat-card-subtitle class="text-secondary mt-2 text-sm"
-            ><small>2025-05-11 11:00 AM</small></mat-card-subtitle
-          >
-        </mat-card-header>
 
-        <mat-card-content class="mt-2">
-          <p style="margin-left: 30px">Comment section will come soon.</p>
-        </mat-card-content>
-      </mat-card>
+    <h3>Comments</h3>
+    
+    <div style="max-height: 600px; overflow-y: auto">
+      <div
+        *ngFor="let comment of ticketDto.comments"
+        class="comment"
+        style="
+          margin-bottom: 16px;
+          padding: 12px;
+          border-radius: 8px;
+        "
+      >
+        <mat-card class="example-card mt-2" appearance="outlined" style="width: 100%">
+          <mat-card-header>
+            <div
+              mat-card-avatar
+              class="example-header-image"
+              [style.background-image]="'url(data:image/png;base64,' + comment.base64ProfileImage + ')'"
+              style="background-size: cover; background-position: center;"
+            ></div>
+            <mat-card-title>{{ comment.userName || getUsername(comment.user) }}</mat-card-title>
+            <mat-card-subtitle class="text-secondary mt-2 text-sm">
+              <small>{{ comment.createdAt | date: 'short' }}</small>
+            </mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content class="mt-2">
+            <p style="margin-left: 30px">{{ comment.message }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
     </div>
-  </div>
+  </div>
 </div>

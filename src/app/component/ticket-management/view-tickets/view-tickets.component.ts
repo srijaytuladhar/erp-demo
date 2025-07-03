@@ -12,10 +12,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { ActivatedRoute } from '@angular/router';
 import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-view-tickets',
-  imports: [HttpClientModule, MatCardModule, MatButtonModule, MatGridListModule, MatIconModule, CommonModule, MatFormFieldModule, MatInputModule,
+  imports: [HttpClientModule, FormsModule, MatCardModule, MatButtonModule, MatGridListModule, MatIconModule, CommonModule, MatFormFieldModule, MatInputModule,
    MatFormFieldModule,
     MatInputModule,
     MatIconModule,
@@ -47,7 +48,25 @@ export class ViewTicketsComponent implements OnInit {
   }
 
   addComment() {
+    const commentPayload = {
+      message: this.newComment,
+      ticketId: this.ticketDto.id
+    };
 
+    this.service.addComment(commentPayload).subscribe({
+      next: (savedComment) => {
+        if (!this.ticketDto.comments) {
+          this.ticketDto.comments = [];
+        }
+        this.ticketDto.comments.push(savedComment);
+        this.newComment = '';
+        this.fetchTicket(commentPayload.ticketId);
+      },
+      error: (err) => {
+        console.error('Failed to add comment', err);
+        alert('Failed to add comment');
+      }
+    });
   }
 
   getUsername(username: string): string {
@@ -65,8 +84,7 @@ export class ViewTicketsComponent implements OnInit {
           console.log(res);
       }, err => {
 
-      }
-    )
-  }
+      }
+    )
+  }
 }
-

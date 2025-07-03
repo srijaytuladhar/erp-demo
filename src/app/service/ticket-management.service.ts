@@ -27,4 +27,8 @@ export class TicketManagementService {
   updateStatus(id: number, status: string): Observable<any> {
     return this.http.post(`${this.baseUrl}api/ticket/${id}/status`, { status });
   }
+
+  addComment(comment: { message: string; ticketId: number }): Observable<any> {
+  return this.http.post(`${this.baseUrl}comment/create`, comment);
+}
 }
