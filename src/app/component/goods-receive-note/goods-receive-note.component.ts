@@ -66,6 +66,7 @@ export class GoodsReceiveNoteComponent implements OnInit {
               quantity: entry.quantity,
               unitPrice: entry.unitPrice,
               linePrice: entry.linePrice,
+              vatAmount: entry.vatAmount
           
             };
             groupedMap.get(id)!.products.push(product);
