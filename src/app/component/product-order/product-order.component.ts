@@ -48,6 +48,7 @@ export class ProductOrderComponent implements OnInit {
   fetchAll() {
     this.productOrderServices.fetchProductOrderList().subscribe(
       res=>{
+        console.log(res)
         const groupedMap=new Map<number, ProductOrderFormDto>();
         res.forEach((entry:any)=>{
           const id=entry.id;
@@ -63,6 +64,7 @@ export class ProductOrderComponent implements OnInit {
               status: entry.status,
               assignedTeamMember: entry.assignedTeamMember,
               submittedById: entry.submittedById,
+              grandTotal: entry.grandTotal,
               products:[]
 
             });
@@ -72,7 +74,7 @@ export class ProductOrderComponent implements OnInit {
             quantity: entry.quantity,
             unitPrice: entry.unitPrice,
             linePrice: entry.linePrice,
-            vatAmount: entry.vatAmount
+            vatAmount: entry.vatAmount,
           };
           groupedMap.get(id)!.products.push(product);
         });
@@ -84,6 +86,10 @@ export class ProductOrderComponent implements OnInit {
     );
   }
 
+  round(amount) {
+    return Number(amount.toFixed(2));
+  }
+  
   makeRequest(){
     this.router.navigate(['/home/po-form/request' ]);
   }

@@ -16,11 +16,11 @@
           <th scope="col">ID</th> 
           <th scope="col">Stage</th> 
           <th scope="col">Status</th> 
-          <th scope="col">Items</th>
-          <th scope="col">Specification</th>
+          <!-- <th scope="col">Items</th> -->
+          <!-- <th scope="col">Specification</th> -->
           <th scope="col">Requested By</th>
-          <th scope="col">Quantity</th>
-          <th scope="col">Rate</th>
+          <!-- <th scope="col">Quantity</th> -->
+          <!-- <th scope="col">Rate</th> -->
           <th scope="col">Total Amount</th>
           <th scope="col">Budget Line</th>
         </tr>      
@@ -53,12 +53,12 @@
                 <td>{{ request.id }}</td>
                 <td><label class="badge bg-light text-dark">{{request.stage}}</label></td>
                 <td><span class="badge {{request.status === 'APPROVED' ? 'bg-success' : request.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{request.status}}</span></td>
-                <td>{{ item.items }}</td>
-                <td>{{ item.specification }}</td>
+                <!-- <td>{{ item.items }}</td> -->
+                <!-- <td>{{ item.specification }}</td> -->
                 <td>{{ item.requestedBy }}</td>
-                <td>{{ item.quantity }}</td>
-                <td>{{ item.rate }}</td>
-                <td>{{ item.totalAmount ? + item.totalAmount : 'N/A' }}</td>
+                <!-- <td>{{ item.quantity }}</td>
+                <td>{{ item.rate }}</td> -->
+                <td>{{ item.totalAmount ? + round(item.totalAmount) : 'N/A' }}</td>
                 <td>{{ item.budgetLine ? item.budgetLine : 'N/A' }}</td>
               </tr>
             </ng-container>

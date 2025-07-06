@@ -7,6 +7,7 @@ export class ProductOrderFormDto{
     phoneNumber:number;
     subTotal?: number;
     vat?: number;
+    totalAmount?: number;
     grandTotal?: number;
     amountWords?:string;
     assignedTeamMember?: number;

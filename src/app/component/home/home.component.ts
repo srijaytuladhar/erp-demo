@@ -62,7 +62,7 @@ export class HomeComponent implements OnInit {
     }
     this.fetchNotificationBadge();
 
-    this.interval = interval(1000).subscribe(() => {
+    this.interval = interval(2000).subscribe(() => {
       this.fetchNotificationBadge();
     });
   }

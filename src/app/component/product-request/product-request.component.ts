@@ -90,6 +90,10 @@ export class ProductRequestComponent implements OnInit {
       }
     );
   }
+
+  round(amount) {
+    return Number(amount.toFixed(2)).toString;
+  }
   
   makeRequest(){
     this.router.navigate([ '/home/pr-form/request' ]);

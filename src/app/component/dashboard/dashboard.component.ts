@@ -31,7 +31,7 @@ export class DashboardComponent implements OnInit {
   }
   ngOnInit(): void {
     this.fetchNotificationBadge();
-    this.interval = interval(1000).subscribe(() => {
+    this.interval = interval(2000).subscribe(() => {
       this.fetchNotificationBadge();
     });
   }
