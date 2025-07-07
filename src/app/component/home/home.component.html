@@ -7,6 +7,7 @@
         <a mat-list-item (click)="route('/home/docusign')"><label class="item">Docusign</label></a>
         <a mat-list-item (click)="route('/home/discord')" hidden><label class="item">Discord</label></a>
         <a mat-list-item (click)="route('/home/cheque-generator')" *ngIf="isFinance()"><label class="item">Cheque Writer</label></a>
+        <a mat-list-item (click)="route('/home/payment-automation')"><label class="item">Payment Automation</label></a>
         <mat-accordion>
         <mat-expansion-panel *ngIf="isSuperAdmin()">
           <mat-expansion-panel-header>
