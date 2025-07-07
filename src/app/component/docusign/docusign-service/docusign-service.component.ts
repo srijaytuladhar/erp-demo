@@ -1,0 +1,114 @@
+import { Component, ElementRef, ViewChild } from '@angular/core';
+import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { saveAs } from 'file-saver';
+import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-docusign-service',
+  imports: [CommonModule, FormsModule],
+  templateUrl: './docusign-service.component.html',
+  styleUrl: './docusign-service.component.css'
+})
+export class DocusignServiceComponent {
+ @ViewChild('canvasContainer', { static: true }) canvasContainer!: ElementRef<HTMLDivElement>;
+
+  tags = ['[[DATE]]', '[[SIGNATURE]]', '[[NAME]]'];
+  selectedTag = this.tags[0];
+
+  pdfDoc!: pdfjsLib.PDFDocumentProxy;
+  scale = 1;
+  invisibleTags: { page: number; x: number; y: number; tag: string }[] = [];
+
+  constructor() {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
+  }
+
+  async onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input.files?.length) return;
+
+    const file = input.files[0];
+    const buffer = await file.arrayBuffer();
+    const uint8Array = new Uint8Array(buffer);
+
+    sessionStorage.setItem('pdf-bytes', JSON.stringify(Array.from(uint8Array)));
+
+    console.log('✅ File uploaded, length:', uint8Array.length);
+
+    this.pdfDoc = await pdfjsLib.getDocument({ data: uint8Array }).promise;
+    this.invisibleTags = [];
+    this.canvasContainer.nativeElement.innerHTML = '';
+
+    for (let i = 1; i <= this.pdfDoc.numPages; i++) {
+      const page = await this.pdfDoc.getPage(i);
+      const viewport = page.getViewport({ scale: 1 });
+      this.scale = this.canvasContainer.nativeElement.clientWidth / viewport.width;
+      const scaledViewport = page.getViewport({ scale: this.scale });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = scaledViewport.width;
+      canvas.height = scaledViewport.height;
+      canvas.style.border = '1px solid #999';
+      canvas.style.marginBottom = '10px';
+      canvas.style.position = 'relative';
+
+      const ctx = canvas.getContext('2d')!;
+      await page.render({ canvasContext: ctx, viewport: scaledViewport }).promise;
+
+      canvas.addEventListener('click', (e) => this.onCanvasClick(e, i - 1, canvas));
+
+      this.canvasContainer.nativeElement.appendChild(canvas);
+    }
+  }
+
+  private onCanvasClick(event: MouseEvent, pageIndex: number, canvas: HTMLCanvasElement) {
+    const rect = canvas.getBoundingClientRect();
+    const clickX = event.clientX - rect.left;
+    const clickY = event.clientY - rect.top;
+
+    const pdfX = clickX / this.scale;
+    const pdfY = (canvas.height - clickY) / this.scale;
+
+    this.invisibleTags.push({ page: pageIndex, x: pdfX, y: pdfY, tag: this.selectedTag });
+    console.log(this.invisibleTags)
+    const tag = document.createElement('span');
+    tag.textContent = this.selectedTag;
+    tag.style.position = 'absolute';
+    tag.style.left = `${clickX}px`;
+    tag.style.top = `${clickY}px`;
+    tag.style.transform = 'translate(-6px, -6px)';
+    tag.style.fontSize = '11px';
+    tag.style.background = '#ffffcc';
+    tag.style.color = '#333';
+    tag.style.padding = '2px 4px';
+    tag.style.pointerEvents = 'none';
+    tag.style.border = '1px dashed #999';
+    canvas.parentElement!.appendChild(tag);
+  }
+
+  async downloadPdf() {
+    const bytesStr = sessionStorage.getItem('pdf-bytes');
+    if (!bytesStr) {
+      alert('Please upload a PDF first');
+      return;
+    }
+
+    const byteArray = new Uint8Array(JSON.parse(bytesStr));
+    console.log('📥 Downloading. Loaded bytes:', byteArray.length);
+
+    try {
+      const pdfDoc = await PDFDocument.load(byteArray);
+      const metadata = JSON.stringify(this.invisibleTags);
+      pdfDoc.setTitle(metadata);
+
+      const finalPdfBytes = await pdfDoc.save();
+      saveAs(new Blob([finalPdfBytes], { type: 'application/pdf' }), 'tagged-invisible.pdf');
+      alert('PDF downloaded with invisible tags.');
+    } catch (error) {
+      console.error('Error saving PDF:', error);
+      alert('Failed to save PDF.');
+    }
+  }
+}

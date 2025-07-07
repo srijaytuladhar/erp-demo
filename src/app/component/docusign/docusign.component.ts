@@ -50,5 +50,9 @@ export class DocusignComponent {
   routeToCreatePage(){
     this.router.navigate(['/home/docusign/send']);
   }
+
+  route(uri) {
+    this.router.navigate(['/home/docusign/' + uri]);
+  }
 }
 

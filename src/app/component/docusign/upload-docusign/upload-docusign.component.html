@@ -1,0 +1,8 @@
+<h2 class="mb-5">Send Docusign</h2>
+<input type="file" (change)="onFileChange($event)" />
+<select [(ngModel)]="selectedTag">
+  <option *ngFor="let tag of tags" [value]="tag">{{ tag }}</option>
+</select>
+<button (click)="downloadTaggedPdf()">Download Tagged PDF</button>
+
+<div #canvasContainer style="position: relative;"></div>

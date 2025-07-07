@@ -46,6 +46,10 @@ import { ViewTicketsComponent } from './component/ticket-management/view-tickets
 import { DocusignComponent } from './component/docusign/docusign.component';
 import { SendDocusignComponent } from './component/docusign/send-docusign/send-docusign.component';
 import { DiscordComponent } from './component/discord/discord.component';
+import { UploadDocusignComponent } from './component/docusign/upload-docusign/upload-docusign.component';
+import { DocusignService } from './service/docusign.service';
+import { DocusignServiceComponent } from './component/docusign/docusign-service/docusign-service.component';
+import { SignDocusignComponent } from './component/docusign/sign-docusign/sign-docusign.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -59,6 +63,8 @@ export const routes: Routes = [
         { path: 'docusign', component: DocusignComponent },
         { path: 'discord', component: DiscordComponent },
         { path: 'docusign/send', component: SendDocusignComponent },
+        { path: 'docusign/sign', component: SignDocusignComponent },
+        { path: 'docusign/upload', component: DocusignServiceComponent },
         { path: 'ticket-management', component: TicketManagementComponent },
         { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
 
