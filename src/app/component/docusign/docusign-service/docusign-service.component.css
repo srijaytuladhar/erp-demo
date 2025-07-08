@@ -1,3 +1,7 @@
 #canvasContainer {
   position: relative;
 }
+
+.form-field{
+    width: 400px;
+}

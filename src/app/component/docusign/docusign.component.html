@@ -1,9 +1,9 @@
 <h2>Docusign</h2>
 
-<button class="btn btn-secondary mt-4" (click)="route('upload')" style="margin-right: 30px;">Upload Docusign</button>
-<button class="btn btn-warning mt-4" (click)="route('sign')">Sign Docusign</button>
-<br><hr>
-<button class="btn btn-success mt-4" (click)="routeToCreatePage()">Send Docusign</button>
+<button class="btn btn-success mt-4" (click)="route('upload')" style="margin-right: 30px;">Upload Docusign</button>
+<!-- <button class="btn btn-warning mt-4" (click)="route('sign')">Sign Docusign</button> -->
+<!-- <br><hr> -->
+<!-- <button class="btn btn-success mt-4" (click)="routeToCreatePage()">Send Docusign</button> -->
 
 <h4 class="mt-4">List of Docusign</h4>
 
@@ -12,13 +12,13 @@
     <thead>
       <tr>
         <th scope="col">ID</th> 
-        <th scope="col">Email</th>
+        <th scope="col">Sent To</th>
         <th scope="col">Status</th>
         <th scope="col">Created Date</th>
       </tr>
     </thead>
     <tbody class="table-group-divider">
-      <tr *ngFor="let docusign of docusignList">
+      <tr *ngFor="let docusign of docusignList"  (click)="route('view/1')">
         <td>{{docusign.id}}</td>
         <td>{{docusign.email}}</td>
         <td><span class="badge {{docusign.status === 'APPROVED' ? 'bg-success' : docusign.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{docusign.status}}</span></td>

@@ -30,7 +30,11 @@ export class LoginComponent {
         sessionStorage.setItem('userId', res.userId);
         sessionStorage.setItem('department', res.department);
         sessionStorage.setItem('profileImage', res.profileImage)
-        this.router.navigate(['/home/dashboard']);
+        if (sessionStorage.getItem('currentUrl') && sessionStorage.getItem('currentUrl') !== '/login') {
+          this.router.navigate([sessionStorage.getItem('currentUrl')]);
+        } else {
+          this.router.navigate(['/home/dashboard']);
+        } 
       },
       (error) => {
         this.openSnackBar('Invalid Username or Password', 'Close');

@@ -4,16 +4,20 @@ import { saveAs } from 'file-saver';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
 
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 @Component({
   selector: 'app-docusign-service',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
   templateUrl: './docusign-service.component.html',
   styleUrl: './docusign-service.component.css'
 })
 export class DocusignServiceComponent {
  @ViewChild('canvasContainer', { static: true }) canvasContainer!: ElementRef<HTMLDivElement>;
-
+userEmail;
   tags = ['[[DATE]]', '[[SIGNATURE]]', '[[NAME]]'];
   selectedTag = this.tags[0];
 
@@ -21,7 +25,7 @@ export class DocusignServiceComponent {
   scale = 1;
   invisibleTags: { page: number; x: number; y: number; tag: string }[] = [];
 
-  constructor() {
+  constructor(private router: Router) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
   }
 
@@ -88,14 +92,15 @@ export class DocusignServiceComponent {
     canvas.parentElement!.appendChild(tag);
   }
 
+  bytesStr;
   async downloadPdf() {
-    const bytesStr = sessionStorage.getItem('pdf-bytes');
-    if (!bytesStr) {
+    this.bytesStr = sessionStorage.getItem('pdf-bytes');
+    if (!this.bytesStr) {
       alert('Please upload a PDF first');
       return;
     }
 
-    const byteArray = new Uint8Array(JSON.parse(bytesStr));
+    const byteArray = new Uint8Array(JSON.parse(this.bytesStr));
     console.log('📥 Downloading. Loaded bytes:', byteArray.length);
 
     try {
@@ -111,4 +116,9 @@ export class DocusignServiceComponent {
       alert('Failed to save PDF.');
     }
   }
+
+  goBack(){
+    this.router.navigate(['/home/docusign']);
+  }
+  
 }

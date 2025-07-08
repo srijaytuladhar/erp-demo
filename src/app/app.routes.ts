@@ -50,6 +50,7 @@ import { UploadDocusignComponent } from './component/docusign/upload-docusign/up
 import { DocusignService } from './service/docusign.service';
 import { DocusignServiceComponent } from './component/docusign/docusign-service/docusign-service.component';
 import { SignDocusignComponent } from './component/docusign/sign-docusign/sign-docusign.component';
+import { ViewDocusignComponent } from './component/docusign/view-docusign/view-docusign.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -65,6 +66,7 @@ export const routes: Routes = [
         { path: 'docusign/send', component: SendDocusignComponent },
         { path: 'docusign/sign', component: SignDocusignComponent },
         { path: 'docusign/upload', component: DocusignServiceComponent },
+        { path: 'docusign/view/:id', component:SignDocusignComponent },
         { path: 'ticket-management', component: TicketManagementComponent },
         { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
 

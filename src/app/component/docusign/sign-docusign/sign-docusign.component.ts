@@ -11,8 +11,8 @@ import { saveAs } from 'file-saver';
 export class SignDocusignComponent {
    replacementMap: { [tag: string]: string } = {
     '[[DATE]]': new Date().toLocaleDateString(),
-    '[[SIGNATURE]]': 'John Doe',
-    '[[NAME]]': 'SIGNATURE',
+    '[[SIGNATURE]]': '====SIZA====',
+    '[[NAME]]': 'Srijay Tuladhar',
   };
 
   async onFileSelected(event: Event) {

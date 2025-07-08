@@ -1,5 +1,4 @@
-<p>sign-docusign works!</p>
-<h3>Upload Tagged PDF to Replace Placeholders</h3>
+<h3 class="mb-4">Upload Tagged PDF to Replace Placeholders</h3>
 
 <input type="file" (change)="onFileSelected($event)" accept="application/pdf" />
 
@@ -10,4 +9,4 @@
 <label>Signature: <input [(ngModel)]="replacementMap['[[SIGNATURE]]']" /></label>
 -->
 
-<p><small>This will replace tags like <code>[[DATE]]</code>, <code>[[SIGNATURE]]</code>, etc.</small></p>
+<p><small>This will replace tags like <code>[[DATE]]</code>, <code>[[SIGNATURE]]</code> and  <code>[[NAME]]</code>, etc.</small></p>

@@ -1,4 +1,7 @@
 <h2 class="mb-5">Send Docusign</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button> 
+
 <input type="file" (change)="onFileChange($event)" />
 <select [(ngModel)]="selectedTag">
   <option *ngFor="let tag of tags" [value]="tag">{{ tag }}</option>

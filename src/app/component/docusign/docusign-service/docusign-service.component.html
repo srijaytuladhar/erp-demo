@@ -1,11 +1,25 @@
-<p>Docusign PDF Tagger</p>
+<h2>Request for Docusign</h2>
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button> 
+<br><br>
 
-<input type="file" (change)="onFileSelected($event)" accept="application/pdf" />
+  <div class="form-field">
+     <mat-form-field class="mt-4  form-field">
+    <mat-label>Email</mat-label>
+    <input matInput [(ngModel)]="userEmail" placeholder="Enter user email" type="email" required />
+    </mat-form-field>
+    <h5>Select PDF file to send:</h5>
+    <input type="file" class="form-control" (change)="onFileSelected($event)" accept="application/pdf"  />
+  </div>
+
+  <hr>
+
+  <h5>Please select template tag:</h5>
+<select [(ngModel)]="selectedTag" class="form-control form-field">
+  <option *ngFor="let tag of tags" [value]="tag">{{ tag }}</option>
+</select>
+
 
 <div #canvasContainer style="position: relative; width: 100%; height: 600px; overflow: auto; border: 1px solid #ccc;"></div>
 
-<select [(ngModel)]="selectedTag">
-  <option *ngFor="let tag of tags" [value]="tag">{{ tag }}</option>
-</select>
 
 <button (click)="downloadPdf()">Download PDF</button>

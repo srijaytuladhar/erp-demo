@@ -10,6 +10,7 @@ import * as pdfjs from 'pdfjs-dist/legacy/build/pdf';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf';
 
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist';
+import { Router } from '@angular/router';
 
 interface Mark {
   page: number;
@@ -24,7 +25,7 @@ interface Mark {
   styleUrl: './upload-docusign.component.css',
 })
 export class UploadDocusignComponent {
-  constructor() {
+  constructor(private router: Router) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
   }
 
@@ -122,16 +123,16 @@ export class UploadDocusignComponent {
 
   async downloadTaggedPdf() {
     if (!this.originalPdfBytes || this.originalPdfBytes.length === 0) {
-  const storedBytes = localStorage.getItem('pdf-bytes');
-  if (storedBytes) {
-    this.originalPdfBytes = new Uint8Array(JSON.parse(storedBytes));
-  }
-}
+      const storedBytes = localStorage.getItem('pdf-bytes');
+      if (storedBytes) {
+        this.originalPdfBytes = new Uint8Array(JSON.parse(storedBytes));
+      }
+    }
 
-if (!this.originalPdfBytes || this.originalPdfBytes.length === 0) {
-  alert('Please upload a PDF first');
-  return;
-}
+    if (!this.originalPdfBytes || this.originalPdfBytes.length === 0) {
+      alert('Please upload a PDF first');
+      return;
+    }
     if (!this.originalPdfBytes || this.originalPdfBytes.length === 0) {
       alert('Please upload a PDF first');
       return;
@@ -160,4 +161,9 @@ if (!this.originalPdfBytes || this.originalPdfBytes.length === 0) {
       alert('Failed to generate tagged PDF. See console for details.');
     }
   }
+
+  goBack(){
+    this.router.navigate(['/home/docusign']);
+  }
+  
 }
