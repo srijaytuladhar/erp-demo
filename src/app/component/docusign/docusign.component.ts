@@ -51,8 +51,12 @@ export class DocusignComponent {
     this.router.navigate(['/home/docusign/send']);
   }
 
-  route(uri) {
-    this.router.navigate(['/home/docusign/' + uri]);
+  route(id: number) {
+    this.router.navigate(['/home/docusign/view/' + id]);
+  }
+
+  routeToUpload() {
+    this.router.navigate(['/home/docusign/upload']);
   }
 }
 

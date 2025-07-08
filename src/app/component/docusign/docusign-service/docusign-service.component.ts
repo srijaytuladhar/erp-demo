@@ -9,11 +9,16 @@ import { MatButtonModule } from '@angular/material/button';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { DocusignService } from '../../../service/docusign.service';
+import { UtilService } from '../../../service/util.service';
+import { HttpClientModule } from '@angular/common/http';
+import { LoadingPageComponent } from '../../common/loading-page/loading-page.component';
 @Component({
   selector: 'app-docusign-service',
-  imports: [CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [HttpClientModule,CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, LoadingPageComponent],
   templateUrl: './docusign-service.component.html',
-  styleUrl: './docusign-service.component.css'
+  styleUrl: './docusign-service.component.css',
+  providers:[ DocusignService]
 })
 export class DocusignServiceComponent {
  @ViewChild('canvasContainer', { static: true }) canvasContainer!: ElementRef<HTMLDivElement>;
@@ -24,8 +29,9 @@ userEmail;
   pdfDoc!: pdfjsLib.PDFDocumentProxy;
   scale = 1;
   invisibleTags: { page: number; x: number; y: number; tag: string }[] = [];
+  isLoading: boolean = false;
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private docusignService: DocusignService, private util: UtilService) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
   }
 
@@ -109,8 +115,25 @@ userEmail;
       pdfDoc.setTitle(metadata);
 
       const finalPdfBytes = await pdfDoc.save();
-      saveAs(new Blob([finalPdfBytes], { type: 'application/pdf' }), 'tagged-invisible.pdf');
-      alert('PDF downloaded with invisible tags.');
+      const blob = new Blob([finalPdfBytes], { type: 'application/pdf' });
+
+      const formData = new FormData();
+      formData.append('file', blob, 'DigitalSignatureDocument.pdf');
+      formData.append('email', this.userEmail);
+
+      this.isLoading = true;
+      this.docusignService.sendDocument(formData).subscribe({
+        next: (res) => {
+          this.util.toastr('PDF uploaded and email sent successfully!', false);
+          this.isLoading = false;
+          this.goBack();
+        },
+        error: (err) => {
+          this.util.toastr('Failed to upload PDF to server.', true);
+          this.isLoading = false;
+        },
+      });
+      this.isLoading = false;
     } catch (error) {
       console.error('Error saving PDF:', error);
       alert('Failed to save PDF.');

@@ -3,4 +3,5 @@ export class DocusignDto {
     email: string;
     createdDate: string;
     status: string;
+    data: string;
 }
