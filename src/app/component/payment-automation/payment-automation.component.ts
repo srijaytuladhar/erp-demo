@@ -61,6 +61,18 @@ export class PaymentAutomationComponent {
     return sessionStorage.getItem('department')=== 'Finance';
   }
 
+  isSubmittedByCurrentUser(id: number): boolean {
+    return Number(sessionStorage.getItem('userId')) === id;
+  }
+
+  showVerify(payment: PaymentAutomationDto): boolean {
+    return payment.status != 'APPROVED' && payment.status !='DISBURSED' && (this.isSuperAdmin() || (this.isFinance() && payment.daysRemaining !== -1));
+  }
+
+  showConfirm(payment: PaymentAutomationDto): boolean {
+    return payment.status === 'DISBURSED' && this.isSubmittedByCurrentUser(payment.submittedById);
+  }
+
   getBadgeClass(payment: PaymentAutomationDto): string {
     if (payment.status === 'APPROVED') {
       return 'badge bg-success';
@@ -77,10 +89,9 @@ export class PaymentAutomationComponent {
   }
 
   getDaysRemainingText(payment: PaymentAutomationDto): string {
-    if (payment.status === 'APPROVED') {
-      return 'COMPLETED';
-    }
-    return payment.daysRemaining === -1 ? 'EXPIRED' : `${payment.daysRemaining} days`;
+    if (payment.status === 'APPROVED') return 'COMPLETED';
+    if (payment.daysRemaining === -1) return 'EXPIRED';
+    return `${payment.daysRemaining} ${payment.daysRemaining === 1 || payment.daysRemaining === 0 ? 'day' : 'days'}`;
   }
 
   openVerifyPaymentDialog(id: number) {
@@ -101,8 +112,31 @@ export class PaymentAutomationComponent {
           err => {
             this.util.toastr("Error", true);
           }
-      );
+        );
       }
+    });
+  }
+
+  confirmPaymentDialog(id: number) {
+    const dialogRef = this.dialog.open(DialogComponent, {
+      data: {
+        title: 'Confirm',
+        message: 'Did you get your payment?'
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      const payload: PaymentAutomationDto = { paymentCollected: result};
+
+      this.paymentAutomationService.confirmPayment(id, payload).subscribe(
+        res => {
+          this.util.toastr("Payment verified successfully", false);
+          this.fetchAll();
+        },
+        err => {
+          this.util.toastr("Error verifying payment", true);
+        }
+      );
     });
   }
 }
