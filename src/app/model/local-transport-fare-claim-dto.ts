@@ -5,10 +5,11 @@ export class LocalTransportFareClaimDto {
     vehicleNo: string;
     purposeOfVisit: string;
     projectName: string;
-    fromLocation: string;
-    toLocation: string;
+    // fromLocation: string;
+    // toLocation: string;
     date: Date;
-    totalAmount: string;
+    // totalAmount: string;
+    perTransfers: PerTransportDto[];
     totalAmountInWords: string;
     remarks: string;
     assignedTeamMember: number;
@@ -20,7 +21,7 @@ export class LocalTransportFareClaimDto {
     submittedBySignature: string;
     submittedDate: string;
 
-    
+
     verifiedBy: string;
     verifiedBySignature: string;
     verifiedDate: string;
@@ -36,4 +37,10 @@ export class LocalTransportFareClaimDto {
     stage: string;
     status: string;
     rejectedRemarks: string;
+}
+
+export interface PerTransportDto {
+  fromLocation: string;
+  toLocation: string;
+  amount: number;
 }

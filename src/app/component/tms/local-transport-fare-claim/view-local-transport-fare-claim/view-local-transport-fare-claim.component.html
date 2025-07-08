@@ -16,13 +16,38 @@
             </li>
             </ul>
         </div>
-        <p class="mt-2">Vehicle No: <b>{{localTransportFareClaim.vehicleNo}}</b></p> 
+        <p class="mt-2">Vehicle No: <b>{{localTransportFareClaim.vehicleNo}}</b></p>
         <p class="mt-2">Purpose of visit: <b>{{localTransportFareClaim.purposeOfVisit}}</b></p>
         <p class="mt-2">Project Name/No/Activity: <b>{{localTransportFareClaim.projectName}}</b></p>
-        <p class="mt-2">Location: <b>{{localTransportFareClaim.fromLocation}} -> {{localTransportFareClaim.toLocation}}</b></p>
-        <p class="mt-2">Total Amount(NPR): <b>{{localTransportFareClaim.totalAmount}}</b></p>
-        <p class="mt-2">Amount in Words: <b>{{amountInWords}}</b></p>
+<!--        <p class="mt-2">Location: <b>{{localTransportFareClaim.fromLocation}} -> {{localTransportFareClaim.toLocation}}</b></p>-->
+<!--        <p class="mt-2">Total Amount(NPR): <b>{{localTransportFareClaim.totalAmount}}</b></p>-->
+<!--        <p class="mt-2">Amount in Words: <b>{{amountInWords}}</b></p>-->
         <p class="mt-2">Remarks: <b>{{localTransportFareClaim.remarks}}</b></p>
+        <div class="mt-4" *ngIf="localTransportFareClaim.perTransfers.length > 0">
+          <h3>Per Transports</h3>
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+              <tr>
+                <th>From Location</th>
+                <th>To Location</th>
+                <th>Amount</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngFor="let perTrans of localTransportFareClaim.perTransfers">
+                <td>{{ perTrans.fromLocation }}</td>
+                <td>{{ perTrans.fromLocation }}</td>
+                <td>{{ perTrans.amount  | number:'1.2-2' }}</td>
+              </tr>
+              <tr style="font-weight: bold;">
+                <td colspan="2" class="text-right">Grand Total:</td>
+                <td>{{ perTransportGrandTotal | number:'1.2-2' }}</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
     </div>
     <div class="container mt-5">
       <div class="row gy-4">

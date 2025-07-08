@@ -27,7 +27,7 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
 
   constructor(
     private route: ActivatedRoute,
-    private util: UtilService, 
+    private util: UtilService,
     private router: Router,
     private dialogUtilService: DialogUtilService,
     private localTransportFareClaimService: LocalTransportFareClaimService,
@@ -47,7 +47,7 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
     this.localTransportFareClaimService.fetchById(Number(idParam)).subscribe(
       res =>{
         this.localTransportFareClaim=res;
-        this.amountInWords = this.amountUtil.amountInWords(Number(this.localTransportFareClaim.totalAmount), false);
+        // this.amountInWords = this.amountUtil.amountInWords(Number(this.localTransportFareClaim.totalAmount), false);
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
       },err =>{
           this.util.toastr(err.error.message, true);
@@ -69,20 +69,26 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
 
   isLoggedInUser(): number {
       return Number(sessionStorage.getItem("userId"));
-    }
-  
-    isAssignedUser(localTransportFareClaim: LocalTransportFareClaimDto): boolean {
-      return this.isLoggedInUser() !== localTransportFareClaim.submittedById && this.isLoggedInUser() === localTransportFareClaim.assignedTeamMember && localTransportFareClaim.status === 'PENDING';
-    }
-  
-    approveRejectAction(localTransportFareClaim: LocalTransportFareClaimDto) {
-      this.dialogUtilService.accept(localTransportFareClaim, 'LOCAL_TRANSPORT').subscribe(
-        result => {
-          if (result) {
-            this.fetchAll();
-          }
+  }
+
+  isAssignedUser(localTransportFareClaim: LocalTransportFareClaimDto): boolean {
+    return this.isLoggedInUser() !== localTransportFareClaim.submittedById && this.isLoggedInUser() === localTransportFareClaim.assignedTeamMember && localTransportFareClaim.status === 'PENDING';
+  }
+
+  get perTransportGrandTotal(): number {
+    return this.localTransportFareClaim.perTransfers
+      .reduce((sum, perTrans) => sum + Number(perTrans.amount || 0), 0);
+  }
+
+
+  approveRejectAction(localTransportFareClaim: LocalTransportFareClaimDto) {
+    this.dialogUtilService.accept(localTransportFareClaim, 'LOCAL_TRANSPORT').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
         }
-      );
-    }
+      }
+    );
+  }
 
 }
