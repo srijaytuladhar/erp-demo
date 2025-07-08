@@ -11,3 +11,8 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     height: 1754px;
     padding: 5em 1.5em 0 7em;
 }
+
+
+.rhs {
+  text-align: right;
+}

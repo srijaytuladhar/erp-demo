@@ -27,7 +27,7 @@
                
                   <td>{{ i +1 }}</td>
                   <td>{{item.name}}</td>
-                  <td>{{item.quantity}}</td>
+                  <td>{{item.quantity | number:'1.2-2'}}</td>
                 
                   
                 </tr>
@@ -62,6 +62,7 @@
           <h5>Received By:</h5>
           <p><strong>Name:</strong> {{viewDto.submittedBy}}</p>
           <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.submittedBySignature" class="user-signature" /></p>
+          <p><strong>Date:</strong> {{ viewDto.approvedDate }}</p>
         </div>
       </div>
     </div>

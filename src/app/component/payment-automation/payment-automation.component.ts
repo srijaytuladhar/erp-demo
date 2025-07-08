@@ -78,7 +78,7 @@ export class PaymentAutomationComponent {
 
   getDaysRemainingText(payment: PaymentAutomationDto): string {
     if (payment.status === 'APPROVED') {
-      return 'N/A';
+      return 'COMPLETED';
     }
     return payment.daysRemaining === -1 ? 'EXPIRED' : `${payment.daysRemaining} days`;
   }

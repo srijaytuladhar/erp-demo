@@ -10,3 +10,7 @@ tr, td, th {
 thead {
     text-align: center;
 }
+
+.rhs {
+    text-align: right;   
+}

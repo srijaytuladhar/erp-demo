@@ -15,7 +15,7 @@
           <th scope="col">Address</th>
           <th scope="col">Email</th>
           <th scope="col">Phone Number</th>
-          <th scope="col">Total Amount</th>
+          <!-- <th scope="col">Total Amount</th> -->
         </tr>
         <tbody class="table-group-divider">
           <ng-container *ngFor="let request of productOrderList">
@@ -48,7 +48,7 @@
                 <td>{{ request.address }}</td>
                 <td>{{ request.email }}</td>
                 <td>{{ request.phoneNumber }}</td>
-                <td>{{ round(request.grandTotal) }}</td>
+                <!-- <td class="rhs">{{ round(request.grandTotal) }}</td> -->
               </tr>
             </ng-container>
         </tbody>

@@ -38,7 +38,7 @@
                         <td>{{ accommodation.ratePerNight }}</td>
                         <td>{{ accommodation.total }}</td>
                         <td>{{ accommodation.vat }}</td>
-                        <td>{{ accommodation.grandTotal }}</td>
+                        <td>{{ accommodation.grandTotal | number:'1.2-2' }}</td>
                         <td>{{ accommodation.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
@@ -76,10 +76,10 @@
                         <td>{{ perDiem.fromLocation }}</td>
                         <td>{{ perDiem.toLocation }}</td>
                         <td>{{ perDiem.halfDay }}</td>
-                        <td>{{ perDiem.perDiemRate }}</td>
-                        <td>{{ perDiem.totalPerDiem }}</td>
-                        <td>{{ perDiem.totalPerDiemAmount }}</td>
-                        <td>{{ perDiem.remarks }}</td>
+                        <td class="rhs">{{ perDiem.perDiemRate | number:'1.2-2' }}</td>
+                        <td class="rhs">{{ perDiem.totalPerDiem | number:'1.2-2' }}</td>
+                        <td class="rhs">{{ perDiem.totalPerDiemAmount | number:'1.2-2' }}</td>
+                        <td class="rhs">{{ perDiem.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
                         <td colspan="7" class="text-right">Per Diem Total:</td>

@@ -30,15 +30,15 @@
                   <td>{{ i +1 }}</td>
                   <td>{{item.items}}</td>
                   <td>{{item.specification}}</td>
-                  <td>{{item.quantity}}</td>
-                  <td>{{item.rate}}</td>
-                  <td>{{item.totalAmount}}</td>
+                  <td>{{item.quantity | number:'1.2-2'}}</td>
+                  <td>{{item.rate | number:'1.2-2' }}</td>
+                  <td class="rhs">{{item.totalAmount | number:'1.2-2'}}</td>
                 </tr>
                 <tr style="font-weight: bold;">
-                    <td colspan="3" class="text-right">Accomodation Total:</td>
+                    <td colspan="3" class="text-right">Total:</td>
                     <td>{{ totalQuantity | number:'1.2-2' }}</td>
                     <td></td>
-                    <td>{{ grandTotalAmount | number:'1.2-2' }}</td>
+                    <td class="rhs">{{ grandTotalAmount | number:'1.2-2' }}</td>
                 </tr>
               </tbody>
         </table>

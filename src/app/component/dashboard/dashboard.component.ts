@@ -55,7 +55,7 @@ export class DashboardComponent implements OnInit {
       { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan'},
       { title: 'Ticketing system', count: this.returnTicket(), unit: 'ticket assigned to you with ' + this.returnTicketProgress() + '% completion', delta: '12', icon: 'confirmation_number', soon: false, redirect: 'ticket-management' },
       { title: 'Payment Process Automation', count: null, unit: 'Coming soon....', icon: 'payments', soon: true },
-      { title: 'Payroll Calculation', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
+      { title: 'Budget vs Expenditure', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
       { title: 'Digital Signature', count: null, unit: 'Coming Soon....', icon: 'draw', soon: true }
     ];
   }
@@ -65,7 +65,7 @@ export class DashboardComponent implements OnInit {
   { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan'},
   { title: 'Ticketing system', count: this.returnTicket(), unit: 'ticket assigned to you with ' + this.returnTicketProgress() + '% completion', delta: '12', icon: 'confirmation_number', soon: false, redirect: 'ticket-management' },
   { title: 'Payment Process Automation', count: null, unit: 'Coming soon....', icon: 'payments', soon: true },
-  { title: 'Payroll Calculation', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
+  { title: 'Budget vs Expenditure', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
   { title: 'Digital Signature', count: null, unit: 'Coming Soon....', icon: 'draw', soon: true }
 ];
 

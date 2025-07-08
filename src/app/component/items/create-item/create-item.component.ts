@@ -65,6 +65,7 @@ export class CreateItemComponent {
         res=> {
           this.util.toastr(res.message, false);
           this.itemForm.reset();
+          this.goBack();
         }, err=> {
           this.util.toastr(err.error.message, true);
         }

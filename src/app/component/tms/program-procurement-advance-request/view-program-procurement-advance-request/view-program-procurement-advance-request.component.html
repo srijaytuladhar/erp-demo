@@ -25,12 +25,12 @@
                 <tr *ngFor="let expense of programProcurementAdvanceRequest.expenses; let i = index">
                     <td>{{ i + 1 }}</td>
                     <td>{{expense.nature}}</td>
-                    <td>{{expense.amount}}</td>
+                    <td class="rhs">{{expense.amount | number:'1.2-2' }}</td>
                 </tr>
                 <tr>
                     <td></td>
                     <td><b>Grand Total</b></td>
-                    <td>{{grandTotal}}</td>
+                    <td class="rhs">{{grandTotal | number:'1.2-2' }}</td>
                 </tr>
             </tbody>
         </table>
