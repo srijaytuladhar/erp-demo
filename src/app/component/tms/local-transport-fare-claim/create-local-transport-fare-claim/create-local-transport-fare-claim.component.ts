@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LocalTransportFareClaimService } from '../../../../service/local-transport-fare-claim.service';
 import { LocalTransportFareClaimDto } from '../../../../model/local-transport-fare-claim-dto';
 import { Router } from '@angular/router';
@@ -18,6 +18,7 @@ import { UsersService } from '../../../../service/users.service';
 import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 import { ProjectsComponent } from '../../../common/projects/projects.component';
+import {MatCheckbox} from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-create-local-transport-fare-claim',
@@ -29,11 +30,11 @@ import { ProjectsComponent } from '../../../common/projects/projects.component';
 export class CreateLocalTransportFareClaimComponent implements OnInit{
   localTransportFareClaimForm: FormGroup;
   teamMembers: any[] = [];
-  
+
   constructor(
-    private fb: FormBuilder, 
-    private util: UtilService, 
-    private router: Router, 
+    private fb: FormBuilder,
+    private util: UtilService,
+    private router: Router,
     private userService: UsersService,
     private dialogUtilService: DialogUtilService,
     private localTransportFareClaimServicecal: LocalTransportFareClaimService
@@ -46,17 +47,18 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
       purposeOfVisit: ['', Validators.required],
       projectName: ['', Validators.required],
       selectedMember: [null],
-      fromLocation: ['', Validators.required],
-      toLocation: ['', Validators.required],
+      // fromLocation: ['', Validators.required],
+      // toLocation: ['', Validators.required],
+      // totalAmount: ['', Validators.required],
       date: ['', Validators.required],
-      totalAmount: ['', Validators.required],
+      perTransfers: this.fb.array([]),
       totalAmountInWords: ['', null],
       remarks: ['', null],
       assignedTeamMember:[null]
     });
 
     this.userService.fetchAllUsers().subscribe(
-      res => { 
+      res => {
           this.teamMembers = res;
       }, err => {
 
@@ -64,12 +66,28 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
     );
   }
 
+  get perTransfers(){return this.localTransportFareClaimForm.get('perTransfers') as FormArray;}
+
+  addperTransfers(): void {
+    this.perTransfers.push(this.fb.group({
+      fromLocation: ['', Validators.required],
+      toLocation: ['', Validators.required],
+      amount: [0, Validators.required]
+    }));
+  }
+
+  removeperTransfers(index: number): void {
+    this.perTransfers.removeAt(index);
+  }
+
+
+
   saveLocalTransportFareClaim(): void {
     if (this.localTransportFareClaimForm.valid) {
       this.dialogUtilService.openSignatureDialog( this.localTransportFareClaimForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
           const localTransportFareClaim:LocalTransportFareClaimDto = this.localTransportFareClaimForm.value;
-          
+
           this.localTransportFareClaimServicecal.createLocalTransportFareClaim(localTransportFareClaim).subscribe(
             res=> {
               this.util.toastr(res.message, false);

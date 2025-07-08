@@ -12,9 +12,9 @@
     </mat-form-field><br>
 
     <div class="select-member">
-        <app-assign-member 
-            controlName="selectedMember" 
-            label="Select team member" 
+        <app-assign-member
+            controlName="selectedMember"
+            label="Select team member"
             [multiple]="true">
         </app-assign-member>
     </div>
@@ -29,9 +29,9 @@
         <input matInput type="text" placeholder="Enter purpose of visit" formControlName="purposeOfVisit">
     </mat-form-field><br>
 
-    <app-projects 
-      controlName="projectName" 
-      label="Select Project" 
+    <app-projects
+      controlName="projectName"
+      label="Select Project"
       [multiple]="false">
     </app-projects><br>
 
@@ -42,20 +42,36 @@
         <mat-datepicker #picker></mat-datepicker>
     </mat-form-field><br>
 
-    <mat-form-field>
-        <mat-label>From Location</mat-label>
-        <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
-    </mat-form-field><br>
+    <div class="section">
+      <h3>Per Transport</h3>
+      <div formArrayName="perTransfers">
+        <div *ngFor="let pd of perTransfers.controls; let i = index" [formGroupName]="i" class="entry-row">
+          <mat-form-field>
+            <mat-label>From Location</mat-label>
+            <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
+          </mat-form-field><br>
 
-    <mat-form-field>
-        <mat-label>To Location</mat-label>
-        <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
-    </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>To Location</mat-label>
+            <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
+          </mat-form-field><br>
 
-    <mat-form-field>
-        <mat-label>Total Amount (NPR)</mat-label>
-        <input matInput type="number" placeholder="Enter total amount" formControlName="totalAmount">
-    </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Total Amount (NPR)</mat-label>
+            <input matInput type="number" placeholder="Enter total amount" formControlName="amount">
+          </mat-form-field><br>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeperTransfers(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Other Expenses
+          </button>
+
+          <hr *ngIf="i !== perTransfers.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addperTransfers()">+ Add Per Diem</button>
+      </div>
+    </div>
+
 
     <mat-form-field>
         <mat-label>Remarks</mat-label>

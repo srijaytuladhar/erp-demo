@@ -9,7 +9,7 @@
       <thead>
         <tr>
           <th scope="col">Action</th>
-          <th scope="col">ID</th> 
+          <th scope="col">ID</th>
           <th scope="col">Stage</th>
           <th scope="col">Status</th>
           <th scope="col">Name</th>
@@ -17,9 +17,9 @@
           <th scope="col">Purpose of visit</th>
           <th scope="col">Date</th>
           <th scope="col">Project Name</th>
-          <th scope="col">From Location</th>
-          <th scope="col">To Location</th>
-          <!-- <th scope="col">Total Amount</th> -->
+<!--          <th scope="col">From Location</th>-->
+<!--          <th scope="col">To Location</th>-->
+<!-- <th scope="col">Total Amount</th> -->
         </tr>
       </thead>
       <tbody class="table-group-divider">
@@ -54,14 +54,14 @@
           <td>{{localTransportFareClaim.purposeOfVisit}}</td>
           <td>{{localTransportFareClaim.date | date: 'yyyy-MM-dd'}}</td>
           <td>{{localTransportFareClaim.projectName}}</td>
-          <td>{{localTransportFareClaim.fromLocation}}</td>
-          <td>{{localTransportFareClaim.toLocation}}</td>
-          <!-- <td>{{localTransportFareClaim.totalAmount}}</td> -->
+<!--          <td>{{localTransportFareClaim.fromLocation}}</td>-->
+<!--          <td>{{localTransportFareClaim.toLocation}}</td>-->
+<!-- <td>{{localTransportFareClaim.totalAmount}}</td> -->
         </tr>
       </tbody>
     </table>
 </div>
-  
+
 <mat-card appearance="outlined" *ngIf="localTransportFareClaimList.length == 0" class="mt-4">
     <mat-card-content>No Data Found</mat-card-content>
 </mat-card>
