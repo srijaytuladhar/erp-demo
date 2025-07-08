@@ -1,47 +1,104 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
-import { saveAs } from 'file-saver';
+import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf';
+import { DocusignService } from '../../../service/docusign.service';
+import { DocusignDto } from '../../../model/docusign-dto';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
+import { UtilService } from '../../../service/util.service';
+import { LoadingPageComponent } from '../../common/loading-page/loading-page.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-sign-docusign',
-  imports: [],
+  imports: [HttpClientModule, LoadingPageComponent, CommonModule],
   templateUrl: './sign-docusign.component.html',
-  styleUrl: './sign-docusign.component.css'
+  styleUrl: './sign-docusign.component.css',
+  providers: [DocusignService],
 })
 export class SignDocusignComponent {
-  // TODO: repla
-   replacementMap: { [tag: string]: string } = {
+  @ViewChild('canvasContainer', { static: true })
+  canvasContainer!: ElementRef<HTMLDivElement>;
+
+  pdfDocLib!: PDFDocument;
+
+  originalPdfBytes!: Uint8Array;
+
+  isLoading: boolean = false;
+
+  replacementMap: { [tag: string]: string } = {
     '[[DATE]]': new Date().toLocaleDateString(),
-    '[[SIGNATURE]]': '====SIZA====',
-    '[[NAME]]': 'Srijay Tuladhar',
+    '[[SIGNATURE]]': sessionStorage.getItem('profileImage'),
+    '[[NAME]]': sessionStorage.getItem('name'),
   };
 
-  async onFileSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (!input.files?.length) return;
+  constructor(private docusignService: DocusignService, private route: ActivatedRoute, private util: UtilService, private router: Router) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
+  }
 
-    const file = input.files[0];
-    const buffer = await file.arrayBuffer();
-    const uint8Array = new Uint8Array(buffer);
+  ngOnInit(): void {
+    const idParam = this.route.snapshot.paramMap.get('id');
+    if (!idParam) {
+      alert('No document ID found');
+      return;
+    }
+    this.loadPdf(Number(idParam));
+  }
 
+  private async loadPdf(id: number) {
     try {
-      const pdfDoc = await PDFDocument.load(uint8Array);
+      const dto = await this.docusignService.getDocusignById(id).toPromise();
+      this.originalPdfBytes = this.base64ToUint8Array(dto.data as any);
 
-      // Read the metadata where we stored invisible tags
-      const metadata = pdfDoc.getTitle();
-      if (!metadata) {
-        alert('No tag metadata found in the PDF.');
-        return;
+      this.pdfDocLib = await PDFDocument.load(this.originalPdfBytes);
+      await this.renderPdfToCanvas(this.originalPdfBytes);
+    } catch (err) {
+      console.error('Failed to load PDF', err);
+      alert('Failed to load PDF');
+    }
+  }
+
+  async signAndRender() {
+    if (!this.pdfDocLib) {
+      alert('PDF not loaded yet');
+      return;
+    }
+
+    const metadata = this.pdfDocLib.getTitle();
+    if (!metadata) {
+      alert('No tag metadata found in the PDF.');
+      return;
+    }
+
+    const invisibleTags: { page: number; x: number; y: number; tag: string }[] = JSON.parse(metadata);
+    const font = await this.pdfDocLib.embedFont(StandardFonts.Helvetica);
+
+    const base64Signature = sessionStorage.getItem('profileImage');
+
+    let signatureImage;
+    if (base64Signature) {
+      try {
+        signatureImage = await this.pdfDocLib.embedPng(base64Signature);
+      } catch {
+        signatureImage = await this.pdfDocLib.embedJpg(base64Signature);
       }
+    }
 
-      const invisibleTags: { page: number; x: number; y: number; tag: string }[] = JSON.parse(metadata);
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+    for (const tag of invisibleTags) {
+      const page = this.pdfDocLib.getPage(tag.page);
+      const replacementText = this.replacementMap[tag.tag] || '';
 
-      for (const tag of invisibleTags) {
-        const page = pdfDoc.getPage(tag.page);
-        const replacementText = this.replacementMap[tag.tag] || '';
-        if (!replacementText) continue;
+      if (tag.tag === '[[SIGNATURE]]' && signatureImage) {
+        const imgWidth = 100;
+        const imgHeight = (signatureImage.height / signatureImage.width) * imgWidth;
 
+        page.drawImage(signatureImage, {
+          x: tag.x,
+          y: tag.y - imgHeight,
+          width: imgWidth,
+          height: imgHeight,
+        });
+      } else if (replacementText) {
         page.drawText(replacementText, {
           x: tag.x,
           y: tag.y,
@@ -50,16 +107,89 @@ export class SignDocusignComponent {
           color: rgb(0, 0, 0),
         });
       }
-
-      // Clear metadata after replacing
-      pdfDoc.setTitle('');
-
-      const updatedPdfBytes = await pdfDoc.save();
-      saveAs(new Blob([updatedPdfBytes], { type: 'application/pdf' }), 'pdf-with-replaced-tags.pdf');
-      alert('✅ PDF downloaded with replaced tags!');
-    } catch (error) {
-      console.error('Error replacing tags:', error);
-      alert('Something went wrong replacing tags.');
     }
+
+    const updatedPdfBytes = await this.pdfDocLib.save();
+
+    await this.renderPdfToCanvas(updatedPdfBytes);
+  }
+
+  private async renderPdfToCanvas(pdfBytes: Uint8Array) {
+    const loadingTask = pdfjsLib.getDocument({ data: pdfBytes });
+    const pdf = await loadingTask.promise;
+
+    const container = this.canvasContainer.nativeElement;
+    container.innerHTML = ''; // clear previous pages
+
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      const page = await pdf.getPage(pageNum);
+
+      const unscaledViewport = page.getViewport({ scale: 1 });
+
+      const containerWidth = container.clientWidth;
+      const scale = containerWidth / unscaledViewport.width;
+
+      const viewport = page.getViewport({ scale });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      canvas.style.border = '1px solid #999';
+      canvas.style.marginBottom = '10px';
+      canvas.style.position = 'relative';
+      canvas.style.width = '100%';
+      canvas.style.height = 'auto';
+
+      const context = canvas.getContext('2d')!;
+      container.appendChild(canvas);
+
+      await page.render({ canvasContext: context, viewport }).promise;
+    }
+  }
+
+  private base64ToUint8Array(base64: string): Uint8Array {
+    const binaryString = atob(base64);
+    const len = binaryString.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryString.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  async submitSignedPdf() {
+    if (!this.pdfDocLib) {
+      alert('PDF is not loaded or signed yet');
+      return;
+    }
+
+    try {
+      const finalPdfBytes = await this.pdfDocLib.save();
+      const blob = new Blob([finalPdfBytes], { type: 'application/pdf' });
+
+      const formData = new FormData();
+      formData.append('file', blob, 'SignedDocument.pdf');
+
+      this.isLoading=true;
+      this.docusignService.submitDocument(formData).subscribe({
+        next: () => {
+          this.util.toastr('Signed PDF submitted and emailed successfully!', false);
+          this.isLoading =false;
+          this.goBack();
+        },
+        error: (err) => {
+          console.error('Failed to submit signed PDF:', err);
+          this.util.toastr('Failed to submit signed PDF.', true);
+          this.isLoading =false;
+        },
+      });
+    } catch (err) {
+      console.error('Error during submission:', err);
+      alert('Unexpected error while submitting PDF.');
+    }
+  }
+
+  goBack(){
+    this.router.navigate(['/home/docusign']);
   }
 }

@@ -1,6 +1,12 @@
 <h3 class="mb-4">Sign Digital Signature</h3>
+<button class="btn btn-secondary mb-4" (click)="goBack()">Go Back</button> <br>
 
-<button class="btn btn-primary">Sign Document</button>
+<button class="btn btn-primary mb-4" (click)="signAndRender()">Sign Document</button>
+<button class="btn btn-success mb-4" style="margin-left: 10px;" (click)="submitSignedPdf()">Submit Signed PDF</button>
+
+<div *ngIf="isLoading">
+  <app-loading-page></app-loading-page>
+</div>
 
 
 <!-- <input type="file" (change)="onFileSelected($event)" accept="application/pdf" /> -->
@@ -11,8 +17,6 @@
 <label>Name: <input [(ngModel)]="replacementMap['[[NAME]]']" /></label>
 <label>Signature: <input [(ngModel)]="replacementMap['[[SIGNATURE]]']" /></label>
 -->
-<canvas class="canvas">
-
-</canvas>
+<div #canvasContainer class="pdf-container"></div>
 
 <!-- <p><small>This will replace tags like <code>[[DATE]]</code>, <code>[[SIGNATURE]]</code> and  <code>[[NAME]]</code>, etc.</small></p> -->

@@ -9,7 +9,7 @@ import { DocusignDto } from '../model/docusign-dto';
 })
 export class DocusignService {
 
-  constructor(private _http:HttpClient) { }
+  constructor(private _http: HttpClient) { }
 
   fetchAllDocusign() {
     return this._http.get<DocusignDto[]>(PathConstant.API_ENDPOINT + 'docusign');
@@ -17,5 +17,13 @@ export class DocusignService {
 
   sendDocument(formData): Observable<any> {
     return this._http.post(PathConstant.API_ENDPOINT +'docusign/upload', formData);
+  }
+
+  getDocusignById(id: number): Observable<DocusignDto> {
+    return this._http.get<DocusignDto>(`${PathConstant.API_ENDPOINT}docusign/${id}`);
+  }
+
+  submitDocument(formData): Observable<any> {
+    return this._http.post(PathConstant.API_ENDPOINT +'docusign/submit', formData);
   }
 }

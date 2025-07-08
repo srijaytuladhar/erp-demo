@@ -1,6 +1,6 @@
 <h2>Digital Signature</h2>
 
-<button class="btn btn-success mt-4" (click)="route('upload')" style="margin-right: 30px;">Upload Digital Signature</button>
+<button class="btn btn-success mt-4" (click)="routeToUpload()" style="margin-right: 30px;">Upload Digital Signature</button>
 <!-- <button class="btn btn-warning mt-4" (click)="route('sign')">Sign Docusign</button> -->
 <!-- <br><hr> -->
 <!-- <button class="btn btn-success mt-4" (click)="routeToCreatePage()">Send Docusign</button> -->
@@ -18,7 +18,7 @@
       </tr>
     </thead>
     <tbody class="table-group-divider">
-      <tr *ngFor="let docusign of docusignList"  (click)="route('view/1')">
+      <tr *ngFor="let docusign of docusignList"  (click)="route(docusign.id)">
         <td>{{docusign.id}}</td>
         <td>{{docusign.email}}</td>
         <td><span class="badge {{docusign.status === 'APPROVED' ? 'bg-success' : docusign.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{docusign.status}}</span></td>

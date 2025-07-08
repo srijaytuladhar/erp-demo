@@ -1,5 +1,13 @@
-.canvas {
-    background-color: gray;
-    width: 100%;
-    max-height: 80%;
+.pdf-container {
+  max-width: 100%;
+  overflow-x: auto;  /* Allow horizontal scroll if needed */
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.pdf-container canvas {
+  width: 100% !important;  /* Make canvas scale to container width */
+  height: auto !important;  /* Keep aspect ratio */
+  display: block;
+  margin-bottom: 20px;
 }
