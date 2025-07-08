@@ -5,3 +5,8 @@
 .form-field{
     width: 400px;
 }
+
+.submit {
+  float: right;
+  margin-bottom: 20px;
+}

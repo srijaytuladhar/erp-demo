@@ -9,6 +9,7 @@ import { saveAs } from 'file-saver';
   styleUrl: './sign-docusign.component.css'
 })
 export class SignDocusignComponent {
+  // TODO: repla
    replacementMap: { [tag: string]: string } = {
     '[[DATE]]': new Date().toLocaleDateString(),
     '[[SIGNATURE]]': '====SIZA====',
