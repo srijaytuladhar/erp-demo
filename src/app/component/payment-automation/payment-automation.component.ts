@@ -1,0 +1,108 @@
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { Component } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { LoadingPageComponent } from '../common/loading-page/loading-page.component';
+import { Router } from '@angular/router';
+import { UtilService } from '../../service/util.service';
+import { PaymentAutomationService } from '../../service/payment-automation.service';
+import { PaymentAutomationDto } from '../../model/payment-automation-dto';
+import { DialogComponent } from '../utils/dialog/dialog.component';
+import { MatDialog } from '@angular/material/dialog';
+
+@Component({
+  selector: 'app-payment-automation',
+  imports: [MatIconModule, MatTooltipModule,CommonModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule,MatBadgeModule,MatButtonModule,
+    MatMenuModule,  MatCardModule, LoadingPageComponent],
+  templateUrl: './payment-automation.component.html',
+  styleUrl: './payment-automation.component.css',
+  providers:[PaymentAutomationService]
+})
+export class PaymentAutomationComponent {
+  paymentList: PaymentAutomationDto[] = [];
+  isLoading = true;
+
+  constructor(
+    private util: UtilService,
+    private dialog: MatDialog,
+    private paymentAutomationService: PaymentAutomationService
+  ) {
+
+  }
+
+  ngOnInit(): void {
+    this.fetchAll();
+  }
+
+  fetchAll() {
+    this.paymentAutomationService.fetchAllPayments().subscribe(
+      res => { 
+          this.paymentList = res;
+          this.isLoading = false;
+      }, err => {
+        this.isLoading = false;
+        this.util.toastr(err.error.message, true);
+      }
+    );
+  }
+
+  isSuperAdmin(): boolean {
+    return sessionStorage.getItem('role') === 'ADMIN' || sessionStorage.getItem('role') === 'SUPER_ADMIN'; 
+  }
+
+  isFinance(): boolean {
+    return sessionStorage.getItem('department')=== 'Finance';
+  }
+
+  getBadgeClass(payment: PaymentAutomationDto): string {
+    if (payment.status === 'APPROVED') {
+      return 'badge bg-success';
+    }
+
+    const days = payment.daysRemaining;
+    if (days >= 3 && days <= 5) {
+      return 'badge bg-success';
+    } else if (days >= 0 && days <= 2) {
+      return 'badge bg-danger';
+    } else {
+      return 'badge bg-secondary';
+    }
+  }
+
+  getDaysRemainingText(payment: PaymentAutomationDto): string {
+    if (payment.status === 'APPROVED') {
+      return 'N/A';
+    }
+    return payment.daysRemaining === -1 ? 'EXPIRED' : `${payment.daysRemaining} days`;
+  }
+
+  openVerifyPaymentDialog(id: number) {
+    const dialogRef = this.dialog.open(DialogComponent, {
+      data: {
+        title: 'Confirm',
+        message: 'Do you want to verify this payment?'
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === true) {
+        this.paymentAutomationService.verifyPayment(id).subscribe(
+          res => {
+            this.util.toastr("Payment verified successfully", false);
+            this.fetchAll();
+          },
+          err => {
+            this.util.toastr("Error", true);
+          }
+      );
+      }
+    });
+  }
+}

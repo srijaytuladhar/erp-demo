@@ -51,6 +51,7 @@ import { DocusignService } from './service/docusign.service';
 import { DocusignServiceComponent } from './component/docusign/docusign-service/docusign-service.component';
 import { SignDocusignComponent } from './component/docusign/sign-docusign/sign-docusign.component';
 import { ViewDocusignComponent } from './component/docusign/view-docusign/view-docusign.component';
+import { PaymentAutomationComponent } from './component/payment-automation/payment-automation.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -69,6 +70,7 @@ export const routes: Routes = [
         { path: 'docusign/view/:id', component:SignDocusignComponent },
         { path: 'ticket-management', component: TicketManagementComponent },
         { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
+        { path: 'payment-automation', component: PaymentAutomationComponent },
 
         // for ADMIN
         { path:'user', component:UserComponent },

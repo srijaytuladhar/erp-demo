@@ -1,0 +1,57 @@
+<h2>Payment Automation</h2>
+<div *ngIf="isLoading">
+  <app-loading-page></app-loading-page>
+</div>
+<div *ngIf="!isLoading">
+    <h4 class="mt-4">List of Payments</h4>
+
+    <div *ngIf="paymentList.length > 0">
+        <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Action</th>
+                <th scope="col">ID</th>
+                <th scope="col">Feature</th>
+                <th scope="col">ERP Type</th>
+                <th scope="col">Submitted by</th>
+                <th scope="col">Status</th>
+                <th scope="col">Days Remaining</th>
+            </tr>
+            <tbody class="table-group-divider">
+            <ng-container *ngFor="let payment of paymentList">
+                <tr>
+                    <td>
+                        <!-- <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" >
+                        <mat-icon>more_vert</mat-icon>
+                        </button> -->
+                        <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu">
+                            <button mat-menu-item 
+                                    (click)="openVerifyPaymentDialog(payment.id)" 
+                                    *ngIf="payment.status != 'APPROVED' && (isSuperAdmin() || (isFinance() && payment.daysRemaining !== -1))">
+                                <mat-icon>visibility</mat-icon>
+                                <span>Verify</span>
+                            </button>
+                        </mat-menu>
+                    </td>
+                    <td>{{ payment.id }}</td>
+                    <td>{{ payment.feature }}</td>
+                    <td>{{ payment.erpType }}</td>
+                    <td>{{ payment.submittedBy }}</td>
+                    <td><span class="badge {{payment.status === 'APPROVED' ? 'bg-success' : payment.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{payment.status}}</span></td>
+                    <td>
+                        <span class="{{ getBadgeClass(payment) }}">
+                            {{ getDaysRemainingText(payment) }}
+                        </span>
+                    </td>
+                </tr>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>
+    <mat-card appearance="outlined" *ngIf="paymentList.length == 0" class="mt-4">
+        <mat-card-content>No Data Found</mat-card-content>
+    </mat-card>
+</div>
