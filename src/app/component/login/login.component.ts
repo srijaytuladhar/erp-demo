@@ -30,6 +30,7 @@ export class LoginComponent {
         sessionStorage.setItem('userId', res.userId);
         sessionStorage.setItem('department', res.department);
         sessionStorage.setItem('profileImage', res.profileImage)
+        sessionStorage.setItem('signatureImage', res.signatureImage)
         if (sessionStorage.getItem('currentUrl') && sessionStorage.getItem('currentUrl') !== '/login') {
           this.router.navigate([sessionStorage.getItem('currentUrl')]);
         } else {

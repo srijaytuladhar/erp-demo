@@ -5,4 +5,5 @@ export class AuthDto {
     userId: string;
     department: string;
     profileImage: string;
+    signatureImage: string;
 }

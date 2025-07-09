@@ -28,7 +28,7 @@ export class SignDocusignComponent {
 
   replacementMap: { [tag: string]: string } = {
     '[[DATE]]': new Date().toLocaleDateString(),
-    '[[SIGNATURE]]': sessionStorage.getItem('profileImage'),
+    '[[SIGNATURE]]': sessionStorage.getItem('signatureImage'),
     '[[NAME]]': sessionStorage.getItem('name'),
   };
 
@@ -73,7 +73,7 @@ export class SignDocusignComponent {
     const invisibleTags: { page: number; x: number; y: number; tag: string }[] = JSON.parse(metadata);
     const font = await this.pdfDocLib.embedFont(StandardFonts.Helvetica);
 
-    const base64Signature = sessionStorage.getItem('profileImage');
+    const base64Signature = sessionStorage.getItem('signatureImage');
 
     let signatureImage;
     if (base64Signature) {
@@ -89,7 +89,7 @@ export class SignDocusignComponent {
       const replacementText = this.replacementMap[tag.tag] || '';
 
       if (tag.tag === '[[SIGNATURE]]' && signatureImage) {
-        const imgWidth = 100;
+        const imgWidth = 60;
         const imgHeight = (signatureImage.height / signatureImage.width) * imgWidth;
 
         page.drawImage(signatureImage, {
