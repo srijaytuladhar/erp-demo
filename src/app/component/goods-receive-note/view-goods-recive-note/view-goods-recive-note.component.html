@@ -42,28 +42,28 @@
             <tr *ngFor="let item of viewDto?.products; let i = index">
                 <td>{{ i + 1 }}</td>
                 <td>{{ item.description }}</td>
-                <td>{{ item.quantity }}</td>
-                <td>{{ item.unitPrice }}</td>
-                <td>{{ item.vatAmount }}</td>
-                <td>{{ item.linePrice }}</td>
+                <td class="rhs">{{ item.quantity | number:'1.2-2'}}</td>
+                <td class="rhs">{{ item.unitPrice | number:'1.2-2'}}</td>
+                <td class="rhs">{{ item.vatAmount | number:'1.2-2'}}</td>
+                <td class="rhs">{{ item.linePrice | number:'1.2-2'}}</td>
             </tr>
 
 
             <tr>
                 <td colspan="5" class="text-end" style="padding: 10px 20px;"><b>Sub-Total</b></td>
-                <td><b>{{ viewDto?.subTotal | number:'1.2-2' }}</b></td>
+                <td class="rhs"><b>{{ viewDto?.subTotal | number:'1.2-2' }}</b></td>
             </tr>
 
 
             <tr>
                 <td colspan="5" class="text-end" style="padding: 10px 20px;"><b>Value Added Tax (VAT)</b></td>
-                <td><b>{{ viewDto?.vat | number:'1.2-2' }}</b></td>
+                <td class="rhs"><b>{{ viewDto?.vat | number:'1.2-2' }}</b></td>
             </tr>
 
 
             <tr>
                 <td colspan="5" class="text-end" style="padding: 10px 20px;"><b>Grand Total</b></td>
-                <td><b>{{ viewDto?.grandTotal | number:'1.2-2' }}</b></td>
+                <td class="rhs"><b>{{ viewDto?.grandTotal | number:'1.2-2' }}</b></td>
             </tr>
             <tr>
                 <td colspan="12" class="text-start"><b>Amount in words</b>: <i>{{ viewDto?.amountWords  }} only</i></td>

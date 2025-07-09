@@ -34,18 +34,18 @@
                     <tr *ngFor="let accommodation of travelExpense.accommodations">
                         <td>{{ accommodation.accomodationStartDate }}</td>
                         <td>{{ accommodation.accomodationEndDate }}</td>
-                        <td>{{ accommodation.noOfNights }}</td>
-                        <td>{{ accommodation.ratePerNight }}</td>
-                        <td>{{ accommodation.total }}</td>
-                        <td>{{ accommodation.vat }}</td>
-                        <td>{{ accommodation.grandTotal | number:'1.2-2' }}</td>
+                        <td class="rhs">{{ accommodation.noOfNights }}</td>
+                        <td class="rhs">{{ accommodation.ratePerNight | number:'1.2-2'}}</td>
+                        <td class="rhs">{{ accommodation.total | number:'1.2-2'}}</td>
+                        <td class="rhs">{{ accommodation.vat | number:'1.2-2'}}</td>
+                        <td class="rhs">{{ accommodation.grandTotal | number:'1.2-2' }}</td>
                         <td>{{ accommodation.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
                         <td colspan="4" class="text-right">Accomodation Total:</td>
-                        <td>{{ accommodationTotal | number:'1.2-2' }}</td>
+                        <td class="rhs">{{ accommodationTotal | number:'1.2-2' }}</td>
                         <td></td>
-                        <td>{{ accommodationGrandTotal | number:'1.2-2' }}</td>
+                        <td class="rhs">{{ accommodationGrandTotal | number:'1.2-2' }}</td>
                         <td></td>
                     </tr>
                 </tbody>
@@ -83,7 +83,7 @@
                     </tr>
                     <tr style="font-weight: bold;">
                         <td colspan="7" class="text-right">Per Diem Total:</td>
-                        <td>{{ perDiemTotal | number:'1.2-2' }}</td>
+                        <td class="rhs">{{ perDiemTotal | number:'1.2-2' }}</td>
                     </tr>
                 </tbody>
                 </table>
@@ -108,13 +108,13 @@
                         <td>{{ transportation.date }}</td>
                         <td>{{ transportation.fromLocation }}</td>
                         <td>{{ transportation.toLocation }}</td>
-                        <td>{{ transportation.rate }}</td>
-                        <td>{{ transportation.total }}</td>
+                        <td class="rhs">{{ transportation.rate | number:'1.2-2'}}</td>
+                        <td class="rhs">{{ transportation.total | number:'1.2-2'}}</td>
                         <td>{{ transportation.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
                         <td colspan="4" class="text-right">Transportation Total:</td>
-                        <td>{{ transportationTotal | number:'1.2-2' }}</td>
+                        <td class="rhs">{{ transportationTotal | number:'1.2-2' }}</td>
                     </tr>
                 </tbody>
                 </table>
@@ -139,13 +139,13 @@
                         <td>{{ expense.date }}</td>
                         <td>{{ expense.purpose }}</td>
                         <td>{{ expense.quantity }}</td>
-                        <td>{{ expense.rate }}</td>
-                        <td>{{ expense.total }}</td>
+                        <td class="rhs">{{ expense.rate | number:'1.2-2'}}</td>
+                        <td class="rhs">{{ expense.total | number:'1.2-2'}}</td>
                         <td>{{ expense.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
                         <td colspan="4" class="text-right">Other Expenses Total:</td>
-                        <td>{{ otherExpenseTotal | number:'1.2-2' }}</td>
+                        <td class="rhs">{{ otherExpenseTotal | number:'1.2-2' }}</td>
                     </tr>
                 </tbody>
                 </table>
