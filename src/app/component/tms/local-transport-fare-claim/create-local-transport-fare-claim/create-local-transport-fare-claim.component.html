@@ -43,7 +43,7 @@
     </mat-form-field><br>
 
     <div class="section">
-      <h3>Per Transport</h3>
+      <h4>Transport Fare Details:</h4>
       <div formArrayName="perTransfers">
         <div *ngFor="let pd of perTransfers.controls; let i = index" [formGroupName]="i" class="entry-row">
           <mat-form-field>
@@ -63,12 +63,12 @@
 
           <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeperTransfers(i)">
             <mat-icon>delete</mat-icon>
-            Remove Other Expenses
+            Remove
           </button>
 
           <hr *ngIf="i !== perTransfers.controls.length - 1" />
         </div>
-        <button mat-stroked-button color="primary" type="button" (click)="addperTransfers()">+ Add Per Diem</button>
+        <button mat-stroked-button color="primary" type="button" class="mb-4" (click)="addperTransfers()">+ Add Transport Fare</button>
       </div>
     </div>
 
