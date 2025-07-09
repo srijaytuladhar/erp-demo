@@ -24,15 +24,22 @@
                         <!-- <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" >
                         <mat-icon>more_vert</mat-icon>
                         </button> -->
-                        <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+                            *ngIf="showVerify(payment) || showConfirm(payment)">
                         <mat-icon>more_vert</mat-icon>
                         </button>
                         <mat-menu #menu="matMenu">
                             <button mat-menu-item 
                                     (click)="openVerifyPaymentDialog(payment.id)" 
-                                    *ngIf="payment.status != 'APPROVED' && (isSuperAdmin() || (isFinance() && payment.daysRemaining !== -1))">
+                                    *ngIf="showVerify(payment)">
                                 <mat-icon>visibility</mat-icon>
                                 <span>Verify</span>
+                            </button>
+                            <button mat-menu-item 
+                                    (click)="confirmPaymentDialog(payment.id)" 
+                                    *ngIf="showConfirm(payment)">
+                                <mat-icon>visibility</mat-icon>
+                                <span>Confirm</span>
                             </button>
                         </mat-menu>
                     </td>
