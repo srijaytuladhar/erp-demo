@@ -47,7 +47,7 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
     this.localTransportFareClaimService.fetchById(Number(idParam)).subscribe(
       res =>{
         this.localTransportFareClaim=res;
-        // this.amountInWords = this.amountUtil.amountInWords(Number(this.localTransportFareClaim.totalAmount), false);
+        this.localTransportFareClaim.totalAmountInWords = this.amountUtil.amountInWords(Number(this.perTransportGrandTotal), false);
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
       },err =>{
           this.util.toastr(err.error.message, true);

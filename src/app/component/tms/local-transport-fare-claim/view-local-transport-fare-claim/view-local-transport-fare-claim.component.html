@@ -26,7 +26,7 @@
         <div class="mt-4" *ngIf="localTransportFareClaim.perTransfers.length > 0">
           <h3>Per Transports</h3>
           <div class="table-responsive">
-            <table class="table table-bordered">
+            <table class="container table table-bordered"  style="border: 2px solid; width:100%">
               <thead>
               <tr>
                 <th>From Location</th>
@@ -34,7 +34,7 @@
                 <th>Amount</th>
               </tr>
               </thead>
-              <tbody>
+              <tbody class="table-group-divider">
               <tr *ngFor="let perTrans of localTransportFareClaim.perTransfers">
                 <td>{{ perTrans.fromLocation }}</td>
                 <td>{{ perTrans.fromLocation }}</td>
@@ -43,6 +43,9 @@
               <tr style="font-weight: bold;">
                 <td colspan="2" class="text-right">Grand Total:</td>
                 <td>{{ perTransportGrandTotal | number:'1.2-2' }}</td>
+              </tr>
+              <tr>
+                <td colspan="3" class="text-start"><b>Amount in words</b>: <i>{{ localTransportFareClaim.totalAmountInWords  }} only</i></td>
               </tr>
               </tbody>
             </table>
