@@ -1,5 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
 import { LocalTransportFareClaimService } from '../../../../service/local-transport-fare-claim.service';
 import { LocalTransportFareClaimDto } from '../../../../model/local-transport-fare-claim-dto';
 import { Router } from '@angular/router';
@@ -102,6 +110,11 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
     }
   }
 
+  clearZeroOnFocus(control: AbstractControl | null) {
+    if (control?.value === 0) {
+      control.setValue(null);
+    }
+  }
   goBack() {
     this.router.navigate(['/home/local-transport-fare-claim']);
   }

@@ -58,7 +58,10 @@
 
           <mat-form-field>
             <mat-label>Total Amount (NPR)</mat-label>
-            <input matInput type="number" placeholder="Enter total amount" formControlName="amount">
+            <input matInput type="number"
+                   placeholder="Enter total amount"
+                   formControlName="amount"
+                   (focus)="clearZeroOnFocus(pd.get('amount'))">
           </mat-form-field><br>
 
           <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeperTransfers(i)">

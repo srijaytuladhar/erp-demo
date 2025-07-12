@@ -23,8 +23,12 @@ import { MatDialog } from '@angular/material/dialog';
   providers:[UsersService]
 })
 export class UserComponent implements OnInit {
-  
+
     userList: any[] = [];
+    departmentUserCount: { [department: string]: number } = {}; // Count by department
+    filteredUserList: any[] = [];
+    departments: string[] = ['All', 'Finance', 'Operations', 'People and Culture', 'Information System', 'Research'];
+    selectedDepartment: string = 'All';
     faPen = faPen;
     faDelete = faTrash;
 
@@ -32,7 +36,7 @@ export class UserComponent implements OnInit {
     private util: UtilService,
     public userService:UsersService,
     private router: Router,
-    private dialog: MatDialog, 
+    private dialog: MatDialog,
   ) { }
 
 
@@ -46,18 +50,42 @@ export class UserComponent implements OnInit {
 
   fetchAll(){
     this.userService.fetchAllUsers().subscribe(
-      res => { 
+      res => {
           this.userList = res;
+        this.filterUsersByDepartment();
+        this.countUsersByDepartment();
       }, err => {
 
       }
     );
   }
 
+  filterUsersByDepartment() {
+    if (this.selectedDepartment === 'All') {
+      this.filteredUserList = this.userList;
+    } else {
+      this.filteredUserList = this.userList.filter(
+        user => user.department === this.selectedDepartment
+      );
+    }
+  }
+
+  countUsersByDepartment() {
+    this.departmentUserCount = {};
+    this.userList.forEach(user => {
+      const dept = user.department || 'Unknown';
+      this.departmentUserCount[dept] = (this.departmentUserCount[dept] || 0) + 1;
+    });
+  }
+
+  departmentKeys(): string[] {
+    return Object.keys(this.departmentUserCount);
+  }
+
   editUser(id:number){
     console.log('Navigating to edit: ',id);
     this.router.navigate(['/home/users/edit',id]);
-    
+
   }
   loadUser(){
       this.userService.fetchAllUsers().subscribe(

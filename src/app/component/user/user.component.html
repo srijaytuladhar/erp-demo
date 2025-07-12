@@ -1,8 +1,24 @@
 <h2>User Management</h2>
 
-<button class="btn btn-success mt-4" (click)= "routeToCreatePage()">Create</button>
+<div class="d-flex align-items-center gap-3 mb-3">
+  <label for="departmentFilter" class="mb-0 fw-semibold">Filter by Department:</label>
+
+  <select id="departmentFilter"
+          class="form-select form-select-sm w-auto"
+          [(ngModel)]="selectedDepartment"
+          (change)="filterUsersByDepartment()">
+    <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+  </select>
+</div>
+
+<div class="mb-3">
+  <strong>Total Count:</strong> {{ filteredUserList.length }}
+</div>
+
+<button class="btn btn-success mt-3" (click)="routeToCreatePage()">Create</button>
+
 <h4 class="mt-4">List of Users</h4>
-<div *ngIf="userList.length > 0">
+<div *ngIf="filteredUserList.length > 0">
     <table class="table">
       <thead>
         <tr>
@@ -20,7 +36,7 @@
         </tr>
       </thead>
       <tbody class="table-group-divider">
-        <tr *ngFor="let user of userList">
+        <tr *ngFor="let user of filteredUserList">
           <td>
              <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
               <mat-icon>more_vert</mat-icon>

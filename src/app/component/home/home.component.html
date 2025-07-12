@@ -25,10 +25,10 @@
           </mat-expansion-panel-header>
           <a mat-list-item (click)="route('/home/store-requisition')"><label class="label-badge">Store Requisition <span class="circle-badge" *ngIf="badge.storeRequisition">{{badge.storeRequisition}}</span></label></a>
           <a mat-list-item (click)="route('/home/pr-form')"><label class="label-badge">Purchase Request <span class="circle-badge" *ngIf="badge.purchaseRequest">{{badge.purchaseRequest}}</span></label></a>
-          <a mat-list-item (click)="route('/home/po-form')"><label class="label-badge">Purchase Order <span class="circle-badge" *ngIf="badge.purchaseOrder">{{badge.purchaseOrder}}</span></label></a>
-          <a mat-list-item (click)="route('/home/grn-form')"><label class="label-badge">Good Receipts Note</label></a>
+          <a mat-list-item *ngIf="isOperationDepartment()" (click)="route('/home/po-form')"><label class="label-badge">Purchase Order <span class="circle-badge" *ngIf="badge.purchaseOrder">{{badge.purchaseOrder}}</span></label></a>
+          <a mat-list-item *ngIf="isOperationDepartment()" (click)="route('/home/grn-form')"><label class="label-badge">Good Receipts Note</label></a>
         </mat-expansion-panel>
-  
+
         <mat-expansion-panel>
           <mat-expansion-panel-header>
             <mat-panel-title>Travel Management System</mat-panel-title>
@@ -46,12 +46,12 @@
           </mat-expansion-panel-header>
           <a mat-list-item (click)="route('/home/cheque-generator')"><label>Cheque Generator</label></a>
         </mat-expansion-panel> -->
-  
+
         <a mat-list-item (click)="logout()" class="bg-danger mt-4"><label class="logout text-white">Logout</label></a>
       </mat-accordion>
       </mat-nav-list>
     </mat-sidenav>
-  
+
     <mat-sidenav-content>
       <mat-toolbar color="primary">
         <button mat-icon-button (click)="drawer.toggle()" >
@@ -60,7 +60,7 @@
         <span class="flex-spacer"></span>
         <span class="welcome">Welcome, <b (click)="profile()" class="profile">{{name}}</b><img (click)="profile()" [src]="'data:image/png;base64,' + profileImageBase64" class="user-profile"></span>
       </mat-toolbar>
-  
+
       <div class="content">
         <router-outlet></router-outlet>
       </div>
