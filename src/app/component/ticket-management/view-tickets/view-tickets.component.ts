@@ -13,6 +13,11 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { ActivatedRoute } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import {DialogComponent} from '../../utils/dialog/dialog.component';
+import {MatDialog} from '@angular/material/dialog';
+import {EditCommentComponent} from '../../../edit-comment/edit-comment.component';
+import {PaymentAutomationDto} from '../../../model/payment-automation-dto';
+import {UtilService} from '../../../service/util.service';
 
 @Component({
   selector: 'app-view-tickets',
@@ -21,29 +26,33 @@ import { FormsModule } from '@angular/forms';
     MatInputModule,
     MatIconModule,
     MatButtonModule,
-    MatDatepickerModule,
+    MatDatepickerModule
   ],
   templateUrl: './view-tickets.component.html',
   styleUrl: './view-tickets.component.css',
   providers: [TicketManagementService]
 })
 export class ViewTicketsComponent implements OnInit {
-  list= [1,2,3,4,5,6,7,8,9];
+  list = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   ticketDto: any;
   newComment: string = '';
+
   constructor(
-    private router:Router,
+    private router: Router,
     private service: TicketManagementService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private dialog: MatDialog,
+    private util: UtilService
   ) {
 
   }
+
   ngOnInit(): void {
     const ticketId = this.route.snapshot.paramMap.get('id');
     this.fetchTicket(ticketId);
   }
 
-  goBack(){
+  goBack() {
     this.router.navigate(['/home/ticket-management/']);
   }
 
@@ -81,10 +90,36 @@ export class ViewTicketsComponent implements OnInit {
     this.service.getTicket(id).subscribe(
       res => {
         this.ticketDto = res;
-          console.log(res);
+        console.log(res);
       }, err => {
 
-      }
-    )
-  }
+      }
+    )
+  }
+
+  protected readonly sessionStorage = sessionStorage;
+
+  showEditComment(comment: any) {
+    const dialogRef = this.dialog.open(EditCommentComponent, {
+      data: {
+        title: 'Edit',
+        message: comment.message
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(updatedMessage => {
+      if (updatedMessage !== null && updatedMessage !== undefined) {
+        comment.message = updatedMessage;
+        this.service.updateComment(comment).subscribe(
+          res => {
+            this.util.toastr("Comment changed successfully", false);
+          },
+          err => {
+            this.util.toastr("Error", true);
+          }
+        );
+      }
+    });
+  }
+
 }
