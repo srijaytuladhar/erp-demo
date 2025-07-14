@@ -15,3 +15,11 @@ thead {
     margin-left: 20px;
 }
 
+#download {
+  height: auto !important;
+  overflow: visible !important;
+  display: block;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
