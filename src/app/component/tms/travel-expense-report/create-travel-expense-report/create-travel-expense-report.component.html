@@ -16,7 +16,7 @@
         <mat-label>Designation</mat-label>
         <input matInput type="text" placeholder="Enter designation" formControlName="designation">
       </mat-form-field><br>
-  
+
       <mat-form-field class="mt-2 mb-3">
         <mat-label>Travel Date Range</mat-label>
         <mat-date-range-input [rangePicker]="picker" [formGroup]="travelExpenseForm">
@@ -35,11 +35,11 @@
 
       <mat-form-field>
         <mat-label>Advance</mat-label>
-        <input matInput type="number" placeholder="Enter advance" formControlName="advance">
+        <input matInput type="number" placeholder="Enter advance" formControlName="advance" (focus)="clearZeroOnFocus('advance')">
       </mat-form-field><br>
 
     </div>
-  
+
     <div class="section">
       <h3>Accommodation</h3>
       <div formArrayName="accommodations">
@@ -57,7 +57,10 @@
 
             <mat-form-field>
                 <mat-label>Rate per night</mat-label>
-                <input matInput type="number" placeholder="Enter rate per night" formControlName="ratePerNight">
+              <input matInput type="number"
+                     formControlName="ratePerNight"
+                     placeholder="Enter rate per night"
+                     (focus)="clearZeroOnFocus(acc.get('ratePerNight'))">
             </mat-form-field>
 
             <mat-checkbox formControlName="vatApplicable">VAT</mat-checkbox>
@@ -69,7 +72,7 @@
 
             <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeAccommodation(i)">
               <mat-icon>delete</mat-icon>
-              Remove Other Expenses
+              Remove Accommodation
             </button>
 
             <hr *ngIf="i !== accommodations.controls.length - 1" />
@@ -77,7 +80,7 @@
         <button mat-stroked-button color="primary" type="button" (click)="addAccommodation()">+ Add Accommodation</button>
       </div>
     </div>
-  
+
     <hr>
     <div class="section">
       <h3>Per Diem</h3>
@@ -104,7 +107,7 @@
             <mat-checkbox formControlName="halfDay" class="p-0">HALF DAY</mat-checkbox>
             <mat-form-field>
                 <mat-label>Rate Per Diem</mat-label>
-                <input matInput type="number" placeholder="Enter rate per diem" formControlName="perDiemRate">
+                <input matInput type="number" placeholder="Enter rate per diem" formControlName="perDiemRate" (focus)="clearZeroOnFocus(pd.get('perDiemRate'))">
             </mat-form-field>
             <!-- <mat-form-field>
                 <mat-label>Total Per Diem</mat-label>
@@ -117,7 +120,7 @@
 
             <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removePerDiem(i)">
               <mat-icon>delete</mat-icon>
-              Remove Other Expenses
+              Remove Per Diem
             </button>
 
             <hr *ngIf="i !== perDiems.controls.length - 1" />
@@ -125,7 +128,7 @@
         <button mat-stroked-button color="primary" type="button" (click)="addPerDiem()">+ Add Per Diem</button>
       </div>
     </div>
-  
+
     <hr>
     <div class="section">
       <h3>Transportation</h3>
@@ -147,11 +150,17 @@
             </mat-form-field>
             <mat-form-field>
                 <mat-label>Rate</mat-label>
-                <input matInput type="number" placeholder="Enter rate" formControlName="rate">
+                <input matInput type="number"
+                       formControlName="rate"
+                       placeholder="Enter rate"
+                       (focus)="clearZeroOnFocus(trans.get('rate'))">
             </mat-form-field>
             <mat-form-field>
                 <mat-label>Total</mat-label>
-                <input matInput type="number" placeholder="Enter total" formControlName="total">
+                <input matInput type="number"
+                       placeholder="Enter total"
+                       formControlName="total"
+                       (focus)="clearZeroOnFocus(trans.get('total'))">
             </mat-form-field>
             <mat-form-field>
                 <mat-label>Remarks</mat-label>
@@ -160,7 +169,7 @@
 
             <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeTransportation(i)">
               <mat-icon>delete</mat-icon>
-              Remove Other Expenses
+              Remove Transportation
             </button>
 
             <hr *ngIf="i !== transportations.controls.length - 1" />
@@ -186,17 +195,23 @@
             </mat-form-field>
             <mat-form-field>
                 <mat-label>Quantity</mat-label>
-                <input matInput type="number" placeholder="Enter quantity" formControlName="quantity">
+                <input matInput type="number"
+                       placeholder="Enter quantity"
+                       formControlName="quantity"
+                       (focus)="clearZeroOnFocus(others.get('quantity'))">
             </mat-form-field>
             <mat-form-field>
                 <mat-label>Rate</mat-label>
-                <input matInput type="number" placeholder="Enter rate" formControlName="rate">
+                <input matInput type="number"
+                      formControlName="rate"
+                      placeholder="Enter rate"
+                     (focus)="clearZeroOnFocus(others.get('rate'))">
             </mat-form-field>
             <mat-form-field>
                 <mat-label>Remarks</mat-label>
                 <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
             </mat-form-field>
-            
+
             <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeOtherExpense(i)">
               <mat-icon>delete</mat-icon>
               Remove Other Expenses
@@ -210,4 +225,4 @@
 
   <button class="btn btn-success mt-4" type="submit" [disabled]="travelExpenseForm.invalid">Create</button>
   </form>
-</div>  
+</div>

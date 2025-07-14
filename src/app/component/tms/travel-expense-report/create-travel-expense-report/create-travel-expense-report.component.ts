@@ -27,11 +27,11 @@ import { DialogUtilService } from '../../../utils/dialog-util.service';
 export class CreateTravelExpenseReportComponent implements OnInit{
   travelExpenseForm: FormGroup;
   teamMembers: any[] = [];
-  
+
   constructor(
-    private fb: FormBuilder, 
-    private util: UtilService, 
-    private router: Router, 
+    private fb: FormBuilder,
+    private util: UtilService,
+    private router: Router,
     private dialogUtilService: DialogUtilService,
     private travelExpenseReportService: TravelExpenseReportService
   ) {}
@@ -75,7 +75,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
   removeAccommodation(index: number): void {
     this.accommodations.removeAt(index);
   }
-  
+
   addPerDiem() {
     this.perDiems.push(this.fb.group({
       perDiemStartDate: [null, Validators.required],
@@ -126,7 +126,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       this.dialogUtilService.openSignatureDialog( this.travelExpenseForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
           const localTransportFareClaim:TravelExpenseDto = this.travelExpenseForm.value;
-          
+
           this.travelExpenseReportService.createTravelExpense(localTransportFareClaim).subscribe(
             res=> {
               this.util.toastr(res.message, false);
@@ -141,6 +141,21 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       })
     }
   }
+
+  clearZeroOnFocus(controlOrPath: string | any) {
+    let control;
+
+    if (typeof controlOrPath === 'string') {
+      control = this.travelExpenseForm.get(controlOrPath);
+    } else {
+      control = controlOrPath;
+    }
+
+    if (control?.value === 0) {
+      control.setValue(null);
+    }
+  }
+
 
   goBack() {
     this.router.navigate(['/home/travel-expense']);

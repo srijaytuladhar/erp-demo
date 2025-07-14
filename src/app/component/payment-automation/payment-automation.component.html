@@ -29,14 +29,14 @@
                         <mat-icon>more_vert</mat-icon>
                         </button>
                         <mat-menu #menu="matMenu">
-                            <button mat-menu-item 
-                                    (click)="openVerifyPaymentDialog(payment.id)" 
+                            <button mat-menu-item
+                                    (click)="openVerifyPaymentDialog(payment.id)"
                                     *ngIf="showVerify(payment)">
                                 <mat-icon>visibility</mat-icon>
-                                <span>Verify</span>
+                                <span>Disbursed</span>
                             </button>
-                            <button mat-menu-item 
-                                    (click)="confirmPaymentDialog(payment.id)" 
+                            <button mat-menu-item
+                                    (click)="confirmPaymentDialog(payment.id)"
                                     *ngIf="showConfirm(payment)">
                                 <mat-icon>visibility</mat-icon>
                                 <span>Confirm</span>

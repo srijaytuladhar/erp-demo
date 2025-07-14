@@ -78,13 +78,18 @@ constructor(
         }
         );
         }
-      
+
       else{
         this.util.toastr('Please fill in required fields', true);
 
       }
-       
+
     }
+
+  goBack(){
+    this.router.navigate(['/home/user']);
+  }
+
 }
 
 
