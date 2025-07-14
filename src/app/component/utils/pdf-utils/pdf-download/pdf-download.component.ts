@@ -55,7 +55,6 @@ export class PdfDownloadComponent {
             return;
           }
 
-          // Draw current slice
           ctx.clearRect(0, 0, canvasWidth, sliceHeight);
           ctx.drawImage(
             canvas,
@@ -70,14 +69,12 @@ export class PdfDownloadComponent {
             pdf.addPage();
           }
 
-          // Add image to PDF
           pdf.addImage(imgData, 'PNG', margin, margin, contentWidth, imgHeight);
 
           renderedHeight += sliceHeight;
           pageNumber++;
         }
 
-        // Restore styles
         content.style.backgroundImage = originalBackground;
         content.style.border = originalBorder;
 

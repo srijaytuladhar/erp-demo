@@ -36,6 +36,16 @@
                         <mat-icon>check_circle</mat-icon>
                         <span>Approve / Reject</span>
                       </button>
+                      <button
+                        mat-menu-item
+                        matBadge="."
+                        matBadgeSize="small"
+                        (click)="proceedToGrn(request)"
+                        *ngIf="isApproved(request)"
+                      >
+                        <mat-icon>check_circle</mat-icon>
+                        <span>Proceed to GRN</span>
+                      </button>
                       <button mat-menu-item *ngIf="isLoggedInUser() === request.submittedById" (click)="deleteAction(request.id)">
                         <mat-icon>delete</mat-icon>
                         <span>Delete</span>
