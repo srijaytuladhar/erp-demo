@@ -98,7 +98,7 @@ export class PaymentAutomationComponent {
     const dialogRef = this.dialog.open(DialogComponent, {
       data: {
         title: 'Confirm',
-        message: 'Do you want to verify this payment?'
+        message: 'Do you want to disburse this payment?'
       }
     });
 

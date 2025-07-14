@@ -7,3 +7,9 @@ label[for="departmentFilter"] {
   font-size: 0.95rem;
 }
 
+
+
+
+mat-form-field {
+  width: 100%;
+}

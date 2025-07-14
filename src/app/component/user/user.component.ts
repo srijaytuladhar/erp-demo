@@ -1,5 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { UsersService } from '../../service/users.service';
 import { UsersDto } from '../../model/users-dto';
 import { CommonModule } from '@angular/common';
@@ -13,32 +19,57 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { DialogComponent } from '../utils/dialog/dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-user',
-  imports: [CommonModule,FormsModule,HttpClientModule,ReactiveFormsModule,FontAwesomeModule, MatIconModule, MatMenuModule, MatButtonModule],
-  templateUrl:'./user.component.html',
+  imports: [
+    CommonModule,
+    FormsModule,
+    HttpClientModule,
+    ReactiveFormsModule,
+    FontAwesomeModule,
+    MatIconModule,
+    MatMenuModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+  ],
+  templateUrl: './user.component.html',
   styleUrl: './user.component.css',
-  providers:[UsersService]
+  providers: [UsersService],
 })
 export class UserComponent implements OnInit {
+  userList: any[] = [];
+  departmentUserCount: { [department: string]: number } = {}; // Count by department
+  filteredUserList: any[] = [];
+  departments: string[] = [
+    'All',
+    'Finance',
+    'Operations',
+    'People and Culture',
+    'Information System',
+    'Research',
+  ];
+  selectedDepartment: string = 'All';
+  faPen = faPen;
+  faDelete = faTrash;
+  form: FormGroup;
 
-    userList: any[] = [];
-    departmentUserCount: { [department: string]: number } = {}; // Count by department
-    filteredUserList: any[] = [];
-    departments: string[] = ['All', 'Finance', 'Operations', 'People and Culture', 'Information System', 'Research'];
-    selectedDepartment: string = 'All';
-    faPen = faPen;
-    faDelete = faTrash;
-
- constructor(
+  constructor(
     private util: UtilService,
-    public userService:UsersService,
+    public userService: UsersService,
     private router: Router,
     private dialog: MatDialog,
-  ) { }
-
+    private fb: FormBuilder
+  ) {
+    this.form = this.fb.group({
+      department: ['All'],
+    });
+  }
 
   routeToCreatePage() {
     this.router.navigate(['/home/users/create']);
@@ -48,33 +79,37 @@ export class UserComponent implements OnInit {
     this.fetchAll();
   }
 
-  fetchAll(){
+  fetchAll() {
     this.userService.fetchAllUsers().subscribe(
-      res => {
-          this.userList = res;
+      (res) => {
+        this.userList = res;
         this.filterUsersByDepartment();
         this.countUsersByDepartment();
-      }, err => {
-
-      }
+      },
+      (err) => {}
     );
   }
 
   filterUsersByDepartment() {
+    const dept = this.form.get('department')?.value;
+    this.selectedDepartment = dept;
+    console.log('toggling');
+    console.log(this.selectedDepartment);
     if (this.selectedDepartment === 'All') {
       this.filteredUserList = this.userList;
     } else {
       this.filteredUserList = this.userList.filter(
-        user => user.department === this.selectedDepartment
+        (user) => user.department === this.selectedDepartment
       );
     }
   }
 
   countUsersByDepartment() {
     this.departmentUserCount = {};
-    this.userList.forEach(user => {
+    this.userList.forEach((user) => {
       const dept = user.department || 'Unknown';
-      this.departmentUserCount[dept] = (this.departmentUserCount[dept] || 0) + 1;
+      this.departmentUserCount[dept] =
+        (this.departmentUserCount[dept] || 0) + 1;
     });
   }
 
@@ -82,43 +117,41 @@ export class UserComponent implements OnInit {
     return Object.keys(this.departmentUserCount);
   }
 
-  editUser(id:number){
-    console.log('Navigating to edit: ',id);
-    this.router.navigate(['/home/users/edit',id]);
-
+  editUser(id: number) {
+    console.log('Navigating to edit: ', id);
+    this.router.navigate(['/home/users/edit', id]);
   }
-  loadUser(){
-      this.userService.fetchAllUsers().subscribe(
-        (data)=>{
-          this.userList=data;
-        },
-        (err)=>{
-          console.error('error fetching items:',err);
-        }
-      );
+  loadUser() {
+    this.userService.fetchAllUsers().subscribe(
+      (data) => {
+        this.userList = data;
+      },
+      (err) => {
+        console.error('error fetching items:', err);
+      }
+    );
   }
 
   deleteUser(id: number) {
-
     const dialogRef = this.dialog.open(DialogComponent, {
       data: {
         title: 'Confirm',
-        message: 'Do you want to delete this user?'
-      }
+        message: 'Do you want to delete this user?',
+      },
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result === true) {
         this.userService.deleteUser(id).subscribe(
-          res => {
-            this.util.toastr("User deleted successfully", false);
+          (res) => {
+            this.util.toastr('User deleted successfully', false);
             this.fetchAll();
           },
-          err => {
-            this.util.toastr("Error", true);
+          (err) => {
+            this.util.toastr('Error', true);
           }
-      );
+        );
       }
     });
-    }
+  }
 }

@@ -1,74 +1,78 @@
 <h2>User Management</h2>
 
-<div class="d-flex align-items-center gap-3 mb-3">
-  <label for="departmentFilter" class="mb-0 fw-semibold">Filter by Department:</label>
+<button class="btn btn-success mt-4" (click)="routeToCreatePage()">
+  Create
+</button>
 
-  <select id="departmentFilter"
-          class="form-select form-select-sm w-auto"
-          [(ngModel)]="selectedDepartment"
-          (change)="filterUsersByDepartment()">
-    <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
-  </select>
+<div class="d-flex align-items-center gap-3 mb-2 mt-4">
+  <form [formGroup]="form">
+  <mat-form-field appearance="outline" style="width: 500px;">
+    <mat-label>Filter By Department</mat-label>
+    <mat-select formControlName="department" (selectionChange)="filterUsersByDepartment()">
+      <mat-option *ngFor="let role of departments" [value]="role">
+        {{ role }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</form>
 </div>
 
 <div class="mb-3">
   <strong>Total Count:</strong> {{ filteredUserList.length }}
 </div>
 
-<button class="btn btn-success mt-3" (click)="routeToCreatePage()">Create</button>
 
 <h4 class="mt-4">List of Users</h4>
 <div *ngIf="filteredUserList.length > 0">
-    <table class="table">
-      <thead>
-        <tr>
-          <th scope="col">Action</th>
-          <th scope="col">ID</th>
-          <th scope="col">User Name</th>
-          <th scope="col">Created Date</th>
-          <!-- <th scope="col">Created By</th> -->
-          <th scope="col">Date Join</th>
-          <th scope="col">Position</th>
-          <th scope="col">Email</th>
-          <th scope="col">Role</th>
-          <th scope="col">Department</th>
-
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
-        <tr *ngFor="let user of filteredUserList">
-          <td>
-             <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
-              <mat-icon>more_vert</mat-icon>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Action</th>
+        <th scope="col">ID</th>
+        <th scope="col">User Name</th>
+        <th scope="col">Created Date</th>
+        <!-- <th scope="col">Created By</th> -->
+        <th scope="col">Date Join</th>
+        <th scope="col">Position</th>
+        <th scope="col">Email</th>
+        <th scope="col">Role</th>
+        <th scope="col">Department</th>
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+      <tr *ngFor="let user of filteredUserList">
+        <td>
+          <button
+            class="vert"
+            mat-icon-button
+            [matMenuTriggerFor]="menu"
+            aria-label="Example icon-button with a menu"
+          >
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="editUser(user.userid)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
             </button>
-            <mat-menu #menu="matMenu">
-              <button mat-menu-item (click)="editUser(user.userid)">
-                <mat-icon>edit</mat-icon>
-                <span>Edit</span>
-              </button>
-              <button mat-menu-item (click)="deleteUser(user.userid)">
-                <mat-icon>delete</mat-icon>
-                <span>Delete</span>
-              </button>
-            </mat-menu>
-          </td>
-          <td>{{user.userid ? user.userid : 'N/A'}}</td>
-          <td>{{user.username}}</td>
-          <td>{{user.created_date ? user.created_date : 'N/A'}}</td>
-          <!-- <td>{{user.created_by}}</td> -->
-          <td>{{user.date_joined ? user.date_joined : 'N/A'}}</td>
-          <td>{{user.position}}</td>
-          <td>{{user.email ? user.email : 'N/A'}}</td>
-          <td>{{user.role ? user.role : 'N/A'}}</td>
-          <td>{{user.department ? user.department : 'N/A'}}</td>
-        </tr>
-      </tbody>
-    </table>
+            <button mat-menu-item (click)="deleteUser(user.userid)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </td>
+        <td>{{ user.userid ? user.userid : "N/A" }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.created_date ? user.created_date : "N/A" }}</td>
+        <!-- <td>{{user.created_by}}</td> -->
+        <td>{{ user.date_joined ? user.date_joined : "N/A" }}</td>
+        <td>{{ user.position }}</td>
+        <td>{{ user.email ? user.email : "N/A" }}</td>
+        <td>{{ user.role ? user.role : "N/A" }}</td>
+        <td>{{ user.department ? user.department : "N/A" }}</td>
+      </tr>
+    </tbody>
+  </table>
 
-
-  <div *ngIf="userList.length == 0">
-    No Data Found
-   </div>
-  </div>
-
-
+  <div *ngIf="userList.length == 0">No Data Found</div>
+</div>

@@ -1,8 +1,8 @@
 <h2>Edit User</h2>
+<button class="btn btn-secondary mt-4" (click)="goBack()">Go Back</button>
 
 <div class="mt-5">
   <h4>Edit User Form:</h4>
-  <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
   <form [formGroup]="editForm" (ngSubmit)="onUpdate()" class="travel-approval-plan-form mt-4">
 
     <mat-form-field>
