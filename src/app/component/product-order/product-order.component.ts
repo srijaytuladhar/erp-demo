@@ -15,6 +15,8 @@ import { DialogUtilService } from '../utils/dialog-util.service';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import {MatDialog} from '@angular/material/dialog';
+import {DialogComponent} from '../utils/dialog/dialog.component';
 
 @Component({
   selector: 'app-product-order',
@@ -39,6 +41,7 @@ export class ProductOrderComponent implements OnInit {
     private productOrderServices:ProductOrderService,
     private util:UtilService,
     private dialogUtilService: DialogUtilService,
+    private dialog: MatDialog
   ){}
 
   ngOnInit(): void {
@@ -65,6 +68,7 @@ export class ProductOrderComponent implements OnInit {
               assignedTeamMember: entry.assignedTeamMember,
               submittedById: entry.submittedById,
               grandTotal: entry.grandTotal,
+              proceededToGrn: entry.proceededToGrn,
               products:[]
 
             });
@@ -89,7 +93,7 @@ export class ProductOrderComponent implements OnInit {
   round(amount) {
     return Number(amount.toFixed(2));
   }
-  
+
   makeRequest(){
     this.router.navigate(['/home/po-form/request' ]);
   }
@@ -104,7 +108,7 @@ export class ProductOrderComponent implements OnInit {
   isAssigned(productOrder: ProductOrderFormDto): boolean {
     return this.isLoggedInUser() !== productOrder.submittedById && this.isLoggedInUser() === productOrder.assignedTeamMember && productOrder.status === 'PENDING';
   }
-  
+
   approveRejectAction(productOrder: ProductOrderFormDto) {
     this.dialogUtilService.accept(productOrder, 'PRODUCT_ORDER').subscribe(
       result => {
@@ -122,6 +126,37 @@ export class ProductOrderComponent implements OnInit {
           this.fetchAll();
         }
       }
+    );
+  }
+
+  proceedToGrn(request: ProductOrderFormDto) {
+    const dialogRef = this.dialog.open(DialogComponent, {
+      data: {
+        title: 'Confirm',
+        message: 'Do you want to create Good Receive Note?'
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(confirmed => {
+      if (confirmed) {
+        this.productOrderServices.createGrn(request.id).subscribe(
+          res => {
+            this.util.toastr("Successfully created GRN.", false);
+          },
+          err => {
+            this.util.toastr("Error", true);
+          }
+        );
+      }
+    });
+  }
+
+  isApproved(productOrder: ProductOrderFormDto): boolean {
+    console.log(sessionStorage.getItem('department') === 'Operations',
+      productOrder.status === 'APPROVED', productOrder.proceededToGrn, productOrder)
+    return (
+      sessionStorage.getItem('department') === 'Operations' &&
+      productOrder.status === 'APPROVED' && productOrder.proceededToGrn !== true
     );
   }
 }

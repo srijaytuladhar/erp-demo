@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ProductOrderService {
-  constructor(private _http:HttpClient) { } 
+  constructor(private _http:HttpClient) { }
 
 
   fetchProductOrderList():Observable<ProductOrderFormDto[]>{
@@ -25,5 +25,16 @@ export class ProductOrderService {
   }
   fetchById(id:number):Observable<ProductOrderFormDto>{
     return this._http.get<ProductOrderFormDto>(PathConstant.API_ENDPOINT+`product-order/${id}`)
+  }
+
+  createGrn(id: number) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+    });
+
+    const url = `${PathConstant.API_ENDPOINT}product-order/request/${id}`;
+
+    return this._http.post<ServerResponse>(url, null, { headers });
   }
 }

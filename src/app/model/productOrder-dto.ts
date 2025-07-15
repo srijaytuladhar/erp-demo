@@ -11,6 +11,7 @@ export class ProductOrderFormDto{
     grandTotal?: number;
     amountWords?:string;
     assignedTeamMember?: number;
+    proceededToGrn?: boolean;
 
     stage: string;
     status: string;
