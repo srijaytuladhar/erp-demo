@@ -9,7 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 @Component({
   selector: 'app-login',
-  imports: [HttpClientModule, MatCardModule],
+  imports: [HttpClientModule, MatCardModule, LogoComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
   providers: [AuthService],
@@ -75,6 +75,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { CommonModule } from '@angular/common';
+import { LogoComponent } from "../common/logo/logo.component";
 @Component({
   selector: 'forget-password-dialog',
   templateUrl: 'forget-password.html',

@@ -119,7 +119,7 @@ export class HomeComponent implements OnInit {
   }
 
   isOperationDepartment():boolean {
-    return sessionStorage.getItem('department')=== 'Operations';
+    return sessionStorage.getItem('department')=== 'Operations' || this.isSuperAdmin();
   }
 
 }

@@ -136,7 +136,7 @@ export class UserComponent implements OnInit {
     const dialogRef = this.dialog.open(DialogComponent, {
       data: {
         title: 'Confirm',
-        message: 'Do you want to delete this user?',
+        message: 'Do you want to deactivate this user?',
       },
     });
 

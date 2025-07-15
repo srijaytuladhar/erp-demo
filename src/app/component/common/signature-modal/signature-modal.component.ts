@@ -47,10 +47,14 @@ export class SignatureModalComponent{
   searchText = '';
 
   ngOnInit(): void {
+    console.log(this.data)
     this.loadUserProfile();
     this.userService.fetchAllUsers().subscribe(
       res => { 
           this.teamMembers = res;
+          if (this.data.department) {
+            this.teamMembers = res.filter(member => member.department === this.data.department);
+          }
       }, err => {
 
       }

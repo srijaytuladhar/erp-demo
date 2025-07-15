@@ -1,9 +1,7 @@
 <h2>View Travel Expense</h2>
 
 <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
-
 <div *ngIf="travelExpense" class="mt-5 mb-5 border view" id="download">
-    <img src="">
     <app-logo></app-logo>
     <h4 class="mb-5 text-center text"><u>TRAVEL EXPENSE DETAILS</u></h4>
     <div class="container">
@@ -75,7 +73,7 @@
                         <td>{{ perDiem.perDiemEndDate }}</td>
                         <td>{{ perDiem.fromLocation }}</td>
                         <td>{{ perDiem.toLocation }}</td>
-                        <td>{{ perDiem.halfDay }}</td>
+                        <td>{{ perDiem.halfDay ? 'YES' : 'NO' }}</td>
                         <td class="rhs">{{ perDiem.perDiemRate | number:'1.2-2' }}</td>
                         <td class="rhs">{{ perDiem.totalPerDiem | number:'1.2-2' }}</td>
                         <td class="rhs">{{ perDiem.totalPerDiemAmount | number:'1.2-2' }}</td>
@@ -138,7 +136,7 @@
                     <tr *ngFor="let expense of travelExpense.otherExpenses">
                         <td>{{ expense.date }}</td>
                         <td>{{ expense.purpose }}</td>
-                        <td>{{ expense.quantity }}</td>
+                        <td class="rhs">{{ expense.quantity | number:'1.2-2' }}</td>
                         <td class="rhs">{{ expense.rate | number:'1.2-2'}}</td>
                         <td class="rhs">{{ expense.total | number:'1.2-2'}}</td>
                         <td>{{ expense.remarks }}</td>

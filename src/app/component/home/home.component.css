@@ -22,35 +22,42 @@
   margin-top: 0px;
 }
 
-.home-label{
+.home-label {
   margin-top: -10px;
   padding-left: 20px;
 }
 
-mat-sidenav, mat-sidenav, mat-expansion-panel {
-  background-color: #ED2E84;
+mat-sidenav,
+mat-sidenav,
+mat-expansion-panel {
+  background-color: #7B2B88;
 }
 
 .menu {
-  background-color: #ED2E84;
-    /* border-bottom: 1px solid #bdc3c7; */
+  background-color: #7B2B88;
+  /* border-bottom: 1px solid #bdc3c7; */
 }
 
 mat-sidenav {
-    border-right: 1px solid #ED2E84;
+  border-right: 1px solid #7B2B88;
 }
 
 mat-sidenav-content {
-    background-color: white;
+  background-color: white;
 }
 
 .logout {
-    color: red;
-    font-weight: bold;
+  color: #e74c3c;
+  font-weight: bold;
 }
 
-.item { 
+.logout:hover, .logout-a:hover {
+  cursor: pointer;
+  color: white;
+  transition: 0.5s;
 }
+
+.item {}
 
 
 .badge {
@@ -64,17 +71,22 @@ mat-sidenav-content {
   margin-left: 10px;
 }
 
-label, a mat-list-item, mat-expansion-panel, a, mat-panel-title {
+label,
+a mat-list-item,
+mat-expansion-panel,
+a,
+mat-panel-title {
   color: white
 }
-.mat-expansion-indicator{
+
+.mat-expansion-indicator {
   color: white;
 }
- 
+
 .user-profile:hover {
   cursor: pointer;
 }
- 
+
 .circle-badge {
   width: 18px;
   height: 18px;
@@ -87,11 +99,13 @@ label, a mat-list-item, mat-expansion-panel, a, mat-panel-title {
   justify-content: center;
   align-items: center;
   position: relative;
-  top: -3px; /* shift upward */
+  top: -3px;
+  /* shift upward */
 }
 
 .label-badge {
   display: flex;
   align-items: center;
-  gap: 6px; /* space between text and circle */
+  gap: 6px;
+  /* space between text and circle */
 }

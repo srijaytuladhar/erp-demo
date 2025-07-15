@@ -2,7 +2,7 @@
 
 <button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
 
-<h4 class="mt-4">List of Travel Expense</h4>
+<h4 class="mt-4">List of Travel Expenses</h4>
 
 <div *ngIf="travelExpenseReportList.length > 0">
     <table class="table">
@@ -53,7 +53,7 @@
           <td>{{travelExpense.travelStartDate | date: 'yyyy-MM-dd'}}</td>
           <td>{{travelExpense.travelEndDate | date: 'yyyy-MM-dd'}}</td>
           <td>{{travelExpense.purpose}}</td>
-          <td>{{travelExpense.advance}}</td>
+          <td>{{travelExpense.advance | number:'1.2-2'}}</td>
           <!-- <td>{{travelExpense.surplusDeficit}}</td> -->
         </tr>
       </tbody>

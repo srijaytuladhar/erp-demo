@@ -71,6 +71,24 @@ export class DialogUtilService {
   });
   }
 
+   openSignatureDialogWithDepartment(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean, hideAssignStep: boolean = false, department: string): Observable<any> {
+    const dialogRef = this.dialog.open(SignatureModalComponent, {
+      width: '500px',
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
+      data: {
+        controlName: controlName,
+        formGroup: formGroup,
+        multiple: multiple,
+        stage: stage,
+        isApproveReject: isApproveReject,
+        hideAssignStep: hideAssignStep,
+        department: department
+      }
+    });
+
+    return dialogRef.afterClosed();
+  }
+
   openSignatureDialog(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean, hideAssignStep: boolean = false): Observable<any> {
     const dialogRef = this.dialog.open(SignatureModalComponent, {
       width: '500px',

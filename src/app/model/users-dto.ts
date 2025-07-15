@@ -12,6 +12,7 @@ export class UsersDto{
     fullName:string
     userProfile:string
     userSignature:string
+    department:string
    
   
 }   
