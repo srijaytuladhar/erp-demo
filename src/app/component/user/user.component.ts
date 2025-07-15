@@ -53,6 +53,7 @@ export class UserComponent implements OnInit {
     'People and Culture',
     'Information System',
     'Research',
+    'Line Manager'
   ];
   selectedDepartment: string = 'All';
   faPen = faPen;

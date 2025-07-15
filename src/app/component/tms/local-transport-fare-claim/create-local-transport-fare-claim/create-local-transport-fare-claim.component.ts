@@ -55,10 +55,6 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
       purposeOfVisit: ['', Validators.required],
       projectName: ['', Validators.required],
       selectedMember: [null],
-      // fromLocation: ['', Validators.required],
-      // toLocation: ['', Validators.required],
-      // totalAmount: ['', Validators.required],
-      date: ['', Validators.required],
       perTransfers: this.fb.array([]),
       totalAmountInWords: ['', null],
       remarks: ['', null],
@@ -80,7 +76,9 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
     this.perTransfers.push(this.fb.group({
       fromLocation: ['', Validators.required],
       toLocation: ['', Validators.required],
-      amount: [0, Validators.required]
+      amount: [0, Validators.required],
+      date: ['', Validators.required]
+
     }));
   }
 

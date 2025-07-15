@@ -55,6 +55,8 @@ export class UserCreateComponent implements OnInit {
     { id: 3, value: 'People and Culture' },
     { id: 4, value: 'Information System' },
     { id: 5, value: 'Research' },
+    { id: 6, value: 'Line Manager' },
+
   ];
 
   constructor(

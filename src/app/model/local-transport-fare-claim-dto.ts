@@ -5,10 +5,6 @@ export class LocalTransportFareClaimDto {
     vehicleNo: string;
     purposeOfVisit: string;
     projectName: string;
-    // fromLocation: string;
-    // toLocation: string;
-    date: Date;
-    // totalAmount: string;
     perTransfers: PerTransportDto[];
     totalAmountInWords: string;
     remarks: string;
@@ -43,4 +39,5 @@ export interface PerTransportDto {
   fromLocation: string;
   toLocation: string;
   amount: number;
+  date: Date;
 }
