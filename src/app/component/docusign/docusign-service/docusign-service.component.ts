@@ -22,8 +22,11 @@ import { LoadingPageComponent } from '../../common/loading-page/loading-page.com
 })
 export class DocusignServiceComponent {
  @ViewChild('canvasContainer', { static: true }) canvasContainer!: ElementRef<HTMLDivElement>;
-userEmail;
-  tags = ['[[DATE]]', '[[SIGNATURE]]', '[[NAME]]'];
+  userEmail;
+  tags = ['[[DATE1]]', '[[SIGNATURE1]]', '[[NAME1]]',
+    '[[DATE2]]', '[[SIGNATURE2]]', '[[NAME2]]',
+    '[[DATE3]]', '[[SIGNATURE3]]', '[[NAME3]]',
+    '[[DATE4]]', '[[SIGNATURE4]]', '[[NAME4]]'];
   selectedTag = this.tags[0];
 
   pdfDoc!: pdfjsLib.PDFDocumentProxy;
