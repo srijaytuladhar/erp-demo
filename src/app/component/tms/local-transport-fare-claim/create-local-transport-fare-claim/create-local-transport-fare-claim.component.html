@@ -35,17 +35,18 @@
       [multiple]="false">
     </app-projects><br>
 
-    <mat-form-field>
-        <mat-label>Select a date</mat-label>
-        <input matInput [matDatepicker]="picker" formControlName="date" readonly>
-        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker #picker></mat-datepicker>
-    </mat-form-field><br>
-
     <div class="section">
       <h4>Transport Fare Details:</h4>
       <div formArrayName="perTransfers">
         <div *ngFor="let pd of perTransfers.controls; let i = index" [formGroupName]="i" class="entry-row">
+
+          <mat-form-field>
+            <mat-label>Select a date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date" readonly>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field><br>
+
           <mat-form-field>
             <mat-label>From Location</mat-label>
             <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">

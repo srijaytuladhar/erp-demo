@@ -51,11 +51,17 @@ mat-sidenav-content {
   font-weight: bold;
 }
 
-.logout:hover, .logout-a:hover {
+.logout-div:hover .logout {
   cursor: pointer;
   color: white;
-  transition: 0.5s;
+  transition: 0.7s ease-out;
 }
+
+/*.logout-a:hover {*/
+/*  cursor: pointer;*/
+/*  color: white;*/
+/*  transition: 0.5s;*/
+/*}*/
 
 .item {}
 
