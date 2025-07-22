@@ -4,4 +4,5 @@ export class DocusignDto {
     createdDate: string;
     status: string;
     data: string;
+    position: number;
 }

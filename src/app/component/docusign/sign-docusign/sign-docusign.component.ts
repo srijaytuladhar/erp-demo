@@ -8,10 +8,14 @@ import { HttpClientModule } from '@angular/common/http';
 import { UtilService } from '../../../service/util.service';
 import { LoadingPageComponent } from '../../common/loading-page/loading-page.component';
 import { CommonModule } from '@angular/common';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-sign-docusign',
-  imports: [HttpClientModule, LoadingPageComponent, CommonModule],
+  imports: [HttpClientModule, LoadingPageComponent, CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
   templateUrl: './sign-docusign.component.html',
   styleUrl: './sign-docusign.component.css',
   providers: [DocusignService],
@@ -25,30 +29,28 @@ export class SignDocusignComponent {
   originalPdfBytes!: Uint8Array;
 
   isLoading: boolean = false;
-
-  replacementMap: { [tag: string]: string } = {
-    '[[DATE]]': new Date().toLocaleDateString(),
-    '[[SIGNATURE]]': sessionStorage.getItem('signatureImage'),
-    '[[NAME]]': sessionStorage.getItem('name'),
-  };
+  docusignDto: DocusignDto;
+  userEmail;
+  idParam: string;
 
   constructor(private docusignService: DocusignService, private route: ActivatedRoute, private util: UtilService, private router: Router) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
   }
 
   ngOnInit(): void {
-    const idParam = this.route.snapshot.paramMap.get('id');
-    if (!idParam) {
+    this.idParam = this.route.snapshot.paramMap.get('id');
+    if (!this.idParam) {
       alert('No document ID found');
       return;
     }
-    this.loadPdf(Number(idParam));
+    this.loadPdf(Number(this.idParam));
   }
 
   private async loadPdf(id: number) {
     try {
       const dto = await this.docusignService.getDocusignById(id).toPromise();
       this.originalPdfBytes = this.base64ToUint8Array(dto.data as any);
+      this.docusignDto = dto;
 
       this.pdfDocLib = await PDFDocument.load(this.originalPdfBytes);
       await this.renderPdfToCanvas(this.originalPdfBytes);
@@ -73,7 +75,19 @@ export class SignDocusignComponent {
     const invisibleTags: { page: number; x: number; y: number; tag: string }[] = JSON.parse(metadata);
     const font = await this.pdfDocLib.embedFont(StandardFonts.Helvetica);
 
+    const signatureTag = `[[SIGNATURE${this.docusignDto.position}]]`;
+    const nameTag = `[[NAME${this.docusignDto.position}]]`;
+    const dateTag = `[[DATE${this.docusignDto.position}]]`;
+
     const base64Signature = sessionStorage.getItem('signatureImage');
+    const name = sessionStorage.getItem('name') || '';
+    const date = new Date().toLocaleDateString();
+
+    const replacementMap: { [tag: string]: string } = {
+      [signatureTag]: base64Signature || '',
+      [nameTag]: name,
+      [dateTag]: date,
+    };
 
     let signatureImage;
     if (base64Signature) {
@@ -85,16 +99,16 @@ export class SignDocusignComponent {
     }
 
     for (const tag of invisibleTags) {
+      if (!tag.tag.includes(this.docusignDto.position.toString())) continue;
       const page = this.pdfDocLib.getPage(tag.page);
-      const replacementText = this.replacementMap[tag.tag] || '';
-
-      if (tag.tag === '[[SIGNATURE]]' && signatureImage) {
+      const replacementText = replacementMap[tag.tag] || '';
+      if (tag.tag === `[[SIGNATURE${this.docusignDto.position}]]` && signatureImage) {
         const imgWidth = 60;
         const imgHeight = (signatureImage.height / signatureImage.width) * imgWidth;
 
         page.drawImage(signatureImage, {
           x: tag.x,
-          y: tag.y - imgHeight,
+          y: tag.y - imgHeight/2,
           width: imgWidth,
           height: imgHeight,
         });
@@ -159,7 +173,12 @@ export class SignDocusignComponent {
 
   async submitSignedPdf() {
     if (!this.pdfDocLib) {
-      alert('PDF is not loaded or signed yet');
+      alert('');
+      this.util.toastr('PDF is not loaded or signed yet', true);
+      return;
+    }
+    if(!this.userEmail) {
+      this.util.toastr('Email is needed to submit!', true);
       return;
     }
 
@@ -169,6 +188,8 @@ export class SignDocusignComponent {
 
       const formData = new FormData();
       formData.append('file', blob, 'SignedDocument.pdf');
+      formData.append('email', this.userEmail);
+      formData.append('documentId', this.idParam)
 
       this.isLoading=true;
       this.docusignService.submitDocument(formData).subscribe({

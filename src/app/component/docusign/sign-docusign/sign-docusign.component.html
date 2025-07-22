@@ -2,7 +2,14 @@
 <button class="btn btn-secondary mb-4" (click)="goBack()">Go Back</button> <br>
 
 <button class="btn btn-primary mb-4" (click)="signAndRender()">Sign Document</button>
-<button class="btn btn-success mb-4" style="margin-left: 10px;" (click)="submitSignedPdf()">Submit Signed PDF</button>
+
+<div>
+  <mat-form-field class="mt-4 form-field">
+    <mat-label>Email</mat-label>
+    <input matInput [(ngModel)]="userEmail" placeholder="Enter user email" type="email" required />
+  </mat-form-field><br>
+  <button class="btn btn-success mb-4" (click)="submitSignedPdf()">Submit Signed PDF</button>
+</div>
 
 <div *ngIf="isLoading">
   <app-loading-page></app-loading-page>
