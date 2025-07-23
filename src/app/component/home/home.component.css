@@ -30,16 +30,16 @@
 mat-sidenav,
 mat-sidenav,
 mat-expansion-panel {
-  background-color: #7B2B88;
+  background-color: #ED2E84;
 }
 
 .menu {
-  background-color: #7B2B88;
+  background-color: #ED2E84;
   /* border-bottom: 1px solid #bdc3c7; */
 }
 
 mat-sidenav {
-  border-right: 1px solid #7B2B88;
+  border-right: 1px solid #ED2E84;
 }
 
 mat-sidenav-content {
@@ -114,4 +114,31 @@ mat-panel-title {
   align-items: center;
   gap: 6px;
   /* space between text and circle */
+}
+
+
+.mat-toolbar {
+  height: 150px;
+}
+
+.flex-spacer {
+  flex: 1 1 auto;
+}
+
+.user-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; 
+}
+
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-profile {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
 }

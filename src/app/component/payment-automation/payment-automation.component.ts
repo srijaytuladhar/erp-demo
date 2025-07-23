@@ -32,7 +32,8 @@ export class PaymentAutomationComponent {
   constructor(
     private util: UtilService,
     private dialog: MatDialog,
-    private paymentAutomationService: PaymentAutomationService
+    private paymentAutomationService: PaymentAutomationService,
+    private router: Router
   ) {
 
   }
@@ -51,6 +52,24 @@ export class PaymentAutomationComponent {
         this.util.toastr(err.error.message, true);
       }
     );
+  }
+
+  route(payment: any) {
+    if (payment.feature === 'TRAVEL_APPROVAL_PLAN') {
+      this.router.navigate(['home/travel-approval-plan/view/' + payment.featureId]);
+    }
+    if (payment.feature === 'GOODS_RECEIVE_NOTE') {
+      this.router.navigate(['home/grn-form/view/' + payment.featureId]);
+    }
+    if (payment.feature === 'PROGRAM_PROCUREMENT') {
+      this.router.navigate(['home/program-procurement-advance-request/view/' + payment.featureId]);
+    }
+    if (payment.feature === 'LOCAL_TRANSPORT') {
+      this.router.navigate(['home/local-transport-fare-claim/view/' + payment.featureId]);
+    }
+    if (payment.feature === 'TRAVEL_EXPENSE') {
+      this.router.navigate(['home/travel-expense/view/' + payment.featureId]);
+    }
   }
 
   isSuperAdmin(): boolean {

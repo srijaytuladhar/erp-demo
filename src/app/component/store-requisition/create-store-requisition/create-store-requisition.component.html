@@ -28,15 +28,15 @@
 
         <!-- Item Category -->
         <mat-form-field appearance="outline" class="flex-fill">
-          <mat-label>Item Category</mat-label>
+          <mat-label>Items</mat-label>
           <mat-select formControlName="name" (selectionChange)="onCategoryChange(i)">
-            <mat-option value="" disabled>Select category</mat-option>
+            <mat-option value="" disabled>Select Items</mat-option>
             <mat-option *ngFor="let i of itemList" [value]="i.name">
               {{ i.name }} | Remaining: {{ i.stock }}
             </mat-option>
           </mat-select>
           <mat-error *ngIf="items.at(i).get('name')?.invalid && items.at(i).get('name')?.touched">
-            Please select a category.
+            Please select an Item.
           </mat-error>
         </mat-form-field>
 

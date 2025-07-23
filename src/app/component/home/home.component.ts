@@ -30,6 +30,7 @@ import { interval, Subscription } from 'rxjs';
 })
 export class HomeComponent implements OnInit {
   private interval!: Subscription;
+  logo: string = DummyData.LOGO;
 
   name: string = '';
   showFiller = true;

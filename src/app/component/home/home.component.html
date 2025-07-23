@@ -47,22 +47,41 @@
           <a mat-list-item (click)="route('/home/cheque-generator')"><label>Cheque Generator</label></a>
         </mat-expansion-panel> -->
 
-        <div class="logout-div">
+        <!-- <div class="logout-div">
           <a mat-list-item (click)="logout()" class="logout-a mt-4"><label class="logout" style="padding-left: 15px;">Logout</label></a>
-        </div>
+        </div> -->
       </mat-accordion>
       </mat-nav-list>
     </mat-sidenav>
 
     <mat-sidenav-content>
       <mat-toolbar color="primary">
-        <button mat-icon-button (click)="drawer.toggle()" >
-          <mat-icon>menu</mat-icon>
-        </button>
-        <span class="flex-spacer"></span>
-        <span class="welcome">Welcome, <b (click)="profile()" class="profile">{{name}}</b><img (click)="profile()" [src]="'data:image/png;base64,' + profileImageBase64" class="user-profile"></span>
-      </mat-toolbar>
+  <button mat-icon-button (click)="drawer.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="flex-spacer"></span>
 
+  <!-- Container for logo and welcome -->
+  <div class="user-section">
+    <img  [src]="'data:image/png;base64,' + logo" class="logo" style="height: 100px;"/> 
+    <span class="welcome">
+      Welcome, 
+      <b [matMenuTriggerFor]="menu" class="profile">{{ name }}</b>
+      <img [matMenuTriggerFor]="menu" [src]="'data:image/png;base64,' + profileImageBase64" class="user-profile">
+    </span>
+  </div>
+</mat-toolbar>
+
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="profile()">
+          <mat-icon>supervised_user_circle</mat-icon>
+          <span>User Profile</span>
+        </button>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon class="text-danger">exit_to_app</mat-icon>
+          <span class="text-danger">Logout</span>
+        </button>
+      </mat-menu>
       <div class="content">
         <router-outlet></router-outlet>
       </div>

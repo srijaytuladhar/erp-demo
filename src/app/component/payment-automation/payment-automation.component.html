@@ -19,8 +19,8 @@
             </tr>
             <tbody class="table-group-divider">
             <ng-container *ngFor="let payment of paymentList">
-                <tr>
-                    <td>
+                <tr (click)="route(payment)">
+                    <td (click)="$event.stopPropagation()">
                         <!-- <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" >
                         <mat-icon>more_vert</mat-icon>
                         </button> -->
