@@ -18,13 +18,24 @@
   
                     <div data-mdb-input-init class="form-outline mb-4">
                       <label class="form-label" for="form2Example11">Username</label>
-                      <input type="email" id="form2Example11" class="form-control"
-                        placeholder="Phone number or email address" #username />
+                      <input type="text" id="form2Example11" class="form-control"
+                        placeholder="Phone number or email address" #username (keyup.enter)="login(username.value, password.value)"/>
                     </div>
   
-                    <div data-mdb-input-init class="form-outline mb-4">
+                    <div class="form-outline mb-4 position-relative">
                       <label class="form-label" for="form2Example22">Password</label>
-                      <input type="password" id="form2Example22" class="form-control" #password />
+                      
+                      <input [type]="showPassword ? 'text' : 'password'" id="form2Example22" class="form-control" #password  (keyup.enter)="login(username.value, password.value)"/>
+                      
+                      <!-- Eye toggle button -->
+                      <button type="button"
+                              class="btn position-absolute end-0 top-50 translate-middle-y me-2 p-0 border-0 bg-transparent eye"
+                              (click)="showPassword = !showPassword"
+                              tabindex="-1">
+                        <i class="material-icons">
+                          {{ showPassword ? 'visibility_off' : 'visibility' }}
+                        </i>
+                      </button>
                     </div>
   
                     <div class="text-center pt-1 mb-5 pb-1">
@@ -33,14 +44,7 @@
                         <div (click)="openDialog()" class="forgetPassword">
                           Forgot password?
                         </div>
-                      <!-- <a class="text-muted" href="#!">Forgot password?</a> -->
                     </div>
-  
-                    <!-- <div class="d-flex align-items-center justify-content-center pb-4">
-                      <p class="mb-0 me-2">Don't have an account?</p>
-                      <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-outline-danger">Create new</button>
-                    </div> -->
-  
                   </form>
   
                 </div>

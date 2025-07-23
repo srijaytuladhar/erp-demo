@@ -15,6 +15,9 @@ import { MatCardModule } from '@angular/material/card';
   providers: [AuthService],
 })
 export class LoginComponent {
+  
+  showPassword: boolean = false;
+
   constructor(
     private router: Router,
     private authService: AuthService,
