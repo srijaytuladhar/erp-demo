@@ -10,3 +10,14 @@
   float: right;
   margin-bottom: 20px;
 }
+
+.custom-red-button {
+    color: #fff !important;
+    border-color: #e53935 !important;
+    background-color: #e53935 !important;
+    transition: all 1s ease;
+}
+
+.delete-button {
+  margin-top: -25px;
+}

@@ -177,10 +177,6 @@ export class SignDocusignComponent {
       this.util.toastr('PDF is not loaded or signed yet', true);
       return;
     }
-    if(!this.userEmail) {
-      this.util.toastr('Email is needed to submit!', true);
-      return;
-    }
 
     try {
       const finalPdfBytes = await this.pdfDocLib.save();
