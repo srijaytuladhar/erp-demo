@@ -4,6 +4,8 @@ export class EventReportDto {
     eventTitle: string;
     coa: string;
     dateOfTheEvent: Date;
+    startDate: Date;
+    endDate: Date;
     location: string;
     objective: string;
     mainResult: string;

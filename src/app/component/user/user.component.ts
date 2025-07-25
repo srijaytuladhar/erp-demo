@@ -22,6 +22,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { debounceTime } from 'rxjs';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-user',
@@ -37,6 +39,7 @@ import { MatSelectModule } from '@angular/material/select';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    MatCardModule
   ],
   templateUrl: './user.component.html',
   styleUrl: './user.component.css',
@@ -69,6 +72,7 @@ export class UserComponent implements OnInit {
   ) {
     this.form = this.fb.group({
       department: ['All'],
+      user: ['']
     });
   }
 
@@ -78,6 +82,14 @@ export class UserComponent implements OnInit {
 
   ngOnInit(): void {
     this.fetchAll();
+    this.form.get('user')?.valueChanges
+      .pipe(debounceTime(200)) // optional: avoid excessive filtering
+      .subscribe(searchText => {
+        const lowerSearch = searchText.toLowerCase();
+        this.filteredUserList = this.userList.filter(user =>
+          user.username.toLowerCase().includes(lowerSearch)
+        );
+      });
   }
 
   fetchAll() {

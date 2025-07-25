@@ -51,7 +51,7 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
   ngOnInit(): void {
     this.localTransportFareClaimForm = this.fb.group({
       name: ['', Validators.required],
-      vehicleNo: ['', Validators.required],
+      vehicleNo: ['', null],
       purposeOfVisit: ['', Validators.required],
       projectName: ['', Validators.required],
       selectedMember: [null],

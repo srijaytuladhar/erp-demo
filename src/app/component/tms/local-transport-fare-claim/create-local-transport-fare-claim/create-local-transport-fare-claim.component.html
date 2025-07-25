@@ -1,9 +1,9 @@
-<h2>Local Transport Fare Claim</h2>
+<h2>Local Transportation Fare Claim</h2>
 
 <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
 <div class="mt-5">
-  <h4>Local Transport Fare Claim Form:</h4>
+  <h4>Local Transportation Fare Claim Form:</h4>
 
   <form [formGroup]="localTransportFareClaimForm" (ngSubmit)="saveLocalTransportFareClaim()" class="local-transport-fare-claim-form mt-4">
     <mat-form-field>
@@ -20,7 +20,7 @@
     </div>
 
     <mat-form-field>
-        <mat-label>Vehicle No</mat-label>
+        <mat-label>Vehicle No.</mat-label>
         <input matInput type="text" placeholder="Enter vehicle no" formControlName="vehicleNo">
     </mat-form-field><br>
 
@@ -77,6 +77,7 @@
     </div>
 
 
+    <p><i>If you are pauing more than normal tariff due to certain circumstances, Please mention in remarks.</i></p>
     <mat-form-field>
         <mat-label>Remarks</mat-label>
         <textarea matInput type="text" placeholder="Enter remarks" formControlName="remarks"></textarea>

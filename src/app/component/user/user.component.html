@@ -14,6 +14,10 @@
       </mat-option>
     </mat-select>
   </mat-form-field>
+   <mat-form-field  style="width: 500px; margin-left: 20px">
+      <mat-label>User Name</mat-label>
+      <input matInput type="text" placeholder="Enter User Name" formControlName="user">
+    </mat-form-field><br>
 </form>
 </div>
 
@@ -74,5 +78,7 @@
     </tbody>
   </table>
 
-  <div *ngIf="userList.length == 0">No Data Found</div>
 </div>
+<mat-card appearance="outlined" *ngIf="filteredUserList.length === 0" class="mt-4">
+    <mat-card-content>No Data Found</mat-card-content>
+</mat-card>

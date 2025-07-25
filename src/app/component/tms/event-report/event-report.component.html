@@ -15,7 +15,9 @@
           <th scope="col">Project Name</th>
           <th scope="col">Event Title</th>
           <!-- <th scope="col">COA/ Alt-COA</th> -->
-          <th scope="col">Date of the event</th>
+          <!-- <th scope="col">Date of the event</th> -->
+          <th scope="col">Start Date</th>
+          <th scope="col">End Date</th>
           <th scope="col">Location</th>
           <th scope="col">Objective</th>
           <th scope="col">Main Results</th>
@@ -51,7 +53,8 @@
           <td>{{eventReport.projectName}}</td>
           <td>{{eventReport.eventTitle}}</td>
           <!-- <td>{{eventReport.coa}}</td> -->
-          <td>{{eventReport.dateOfTheEvent | date: 'yyyy-MM-dd'}}</td>
+          <td>{{eventReport.startDate | date: 'yyyy-MM-dd'}}</td>
+          <td>{{eventReport.endDate | date: 'yyyy-MM-dd'}}</td>
           <td>{{eventReport.location}}</td>
           <td>{{trimTo15(eventReport.objective)}}</td>
           <td>{{trimTo15(eventReport.mainResult)}}</td>
