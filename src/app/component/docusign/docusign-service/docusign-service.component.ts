@@ -1,9 +1,8 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
-import { saveAs } from 'file-saver';
+import { PDFDocument } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -13,16 +12,17 @@ import { DocusignService } from '../../../service/docusign.service';
 import { UtilService } from '../../../service/util.service';
 import { HttpClientModule } from '@angular/common/http';
 import { LoadingPageComponent } from '../../common/loading-page/loading-page.component';
+import { MatIconModule } from '@angular/material/icon';
 @Component({
   selector: 'app-docusign-service',
-  imports: [HttpClientModule,CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, LoadingPageComponent],
+  imports: [HttpClientModule,CommonModule, FormsModule, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, LoadingPageComponent, MatIconModule],
   templateUrl: './docusign-service.component.html',
   styleUrl: './docusign-service.component.css',
   providers:[ DocusignService]
 })
 export class DocusignServiceComponent {
  @ViewChild('canvasContainer', { static: true }) canvasContainer!: ElementRef<HTMLDivElement>;
-  userEmail;
+ docusignForm: FormGroup;
   tags = ['[[DATE1]]', '[[SIGNATURE1]]', '[[NAME1]]',
     '[[DATE2]]', '[[SIGNATURE2]]', '[[NAME2]]',
     '[[DATE3]]', '[[SIGNATURE3]]', '[[NAME3]]',
@@ -34,8 +34,52 @@ export class DocusignServiceComponent {
   invisibleTags: { page: number; x: number; y: number; tag: string }[] = [];
   isLoading: boolean = false;
 
-  constructor(private router: Router, private docusignService: DocusignService, private util: UtilService) {
+  constructor(private router: Router, private docusignService: DocusignService, private util: UtilService, private fb:FormBuilder) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
+    this.docusignForm = this.fb.group({
+      emails: this.fb.array([this.createEmailForm()]),
+      ccEmails: this.fb.array([this.createCCEmailForm()])
+    });
+  }
+
+  get emails(): FormArray {
+    return this.docusignForm.get('emails') as FormArray;
+  }
+
+  createEmailForm(): FormGroup {
+    return this.fb.group({
+      email: ['', [Validators.required, Validators.email]]
+    });
+  }
+
+  addEmail(): void {
+    this.emails.push(this.createEmailForm());
+  }
+
+  removeEmail(index: number): void {
+    if (this.emails.length > 1) {
+      this.emails.removeAt(index);
+    }
+  }
+
+  get ccEmails(): FormArray {
+    return this.docusignForm.get('ccEmails') as FormArray;
+  }
+
+  createCCEmailForm(): FormGroup {
+    return this.fb.group({
+      ccEmail: ['', [Validators.required, Validators.email]]
+    });
+  }
+
+  addCCEmail(): void {
+    this.ccEmails.push(this.createCCEmailForm());
+  }
+
+  removeCCEmail(index: number): void {
+    if (this.ccEmails.length > 1) {
+      this.ccEmails.removeAt(index);
+    }
   }
 
   async onFileSelected(event: Event) {
@@ -120,9 +164,21 @@ export class DocusignServiceComponent {
       const finalPdfBytes = await pdfDoc.save();
       const blob = new Blob([finalPdfBytes], { type: 'application/pdf' });
 
+      const validEmails = this.emails.value
+        .map((e: any) => e.email?.trim())
+        .filter((email: string) => !!email)        // removes empty or undefined
+        .join(',');
+
+      const validCcEmails = this.ccEmails.value
+        .map((e: any) => e.ccEmail?.trim())
+        .filter((email: string) => !!email)
+        .join(',');
+        console.log(this.ccEmails.value)
+
       const formData = new FormData();
       formData.append('file', blob, 'DigitalSignatureDocument.pdf');
-      formData.append('email', this.userEmail);
+      formData.append('emails', validEmails);
+      formData.append('ccEmails', validCcEmails);
 
       this.isLoading = true;
       this.docusignService.sendDocument(formData).subscribe({
