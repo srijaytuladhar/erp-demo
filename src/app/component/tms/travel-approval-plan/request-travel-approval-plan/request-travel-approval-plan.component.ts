@@ -46,6 +46,7 @@ export class RequestTravelApprovalPlanComponent {
       modeOfTransport: ['', null],
       typesOfTravel: ['', null],
       accommodation: ['', null],
+      workPlan: ['', Validators.required],
       purpose: ['', Validators.required],
       inBudget: [null, Validators.required],
       shared: [null, Validators.required],

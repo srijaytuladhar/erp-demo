@@ -2,12 +2,14 @@
 
 <button class="btn btn-success mt-4" (click)="routeToCreatePage()">Create</button>
 
+<h4 class="mt-4">List of Items</h4>
 <div *ngIf="itemList.length > 0">
   <table class="table">
     <thead>
       <tr>
         <th scope="col">Action</th>
         <th scope="col">ID</th> 
+        <th scope="col">Serial No.</th>
         <th scope="col">Item Name</th>
         <th scope="col">Stocks</th>
         <th scope="col">Created Date</th>
@@ -22,6 +24,7 @@
           <!-- <button class="btn btn-danger" (click)="openDialog('0ms', '0ms')"><fa-icon [icon]="faDelete"></fa-icon></button> -->
         </td>
         <td>{{item.id}}</td>
+        <td>{{item.serialNo ? item.serialNo : 'N/A'}}</td>
         <td>{{item.name}}</td>
         <td>
           <label class="{{item.stock > 0 ? '': 'bg-danger text-white outofstock'}}">

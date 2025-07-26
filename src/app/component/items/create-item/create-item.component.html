@@ -5,7 +5,15 @@
     <h4>Create Item Form:</h4>
   
     <form [formGroup]="itemForm" (ngSubmit)="saveItem()">
-  
+    
+       <mat-form-field >
+        <mat-label>Serial No.</mat-label>
+        <input matInput 
+        type="text"
+        placeholder="Enter Serial No."
+        formControlName="serialNo">
+      </mat-form-field><br>
+
       <mat-form-field >
         <mat-label>Name</mat-label>
         <input matInput 

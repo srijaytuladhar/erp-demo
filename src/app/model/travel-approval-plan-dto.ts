@@ -4,6 +4,7 @@ export class TravelApprovalPlanDto {
     modeOfTransport: string;
     typesOfTravel: string;
     accommodation: boolean;
+    workPlan: string;
     purpose: string;
     inBudget: boolean;
     shared: boolean;

@@ -10,7 +10,7 @@
         <p class="mt-2">Travel Dates: <b>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</b></p>
         <p class="mt-2">Purpose: <b>{{travelExpense.purpose}}</b></p>
         <p class="mt-2">GrandTotal: <b>{{ travelExpenseGrandtotal | number:'1.2-2' }}</b></p>
-        <p class="mt-2">Advance: <b>{{ travelExpense.advance }}</b></p>
+        <p class="mt-2">Advance: <b>{{ travelExpense.advance | number:'1.2-2'}}</b></p>
         <p class="mt-2">Surplus/Deficit: <b>{{ surplusDeficit | number:'1.2-2' }}</b></p>
         <div *ngIf="travelExpense.accommodations.length > 0">
             <h3>Accommodation</h3>
