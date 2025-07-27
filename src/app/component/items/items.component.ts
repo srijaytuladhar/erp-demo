@@ -6,7 +6,7 @@ import { ItemsDto } from '../../model/item-dto';
 import { Router } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faCoffee, faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatCardModule} from '@angular/material/card';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
@@ -17,10 +17,16 @@ import {
   
 } from '@angular/material/dialog';
 import { DialogComponent } from '../utils/dialog/dialog.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { debounceTime } from 'rxjs';
 
 @Component({
   selector: 'app-items',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule,ReactiveFormsModule,FormsModule, MatCardModule, MatProgressBarModule, MatButtonModule],
+  imports: [CommonModule, HttpClientModule, FontAwesomeModule,ReactiveFormsModule,FormsModule, MatCardModule, MatProgressBarModule, MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   templateUrl: './items.component.html',
   styleUrl: './items.component.css',
   providers: [ItemsService]
@@ -32,10 +38,17 @@ export class ItemsComponent implements OnInit{
   faPen = faPen;
   faDelete = faTrash;
   // itemList: ItemsDto[] = [];
+  form: FormGroup;
+  filteredUserList: any[] = [];
 
   constructor(public itemService:ItemsService,
-    private router: Router
-  ) { }
+    private router: Router,
+    private fb: FormBuilder
+  ) { 
+    this.form = this.fb.group({
+      user: ['']
+    });
+  }
 
   private _snackBar = inject(MatSnackBar);
   readonly dialog = inject(MatDialog);
@@ -58,10 +71,20 @@ export class ItemsComponent implements OnInit{
     this.itemService.fetchAllItems().subscribe(
       res => { 
           this.itemList = res;
+          this.filteredUserList = this.itemList;
       }, err => {
         this.openSnackBar('Unable to fetch Items', 'Dismiss');
       }
     );
+
+    this.form.get('user')?.valueChanges
+        .pipe(debounceTime(200)) // optional: avoid excessive filtering
+        .subscribe(searchText => {
+          const lowerSearch = searchText.toLowerCase();
+          this.filteredUserList = this.itemList.filter(user =>
+            user.name.toLowerCase().includes(lowerSearch)
+          );
+        });
   }
 
   routeToCreatePage() {
