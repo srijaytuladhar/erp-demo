@@ -15,4 +15,11 @@ export class NotificationBadgeDto {
     ticketManagement: number;
     ticketManagementProgress: number;
 
+    // docusign
+    docusignAssigned: number;
+
+    // payment automation
+    paymentApproved: number;
+
+
 }
