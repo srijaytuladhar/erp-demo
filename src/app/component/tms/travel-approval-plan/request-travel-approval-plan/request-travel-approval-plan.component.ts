@@ -1,5 +1,15 @@
 import { Component } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators
+} from '@angular/forms';
 import { Router } from '@angular/router';
 import { UtilService } from '../../../../service/util.service';
 import { CommonModule } from '@angular/common';
@@ -19,21 +29,24 @@ import { MatDialog } from '@angular/material/dialog';
 import { Overlay } from '@angular/cdk/overlay';
 import { UserProfileService } from '../../../../service/user-profile.service';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
+import {MatCheckbox} from '@angular/material/checkbox';
+import {ProjectsComponent} from '../../../common/projects/projects.component';
+import {MatIcon} from '@angular/material/icon';
 
 @Component({
   selector: 'app-request-travel-approval-plan',
-  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule],
+  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, ProjectsComponent, MatIcon],
   templateUrl: './request-travel-approval-plan.component.html',
   styleUrl: './request-travel-approval-plan.component.css',
   providers:[provideNativeDateAdapter(), TravelApprovalPlanService, UtilService, UserProfileService, DialogUtilService]
 })
 export class RequestTravelApprovalPlanComponent {
   travelApprovalPlanForm: FormGroup;
-  
+
   constructor(
-    private fb: FormBuilder, 
-    private util: UtilService, 
-    private router:Router, 
+    private fb: FormBuilder,
+    private util: UtilService,
+    private router:Router,
     private dialog: MatDialog,
     private overlay: Overlay,
     private dialogUtilService: DialogUtilService,
@@ -52,19 +65,26 @@ export class RequestTravelApprovalPlanComponent {
       shared: [null, Validators.required],
       selectedMember: [null],
       sharedVehicleMembers:[null],
-      travelStartDate:[null, Validators.required],
-      travelEndDate:[null, Validators.required],
-      lodgingStartDate:[null, Validators.required],
-      lodgingEndDate:[null, Validators.required],
+      // travelStartDate:[null, Validators.required],
+      // travelEndDate:[null, Validators.required],
+      // lodgingStartDate:[null, Validators.required],
+      // lodgingEndDate:[null, Validators.required],
       // numberOfNightOrDay:[null,Validators.required],
-      vehicle:[null,null],
-      vehicleStartDate:[null],
-      vehicleEndDate:[null],
-      fromLocation:[null,Validators.required],
-      toLocation:[null,Validators.required],
+      // vehicle:[null,null],
+      // vehicleStartDate:[null],
+      // vehicleEndDate:[null],
+      // fromLocation:[null,Validators.required],
+      // toLocation:[null,Validators.required],
+      travel: this.fb.array([]),
+      lodgin: this.fb.array([]),
+      vehicleSection: this.fb.array([]),
       assignedTeamMember:[null]
     }, { validators: this.dateRangeValidator });
   }
+
+  get travel() { return this.travelApprovalPlanForm.get('travel') as FormArray; }
+  get lodgin() { return this.travelApprovalPlanForm.get('lodgin') as FormArray; }
+  get vehicleSection() { return this.travelApprovalPlanForm.get('vehicleSection') as FormArray; }
 
   dateRangeValidator(formGroup: AbstractControl): ValidationErrors | null {
     const travelStartControl = formGroup.get('travelStartDate');
@@ -148,4 +168,48 @@ export class RequestTravelApprovalPlanComponent {
     }
     return image;
   }
+
+
+  addTravel() {
+    this.travel.push(this.fb.group({
+      projectName: ['', Validators.required],
+      travelStartDate: [null, Validators.required],
+      travelEndDate: [null, Validators.required],
+      fromLocation: ['', Validators.required],
+      toLocation: ['', Validators.required]
+    }));
+  }
+
+  removeTravel(index: number): void {
+    this.travel.removeAt(index);
+  }
+
+  addLodgin() {
+    this.lodgin.push(this.fb.group({
+      projectName: ['', Validators.required],
+      lodginStartDate: [null, Validators.required],
+      lodginEndDate: [null, Validators.required],
+      fromLocation: ['', Validators.required],
+      toLocation: ['', Validators.required]
+    }));
+  }
+
+  removeLodgin(index: number): void {
+    this.lodgin.removeAt(index);
+  }
+
+  addVehicleSection() {
+    this.vehicleSection.push(this.fb.group({
+      projectName: ['', Validators.required],
+      vehicleSectionStartDate: [null, Validators.required],
+      vehicleSectionEndDate: [null, Validators.required],
+      fromLocation: ['', Validators.required],
+      toLocation: ['', Validators.required]
+    }));
+  }
+
+  removeVehicleSection(index: number): void {
+    this.vehicleSection.removeAt(index);
+  }
+
 }

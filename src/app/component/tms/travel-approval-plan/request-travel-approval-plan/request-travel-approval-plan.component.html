@@ -6,7 +6,7 @@
   <h4>Request Travel Approval Plan Form:</h4>
 
   <form [formGroup]="travelApprovalPlanForm" (ngSubmit)="saveRequestTravelForm()" class="travel-approval-plan-form mt-4">
-    
+
     <mat-form-field>
       <mat-label>Research Site</mat-label>
       <input matInput type="text" placeholder="Enter research site" formControlName="researchSite">
@@ -44,19 +44,19 @@
       <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
     </mat-form-field><br>
 
-    <mat-form-field class="mb-2">
-      <mat-label>Travel Date Range</mat-label>
-      <mat-date-range-input [rangePicker]="picker" [formGroup]="travelApprovalPlanForm">
-        <input matStartDate placeholder="Start date" formControlName="travelStartDate">
-        <input matEndDate placeholder="End date" formControlName="travelEndDate">
-      </mat-date-range-input>
-      <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
-      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-      <mat-date-range-picker #picker></mat-date-range-picker>
-      <mat-error *ngIf="travelApprovalPlanForm.get('travelStartDate')?.errors?.['pastDate']">
-        {{ travelApprovalPlanForm.get('travelStartDate')?.errors?.['pastDate'] }}
-      </mat-error>
-    </mat-form-field>
+<!--    <mat-form-field class="mb-2">-->
+<!--      <mat-label>Travel Date Range</mat-label>-->
+<!--      <mat-date-range-input [rangePicker]="picker" [formGroup]="travelApprovalPlanForm">-->
+<!--        <input matStartDate placeholder="Start date" formControlName="travelStartDate">-->
+<!--        <input matEndDate placeholder="End date" formControlName="travelEndDate">-->
+<!--      </mat-date-range-input>-->
+<!--      <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>-->
+<!--      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>-->
+<!--      <mat-date-range-picker #picker></mat-date-range-picker>-->
+<!--      <mat-error *ngIf="travelApprovalPlanForm.get('travelStartDate')?.errors?.['pastDate']">-->
+<!--        {{ travelApprovalPlanForm.get('travelStartDate')?.errors?.['pastDate'] }}-->
+<!--      </mat-error>-->
+<!--    </mat-form-field>-->
 
     <div>
       <label>Is this in your project/workplan budget?</label><br>
@@ -75,61 +75,178 @@
     </div>
 
     <div *ngIf="travelApprovalPlanForm.controls['shared'].value === 'true'" class="shared-member mt-2">
-      <app-assign-member 
-        controlName="selectedMember" 
-        label="Shared members" 
+      <app-assign-member
+        controlName="selectedMember"
+        label="Shared members"
         [multiple]="true">
       </app-assign-member>
     </div>
 
-    <mat-form-field class="mt-2 mb-3">
-      <mat-label>Lodging Date Range</mat-label>
-      <mat-date-range-input [rangePicker]="lodgingPicker" [formGroup]="travelApprovalPlanForm">
-        <input matStartDate placeholder="Start date" formControlName="lodgingStartDate">
-        <input matEndDate placeholder="End date" formControlName="lodgingEndDate">
-      </mat-date-range-input>
-      <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
-      <mat-datepicker-toggle matIconSuffix [for]="lodgingPicker"></mat-datepicker-toggle>
-      <mat-date-range-picker #lodgingPicker></mat-date-range-picker>
-      <mat-error *ngIf="travelApprovalPlanForm.get('lodgingStartDate')?.errors?.['outOfTravelRange']">
-        {{ travelApprovalPlanForm.get('lodgingStartDate')?.errors?.['outOfTravelRange'] }}
-      </mat-error>
-    </mat-form-field><br>
+<!--    <mat-form-field class="mt-2 mb-3">-->
+<!--      <mat-label>Lodging Date Range</mat-label>-->
+<!--      <mat-date-range-input [rangePicker]="lodgingPicker" [formGroup]="travelApprovalPlanForm">-->
+<!--        <input matStartDate placeholder="Start date" formControlName="lodgingStartDate">-->
+<!--        <input matEndDate placeholder="End date" formControlName="lodgingEndDate">-->
+<!--      </mat-date-range-input>-->
+<!--      <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>-->
+<!--      <mat-datepicker-toggle matIconSuffix [for]="lodgingPicker"></mat-datepicker-toggle>-->
+<!--      <mat-date-range-picker #lodgingPicker></mat-date-range-picker>-->
+<!--      <mat-error *ngIf="travelApprovalPlanForm.get('lodgingStartDate')?.errors?.['outOfTravelRange']">-->
+<!--        {{ travelApprovalPlanForm.get('lodgingStartDate')?.errors?.['outOfTravelRange'] }}-->
+<!--      </mat-error>-->
+<!--    </mat-form-field><br>-->
 
     <!-- <mat-form-field>
       <mat-label>Number of nights/days</mat-label>
       <input matInput type="number" placeholder="Enter number of nights/days" formControlName="numberOfNightOrDay">
     </mat-form-field><br> -->
 
-    <mat-form-field>
-      <mat-label>Vehicle</mat-label>
-      <input matInput placeholder="Enter Vehicle" formControlName="vehicle">
-    </mat-form-field><br>
+<!--    <mat-form-field>-->
+<!--      <mat-label>Vehicle</mat-label>-->
+<!--      <input matInput placeholder="Enter Vehicle" formControlName="vehicle">-->
+<!--    </mat-form-field><br>-->
 
-    <mat-form-field class="mt-2 mb-3">
-      <mat-label>Vehicle Date Range</mat-label>
-      <mat-date-range-input [rangePicker]="vehiclePicker" [formGroup]="travelApprovalPlanForm">
-        <input matStartDate placeholder="Start date" formControlName="vehicleStartDate">
-        <input matEndDate placeholder="End date" formControlName="vehicleEndDate">
-      </mat-date-range-input>
-      <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>  
-      <mat-datepicker-toggle matIconSuffix [for]="vehiclePicker"></mat-datepicker-toggle>
-      <mat-date-range-picker #vehiclePicker></mat-date-range-picker>
-      <mat-error *ngIf="travelApprovalPlanForm.get('vehicleStartDate')?.errors?.['outOfTravelRange']">
-        {{ travelApprovalPlanForm.get('vehicleStartDate')?.errors?.['outOfTravelRange'] }}
-      </mat-error>
-    </mat-form-field><br>
+<!--    <mat-form-field class="mt-2 mb-3">-->
+<!--      <mat-label>Vehicle Date Range</mat-label>-->
+<!--      <mat-date-range-input [rangePicker]="vehiclePicker" [formGroup]="travelApprovalPlanForm">-->
+<!--        <input matStartDate placeholder="Start date" formControlName="vehicleStartDate">-->
+<!--        <input matEndDate placeholder="End date" formControlName="vehicleEndDate">-->
+<!--      </mat-date-range-input>-->
+<!--      <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>-->
+<!--      <mat-datepicker-toggle matIconSuffix [for]="vehiclePicker"></mat-datepicker-toggle>-->
+<!--      <mat-date-range-picker #vehiclePicker></mat-date-range-picker>-->
+<!--      <mat-error *ngIf="travelApprovalPlanForm.get('vehicleStartDate')?.errors?.['outOfTravelRange']">-->
+<!--        {{ travelApprovalPlanForm.get('vehicleStartDate')?.errors?.['outOfTravelRange'] }}-->
+<!--      </mat-error>-->
+<!--    </mat-form-field><br>-->
 
-    <mat-form-field>
-      <mat-label>From Location</mat-label>
-      <input matInput placeholder="Enter From Location" formControlName="fromLocation">
-    </mat-form-field><br>
+<!--    <mat-form-field>-->
+<!--      <mat-label>From Location</mat-label>-->
+<!--      <input matInput placeholder="Enter From Location" formControlName="fromLocation">-->
+<!--    </mat-form-field><br>-->
 
-    <mat-form-field>
-      <mat-label>To Location</mat-label>
-      <input matInput placeholder="Enter To Location" formControlName="toLocation">
-    </mat-form-field><br>
+<!--    <mat-form-field>-->
+<!--      <mat-label>To Location</mat-label>-->
+<!--      <input matInput placeholder="Enter To Location" formControlName="toLocation">-->
+<!--    </mat-form-field><br>-->
 
-    <button class="btn btn-success" type="submit" [disabled]="travelApprovalPlanForm.invalid">Create</button>
+    <div class="section">
+      <h3>Travel</h3>
+      <div formArrayName="travel">
+        <div *ngFor="let acc of travel.controls; let i = index" [formGroupName]="i" class="entry-row">
+          <app-projects
+            controlName="projectName"
+            label="Select Project"
+            [multiple]="false">
+          </app-projects><br>
+          <mat-form-field class="mt-2 mb-3">
+            <mat-label>Travel Date Range</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+              <input matStartDate placeholder="Start date" formControlName="travelStartDate">
+              <input matEndDate placeholder="End date" formControlName="travelEndDate">
+            </mat-date-range-input>
+            <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>From Location</mat-label>
+            <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>To Location</mat-label>
+            <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
+          </mat-form-field><br>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeTravel(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Travel
+          </button>
+
+          <hr *ngIf="i !== travel.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addTravel()">+ Add Travel</button> <br>
+      </div>
+    </div>
+
+    <div class="section">
+      <br><h3>Lodgin</h3>
+      <div formArrayName="lodgin">
+        <div *ngFor="let acc of lodgin.controls; let i = index" [formGroupName]="i" class="entry-row">
+          <app-projects
+            controlName="projectName"
+            label="Select Project"
+            [multiple]="false">
+          </app-projects><br>
+          <mat-form-field class="mt-2 mb-3">
+            <mat-label>Lodgin Date Range</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+              <input matStartDate placeholder="Start date" formControlName="lodginStartDate">
+              <input matEndDate placeholder="End date" formControlName="lodginEndDate">
+            </mat-date-range-input>
+            <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>From Location</mat-label>
+            <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>To Location</mat-label>
+            <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
+          </mat-form-field><br>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeLodgin(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Lodgin
+          </button>
+
+          <hr *ngIf="i !== lodgin.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addLodgin()">+ Add Lodgin</button> <br>
+      </div>
+    </div>
+
+    <div class="section">
+    <br>  <h3>Vehicle</h3>
+      <div formArrayName="vehicleSection">
+        <div *ngFor="let acc of vehicleSection.controls; let i = index" [formGroupName]="i" class="entry-row">
+          <app-projects
+            controlName="projectName"
+            label="Select Project"
+            [multiple]="false">
+          </app-projects><br>
+          <mat-form-field class="mt-2 mb-3">
+            <mat-label>Vehicle Date Range</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+              <input matStartDate placeholder="Start date" formControlName="vehicleSectionStartDate">
+              <input matEndDate placeholder="End date" formControlName="vehicleSectionEndDate">
+            </mat-date-range-input>
+            <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>From Location</mat-label>
+            <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>To Location</mat-label>
+            <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
+          </mat-form-field><br>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeVehicleSection(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Vehicle
+          </button>
+
+          <hr *ngIf="i !== vehicleSection.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addVehicleSection()">+ Add Vehicle</button> <br>
+      </div>
+    </div>
+
+    <br><button class="btn btn-success" type="submit" [disabled]="travelApprovalPlanForm.invalid">Create</button>
   </form>
 </div>
