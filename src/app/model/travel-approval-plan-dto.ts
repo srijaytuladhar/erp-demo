@@ -54,7 +54,7 @@ export interface TravelDto{
 }
 
 export interface LodginDto{
-  proectName: string;
+  projectName: string;
   lodginStartDate: Date;
   lodginEndDate: Date;
   fromLocation: string;
