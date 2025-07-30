@@ -8,9 +8,9 @@
   <form [formGroup]="storeForm" (ngSubmit)="saveStore()" class="store-requisition-form mt-4">
 
     <!-- Project Name -->
-    <app-projects 
-      controlName="usedProject" 
-      label="Select Project" 
+    <app-projects
+      controlName="usedProject"
+      label="Select Project"
       [multiple]="false">
     </app-projects><br>
 
@@ -29,12 +29,19 @@
         <!-- Item Category -->
         <mat-form-field appearance="outline" class="flex-fill">
           <mat-label>Items</mat-label>
-          <mat-select formControlName="name" (selectionChange)="onCategoryChange(i)">
-            <mat-option value="" disabled>Select Items</mat-option>
-            <mat-option *ngFor="let i of itemList" [value]="i.name">
-              {{ i.name }} | Remaining: {{ i.stock }}
+          <input
+            type="text"
+            matInput
+            [formControl]="getNameControl(i)"
+            [matAutocomplete]="auto"
+            (input)="filterItems(i)"
+          />
+          <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onCategoryChange(i)">
+            <mat-option *ngFor="let option of filteredItemLists[i]" [value]="option.name">
+              {{ option.name }} | Remaining: {{ option.stock }}
             </mat-option>
-          </mat-select>
+          </mat-autocomplete>
+
           <mat-error *ngIf="items.at(i).get('name')?.invalid && items.at(i).get('name')?.touched">
             Please select an Item.
           </mat-error>
@@ -62,7 +69,7 @@
       <button mat-raised-button color="primary" type="button" (click)="addItem()">
         <mat-icon>add</mat-icon> Add Item
       </button>
-      
+
     </div>
     <button color="accent" class="mt-4 btn btn-success" type="submit" [disabled]="storeForm.invalid">
         Create

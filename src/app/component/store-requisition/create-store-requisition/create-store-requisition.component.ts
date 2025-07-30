@@ -1,5 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  ValidatorFn,
+  Validators
+} from '@angular/forms';
 import { Router } from '@angular/router';
 import { StoreRequisitionService } from '../../../service/store-requisition.service';
 import { HttpClientModule } from '@angular/common/http';
@@ -19,10 +29,11 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { ProjectsComponent } from '../../common/projects/projects.component';
+import {MatAutocomplete, MatAutocompleteTrigger} from '@angular/material/autocomplete';
 
 @Component({
   selector: 'app-create-store-requisition',
-  imports: [HttpClientModule,ReactiveFormsModule,CommonModule,FormsModule, MatIconModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule,ProjectsComponent],
+  imports: [HttpClientModule, ReactiveFormsModule, CommonModule, FormsModule, MatIconModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule, ProjectsComponent, MatAutocomplete, MatAutocompleteTrigger],
   templateUrl: './create-store-requisition.component.html',
   styleUrl: './create-store-requisition.component.css',
   providers:[StoreRequisitionService,ItemsService,UtilService,UsersService,DialogUtilService]
@@ -32,13 +43,13 @@ export class CreateStoreRequisitionComponent implements OnInit{
   storeForm:FormGroup
   itemList: ItemsDto[]=[];
   userList:UsersDto[]=[];
-    
- 
+  filteredItemLists: any[][] = [];
+
 
   get items(): FormArray{
     return this.storeForm.get('items') as FormArray;
   }
-  
+
   constructor(
     private fb:FormBuilder,
     private router: Router,
@@ -48,12 +59,12 @@ export class CreateStoreRequisitionComponent implements OnInit{
     private userService:UsersService,
     private dialogUtilService: DialogUtilService
 
-  
+
   ) {
     this.storeForm=this.fb.group({
       usedProject:['',Validators.required],
       purpose:['',Validators.required],
-      
+
       items:this.fb.array([]),
       // for assign member
       assignedTeamMember: [null]
@@ -68,6 +79,7 @@ export class CreateStoreRequisitionComponent implements OnInit{
       res => {
         this.itemList = res;
         this.itemList = this.itemList.filter(item => item.stock > 0);
+        this.filteredItemLists = this.items.controls.map(() => this.itemList);
       }, error => {
           this.util.toastr('Unable to fetch items', true);
       }
@@ -144,6 +156,10 @@ export class CreateStoreRequisitionComponent implements OnInit{
     }
   }
 
+  getNameControl(index: number): FormControl {
+    return this.items.at(index).get('name') as FormControl;
+  }
+
   quantityNotGreaterThanStock(stock: number): ValidatorFn {
     return (control: AbstractControl) => {
       const quantity = control.value;
@@ -152,5 +168,14 @@ export class CreateStoreRequisitionComponent implements OnInit{
         : null;
     };
   }
-  
+
+  filterItems(index: number) {
+    const control = this.items.at(index).get('name');
+    const value = control?.value?.toLowerCase() || '';
+
+    this.filteredItemLists[index] = this.itemList.filter(item =>
+      item.name.toLowerCase().includes(value)
+    );
+  }
+
 }

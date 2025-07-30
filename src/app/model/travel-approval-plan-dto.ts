@@ -9,16 +9,23 @@ export class TravelApprovalPlanDto {
     inBudget: boolean;
     shared: boolean;
     selectedMember: string;
-    travelStartDate: Date;
-    travelEndDate: Date;
-    lodgingStartDate:Date;
-    lodgingEndDate:Date;
+    // travelStartDate: Date;
+    // travelEndDate: Date;
+    // lodgingStartDate:Date;
+    // lodgingEndDate:Date;
     numberOfNightOrDay:number;
-    vehicle:string;
-    vehicleStartDate:Date;
-    vehicleEndDate:Date;
-    fromLocation:string;
-    toLocation:string;
+    // vehicle:string;
+    // vehicleStartDate:Date;
+    // vehicleEndDate:Date;
+    // fromLocation:string;
+    // toLocation:string;
+
+    //added
+    travel: TravelDto[];
+    lodgin: LodginDto[];
+    vehicleSection: VehicleDto[];
+
+
     assignedTeamMember: number;
     selectedMemberNames:string[];
     selectedSignature: string;
@@ -36,4 +43,28 @@ export class TravelApprovalPlanDto {
     stage: string;
     status: string;
     rejectedRemarks: string;
+}
+
+export interface TravelDto{
+  projectName: string;
+  travelStartDate: Date;
+  travelEndDate: Date;
+  fromLocation: string;
+  toLocation: string;
+}
+
+export interface LodginDto{
+  projectName: string;
+  lodginStartDate: Date;
+  lodginEndDate: Date;
+  fromLocation: string;
+  toLocation: string;
+}
+
+export interface VehicleDto{
+  projectName: string;
+  vehicleStartDate: Date;
+  vehicleEndDate: Date;
+  fromLocation: string;
+  toLocation: string;
 }
