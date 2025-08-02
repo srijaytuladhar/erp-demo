@@ -26,4 +26,8 @@ export class DocusignService {
   submitDocument(formData): Observable<any> {
     return this._http.post(PathConstant.API_ENDPOINT +'docusign/submit', formData);
   }
+
+  deleteDocusign(id: number) {
+    return this._http.delete(PathConstant.API_ENDPOINT + 'docusign/delete-docusign/' + id);
+  }
 }

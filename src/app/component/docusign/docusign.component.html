@@ -11,6 +11,7 @@
   <table class="table">
     <thead>
       <tr>
+        <th scope="col">Action</th>
         <th scope="col">ID</th>
         <th scope="col">Sent To</th>
         <th scope="col">Status</th>
@@ -18,12 +19,34 @@
       </tr>
     </thead>
     <tbody class="table-group-divider">
-      <tr *ngFor="let docusign of docusignList"  (click)="route(docusign.id)">
+    <ng-container *ngFor="let docusign of docusignList">
+      <tr (click)="route(docusign.id)">
+        <td (click)="$event.stopPropagation()">
+          <button
+            class="vert"
+            mat-icon-button
+            [matMenuTriggerFor]="menu"
+            aria-label="Options menu"
+          >
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="routeToView(docusign.id)">
+              <mat-icon>visibility</mat-icon>
+              <span>View</span>
+            </button>
+            <button mat-menu-item (click)="deleteAction(docusign.id)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </td>
         <td>{{docusign.id}}</td>
         <td>{{docusign.email}}</td>
         <td><span class="badge {{docusign.status === 'COMPLETED' ? 'bg-success' : docusign.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{docusign.status}}</span></td>
         <td>{{docusign.createdDate}}</td>
       </tr>
+    </ng-container>
     </tbody>
   </table>
 </div>
