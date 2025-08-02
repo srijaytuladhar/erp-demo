@@ -48,7 +48,8 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
       accountName: ['', null],
       accountNumber: ['', null],
       expenses: this.fb.array([]),
-      assignedTeamMember:[null]
+      assignedTeamMember:[null],
+      remarks: ['', Validators.required],
     });
     this.addExpense();
   }
@@ -80,7 +81,7 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
   addExpense(): void {
     const expenseGroup = this.fb.group({
       nature: ['', Validators.required],
-      amount: [0, [Validators.required, Validators.min(0)]]
+      amount: ['', [Validators.required, Validators.min(0)]]
     });
 
     this.expenses.push(expenseGroup);

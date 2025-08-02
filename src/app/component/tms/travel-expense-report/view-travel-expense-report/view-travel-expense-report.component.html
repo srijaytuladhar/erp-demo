@@ -9,6 +9,7 @@
         <p class="mt-2">Designation: <b>{{travelExpense.designation}}</b></p> 
         <p class="mt-2">Travel Dates: <b>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</b></p>
         <p class="mt-2">Purpose: <b>{{travelExpense.purpose}}</b></p>
+        <p class="mt-2">Remarks: <b>{{travelExpense.remarks ? travelExpense.remarks : 'N/A'}}</b></p>
         <p class="mt-2">GrandTotal: <b>{{ travelExpenseGrandtotal | number:'1.2-2' }}</b></p>
         <p class="mt-2">Advance: <b>{{ travelExpense.advance | number:'1.2-2'}}</b></p>
         <p class="mt-2">Surplus/Deficit: <b>{{ surplusDeficit | number:'1.2-2' }}</b></p>

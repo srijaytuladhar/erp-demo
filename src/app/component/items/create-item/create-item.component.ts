@@ -35,7 +35,7 @@ export class CreateItemComponent {
     )
       {
       this.itemForm = this.fb.group({
-      serialNo: ['', Validators.required],
+      serialNo: ['', null],
       vendor: ['', Validators.required],
       category: ['', Validators.required],
       name: ['', Validators.required],

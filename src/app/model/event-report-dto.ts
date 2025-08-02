@@ -28,4 +28,5 @@ export class EventReportDto {
     stage: string;
     status: string;
     rejectedRemarks: string;
+    remarks: string;
 }

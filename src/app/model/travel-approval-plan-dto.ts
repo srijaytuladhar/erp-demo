@@ -9,6 +9,7 @@ export class TravelApprovalPlanDto {
     inBudget: boolean;
     shared: boolean;
     selectedMember: string;
+    remarks: string;
     // travelStartDate: Date;
     // travelEndDate: Date;
     // lodgingStartDate:Date;

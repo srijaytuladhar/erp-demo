@@ -11,7 +11,7 @@
   <table class="table">
     <thead>
       <tr>
-        <th scope="col">ID</th>
+        <!-- <th scope="col">ID</th> -->
         <th scope="col">Sent To</th>
         <th scope="col">Status</th>
         <th scope="col">Created Date</th>
@@ -19,7 +19,7 @@
     </thead>
     <tbody class="table-group-divider">
       <tr *ngFor="let docusign of docusignList"  (click)="route(docusign.id)">
-        <td>{{docusign.id}}</td>
+        <!-- <td>{{docusign.id}}</td> -->
         <td>{{docusign.email}}</td>
         <td><span class="badge {{docusign.status === 'COMPLETED' ? 'bg-success' : docusign.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{docusign.status}}</span></td>
         <td>{{docusign.createdDate}}</td>

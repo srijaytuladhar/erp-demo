@@ -173,7 +173,7 @@
     </div>
 
     <div class="section">
-      <br><h3>Lodgin</h3>
+      <br><h3>Lodging</h3>
       <div formArrayName="lodgin">
         <div *ngFor="let acc of lodgin.controls; let i = index" [formGroupName]="i" class="entry-row">
           <mat-form-field>
@@ -185,7 +185,7 @@
             </mat-select>
           </mat-form-field><br>
           <mat-form-field class="mt-2 mb-3">
-            <mat-label>Lodgin Date Range</mat-label>
+            <mat-label>Lodging Date Range</mat-label>
             <mat-date-range-input [rangePicker]="picker">
               <input matStartDate placeholder="Start date" formControlName="lodginStartDate">
               <input matEndDate placeholder="End date" formControlName="lodginEndDate">
@@ -205,12 +205,12 @@
 
           <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeLodgin(i)">
             <mat-icon>delete</mat-icon>
-            Remove Lodgin
+            Remove Lodging
           </button>
 
           <hr *ngIf="i !== lodgin.controls.length - 1" />
         </div>
-        <button mat-stroked-button color="primary" type="button" (click)="addLodgin()">+ Add Lodgin</button> <br>
+        <button mat-stroked-button color="primary" type="button" (click)="addLodgin()">+ Add Lodging</button> <br>
       </div>
     </div>
 
@@ -255,6 +255,12 @@
         <button mat-stroked-button color="primary" type="button" (click)="addVehicleSection()">+ Add Vehicle</button> <br>
       </div>
     </div>
+
+    <br>
+     <mat-form-field>
+      <mat-label>Remarks</mat-label>
+      <textarea matInput placeholder="Enter remarks" formControlName="remarks"></textarea>
+    </mat-form-field><br>
 
     <br><button class="btn btn-success" type="submit" [disabled]="travelApprovalPlanForm.invalid">Create</button>
   </form>

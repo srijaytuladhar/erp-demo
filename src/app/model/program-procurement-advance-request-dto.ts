@@ -9,6 +9,7 @@ export interface ProgramProcurementAdvanceRequestDto {
     projectName: string;
     requiredAmountInWords: string;
     purpose?: string;
+    remarks?: string;
     bankName?: string;
     bankBranch?: string;
     accountName?: string;

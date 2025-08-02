@@ -6,6 +6,7 @@ export interface TravelExpenseDto {
     travelEndDate: Date;
     purpose: string;
     advance: number;
+    remarks: string;
     surplusDeficit: number;
     assignedTeamMember: number;
   

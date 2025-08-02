@@ -140,7 +140,7 @@ export class PaymentAutomationComponent {
     const dialogRef = this.dialog.open(DialogComponent, {
       data: {
         title: 'Confirm',
-        message: 'Did you get your payment?'
+        message: 'Did you receive notification from bank? If not please wait for 2-3 working days.'
       }
     });
 

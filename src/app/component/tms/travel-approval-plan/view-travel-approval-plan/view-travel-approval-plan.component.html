@@ -17,6 +17,7 @@
           <p class="mt-2">Types of travel: <b>{{travelApprovalPlan.typesOfTravel}}</b></p>
           <p class="mt-2">Work Plan: <b>{{travelApprovalPlan.workPlan ? travelApprovalPlan.workPlan : 'N/A'}}</b></p>
           <p class="mt-2">Purpose: <b>{{travelApprovalPlan.purpose}}</b></p>
+          <p class="mt-2">Remarks: <b>{{travelApprovalPlan.remarks ? travelApprovalPlan.remarks : 'N/A'}}</b></p>
 <!--          <p class="mt-2">Travel Date: <b>{{travelApprovalPlan.travelStartDate}} - {{travelApprovalPlan.travelEndDate}}</b></p>-->
           <p class="mt-2">Is this in your project/workplan budget?: <b>{{ travelApprovalPlan.inBudget ? 'Yes' : 'No' }}</b></p>
           <p class="mt-2">Sharing the vehicle with other team members: <b>{{travelApprovalPlan.shared ? 'Yes' : 'No'}}</b></p>
@@ -67,7 +68,7 @@
     </div>
   </div>
   <div class="mt-4" *ngIf="travelApprovalPlan.lodgin.length > 0">
-    <h3>Lodgin</h3>
+    <h3>Lodging</h3>
     <div class="table-responsive">
       <table class="container table table-bordered"  style="border: 2px solid; width:100%">
         <thead>

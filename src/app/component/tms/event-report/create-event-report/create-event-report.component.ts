@@ -44,6 +44,7 @@ export class CreateEventReportComponent implements OnInit{
       startDate: ['', Validators.required],
       endDate: ['', Validators.required],
       location: ['', Validators.required],
+      remarks: ['', Validators.required],
       objective: ['', null],
       mainResult: ['', null],
       assignedTeamMember:[null]
