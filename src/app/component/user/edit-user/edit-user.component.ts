@@ -25,7 +25,21 @@ export class EditUserComponent implements OnInit{
 
   editForm!:FormGroup
   Id!: number;
+  roles: any[] = [
+    { id: 'USER', value: 'User' },
+    { id: 'ADMIN', value: 'Admin' },
+    { id: 'SUPER_ADMIN', value: 'Super Admin' },
+  ];
 
+  department: any[] = [
+    { id: 1, value: 'Finance' },
+    { id: 2, value: 'Operations' },
+    { id: 3, value: 'People and Culture' },
+    { id: 4, value: 'Information System' },
+    { id: 5, value: 'Research' },
+    { id: 6, value: 'Line Manager' }
+
+  ];
 constructor(
   private fb:FormBuilder,
   private userService:UsersService,
@@ -44,7 +58,9 @@ constructor(
         created_by:['',Validators.required],
         date_joined:['',Validators.required],
         position:['',Validators.required],
-        email:['',Validators.required]
+        email:['',Validators.required],
+        department: ['', Validators.required],
+        role: ['', Validators.required],
       });
 
       this.route.paramMap.subscribe(params=>{
