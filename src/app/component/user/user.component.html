@@ -41,6 +41,7 @@
         <th scope="col">Email</th>
         <th scope="col">Role</th>
         <th scope="col">Department</th>
+        <th scope="col">Status</th>
       </tr>
     </thead>
     <tbody class="table-group-divider">
@@ -59,9 +60,20 @@
               <mat-icon>edit</mat-icon>
               <span>Edit</span>
             </button>
-            <button mat-menu-item (click)="deleteUser(user.userid)">
+            <button
+              mat-menu-item
+              *ngIf="user.status === 2"
+              (click)="deleteUser(user.userid)">
               <mat-icon>report_problem</mat-icon>
               <span>Deactivate</span>
+            </button>
+
+            <button
+              mat-menu-item
+              *ngIf="user.status !== 2"
+              (click)="activateUser(user.userid)">
+              <mat-icon>check_circle</mat-icon>
+              <span>Activate</span>
             </button>
           </mat-menu>
         </td>
@@ -74,6 +86,7 @@
         <td>{{ user.email ? user.email : "N/A" }}</td>
         <td>{{ user.role ? user.role : "N/A" }}</td>
         <td>{{ user.department ? user.department : "N/A" }}</td>
+        <td>{{ user.status == null ? 'N/A' : (user.status === 2 ? 'ACTIVE' : 'DEACTIVE') }}</td>
       </tr>
     </tbody>
   </table>

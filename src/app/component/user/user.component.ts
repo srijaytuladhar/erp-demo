@@ -167,4 +167,27 @@ export class UserComponent implements OnInit {
       }
     });
   }
+
+  activateUser(id: any) {
+    const dialogRef = this.dialog.open(DialogComponent, {
+      data: {
+        title: 'Confirm',
+        message: 'Do you want to active this user?',
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result === true) {
+        this.userService.activeUser(id).subscribe(
+          (res) => {
+            this.util.toastr('User activated successfully', false);
+            this.fetchAll();
+          },
+          (err) => {
+            this.util.toastr('Error', true);
+          }
+        );
+      }
+    });
+  }
 }

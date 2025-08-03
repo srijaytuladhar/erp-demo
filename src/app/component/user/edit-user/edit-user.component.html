@@ -40,11 +40,27 @@
     </mat-form-field><br>
 
 
-
-
     <mat-form-field>
       <mat-label>Email</mat-label>
       <input matInput type="email" formControlName="email" placeholder="Enter email">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Department</mat-label>
+      <mat-select formControlName="department">
+        <mat-option *ngFor="let role of department" [value]="role.value">
+          {{ role.value }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Roles</mat-label>
+      <mat-select formControlName="role">
+        <mat-option *ngFor="let role of roles" [value]="role.id">
+          {{ role.value }}
+        </mat-option>
+      </mat-select>
     </mat-form-field><br>
 
     <button class="btn btn-success" type="submit" [disabled]="editForm.invalid">Update</button>

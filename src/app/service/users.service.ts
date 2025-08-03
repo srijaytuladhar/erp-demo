@@ -16,7 +16,7 @@ export class UsersService {
   fetchAllUsers() {
       return this._http.get<UsersDto[]>(PathConstant.API_ENDPOINT + 'users');
     }
-  
+
   createUser(user:UsersDto){
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'users/create-users',user);
 
@@ -36,4 +36,8 @@ export class UsersService {
   return this._http.get<string[]>(PathConstant.API_ENDPOINT + 'users/create-users/roles');
 }
 
+  activeUser(id: string | number) {
+    const url = `${PathConstant.API_ENDPOINT}users/active-user/${id}`;
+    return this._http.put(url, {});
+  }
 }
