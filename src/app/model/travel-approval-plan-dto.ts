@@ -10,16 +10,7 @@ export class TravelApprovalPlanDto {
     shared: boolean;
     selectedMember: string;
     remarks: string;
-    // travelStartDate: Date;
-    // travelEndDate: Date;
-    // lodgingStartDate:Date;
-    // lodgingEndDate:Date;
     numberOfNightOrDay:number;
-    // vehicle:string;
-    // vehicleStartDate:Date;
-    // vehicleEndDate:Date;
-    // fromLocation:string;
-    // toLocation:string;
 
     //added
     travel: TravelDto[];
@@ -48,6 +39,7 @@ export class TravelApprovalPlanDto {
 
 export interface TravelDto{
   projectName: string;
+  budget: number;
   travelStartDate: Date;
   travelEndDate: Date;
   fromLocation: string;
@@ -56,6 +48,7 @@ export interface TravelDto{
 
 export interface LodginDto{
   projectName: string;
+  budget: number;
   lodginStartDate: Date;
   lodginEndDate: Date;
   fromLocation: string;
@@ -64,6 +57,7 @@ export interface LodginDto{
 
 export interface VehicleDto{
   projectName: string;
+  budget: number;
   vehicleStartDate: Date;
   vehicleEndDate: Date;
   fromLocation: string;
