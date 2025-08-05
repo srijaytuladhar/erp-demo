@@ -27,6 +27,8 @@ export class TicketManagementComponent {
   constructor(private ticketService: TicketManagementService, private fb: FormBuilder, private util: UtilService, private router:Router) {}
   statuses: string[] = ['OPEN', 'IN-PROGRESS', 'HOLD', 'CLOSED'];
   showCreate = false;
+  minDate: Date;
+
   ngOnInit() {
     this.ticketForm = this.fb.group({
       subject: ['', Validators.required],
@@ -36,6 +38,7 @@ export class TicketManagementComponent {
       attachmentUrl: ['']
     });
     this.loadTickets();
+    this.minDate = new Date(); // today's date
   }
 
   showTicket() {

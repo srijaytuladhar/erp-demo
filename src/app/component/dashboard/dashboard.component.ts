@@ -54,9 +54,9 @@ export class DashboardComponent implements OnInit {
       { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false, redirect: 'store-requisition' },
       { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan'},
       { title: 'Ticketing system', count: this.returnTicket(), unit: 'ticket assigned to you with ' + this.returnTicketProgress() + '% completion', delta: '12', icon: 'confirmation_number', soon: false, redirect: 'ticket-management' },
-      { title: 'Payment Automation', count: this.returnPaymentAutomation(), unit: 'payment listed for processing', icon: 'payments', soon: true, redirect: 'payment-automation' },
+      { title: 'Payment Automation', count: this.returnPaymentAutomation(), unit: 'payment listed for processing', icon: 'payments', soon: false, redirect: 'payment-automation' },
       { title: 'Budget vs Expenditure', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
-      { title: 'Digital Signature', count: this.returnDocusignAssigned(), unit: 'assigned to you', icon: 'draw', soon: true, redirect: 'docusign' }
+      { title: 'Digital Signature', count: this.returnDocusignAssigned(), unit: 'assigned to you', icon: 'draw', soon: false, redirect: 'docusign' }
     ];
   }
 
@@ -64,9 +64,9 @@ export class DashboardComponent implements OnInit {
   { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false, redirect: 'store-requisition' },
   { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan'},
   { title: 'Ticketing system', count: this.returnTicket(), unit: 'ticket assigned to you with ' + this.returnTicketProgress() + '% completion', delta: '12', icon: 'confirmation_number', soon: false, redirect: 'ticket-management' },
-  { title: 'Payment Automation', count: null, unit: 'Coming soon....', icon: 'payments', soon: true, redirect: 'payment-automation'},
+  { title: 'Payment Automation', count: null, unit: 'Coming soon....', icon: 'payments', soon: false, redirect: 'payment-automation'},
   { title: 'Budget vs Expenditure', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
-  { title: 'Digital Signature', count: this.returnDocusignAssigned(), unit: 'assigned to you', icon: 'draw', soon: true , redirect: 'docusign'}
+  { title: 'Digital Signature', count: this.returnDocusignAssigned(), unit: 'assigned to you', icon: 'draw', soon: false , redirect: 'docusign'}
 ];
 
   returnIms(): number {
