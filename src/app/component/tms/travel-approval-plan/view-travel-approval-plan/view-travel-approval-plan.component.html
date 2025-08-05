@@ -49,6 +49,7 @@
         <thead>
         <tr>
           <th>Project Name</th>
+          <th>Budget</th>
           <th>Start Date</th>
           <th>End Date</th>
           <th>From Location</th>
@@ -58,6 +59,7 @@
         <tbody class="table-group-divider">
         <tr *ngFor="let perTravcl of travelApprovalPlan.travel">
           <td>{{ perTravcl.projectName }}</td>
+          <td>{{ perTravcl.budget }}</td>
           <td>{{ perTravcl.travelStartDate }}</td>
           <td>{{ perTravcl.travelEndDate }}</td>
           <td>{{ perTravcl.fromLocation }}</td>
@@ -74,6 +76,7 @@
         <thead>
         <tr>
           <th>Project Name</th>
+          <th>Budget</th>
           <th>Start Date</th>
           <th>End Date</th>
           <th>From Location</th>
@@ -83,6 +86,7 @@
         <tbody class="table-group-divider">
         <tr *ngFor="let perLodgein of travelApprovalPlan.lodgin">
           <td>{{ perLodgein.projectName }}</td>
+          <td>{{ perLodgein.budget }}</td>
           <td>{{ perLodgein.lodginStartDate }}</td>
           <td>{{ perLodgein.lodginEndDate }}</td>
           <td>{{ perLodgein.fromLocation }}</td>
@@ -99,6 +103,7 @@
         <thead>
         <tr>
           <th>Project Name</th>
+          <th>Budget</th>
           <th>Start Date</th>
           <th>End Date</th>
           <th>From Location</th>
@@ -108,6 +113,7 @@
         <tbody class="table-group-divider">
         <tr *ngFor="let perVehicle of travelApprovalPlan.vehicleSection">
           <td>{{ perVehicle.projectName }}</td>
+          <td>{{ perVehicle.budget }}</td>
           <td>{{ perVehicle.vehicleStartDate }}</td>
           <td>{{ perVehicle.vehicleEndDate }}</td>
           <td>{{ perVehicle.fromLocation }}</td>

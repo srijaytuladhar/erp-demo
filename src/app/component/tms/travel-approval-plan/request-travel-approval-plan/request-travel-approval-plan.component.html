@@ -143,6 +143,10 @@
             </mat-select>
           </mat-form-field>
           <br>
+          <mat-form-field>
+            <mat-label>Budget</mat-label>
+            <input matInput type="number" placeholder="Enter Budget" formControlName="budget">
+          </mat-form-field><br>
           <mat-form-field class="mt-2 mb-3">
             <mat-label>Travel Date Range</mat-label>
             <mat-date-range-input [rangePicker]="picker">
@@ -183,6 +187,10 @@
                 {{ project.projectName }} - {{project.projectCode}}
               </mat-option>
             </mat-select>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Budget</mat-label>
+            <input matInput type="number" placeholder="Enter Budget" formControlName="budget">
           </mat-form-field><br>
           <mat-form-field class="mt-2 mb-3">
             <mat-label>Lodging Date Range</mat-label>
@@ -225,6 +233,10 @@
                 {{ project.projectName }} - {{project.projectCode}}
               </mat-option>
             </mat-select>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Budget</mat-label>
+            <input matInput type="number" placeholder="Enter Budget" formControlName="budget">
           </mat-form-field><br>
           <mat-form-field class="mt-2 mb-3">
             <mat-label>Vehicle Date Range</mat-label>

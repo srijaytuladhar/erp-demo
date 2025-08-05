@@ -302,6 +302,7 @@ export class RequestTravelApprovalPlanComponent {
   addTravel() {
     this.travel.push(this.fb.group({
       projectName: ['', Validators.required],
+      budget:['', Validators.required],
       travelStartDate: [null, Validators.required],
       travelEndDate: [null, Validators.required],
       fromLocation: ['', Validators.required],
@@ -317,6 +318,7 @@ export class RequestTravelApprovalPlanComponent {
   addLodgin() {
     this.lodgin.push(this.fb.group({
       projectName: ['', Validators.required],
+      budget:['', Validators.required],
       lodginStartDate: [null, Validators.required],
       lodginEndDate: [null, Validators.required],
       fromLocation: ['', Validators.required],
@@ -331,6 +333,7 @@ export class RequestTravelApprovalPlanComponent {
   addVehicleSection() {
     this.vehicleSection.push(this.fb.group({
       projectName: ['', Validators.required],
+      budget:['', Validators.required],
       vehicleStartDate: [null, Validators.required],
       vehicleEndDate: [null, Validators.required],
       fromLocation: ['', Validators.required],
