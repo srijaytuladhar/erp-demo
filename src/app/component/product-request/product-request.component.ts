@@ -50,10 +50,10 @@ export class ProductRequestComponent implements OnInit {
     this.productRequestServices.fetchProductList().subscribe(
       res => {
         const groupedMap = new Map<number, ProductRequestFormDto>();
-  
+
         res.forEach((entry: any) => {
           const id = entry.id;
-  
+
           if (!groupedMap.has(id)) {
             groupedMap.set(id, {
               id: entry.id,
@@ -77,10 +77,10 @@ export class ProductRequestComponent implements OnInit {
             budgetLine: entry.budgetLine,
             requestedBy: entry.requestedBy
           };
-  
+
           groupedMap.get(id)!.items.push(item);
         });
-  
+
         this.productRequestList = Array.from(groupedMap.values());
         this.isLoading = false;
       },
@@ -94,7 +94,7 @@ export class ProductRequestComponent implements OnInit {
   round(amount) {
     return Number(amount.toFixed(2)).toString;
   }
-  
+
   makeRequest(){
     this.router.navigate([ '/home/pr-form/request' ]);
   }
@@ -112,7 +112,7 @@ export class ProductRequestComponent implements OnInit {
       }
     );
   }
-  
+
   isLoggedInUser(): number {
     return Number(sessionStorage.getItem("userId"));
   }
@@ -130,4 +130,14 @@ export class ProductRequestComponent implements OnInit {
       }
     );
   }
+
+
+  pendingStatus(request: ProductRequestFormDto) {
+    return this.isLoggedInUser() === request.submittedById && request.status !== 'APPROVED';
+  }
+
+  editAction(id: number) {
+    this.router.navigate(['/home/pr-form/edit', id]);
+  }
+
 }

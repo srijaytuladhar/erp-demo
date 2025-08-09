@@ -13,9 +13,9 @@
       <thead>
         <tr>
           <th scope="col">Action</th>
-          <th scope="col">ID</th> 
-          <th scope="col">Stage</th> 
-          <th scope="col">Status</th> 
+          <th scope="col">ID</th>
+          <th scope="col">Stage</th>
+          <th scope="col">Status</th>
           <!-- <th scope="col">Items</th> -->
           <!-- <th scope="col">Specification</th> -->
           <th scope="col">Requested By</th>
@@ -23,7 +23,7 @@
           <!-- <th scope="col">Rate</th> -->
           <!-- <th scope="col">Total Amount</th> -->
           <th scope="col">Budget Line</th>
-        </tr>      
+        </tr>
         <tbody class="table-group-divider">
           <ng-container *ngFor="let request of productRequestList">
             <ng-container *ngFor="let item of request.items">
@@ -39,6 +39,10 @@
                     <button mat-menu-item (click)="routeToView(request.id)">
                         <mat-icon>visibility</mat-icon>
                         <span>View</span>
+                    </button>
+                    <button mat-menu-item *ngIf="pendingStatus(request)" (click)="editAction(request.id)">
+                      <mat-icon>edit</mat-icon>
+                      <span>Edit</span>
                     </button>
                     <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(request)" *ngIf="isAssigned(request)">
                       <mat-icon>check_circle</mat-icon>
@@ -63,7 +67,7 @@
               </tr>
             </ng-container>
           </ng-container>
-        </tbody>   
+        </tbody>
     </table>
 </div>
 <mat-card appearance="outlined" *ngIf="productRequestList.length == 0" class="mt-4">

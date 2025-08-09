@@ -7,9 +7,9 @@
 
   <form [formGroup]="productForm" (ngSubmit)="saveProductRequest()" class="product-request-form mt-4">
 
-    <app-projects 
-      controlName="nameOfProject" 
-      label="Select Project" 
+    <app-projects
+      controlName="nameOfProject"
+      label="Select Project"
       [multiple]="false">
     </app-projects><br>
 
@@ -27,13 +27,13 @@
       <input matInput [matDatepicker]="picker" formControlName="dateOfRequirement" placeholder="Choose a date">
       <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
-    </mat-form-field><br> 
-     
+    </mat-form-field><br>
+
 
 <div formArrayName="items">
   <h6>Product Details</h6>
   <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="product-item">
-    
+
     <mat-form-field>
       <mat-label>Items</mat-label>
       <input matInput formControlName="items" type="text" />
@@ -69,4 +69,6 @@
 </div>
 <div class="form-actions mt-4">
   <button class="btn btn-success" type="submit">Create</button>
+</div>
+</form>
 </div>
