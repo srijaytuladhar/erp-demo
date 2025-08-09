@@ -6,10 +6,11 @@ import { CommonModule } from '@angular/common';
 import { HttpClientModule} from '@angular/common/http';
 import { ItemsDto } from '../../../model/item-dto';
 import { UtilService } from '../../../service/util.service';
+import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
 
 @Component({
   selector: 'app-edit-item',
-  imports: [CommonModule,ReactiveFormsModule,HttpClientModule],
+  imports: [CommonModule, ReactiveFormsModule, HttpClientModule, MatFormField, MatInput, MatLabel],
   templateUrl: './edit-item.component.html',
   styleUrl: './edit-item.component.css',
   providers: [ItemsService]
@@ -18,7 +19,7 @@ import { UtilService } from '../../../service/util.service';
 export class EditItemComponent implements OnInit{
   editForm!:FormGroup;
   Id!:number;
-  
+
 constructor(
   private fb:FormBuilder,
   private itemService:ItemsService,
@@ -30,6 +31,8 @@ constructor(
     this.editForm=this.fb.group(
       {
         id:[null],
+        vendor: ['', Validators.required],
+        research: ['', Validators.required],
         name:['',Validators.required],
         stock: [0, [Validators.required,Validators.min(1)]],
     });
@@ -63,14 +66,14 @@ constructor(
     (err)=>{
       this.util.toastr('Unable to update item', true);
     }
-  
+
   );
   }
   else{
     this.util.toastr('Please fill in all required fields', true);
   }
 }
-  
+
   goBack(){
     this.router.navigate(['/home/items']);
   }
