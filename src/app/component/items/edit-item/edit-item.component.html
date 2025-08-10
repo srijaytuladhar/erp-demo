@@ -2,14 +2,30 @@
 
 <button class="btn btn-success mt-4" (click)="goBack()">Go Back</button>
 <form [formGroup]="editForm" (ngSubmit)="onUpdate()">
-  <div class="mb-3 mt-4">
+  <div class="mb-3 mt-4 labelWidth">
     <input type="text" id="name" formControlName="name" class="form-control">
   </div>
 
-  <div class="mb-3">
+  <div class="mb-3 labelWidth">
     <label for="stock" class="form-label">Stock</label>
     <input type="number" id="stock" formControlName="stock" class="form-control">
   </div>
+
+  <mat-form-field class="mb-2 mt-2 labelWidth" >
+    <mat-label>Vendor Purchased From</mat-label>
+    <input matInput
+           type="text"
+           placeholder="Enter vendor purchased from"
+           formControlName="vendor">
+  </mat-form-field><br>
+
+  <mat-form-field class=" labelWidth" >
+    <mat-label>Research Site</mat-label>
+    <input matInput
+           type="text"
+           placeholder="Enter research site"
+           formControlName="research">
+  </mat-form-field><br>
 
   <button type="submit" class="btn btn-primary" (click)="onUpdate()">Update</button>
 </form>

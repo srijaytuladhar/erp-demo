@@ -37,10 +37,11 @@ export class CreateItemComponent {
       this.itemForm = this.fb.group({
       serialNo: ['', null],
       vendor: ['', Validators.required],
+      research: ['', Validators.required],
       category: ['', Validators.required],
       name: ['', Validators.required],
       stock: ['', [Validators.required, Validators.min(1)]]
-    });
+      });
     this.loadCategories();
   }
 
@@ -54,7 +55,7 @@ export class CreateItemComponent {
       }
     });
   }
-  
+
   goBack() {
     this.router.navigate(['/home/items']);
   }

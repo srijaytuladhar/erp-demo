@@ -3,4 +3,6 @@ export class  ItemsDto {
     name: string;
     createdDate: string;
     stock: number;
+    research: string;
+    vendor: string;
 }

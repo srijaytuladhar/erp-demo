@@ -52,6 +52,9 @@ import { DocusignServiceComponent } from './component/docusign/docusign-service/
 import { SignDocusignComponent } from './component/docusign/sign-docusign/sign-docusign.component';
 import { ViewDocusignComponent } from './component/docusign/view-docusign/view-docusign.component';
 import { PaymentAutomationComponent } from './component/payment-automation/payment-automation.component';
+import {
+  EditProductRequestComponent
+} from './component/product-request/edit-product-request/edit-product-request.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -98,6 +101,7 @@ export const routes: Routes = [
         { path: 'pr-form',component:ProductRequestComponent },
         { path: 'pr-form/request', component:CreateProductRequestComponent },
         { path:'pr-form/view/:id', component:ViewProductRequestComponent},
+        { path:'pr-form/edit/:id', component:EditProductRequestComponent},
 
         { path:'po-form',component:ProductOrderComponent},
         { path:'po-form/request',component:CreateProductOrderComponent},
@@ -105,7 +109,7 @@ export const routes: Routes = [
 
         { path: 'grn-form', component:GoodsReceiveNoteComponent },
         { path: 'grn-form/view/:id', component:ViewGoodsReciveNoteComponent },
-        
+
 
         { path: 'user-profile', component:UserProfileComponent },
         { path: 'password-reset', component:PasswordResetComponent },

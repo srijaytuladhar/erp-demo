@@ -15,11 +15,11 @@ export class ProductFormService {
   fetchProductList(): Observable<ProductRequestFormDto[]>{
     return this._http.get<ProductRequestFormDto[]>(PathConstant.API_ENDPOINT + 'product-request/fetch-pr-form')
   }
-  
+
   createproductRequest(productRequestForm:ProductRequestFormDto){
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'product-request/request',productRequestForm)
   }
-  
+
   adminAction(adminAction:adminActionDto){
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'product-request/action',adminAction)
   }
@@ -27,4 +27,8 @@ export class ProductFormService {
   fetchById(id: number): Observable<ProductRequestFormDto> {
       return this._http.get<ProductRequestFormDto>(PathConstant.API_ENDPOINT + `product-request/${id}`);
     }
+
+  update(payload: ProductRequestFormDto): Observable<any> {
+    return this._http.put<String>(PathConstant.API_ENDPOINT + 'product-request/edit', payload);
+  }
 }
