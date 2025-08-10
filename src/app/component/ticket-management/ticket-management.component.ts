@@ -46,7 +46,7 @@ export class TicketManagementComponent {
   }
 
   isAssignedUSer(user: string): boolean {
-    return sessionStorage.getItem('name') === user;
+    return localStorage.getItem('name') === user;
   }
 
   loadTickets() {

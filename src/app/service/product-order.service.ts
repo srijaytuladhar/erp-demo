@@ -19,7 +19,7 @@ export class ProductOrderService {
   createProductOrder(productOrderForm:ProductOrderFormDto){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'product-order/request',productOrderForm, {headers: headers})
   }
@@ -30,7 +30,7 @@ export class ProductOrderService {
   createGrn(id: number) {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
 
     const url = `${PathConstant.API_ENDPOINT}product-order/request/${id}`;

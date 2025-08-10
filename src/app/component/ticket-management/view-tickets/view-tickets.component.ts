@@ -79,7 +79,7 @@ export class ViewTicketsComponent implements OnInit {
   }
 
   getUsername(username: string): string {
-    if (sessionStorage.getItem('name') === username) {
+    if (localStorage.getItem('name') === username) {
       return 'You';
     } else {
       return username;
@@ -97,7 +97,7 @@ export class ViewTicketsComponent implements OnInit {
     )
   }
 
-  protected readonly sessionStorage = sessionStorage;
+  protected readonly localStorage = localStorage;
 
   showEditComment(comment: any) {
     const dialogRef = this.dialog.open(EditCommentComponent, {

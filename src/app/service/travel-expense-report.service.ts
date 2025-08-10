@@ -21,7 +21,7 @@ export class TravelExpenseReportService {
   createTravelExpense(travelExpense: TravelExpenseDto){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-expense/create',travelExpense, {headers: headers});
   }

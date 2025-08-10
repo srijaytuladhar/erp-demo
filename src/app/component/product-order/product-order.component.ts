@@ -102,7 +102,7 @@ export class ProductOrderComponent implements OnInit {
   }
 
   isLoggedInUser(): number {
-    return Number(sessionStorage.getItem("userId"));
+    return Number(localStorage.getItem("userId"));
   }
 
   isAssigned(productOrder: ProductOrderFormDto): boolean {
@@ -152,10 +152,10 @@ export class ProductOrderComponent implements OnInit {
   }
 
   isApproved(productOrder: ProductOrderFormDto): boolean {
-    console.log(sessionStorage.getItem('department') === 'Operations',
+    console.log(localStorage.getItem('department') === 'Operations',
       productOrder.status === 'APPROVED', productOrder.proceededToGrn, productOrder)
     return (
-      sessionStorage.getItem('department') === 'Operations' &&
+      localStorage.getItem('department') === 'Operations' &&
       productOrder.status === 'APPROVED' && productOrder.proceededToGrn !== true
     );
   }

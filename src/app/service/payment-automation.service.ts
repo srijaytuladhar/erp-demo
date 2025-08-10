@@ -21,7 +21,7 @@ export class PaymentAutomationService {
   verifyPayment(id: number){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'payment-automation/verify/' + id, {headers: headers});
   }
@@ -29,7 +29,7 @@ export class PaymentAutomationService {
   confirmPayment(id: number, payload: PaymentAutomationDto){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'payment-automation/check/' + id, payload, {headers: headers});
   }

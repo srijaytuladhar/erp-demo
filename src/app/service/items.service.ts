@@ -17,7 +17,7 @@ export class ItemsService {
   fetchAllItems() {
   // let headers = new HttpHeaders({
   //   'Content-Type': 'application/json',
-  //   'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+  //   'Authorization': 'Bearer ' + localStorage.getItem('token')
   // });
 
     return this._http.get<ItemsDto[]>(PathConstant.API_ENDPOINT + 'items');
@@ -27,7 +27,7 @@ s
   createItem(item: ItemsDto){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'items/creat-items',item, {headers: headers});
   }

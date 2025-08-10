@@ -69,7 +69,7 @@ export class LocalTransportFareClaimComponent implements OnInit{
   }
 
   isLoggedInUser(): number {
-    return Number(sessionStorage.getItem("userId"));
+    return Number(localStorage.getItem("userId"));
   }
 
   isAssigned(localTransportFareClaim: any): boolean {

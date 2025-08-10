@@ -68,7 +68,7 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
   }
 
   isLoggedInUser(): number {
-      return Number(sessionStorage.getItem("userId"));
+      return Number(localStorage.getItem("userId"));
   }
 
   isAssignedUser(localTransportFareClaim: LocalTransportFareClaimDto): boolean {

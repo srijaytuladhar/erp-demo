@@ -49,7 +49,7 @@ export class DashboardComponent implements OnInit {
   }
 
   fetchNotificationBadge() {
-    this.badge = JSON.parse(sessionStorage.getItem('badge') || '{}');
+    this.badge = JSON.parse(localStorage.getItem('badge') || '{}');
      this.tasks = [
       { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false, redirect: 'store-requisition' },
       { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan'},

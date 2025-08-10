@@ -80,7 +80,7 @@ export class UserCreateComponent implements OnInit {
   role: string = 'USER';
 
   ngOnInit(): void {
-    this.role = sessionStorage.getItem('role');
+    this.role = localStorage.getItem('role');
     if (this.role === 'ADMIN') {
       this.roles = [
         { id: 'USER', value: 'User' },

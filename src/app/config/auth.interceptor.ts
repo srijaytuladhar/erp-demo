@@ -21,8 +21,8 @@ export class AuthInterceptor implements HttpInterceptor {
     return next.handle(clonedRequest);
   }
 
-  // Get auth token (you can fetch from localStorage, sessionStorage, or another service)
+  // Get auth token (you can fetch from localStorage, localStorage, or another service)
   private getAuthToken(): string {
-    return sessionStorage.getItem('token') || ''; // Assuming you store the token in localStorage
+    return localStorage.getItem('token') || ''; // Assuming you store the token in localStorage
   }
 }

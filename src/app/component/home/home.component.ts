@@ -56,8 +56,8 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.name = sessionStorage.getItem('name');
-    const profileImage = sessionStorage.getItem('profileImage');
+    this.name = localStorage.getItem('name');
+    const profileImage = localStorage.getItem('profileImage');
     if(profileImage && profileImage !== 'null') {
       this.profileImageBase64 = profileImage;
     }
@@ -80,7 +80,7 @@ export class HomeComponent implements OnInit {
     this.dashboardService.fetchNotificationBadge().subscribe(
       res => {
         this.badge = res;
-        sessionStorage.setItem('badge', JSON.stringify(this.badge));
+        localStorage.setItem('badge', JSON.stringify(this.badge));
       }, err => {
 
       }
@@ -97,7 +97,7 @@ export class HomeComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(confirmed => {
       if (confirmed) {
-        sessionStorage.clear();
+        localStorage.clear();
         this.router.navigate(['/login']);
       }
     });
@@ -112,15 +112,15 @@ export class HomeComponent implements OnInit {
   }
 
   isSuperAdmin(): boolean {
-    return sessionStorage.getItem('role') === 'ADMIN' || sessionStorage.getItem('role') === 'SUPER_ADMIN';
+    return localStorage.getItem('role') === 'ADMIN' || localStorage.getItem('role') === 'SUPER_ADMIN';
   }
 
   isFinance(): boolean {
-    return this.isSuperAdmin() || sessionStorage.getItem('department')=== 'Finance';
+    return this.isSuperAdmin() || localStorage.getItem('department')=== 'Finance';
   }
 
   isOperationDepartment():boolean {
-    return sessionStorage.getItem('department')=== 'Operations' || this.isSuperAdmin();
+    return localStorage.getItem('department')=== 'Operations' || this.isSuperAdmin();
   }
 
 }

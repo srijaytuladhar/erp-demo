@@ -73,15 +73,15 @@ export class PaymentAutomationComponent {
   }
 
   isSuperAdmin(): boolean {
-    return sessionStorage.getItem('role') === 'ADMIN' || sessionStorage.getItem('role') === 'SUPER_ADMIN'; 
+    return localStorage.getItem('role') === 'ADMIN' || localStorage.getItem('role') === 'SUPER_ADMIN'; 
   }
 
   isFinance(): boolean {
-    return sessionStorage.getItem('department')=== 'Finance';
+    return localStorage.getItem('department')=== 'Finance';
   }
 
   isSubmittedByCurrentUser(id: number): boolean {
-    return Number(sessionStorage.getItem('userId')) === id;
+    return Number(localStorage.getItem('userId')) === id;
   }
 
   showVerify(payment: PaymentAutomationDto): boolean {

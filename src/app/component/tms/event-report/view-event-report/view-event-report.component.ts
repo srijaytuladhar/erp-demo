@@ -66,7 +66,7 @@ export class ViewEventReportComponent implements OnInit{
   }
 
   isLoggedInUser(): number {
-    return Number(sessionStorage.getItem("userId"));
+    return Number(localStorage.getItem("userId"));
   }
 
   isAssignedUser(eventReport: EventReportDto): boolean {

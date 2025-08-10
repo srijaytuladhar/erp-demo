@@ -73,7 +73,7 @@ export class EventReportComponent implements OnInit{
   }
 
   isLoggedInUser(): number {
-    return Number(sessionStorage.getItem("userId"));
+    return Number(localStorage.getItem("userId"));
   }
 
   isAssigned(eventReport: any): boolean {

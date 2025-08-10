@@ -17,14 +17,21 @@ export class AppComponent implements OnInit {
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
-        const currentUrl = event.urlAfterRedirects;
+        let currentUrl = event.urlAfterRedirects;
         if (currentUrl !== '/login') {
-          sessionStorage.setItem('currentUrl', currentUrl);
+          localStorage.setItem('currentUrl', currentUrl);
         }
-        let token = sessionStorage.getItem('token');
+        let token = localStorage.getItem('token');
 
         if (token === null || token === undefined) {
           this.router.navigate(['/login']);
+        } else {
+          console.log('routing....')
+          console.log(currentUrl)
+          if (currentUrl === '/login') {
+            currentUrl = '/home/dashboard';
+          }
+          this.router.navigate([currentUrl]);
         }
       });
   }

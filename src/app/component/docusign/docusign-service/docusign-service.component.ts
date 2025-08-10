@@ -90,7 +90,7 @@ export class DocusignServiceComponent {
     const buffer = await file.arrayBuffer();
     const uint8Array = new Uint8Array(buffer);
 
-    sessionStorage.setItem('pdf-bytes', JSON.stringify(Array.from(uint8Array)));
+    localStorage.setItem('pdf-bytes', JSON.stringify(Array.from(uint8Array)));
 
     console.log('✅ File uploaded, length:', uint8Array.length);
 
@@ -147,7 +147,7 @@ export class DocusignServiceComponent {
 
   bytesStr;
   async downloadPdf() {
-    this.bytesStr = sessionStorage.getItem('pdf-bytes');
+    this.bytesStr = localStorage.getItem('pdf-bytes');
     if (!this.bytesStr) {
       alert('Please upload a PDF first');
       return;

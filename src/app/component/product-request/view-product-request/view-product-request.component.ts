@@ -63,7 +63,7 @@ export class ViewProductRequestComponent implements OnInit {
   }
 
   isLoggedInUser(): number {
-    return Number(sessionStorage.getItem("userId"));
+    return Number(localStorage.getItem("userId"));
   }
 
   isAssignedUser(productRequest: ProductRequestFormDto): boolean {

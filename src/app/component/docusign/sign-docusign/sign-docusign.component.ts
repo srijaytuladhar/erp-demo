@@ -79,8 +79,8 @@ export class SignDocusignComponent {
     const nameTag = `[[NAME${this.docusignDto.position}]]`;
     const dateTag = `[[DATE${this.docusignDto.position}]]`;
 
-    const base64Signature = sessionStorage.getItem('signatureImage');
-    const name = sessionStorage.getItem('name') || '';
+    const base64Signature = localStorage.getItem('signatureImage');
+    const name = localStorage.getItem('name') || '';
     const date = new Date().toLocaleDateString();
 
     const replacementMap: { [tag: string]: string } = {

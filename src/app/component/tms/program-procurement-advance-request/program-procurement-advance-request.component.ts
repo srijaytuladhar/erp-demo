@@ -69,11 +69,11 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   }
 
   isAssignedMember(): number {
-    return Number(sessionStorage.getItem("userId"));
+    return Number(localStorage.getItem("userId"));
   }
 
   isLoggedInUser(): number {
-    return Number(sessionStorage.getItem("userId"));
+    return Number(localStorage.getItem("userId"));
   }
 
   isAssigned(programProcurementAdvanceRequest: any): boolean {

@@ -67,11 +67,11 @@ export class ViewStoreRequisitionComponent {
   }
 
   isLoggedInUser(): number {
-    return Number(sessionStorage.getItem("userId"));
+    return Number(localStorage.getItem("userId"));
   }
 
   isAssignedUser(storeRequisition: StoreRequisitionDto): boolean {
-    return this.isLoggedInUser() !== storeRequisition.submittedById && sessionStorage.getItem('department') === 'Operations' && storeRequisition.status === 'PENDING';
+    return this.isLoggedInUser() !== storeRequisition.submittedById && localStorage.getItem('department') === 'Operations' && storeRequisition.status === 'PENDING';
   }
 
   approveRejectAction(storeRequisition: StoreRequisitionDto) {

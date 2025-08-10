@@ -13,7 +13,7 @@ export class ActionService {
   acceptReject(payload: any, feature: string){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + sessionStorage.getItem('token'),
+      'Authorization': 'Bearer ' + localStorage.getItem('token'),
       'Feature': feature
     });
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-approval-plan/action',payload, {headers: headers});

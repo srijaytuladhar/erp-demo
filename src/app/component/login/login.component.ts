@@ -27,15 +27,15 @@ export class LoginComponent {
   login(username: string, password: string) {
     this.authService.login(username, password).subscribe(
       (res) => {
-        sessionStorage.setItem('token', res.token);
-        sessionStorage.setItem('role', res.role);
-        sessionStorage.setItem('name', res.name);
-        sessionStorage.setItem('userId', res.userId);
-        sessionStorage.setItem('department', res.department);
-        sessionStorage.setItem('profileImage', res.profileImage)
-        sessionStorage.setItem('signatureImage', res.signatureImage)
-        if (sessionStorage.getItem('currentUrl') && sessionStorage.getItem('currentUrl') !== '/login') {
-          this.router.navigate([sessionStorage.getItem('currentUrl')]);
+        localStorage.setItem('token', res.token);
+        localStorage.setItem('role', res.role);
+        localStorage.setItem('name', res.name);
+        localStorage.setItem('userId', res.userId);
+        localStorage.setItem('department', res.department);
+        localStorage.setItem('profileImage', res.profileImage)
+        localStorage.setItem('signatureImage', res.signatureImage)
+        if (localStorage.getItem('currentUrl') && localStorage.getItem('currentUrl') !== '/login') {
+          this.router.navigate([localStorage.getItem('currentUrl')]);
         } else {
           this.router.navigate(['/home/dashboard']);
         } 

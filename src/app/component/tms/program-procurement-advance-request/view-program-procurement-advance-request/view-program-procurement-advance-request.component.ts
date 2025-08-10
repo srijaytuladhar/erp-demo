@@ -72,7 +72,7 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
   }
 
   isLoggedInUser(): number {
-      return Number(sessionStorage.getItem("userId"));
+      return Number(localStorage.getItem("userId"));
     }
   
     isAssignedUser(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto): boolean {

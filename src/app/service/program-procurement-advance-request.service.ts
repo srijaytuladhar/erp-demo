@@ -21,7 +21,7 @@ export class ProgramProcurementAdvanceRequestService {
   createProgramProcurementAdvanceRequest(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'program-procurement-advance-request/create',programProcurementAdvanceRequest, {headers: headers});
   }
