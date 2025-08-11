@@ -43,7 +43,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
   private buildForm(): void {
     this.travelExpenseForm = this.fb.group({
       name: ['', Validators.required],
-      remarks: ['', Validators.required],
+      remarks: ['', null],
       designation: ['', Validators.required],
       travelStartDate: [null, Validators.required],
       travelEndDate: [null, Validators.required],

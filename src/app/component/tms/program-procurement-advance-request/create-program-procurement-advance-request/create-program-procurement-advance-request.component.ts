@@ -49,7 +49,7 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
       accountNumber: ['', null],
       expenses: this.fb.array([]),
       assignedTeamMember:[null],
-      remarks: ['', Validators.required],
+      remarks: ['', null],
     });
     this.addExpense();
   }

@@ -84,7 +84,7 @@ export class RequestTravelApprovalPlanComponent {
       lodgin: this.fb.array([]),
       vehicleSection: this.fb.array([]),
       assignedTeamMember:[null],
-      remarks: ['', Validators.required]
+      remarks: ['', null]
     }, { validators: this.dateRangeValidator });
 
     this.projectService.fetchAllActiveProject().subscribe(
