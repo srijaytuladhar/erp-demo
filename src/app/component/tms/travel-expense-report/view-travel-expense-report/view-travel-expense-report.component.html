@@ -6,7 +6,7 @@
     <h4 class="mb-5 text-center text"><u>TRAVEL EXPENSE DETAILS</u></h4>
     <div class="container">
         <p>Name: <b>{{travelExpense.name}}</b></p>
-        <p class="mt-2">Designation: <b>{{travelExpense.designation}}</b></p> 
+        <p class="mt-2">Designation: <b>{{travelExpense.designation}}</b></p>
         <p class="mt-2">Travel Dates: <b>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</b></p>
         <p class="mt-2">Purpose: <b>{{travelExpense.purpose}}</b></p>
         <p class="mt-2">Remarks: <b>{{travelExpense.remarks ? travelExpense.remarks : 'N/A'}}</b></p>
@@ -19,6 +19,8 @@
                 <table class="table table-bordered">
                 <thead>
                     <tr>
+                    <th>Project Name</th>
+                    <th>Budget Line</th>
                     <th>From</th>
                     <th>To</th>
                     <th>No. of Nights</th>
@@ -31,6 +33,8 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let accommodation of travelExpense.accommodations">
+                        <td>{{accommodation.projectName}}</td>
+                        <td>{{accommodation.budgetLine}}</td>
                         <td>{{ accommodation.accomodationStartDate }}</td>
                         <td>{{ accommodation.accomodationEndDate }}</td>
                         <td class="rhs">{{ accommodation.noOfNights }}</td>
@@ -41,7 +45,7 @@
                         <td>{{ accommodation.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
-                        <td colspan="4" class="text-right">Accomodation Total:</td>
+                        <td colspan="6" class="text-right">Accomodation Total:</td>
                         <td class="rhs">{{ accommodationTotal | number:'1.2-2' }}</td>
                         <td></td>
                         <td class="rhs">{{ accommodationGrandTotal | number:'1.2-2' }}</td>
@@ -57,6 +61,8 @@
                 <table class="table table-bordered">
                 <thead>
                     <tr>
+                    <th>Project Name</th>
+                    <th>Budget Line</th>
                     <th>Start Date</th>
                     <th>End Date</th>
                     <th>From</th>
@@ -70,6 +76,8 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let perDiem of travelExpense.perDiems">
+                        <td>{{ perDiem.projectName }}</td>
+                        <td>{{ perDiem.budgetLine }}</td>
                         <td>{{ perDiem.perDiemStartDate }}</td>
                         <td>{{ perDiem.perDiemEndDate }}</td>
                         <td>{{ perDiem.fromLocation }}</td>
@@ -81,7 +89,7 @@
                         <td class="rhs">{{ perDiem.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
-                        <td colspan="7" class="text-right">Per Diem Total:</td>
+                        <td colspan="9" class="text-right">Per Diem Total:</td>
                         <td class="rhs">{{ perDiemTotal | number:'1.2-2' }}</td>
                     </tr>
                 </tbody>
@@ -94,6 +102,8 @@
                 <table class="table table-bordered">
                 <thead>
                     <tr>
+                    <th>Project Name</th>
+                    <th>Budget Line</th>
                     <th>Date</th>
                     <th>From</th>
                     <th>To</th>
@@ -104,6 +114,8 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let transportation of travelExpense.transportations">
+                        <td>{{ transportation.projectName }}</td>
+                        <td>{{ transportation.budgetLine }}</td>
                         <td>{{ transportation.date }}</td>
                         <td>{{ transportation.fromLocation }}</td>
                         <td>{{ transportation.toLocation }}</td>
@@ -112,7 +124,7 @@
                         <td>{{ transportation.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
-                        <td colspan="4" class="text-right">Transportation Total:</td>
+                        <td colspan="6" class="text-right">Transportation Total:</td>
                         <td class="rhs">{{ transportationTotal | number:'1.2-2' }}</td>
                     </tr>
                 </tbody>
@@ -125,6 +137,8 @@
                 <table class="table table-bordered">
                 <thead>
                     <tr>
+                    <th>Project Name</th>
+                    <th>Budget Line</th>
                     <th>Date</th>
                     <th>Purpose</th>
                     <th>Quantity</th>
@@ -135,6 +149,8 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let expense of travelExpense.otherExpenses">
+                        <td>{{ expense.projectName }}</td>
+                        <td>{{ expense.budgetLine }}</td>
                         <td>{{ expense.date }}</td>
                         <td>{{ expense.purpose }}</td>
                         <td class="rhs">{{ expense.quantity | number:'1.2-2' }}</td>
@@ -143,7 +159,7 @@
                         <td>{{ expense.remarks }}</td>
                     </tr>
                     <tr style="font-weight: bold;">
-                        <td colspan="4" class="text-right">Other Expenses Total:</td>
+                        <td colspan="6" class="text-right">Other Expenses Total:</td>
                         <td class="rhs">{{ otherExpenseTotal | number:'1.2-2' }}</td>
                     </tr>
                 </tbody>
