@@ -77,7 +77,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
   addAccommodation() {
     this.accommodations.push(this.fb.group({
       projectName: ['', Validators.required],
-      budgetLine: ['', Validators.required],
+      budgetLine: ['', null],
       accomodationStartDate: [null, Validators.required],
       accomodationEndDate: [null, Validators.required],
       ratePerNight: [0, Validators.required],
@@ -93,7 +93,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
   addPerDiem() {
     this.perDiems.push(this.fb.group({
       projectName: ['', Validators.required],
-      budgetLine: ['', Validators.required],
+      budgetLine: ['', null],
       perDiemStartDate: [null, Validators.required],
       perDiemEndDate: [null, Validators.required],
       fromLocation: ['', Validators.required],
@@ -111,7 +111,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
   addTransportation() {
     this.transportations.push(this.fb.group({
       projectName: ['', Validators.required],
-      budgetLine: ['', Validators.required],
+      budgetLine: ['', null],
       date: [null, Validators.required],
       fromLocation: ['', Validators.required],
       toLocation: ['', Validators.required],
@@ -128,7 +128,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
   addOtherExpense() {
     this.otherExpenses.push(this.fb.group({
       projectName: ['', Validators.required],
-      budgetLine: ['', Validators.required],
+      budgetLine: ['', null],
       date: ['', Validators.required],
       purpose: [''],
       quantity: [0, Validators.required],
