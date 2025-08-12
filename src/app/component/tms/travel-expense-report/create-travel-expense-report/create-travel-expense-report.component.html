@@ -50,7 +50,22 @@
       <h3>Accommodation</h3>
       <div formArrayName="accommodations">
         <div *ngFor="let acc of accommodations.controls; let i = index" [formGroupName]="i" class="entry-row">
-            <mat-form-field class="mt-2 mb-3">
+
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Budget Line</mat-label>
+            <input matInput type="text" placeholder="Enter budget line" formControlName="budgetLine">
+          </mat-form-field> <br>
+
+          <mat-form-field class="mt-2 mb-3">
               <mat-label>Accomodation Date Range</mat-label>
               <mat-date-range-input [rangePicker]="picker">
                 <input matStartDate placeholder="Start date" formControlName="accomodationStartDate">
@@ -92,7 +107,22 @@
       <h3>Per Diem</h3>
       <div formArrayName="perDiems">
         <div *ngFor="let pd of perDiems.controls; let i = index" [formGroupName]="i" class="entry-row">
-            <mat-form-field class="mt-2 mb-3">
+
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Budget Line</mat-label>
+            <input matInput type="text" placeholder="Enter budget line" formControlName="budgetLine">
+          </mat-form-field> <br>
+
+          <mat-form-field class="mt-2 mb-3">
               <mat-label>Per Diem Date Range</mat-label>
               <mat-date-range-input [rangePicker]="picker">
                 <input matStartDate placeholder="Start date" formControlName="perDiemStartDate">
@@ -140,7 +170,21 @@
       <h3>Transportation</h3>
       <div formArrayName="transportations">
         <div *ngFor="let trans of transportations.controls; let i = index" [formGroupName]="i" class="entry-row">
-            <mat-form-field>
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Budget Line</mat-label>
+            <input matInput type="text" placeholder="Enter budget line" formControlName="budgetLine">
+          </mat-form-field> <br>
+
+          <mat-form-field>
                 <mat-label>Select a date</mat-label>
                 <input matInput [matDatepicker]="picker" formControlName="date" readonly>
                 <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
@@ -189,7 +233,21 @@
       <h3>Other Expenses (Fuel, Parking, Stationery, etc.)</h3>
       <div formArrayName="otherExpenses">
         <div *ngFor="let others of otherExpenses.controls; let i = index" [formGroupName]="i" class="entry-row">
-            <mat-form-field>
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Budget Line</mat-label>
+            <input matInput type="text" placeholder="Enter budget line" formControlName="budgetLine">
+          </mat-form-field> <br>
+
+          <mat-form-field>
                 <mat-label>Select a date</mat-label>
                 <input matInput [matDatepicker]="picker" formControlName="date" readonly>
                 <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>

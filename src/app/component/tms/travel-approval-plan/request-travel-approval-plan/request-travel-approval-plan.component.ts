@@ -99,55 +99,6 @@ export class RequestTravelApprovalPlanComponent {
   get lodgin() { return this.travelApprovalPlanForm.get('lodgin') as FormArray; }
   get vehicleSection() { return this.travelApprovalPlanForm.get('vehicleSection') as FormArray; }
 
-  // dateRangeValidator(formGroup: AbstractControl): ValidationErrors | null {
-  //   const travelStartControl = formGroup.get('travelStartDate');
-  //   const travelEndControl = formGroup.get('travelEndDate');
-  //   const lodgingStartControl = formGroup.get('lodgingStartDate');
-  //   const lodgingEndControl = formGroup.get('lodgingEndDate');
-  //   const vehicleStartControl = formGroup.get('vehicleStartDate');
-  //   const vehicleEndControl = formGroup.get('vehicleEndDate');
-  //
-  //   const parseDate = (value: any): Date | null => {
-  //     if (!value) return null;
-  //     const d = new Date(value);
-  //     return isNaN(d.getTime()) ? null : d;
-  //   };
-  //
-  //   const travelStart = parseDate(travelStartControl?.value);
-  //   const travelEnd = parseDate(travelEndControl?.value);
-  //   const lodgingStart = parseDate(lodgingStartControl?.value);
-  //   const lodgingEnd = parseDate(lodgingEndControl?.value);
-  //   const vehicleStart = parseDate(vehicleStartControl?.value);
-  //   const vehicleEnd = parseDate(vehicleEndControl?.value);
-  //
-  //   const today = new Date();
-  //   today.setHours(0, 0, 0, 0);
-  //
-  //   // Clear previous errors
-  //   travelStartControl?.setErrors(null);
-  //   lodgingStartControl?.setErrors(null);
-  //   vehicleStartControl?.setErrors(null);
-  //
-  //   if (travelStart && travelStart < today) {
-  //     travelStartControl?.setErrors({ pastDate: 'Travel date range must be in the future.' });
-  //   }
-  //
-  //   if (
-  //     travelStart && travelEnd && lodgingStart && lodgingEnd &&
-  //     (lodgingStart < travelStart || lodgingEnd > travelEnd)
-  //   ) {
-  //     lodgingStartControl?.setErrors({ outOfTravelRange: 'Lodging dates must be within the travel date range.' });
-  //   }
-  //
-  //   if (
-  //     travelStart && travelEnd && vehicleStart && vehicleEnd &&
-  //     (vehicleStart < travelStart || vehicleEnd > travelEnd)
-  //   ) {
-  //     vehicleStartControl?.setErrors({ outOfTravelRange: 'Vehicle dates must be within the travel date range.' });
-  //   }
-  //
-  //   return null;
-  // }
 
   dateRangeValidator(formGroup: AbstractControl): ValidationErrors | null {
     const travelArray = formGroup.get('travel') as FormArray;

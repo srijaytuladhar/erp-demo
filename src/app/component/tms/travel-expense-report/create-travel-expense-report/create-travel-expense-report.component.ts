@@ -16,28 +16,39 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
+import {ProjectService} from '../../../../service/project.service';
+import {ProjectDto} from '../../../../model/project-dto';
 
 @Component({
   selector: 'app-create-travel-expense-report',
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-travel-expense-report.component.html',
   styleUrl: './create-travel-expense-report.component.css',
-  providers: [provideNativeDateAdapter(), TravelExpenseReportService, UtilService, DialogUtilService]
+  providers: [provideNativeDateAdapter(),ProjectService, TravelExpenseReportService, UtilService, DialogUtilService]
 })
 export class CreateTravelExpenseReportComponent implements OnInit{
   travelExpenseForm: FormGroup;
   teamMembers: any[] = [];
+  projectList: ProjectDto[] = [];
 
   constructor(
     private fb: FormBuilder,
     private util: UtilService,
     private router: Router,
     private dialogUtilService: DialogUtilService,
-    private travelExpenseReportService: TravelExpenseReportService
+    private travelExpenseReportService: TravelExpenseReportService,
+    private projectService: ProjectService
   ) {}
 
   ngOnInit(): void {
     this.buildForm();
+    this.projectService.fetchAllActiveProject().subscribe(
+      res => {
+        this.projectList = res;
+      }, err => {
+        this.util.toastr(err.error.message, true);
+      }
+    );
   }
 
   private buildForm(): void {
@@ -65,6 +76,8 @@ export class CreateTravelExpenseReportComponent implements OnInit{
 
   addAccommodation() {
     this.accommodations.push(this.fb.group({
+      projectName: ['', Validators.required],
+      budgetLine: ['', Validators.required],
       accomodationStartDate: [null, Validators.required],
       accomodationEndDate: [null, Validators.required],
       ratePerNight: [0, Validators.required],
@@ -79,6 +92,8 @@ export class CreateTravelExpenseReportComponent implements OnInit{
 
   addPerDiem() {
     this.perDiems.push(this.fb.group({
+      projectName: ['', Validators.required],
+      budgetLine: ['', Validators.required],
       perDiemStartDate: [null, Validators.required],
       perDiemEndDate: [null, Validators.required],
       fromLocation: ['', Validators.required],
@@ -95,6 +110,8 @@ export class CreateTravelExpenseReportComponent implements OnInit{
 
   addTransportation() {
     this.transportations.push(this.fb.group({
+      projectName: ['', Validators.required],
+      budgetLine: ['', Validators.required],
       date: [null, Validators.required],
       fromLocation: ['', Validators.required],
       toLocation: ['', Validators.required],
@@ -110,6 +127,8 @@ export class CreateTravelExpenseReportComponent implements OnInit{
 
   addOtherExpense() {
     this.otherExpenses.push(this.fb.group({
+      projectName: ['', Validators.required],
+      budgetLine: ['', Validators.required],
       date: ['', Validators.required],
       purpose: [''],
       quantity: [0, Validators.required],
