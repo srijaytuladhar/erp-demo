@@ -120,7 +120,8 @@ export class HomeComponent implements OnInit {
   }
 
   isOperationDepartment():boolean {
-    return localStorage.getItem('department')=== 'Operations' || this.isSuperAdmin();
+    let department = localStorage.getItem('department');
+    return department === 'Operations' || department === 'Finance' || this.isSuperAdmin();
   }
 
 }

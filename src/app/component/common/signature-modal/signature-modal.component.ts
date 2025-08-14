@@ -53,7 +53,7 @@ export class SignatureModalComponent{
       res => { 
           this.teamMembers = res;
           if (this.data.department) {
-            this.teamMembers = res.filter(member => member.department === this.data.department);
+            this.teamMembers = res.filter(member => (member.department === this.data.department[0] || member.department === this.data.department[1]));
           }
       }, err => {
 

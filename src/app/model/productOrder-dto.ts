@@ -31,6 +31,8 @@ export class ProductOrderFormDto{
     approvedDate?: string;
 
     rejectedRemarks?: string;
+
+    department: string[];
 }
 
 export class ProductDto{

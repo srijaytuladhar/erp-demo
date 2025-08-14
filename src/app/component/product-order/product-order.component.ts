@@ -69,8 +69,8 @@ export class ProductOrderComponent implements OnInit {
               submittedById: entry.submittedById,
               grandTotal: entry.grandTotal,
               proceededToGrn: entry.proceededToGrn,
-              products:[]
-
+              products:[],
+              department:[]
             });
           }
           const product: ProductDto={
@@ -110,6 +110,7 @@ export class ProductOrderComponent implements OnInit {
   }
 
   approveRejectAction(productOrder: ProductOrderFormDto) {
+    productOrder.department = ['Operations', 'Finance'];
     this.dialogUtilService.accept(productOrder, 'PRODUCT_ORDER').subscribe(
       result => {
         if (result) {

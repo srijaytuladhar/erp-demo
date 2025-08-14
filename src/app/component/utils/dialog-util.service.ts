@@ -28,8 +28,12 @@ export class DialogUtilService {
     const assignMemberForm = this.fb.group({
       assignedTeamMember: [null]
     });
+    let department = null;
+    if (detail.department) {
+      department = detail.department;
+    }
     return new Observable<boolean>((observer) => {
-    this.openSignatureDialog(assignMemberForm,'assignedTeamMember', false, detail.stage, true).subscribe(res => {
+    this.openSignatureDialogWithDepartment(assignMemberForm,'assignedTeamMember', false, detail.stage, true, null, department).subscribe(res => {
       if (!res.isApprove) {
         const payload = {
           ...assignMemberForm.value,
@@ -71,7 +75,7 @@ export class DialogUtilService {
   });
   }
 
-   openSignatureDialogWithDepartment(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean, hideAssignStep: boolean = false, department: string): Observable<any> {
+   openSignatureDialogWithDepartment(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean, hideAssignStep: boolean = false, department: string[]): Observable<any> {
     const dialogRef = this.dialog.open(SignatureModalComponent, {
       width: '500px',
       scrollStrategy: this.overlay.scrollStrategies.noop(),
