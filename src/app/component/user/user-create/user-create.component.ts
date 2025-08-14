@@ -59,6 +59,8 @@ export class UserCreateComponent implements OnInit {
 
   ];
 
+  location: any[] = [];
+
   constructor(
     private fb: FormBuilder,
     private router: Router,
@@ -74,6 +76,7 @@ export class UserCreateComponent implements OnInit {
       fullName: ['', Validators.required],
       department: ['', Validators.required],
       role: ['', Validators.required],
+      location: ['', Validators.required],
     });
   }
 
@@ -86,6 +89,12 @@ export class UserCreateComponent implements OnInit {
         { id: 'USER', value: 'User' },
       ];
     }
+
+    this.userServices.fetchDropdown().subscribe(
+      res => {
+        this.location = res;
+      }
+    )
     //   this.userServices.getRoles().subscribe({
     //   next: (data) => this.roles = data,
     //   error: () => this.util.toastr('Failed to load roles', true)

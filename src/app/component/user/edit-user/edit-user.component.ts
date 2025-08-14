@@ -40,6 +40,9 @@ export class EditUserComponent implements OnInit{
     { id: 6, value: 'Line Manager' }
 
   ];
+
+  location: any[] = [];
+
 constructor(
   private fb:FormBuilder,
   private userService:UsersService,
@@ -61,6 +64,7 @@ constructor(
         email:['',Validators.required],
         department: ['', Validators.required],
         role: ['', Validators.required],
+        location: ['', Validators.required],
       });
 
       this.route.paramMap.subscribe(params=>{
@@ -70,6 +74,12 @@ constructor(
           this.loadUserData(this.Id);
         }
       });
+
+      this.userService.fetchDropdown().subscribe(
+        res => { 
+          this.location = res;
+        }
+      )
   }
 
   loadUserData(id:number){

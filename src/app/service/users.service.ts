@@ -13,6 +13,10 @@ export class UsersService {
   constructor(private _http:HttpClient) { }
 
 
+  fetchDropdown() {
+    return this._http.get<any[]>(PathConstant.API_ENDPOINT + 'dropdown/fetch');
+  }
+
   fetchAllUsers() {
       return this._http.get<UsersDto[]>(PathConstant.API_ENDPOINT + 'users');
     }

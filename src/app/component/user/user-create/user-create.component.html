@@ -46,6 +46,15 @@
     </mat-form-field><br>
 
     <mat-form-field>
+      <mat-label>Location</mat-label>
+        <mat-select formControlName="location">
+          <mat-option *ngFor="let role of location" [value]="role">
+            {{ role }}
+          </mat-option>
+        </mat-select>
+    </mat-form-field><br>
+
+    <mat-form-field>
       <mat-label>Roles</mat-label>
         <mat-select formControlName="role">
           <mat-option *ngFor="let role of roles" [value]="role.id">
