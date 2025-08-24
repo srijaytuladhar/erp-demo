@@ -53,6 +53,10 @@ export class PaymentAutomationComponent {
       }
     );
   }
+  
+  replaceUnderscore(val: string) {
+    return val.replaceAll('_', ' ');
+  }
 
   route(payment: any) {
     if (payment.feature === 'TRAVEL_APPROVAL_PLAN') {

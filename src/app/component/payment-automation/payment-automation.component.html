@@ -44,7 +44,7 @@
                         </mat-menu>
                     </td>
                     <td>{{ payment.id }}</td>
-                    <td>{{ payment.feature }}</td>
+                    <td>{{ payment.feature ? replaceUnderscore(payment.feature) : 'N/A' }}</td>
                     <td>{{ payment.erpType }}</td>
                     <td>{{ payment.submittedBy }}</td>
                     <td><span class="badge {{payment.status === 'APPROVED' ? 'bg-success' : payment.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{payment.status}}</span></td>
