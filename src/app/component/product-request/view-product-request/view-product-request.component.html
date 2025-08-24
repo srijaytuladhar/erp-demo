@@ -11,6 +11,7 @@
         <p> Name of the Project: <b>{{productRequest?.nameOfProject}}</b></p>
         <p>Purpose: <b>{{productRequest?.purpose}}</b></p>
         <p>Date of Requirement : <b>{{productRequest?.dateOfRequirement}}</b></p>
+        <p>BudgetLine : <b>{{productRequest?.budgetLine ? productRequest?.budgetLine : 'N/A'}}</b></p>
       
         <table class="table mt-4" style="border: 2px solid ;">
             <thead>
@@ -18,6 +19,7 @@
                 <th scope="col">SN</th>
                 <th scope="col">Items</th>
                 <th scope="col">Quality/Specification</th>
+                <th scope="col">BudgetLine</th>
                 <th scope="col">Quantity</th>
                 <th scope="col">Rate</th>
                 <th scope="col">Total Amount </th>
@@ -30,6 +32,7 @@
                   <td>{{ i +1 }}</td>
                   <td>{{item.items}}</td>
                   <td>{{item.specification}}</td>
+                  <td>{{item.budgetLine ? item.budgetLine : 'N/A'}}</td>
                   <td class="rhs">{{item.quantity | number:'1.2-2'}}</td>
                   <td class="rhs">{{item.rate | number:'1.2-2' }}</td>
                   <td class="rhs">{{item.totalAmount | number:'1.2-2'}}</td>

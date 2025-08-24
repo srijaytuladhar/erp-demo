@@ -65,6 +65,7 @@ export class EditProductRequestComponent implements OnInit {
       nameOfProject: ['', Validators.required],
       purpose: ['', Validators.required],
       dateOfRequirement: [null, Validators.required],
+      budgetLine: ['', null],
       items: this.fb.array([this.createItemGroup()])
     });
 
@@ -119,7 +120,8 @@ export class EditProductRequestComponent implements OnInit {
           id: data.id,
           nameOfProject: data.nameOfProject,
           purpose: data.purpose,
-          dateOfRequirement: data.dateOfRequirement
+          dateOfRequirement: data.dateOfRequirement,
+          budgetLine: data.budgetLine
         });
       },
       () => {

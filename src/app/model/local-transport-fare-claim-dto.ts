@@ -40,4 +40,5 @@ export interface PerTransportDto {
   toLocation: string;
   amount: number;
   date: Date;
+  remarks: string;
 }

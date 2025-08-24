@@ -107,7 +107,8 @@ addProductDetails():void{
     items:['',Validators.required],
     specification:['',Validators.required],
     quantity:['', Validators.required],
-    rate:['', Validators.required]  
+    rate:['', Validators.required],  
+    budgetLine:['', null]  
   });
   this.items.push(productList);
 }

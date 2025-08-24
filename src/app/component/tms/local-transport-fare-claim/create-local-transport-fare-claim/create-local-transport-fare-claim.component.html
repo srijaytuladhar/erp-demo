@@ -64,6 +64,11 @@
                    formControlName="amount"
                    (focus)="clearZeroOnFocus(pd.get('amount'))">
           </mat-form-field><br>
+          
+          <mat-form-field>
+            <mat-label>Remarks</mat-label>
+            <input matInput type="text" placeholder="Enter Remarks" formControlName="remarks">
+          </mat-form-field><br>
 
           <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeperTransfers(i)">
             <mat-icon>delete</mat-icon>

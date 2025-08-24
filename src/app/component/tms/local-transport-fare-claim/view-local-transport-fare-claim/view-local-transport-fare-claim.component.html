@@ -29,6 +29,7 @@
                 <th>Date</th>
                 <th>From Location</th>
                 <th>To Location</th>
+                <th>Remarks</th>
                 <th>Amount</th>
               </tr>
               </thead>
@@ -37,6 +38,7 @@
                 <td>{{ perTrans.date }}</td>
                 <td>{{ perTrans.fromLocation }}</td>
                 <td>{{ perTrans.toLocation }}</td>
+                <td>{{ perTrans.remarks ? perTrans.remarks : 'N/A' }}</td>
                 <td class="rhs">{{ perTrans.amount  | number:'1.2-2' }}</td>
               </tr>
               <tr style="font-weight: bold;">

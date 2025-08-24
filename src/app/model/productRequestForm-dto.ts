@@ -23,6 +23,7 @@ export class ProductRequestFormDto{
     approvedDate?: string;
 
     rejectedRemarks?: string;
+    budgetLine?: string;
 }
 
 export class ItemsDto{

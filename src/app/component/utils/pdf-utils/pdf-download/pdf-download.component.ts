@@ -10,45 +10,56 @@ import jsPDF from 'jspdf';
 })
 export class PdfDownloadComponent {
 
-  public convertToPDF(id: string): void {
-    // Target the div by ID
-    // Target the div by ID
-    const content = document.getElementById(id);   
-    const originalBackground = content.style.backgroundImage;
-    const originalBorder = content.style.border;
+public convertToPDF(id: string): void {
+  const content = document.getElementById(id);   
+  if (!content) return;
 
-    if (content) {
-      content.style.backgroundImage = 'none';
-      content.style.border = 'none';
-      // Use html2canvas to capture the content as an image
-      html2canvas(content).then((canvas) => {
-        // Initialize jsPDF
-        const pdf = new jsPDF();
+  const originalBackground = content.style.backgroundImage;
+  const originalBorder = content.style.border;
 
-        // Convert the canvas to image data
-        const imgData = canvas.toDataURL('image/png');
+  content.style.backgroundImage = 'none';
+  content.style.border = 'none';
 
-        // Get the width and height of the canvas in pixels
-        const canvasWidth = canvas.width;
-        const canvasHeight = canvas.height;
+  html2canvas(content, { scale: 2 }).then((canvas) => {
+    const imgData = canvas.toDataURL('image/jpeg', 0.9);
 
-        // Convert canvas dimensions from pixels to millimeters (1px = 0.264583mm)
-        const pdfWidth = 595 * 0.264583; // Width in mm
-        const pdfHeight = 842 * 0.264583; // Height in mm
+    const pdf = new jsPDF('p', 'mm', 'a4');
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = pdf.internal.pageSize.getHeight();
 
-        // Set the PDF page size to match the content's size
-        pdf.internal.pageSize.width = pdfWidth;
-        pdf.internal.pageSize.height = pdfHeight;  
-        // Add the image to the PDF (Top-left corner at 0,0, with the width and height of the div)
-        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-        content.style.backgroundImage = originalBackground;
-        content.style.border = originalBorder;
+    // Scale canvas to fit PDF width
+    const imgWidth = pdfWidth;
+    const imgHeight = (canvas.height * pdfWidth) / canvas.width;
 
-        // Save the generated PDF
-        pdf.save('generated-file.pdf');
-      });
+    let heightLeft = imgHeight;
+    let position = 0;
 
-    // const content = document.getElementById(id);
+    // First page
+    pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+    heightLeft -= pdfHeight;
+
+    // Additional pages
+    while (heightLeft > 0) {
+      position -= pdfHeight;
+      pdf.addPage();
+      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pdfHeight;
+    }
+
+    const totalPages = (pdf as any).internal?.getNumberOfPages?.() ?? 1;
+    if (totalPages > 1) {
+      (pdf as any).deletePage?.(totalPages);
+    }
+
+    // Restore styles
+    content.style.backgroundImage = originalBackground;
+    content.style.border = originalBorder;
+
+    pdf.save('generated-file.pdf');
+  });
+}
+}
+// const content = document.getElementById(id);
     // const originalBackground = content.style.backgroundImage;
     // const originalBorder = content.style.border;
 
@@ -116,6 +127,3 @@ export class PdfDownloadComponent {
 
     //     pdf.save('generated-file.pdf');
     //   });
-    }
-  }
-}

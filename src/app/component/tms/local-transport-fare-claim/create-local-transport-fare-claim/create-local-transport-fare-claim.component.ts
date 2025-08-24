@@ -77,8 +77,8 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
       fromLocation: ['', Validators.required],
       toLocation: ['', Validators.required],
       amount: [0, Validators.required],
-      date: ['', Validators.required]
-
+      date: ['', Validators.required],
+      remarks: ['', null]
     }));
   }
 
