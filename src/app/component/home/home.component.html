@@ -81,6 +81,10 @@
           <mat-icon class="text-danger">exit_to_app</mat-icon>
           <span class="text-danger">Logout</span>
         </button>
+        <button mat-menu-item (click)="supportLink()">
+          <mat-icon>headset_mic</mat-icon>
+          <span>Contact Support</span>
+        </button>
       </mat-menu>
       <div class="content">
         <router-outlet></router-outlet>

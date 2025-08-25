@@ -35,7 +35,8 @@ export class TicketManagementComponent {
       description: ['', Validators.required],
       assignedTo: [''],
       dueDate: [''],
-      attachmentUrl: ['']
+      attachmentUrl: [''],
+      budgetLine: ['']
     });
     this.loadTickets();
     this.minDate = new Date(); // today's date

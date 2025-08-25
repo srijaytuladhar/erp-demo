@@ -107,6 +107,10 @@ export class HomeComponent implements OnInit {
     this.router.navigate(['/home/profile']);
   }
 
+  supportLink() {
+    window.open('https://drive.google.com/drive/folders/1VxQP5NHJzPI_stgXiMP11nuVIaa2CPPC', '_blank');
+  }
+
   route(uri: string) {
     this.router.navigate([uri]);
   }
