@@ -35,6 +35,70 @@
       [multiple]="false">
     </app-projects><br>
 
+    <!-- ========================================================================================================== -->
+    <mat-checkbox formControlName="personalVehicle">*Only If you are using personal vehicle</mat-checkbox><br>
+    <div *ngIf="localTransportFareClaimForm.get('personalVehicle')?.value === true" hidden>
+      <mat-form-field>
+        <mat-label>Select a date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="pvDate" readonly>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field><br>
+      <mat-form-field appearance="outline">
+        <mat-label>Pick IN time</mat-label>
+        <input matInput type="time" formControlName="inTime">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Pick OUT time</mat-label>
+        <input matInput type="time" formControlName="inTime">
+      </mat-form-field><br>
+      <mat-form-field>
+          <mat-label>From</mat-label>
+          <input matInput type="text" placeholder="Enter From" formControlName="purposeOfVisit">
+      </mat-form-field><br>
+      <mat-form-field>
+          <mat-label>To</mat-label>
+          <input matInput type="text" placeholder="Enter To" formControlName="purposeOfVisit">
+      </mat-form-field><br>
+      <mat-radio-group formControlName="wheelers"   (change)="onRadioChange()">
+        <mat-radio-button value="2">2 Wheeler</mat-radio-button>
+        <mat-radio-button value="4" style="margin-left: 40px;">4 Wheeler</mat-radio-button>
+      </mat-radio-group><br>
+      <h4>Odometer Reading: </h4>
+      <p *ngIf="distanceTravelled < 0" class="text-danger" style="font-weight: bolder;"><i>* Start distance cannot be greater than End distance</i></p>
+      <mat-form-field>
+          <mat-label>Start (in kms)</mat-label>
+          <input matInput type="number" placeholder="Enter Km" formControlName="startKms" (input)="onKmChange()">
+      </mat-form-field><br>
+      <mat-form-field>
+          <mat-label>End (in kms)</mat-label>
+          <input matInput type="number" placeholder="Enter Km" formControlName="endKms" (input)="onKmChange()">
+      </mat-form-field><br>
+      <mat-card style="width: 400px;" class="mb-4">
+        <mat-card-header>
+          <mat-card-title *ngIf="distanceTravelled >= 0"><u>Travel Calculations: </u></mat-card-title>
+          <!-- <mat-card-subtitle>Software Engineer</mat-card-subtitle> -->
+        </mat-card-header>
+
+        <mat-card-content *ngIf="distanceTravelled >= 0">
+          <p class="mt-2">
+            <i>Base price per km for 2 wheeler = Rs. 14</i><br>
+            <i>Base price per km for 4 wheeler = Rs. 55<hr></i>
+            Distance Travelled (in kms): {{distanceTravelled}} km<br>
+            <span class="{{isTwoWheelers ? 'text-success': ''}}">For 2 wheeler: Rs. {{totalAmountForTravelTwo}}</span><br>
+            <span class="{{!isTwoWheelers ? 'text-success': ''}}">For 4 wheeler: Rs. {{totalAmountForTravelFour}}</span>
+          </p>
+        </mat-card-content>
+         <mat-card-content *ngIf="distanceTravelled < 0">
+          <p class="mt-2">
+            <i>Invalid input for distance calculation</i>
+          </p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <hr>
+    <!-- ========================================================================================================== -->
+
     <div class="section">
       <h4>Transport Fare Details:</h4>
       <div formArrayName="perTransfers">

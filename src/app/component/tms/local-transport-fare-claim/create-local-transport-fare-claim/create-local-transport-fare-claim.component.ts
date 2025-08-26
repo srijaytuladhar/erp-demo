@@ -27,10 +27,12 @@ import { AssignMemberComponent } from '../../../common/assign-member/assign-memb
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 import { ProjectsComponent } from '../../../common/projects/projects.component';
 import {MatCheckbox} from '@angular/material/checkbox';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-create-local-transport-fare-claim',
-  imports: [AssignMemberComponent, ProjectsComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [AssignMemberComponent, ProjectsComponent, CommonModule, FormsModule, HttpClientModule, MatCheckboxModule, MatCheckbox, MatCardModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-local-transport-fare-claim.component.html',
   styleUrl: './create-local-transport-fare-claim.component.css',
   providers: [provideNativeDateAdapter(), LocalTransportFareClaimService, UtilService, UsersService, DialogUtilService]
@@ -38,6 +40,11 @@ import {MatCheckbox} from '@angular/material/checkbox';
 export class CreateLocalTransportFareClaimComponent implements OnInit{
   localTransportFareClaimForm: FormGroup;
   teamMembers: any[] = [];
+  isTwoWheelers= true;
+  distanceTravelled = 0;
+  totalAmountForTravelTwo = 0;
+  totalAmountForTravelFour = 0;
+
 
   constructor(
     private fb: FormBuilder,
@@ -58,7 +65,21 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
       perTransfers: this.fb.array([]),
       totalAmountInWords: ['', null],
       remarks: ['', null],
-      assignedTeamMember:[null]
+      assignedTeamMember:[null],
+
+      // for personal vechicle
+      personalVehicle: [false],
+      pvDate: [],
+      inTime:[],
+      pvFrom:[],
+      pvTo:[],
+      pvTwoWheeler: [],
+      pvFourWheeler: [],
+      wheelers:['2'],
+      startKms:[],
+      endKms:[],
+
+
     });
 
     this.userService.fetchAllUsers().subscribe(
@@ -68,6 +89,26 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
 
       }
     );
+  }
+
+  onKmChange() {
+    const start = this.localTransportFareClaimForm.get('startKms').value;
+    const end = this.localTransportFareClaimForm.get('endKms').value;
+    this.distanceTravelled = Number(end) - Number(start);
+
+    this.totalAmountForTravelTwo = 14 * this.distanceTravelled;
+    this.totalAmountForTravelFour = 55 * this.distanceTravelled;
+
+   
+  }
+
+  onRadioChange() {
+     const wheelers = this.localTransportFareClaimForm.get('wheelers').value;
+    if (wheelers === '2') {
+        this.isTwoWheelers = true;
+    } else {
+        this.isTwoWheelers = false;
+    }
   }
 
   get perTransfers(){return this.localTransportFareClaimForm.get('perTransfers') as FormArray;}
