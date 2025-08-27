@@ -34,13 +34,13 @@
     </div>
 
     <mat-form-field>
-      <mat-label>Work Plan</mat-label>
+      <mat-label>Work Plan (List of top 3 goals)</mat-label>
       <textarea matInput placeholder="Enter work plan" formControlName="workPlan"></textarea>
     </mat-form-field><br>
 
 
     <mat-form-field>
-      <mat-label>Purpose</mat-label>
+      <mat-label>Additional Note (Assana Link, Others, etc.)</mat-label>
       <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
     </mat-form-field><br>
 
@@ -131,7 +131,7 @@
     <!--    </mat-form-field><br>-->
 
     <div class="section">
-      <h3>Travel</h3>
+      <h3>Travel Details</h3>
       <div formArrayName="travel">
         <div *ngFor="let acc of travel.controls; let i = index" [formGroupName]="i" class="entry-row">
           <mat-form-field>
@@ -149,13 +149,13 @@
           </mat-form-field><br>
           <mat-form-field class="mt-2 mb-3">
             <mat-label>Travel Date Range</mat-label>
-            <mat-date-range-input [rangePicker]="picker">
+            <mat-date-range-input [rangePicker]="pickertdr">
               <input matStartDate placeholder="Start date" formControlName="travelStartDate">
               <input matEndDate placeholder="End date" formControlName="travelEndDate">
             </mat-date-range-input>
             <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
-            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-date-range-picker #picker></mat-date-range-picker>
+            <mat-datepicker-toggle matIconSuffix [for]="pickertdr"></mat-datepicker-toggle>
+            <mat-date-range-picker #pickertdr></mat-date-range-picker>
           </mat-form-field><br>
           <mat-form-field>
             <mat-label>From Location</mat-label>
@@ -165,14 +165,18 @@
             <mat-label>To Location</mat-label>
             <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
           </mat-form-field><br>
+          <mat-form-field appearance="outline">
+            <mat-label>Pick OUT time</mat-label>
+            <input matInput type="time" formControlName="preferredTime">
+          </mat-form-field><br>
           <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeTravel(i)">
             <mat-icon>delete</mat-icon>
-            Remove Travel
+            Remove Travel Details
           </button>
 
           <hr *ngIf="i !== travel.controls.length - 1" />
         </div>
-        <button mat-stroked-button color="primary" type="button" (click)="addTravel()">+ Add Travel</button> <br>
+        <button mat-stroked-button color="primary" type="button" (click)="addTravel()">+ Add Travel Details</button> <br>
       </div>
     </div>
 
@@ -192,7 +196,27 @@
             <mat-label>Budget</mat-label>
             <input matInput type="number" placeholder="Enter Budget" formControlName="budget">
           </mat-form-field><br>
-          <mat-form-field class="mt-2 mb-3">
+          <mat-form-field>
+            <mat-label>Check In Date</mat-label>
+            <input matInput [matDatepicker]="pickerin" formControlName="checkInDate" placeholder="Choose check in date">
+            <mat-datepicker-toggle matSuffix [for]="pickerin"></mat-datepicker-toggle>
+            <mat-datepicker #pickerin></mat-datepicker>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Check Out Date</mat-label>
+            <input matInput [matDatepicker]="pickerout" formControlName="checkOutDate" placeholder="Choose check out date">
+            <mat-datepicker-toggle matSuffix [for]="pickerout"></mat-datepicker-toggle>
+            <mat-datepicker #pickerout></mat-datepicker>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Location</mat-label>
+            <input matInput type="text" placeholder="Enter Location" formControlName="location">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>No. of Nights</mat-label>
+            <input matInput type="number" placeholder="Enter No. of Nights" formControlName="noOfNights">
+          </mat-form-field><br>
+          <!-- <mat-form-field class="mt-2 mb-3">
             <mat-label>Lodging Date Range</mat-label>
             <mat-date-range-input [rangePicker]="picker">
               <input matStartDate placeholder="Start date" formControlName="lodginStartDate">
@@ -201,15 +225,15 @@
             <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-date-range-picker #picker></mat-date-range-picker>
-          </mat-form-field><br>
-          <mat-form-field>
+          </mat-form-field><br> -->
+          <!-- <mat-form-field>
             <mat-label>From Location</mat-label>
             <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
           </mat-form-field><br>
           <mat-form-field>
             <mat-label>To Location</mat-label>
             <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
-          </mat-form-field><br>
+          </mat-form-field><br> -->
 
           <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeLodgin(i)">
             <mat-icon>delete</mat-icon>

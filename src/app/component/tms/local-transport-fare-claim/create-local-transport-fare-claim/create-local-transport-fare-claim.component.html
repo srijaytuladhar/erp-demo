@@ -36,7 +36,7 @@
     </app-projects><br>
 
     <!-- ========================================================================================================== -->
-    <mat-checkbox formControlName="personalVehicle">*Only If you are using personal vehicle</mat-checkbox><br>
+    <mat-checkbox formControlName="personalVehicle">*Only If you are using personal vehicle <i>(Coming soon....)</i></mat-checkbox><br>
     <div *ngIf="localTransportFareClaimForm.get('personalVehicle')?.value === true" hidden>
       <mat-form-field>
         <mat-label>Select a date</mat-label>

@@ -44,6 +44,7 @@ export interface TravelDto{
   travelEndDate: Date;
   fromLocation: string;
   toLocation: string;
+  preferredTime: string;
 }
 
 export interface LodginDto{
@@ -53,6 +54,10 @@ export interface LodginDto{
   lodginEndDate: Date;
   fromLocation: string;
   toLocation: string;
+  checkInDate: string;
+  checkOutDate: string;
+  location: string;
+  noOfNights: string;
 }
 
 export interface VehicleDto{

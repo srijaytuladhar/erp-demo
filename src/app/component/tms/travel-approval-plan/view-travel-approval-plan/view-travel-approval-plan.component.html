@@ -43,7 +43,7 @@
 
     </div>
   <div class="mt-4" *ngIf="travelApprovalPlan.travel.length > 0">
-    <h3>Travel</h3>
+    <h3>Travel Details</h3>
     <div class="table-responsive">
       <table class="container table table-bordered"  style="border: 2px solid; width:100%">
         <thead>
@@ -54,6 +54,7 @@
           <th>End Date</th>
           <th>From Location</th>
           <th>To Location</th>
+          <th>Preferred Time</th>
         </tr>
         </thead>
         <tbody class="table-group-divider">
@@ -64,6 +65,7 @@
           <td>{{ perTravcl.travelEndDate }}</td>
           <td>{{ perTravcl.fromLocation }}</td>
           <td>{{ perTravcl.toLocation }}</td>
+          <td>{{ perTravcl.preferredTime }}</td>
         </tr>
         </tbody>
       </table>
@@ -77,20 +79,28 @@
         <tr>
           <th>Project Name</th>
           <th>Budget</th>
-          <th>Start Date</th>
+          <th>Check In Date</th>
+          <th>Check Out Date</th>
+          <th>Location</th>
+          <th>No. of Nights</th>
+          <!-- <th>Start Date</th>
           <th>End Date</th>
           <th>From Location</th>
-          <th>To Location</th>
+          <th>To Location</th> -->
         </tr>
         </thead>
         <tbody class="table-group-divider">
         <tr *ngFor="let perLodgein of travelApprovalPlan.lodgin">
           <td>{{ perLodgein.projectName }}</td>
           <td>{{ perLodgein.budget }}</td>
-          <td>{{ perLodgein.lodginStartDate }}</td>
+          <td>{{ perLodgein.checkInDate }}</td>
+          <td>{{ perLodgein.checkOutDate }}</td>
+          <td>{{ perLodgein.location }}</td>
+          <td>{{ perLodgein.noOfNights }}</td>
+          <!-- <td>{{ perLodgein.lodginStartDate }}</td>
           <td>{{ perLodgein.lodginEndDate }}</td>
           <td>{{ perLodgein.fromLocation }}</td>
-          <td>{{ perLodgein.toLocation }}</td>
+          <td>{{ perLodgein.toLocation }}</td> -->
         </tr>
         </tbody>
       </table>

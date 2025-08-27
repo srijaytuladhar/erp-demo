@@ -257,7 +257,8 @@ export class RequestTravelApprovalPlanComponent {
       travelStartDate: [null, Validators.required],
       travelEndDate: [null, Validators.required],
       fromLocation: ['', Validators.required],
-      toLocation: ['', Validators.required]
+      toLocation: ['', Validators.required],
+      preferredTime: ['', Validators.required]
     }));
   }
 
@@ -270,10 +271,14 @@ export class RequestTravelApprovalPlanComponent {
     this.lodgin.push(this.fb.group({
       projectName: ['', Validators.required],
       budget:['', null],
-      lodginStartDate: [null, Validators.required],
-      lodginEndDate: [null, Validators.required],
-      fromLocation: ['', Validators.required],
-      toLocation: ['', Validators.required]
+      // lodginStartDate: [null, Validators.required],
+      // lodginEndDate: [null, Validators.required],
+      // fromLocation: ['', Validators.required],
+      // toLocation: ['', Validators.required],
+      checkInDate: ['', Validators.required],
+      checkOutDate: ['', Validators.required],
+      location: ['', Validators.required],
+      noOfNights: ['', Validators.required],
     }));
   }
 

@@ -29,7 +29,7 @@
 
             <tbody class="table-group-divider">
                 <tr *ngFor="let item of productRequest?.items; let i= index">
-                  <td>{{ i +1 }}</td>
+                  <td>{{ i + 1 }}</td>
                   <td>{{item.items}}</td>
                   <td>{{item.specification}}</td>
                   <td>{{item.budgetLine ? item.budgetLine : 'N/A'}}</td>
@@ -38,7 +38,7 @@
                   <td class="rhs">{{item.totalAmount | number:'1.2-2'}}</td>
                 </tr>
                 <tr style="font-weight: bold;">
-                    <td colspan="3" class="text-right">Total:</td>
+                    <td colspan="4" class="text-right">Total:</td>
                     <td class="rhs">{{ totalQuantity | number:'1.2-2' }}</td>
                     <td></td>
                     <td class="rhs">{{ grandTotalAmount | number:'1.2-2' }}</td>
