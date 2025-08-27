@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+declare var html2pdf: any;
 
 @Component({
   selector: 'app-pdf-download',
@@ -10,54 +11,91 @@ import jsPDF from 'jspdf';
 })
 export class PdfDownloadComponent {
 
+// public convertToPDF(id: string): void {
+//   const content = document.getElementById(id);
+//   if (!content) return;
+
+//   const originalBackground = content.style.backgroundImage;
+//   const originalBorder = content.style.border;
+
+//   content.style.backgroundImage = 'none';
+//   content.style.border = 'none';
+
+//   html2canvas(content, { scale: 2, useCORS: true }).then((canvas) => {
+//     const pdf = new jsPDF('p', 'mm', 'a4');
+//     const pdfWidth = pdf.internal.pageSize.getWidth();
+//     const pdfHeight = pdf.internal.pageSize.getHeight();
+
+//     const imgWidth = pdfWidth;
+//     const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+//     let yOffset = 0;
+//     const pageHeightPx = (pdfHeight * canvas.width) / pdfWidth; // PDF height in canvas pixels
+
+//     while (yOffset < canvas.height) {
+//       // Slice the canvas for the current page
+//       const sliceHeight = Math.min(pageHeightPx, canvas.height - yOffset);
+
+//       const pageCanvas = document.createElement('canvas');
+//       pageCanvas.width = canvas.width;
+//       pageCanvas.height = sliceHeight;
+
+//       const ctx = pageCanvas.getContext('2d');
+//       ctx?.drawImage(
+//         canvas,
+//         0,
+//         yOffset,
+//         canvas.width,
+//         sliceHeight,
+//         0,
+//         0,
+//         canvas.width,
+//         sliceHeight
+//       );
+
+//       const imgData = pageCanvas.toDataURL('image/jpeg', 0.98);
+//       const pageImgHeight = (sliceHeight * pdfWidth) / canvas.width;
+
+//       pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, pageImgHeight);
+
+//       yOffset += sliceHeight;
+
+//       // Only add a new page if there is more content left
+//       if (yOffset < canvas.height) {
+//         pdf.addPage();
+//       }
+//     }
+
+//     // Restore original styles
+//     content.style.backgroundImage = originalBackground;
+//     content.style.border = originalBorder;
+
+//     pdf.save('generated-file.pdf');
+//   });
+// }
+
+
+
 public convertToPDF(id: string): void {
-  const content = document.getElementById(id);   
-  if (!content) return;
+  const element = document.getElementById(id);
+  if (!element) return;
 
-  const originalBackground = content.style.backgroundImage;
-  const originalBorder = content.style.border;
+  const opt = {
+    // margin: [10, 10, 10, 10], // mm
+    filename: 'travel-expense.pdf',
+    image: { type: 'jpeg', quality: 1 },
+    html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+    jsPDF: { unit: 'mm', format: '', orientation: 'p' },
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
+  };
 
-  content.style.backgroundImage = 'none';
-  content.style.border = 'none';
-
-  html2canvas(content, { scale: 2 }).then((canvas) => {
-    const imgData = canvas.toDataURL('image/jpeg', 0.9);
-
-    const pdf = new jsPDF('p', 'mm', 'a4');
-    const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = pdf.internal.pageSize.getHeight();
-
-    // Scale canvas to fit PDF width
-    const imgWidth = pdfWidth;
-    const imgHeight = (canvas.height * pdfWidth) / canvas.width;
-
-    let heightLeft = imgHeight;
-    let position = 0;
-
-    // First page
-    pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
-    heightLeft -= pdfHeight;
-
-    // Additional pages
-    while (heightLeft > 0) {
-      position -= pdfHeight;
-      pdf.addPage();
-      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
-      heightLeft -= pdfHeight;
-    }
-
-    const totalPages = (pdf as any).internal?.getNumberOfPages?.() ?? 1;
-    if (totalPages > 1) {
-      (pdf as any).deletePage?.(totalPages);
-    }
-
-    // Restore styles
-    content.style.backgroundImage = originalBackground;
-    content.style.border = originalBorder;
-
-    pdf.save('generated-file.pdf');
-  });
+  // Directly generate PDF without manually scaling
+  html2pdf()
+    .set(opt)
+    .from(element)
+    .save();
 }
+
 }
 // const content = document.getElementById(id);
     // const originalBackground = content.style.backgroundImage;
