@@ -79,10 +79,16 @@ export class PdfDownloadComponent {
 public convertToPDF(id: string): void {
   const element = document.getElementById(id);
   if (!element) return;
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, '0'); // months are 0-based
+  const dd = String(today.getDate()).padStart(2, '0');
 
+  const formatted = `${yyyy}-${mm}-${dd}`;
   const opt = {
-    // margin: [10, 10, 10, 10], // mm
-    filename: 'travel-expense.pdf',
+    margin: [10, 0, 0, 0], // mm
+    
+    filename: 'generated-file-' + formatted + '.pdf',
     image: { type: 'jpeg', quality: 1 },
     html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
     jsPDF: { unit: 'mm', format: '', orientation: 'p' },
