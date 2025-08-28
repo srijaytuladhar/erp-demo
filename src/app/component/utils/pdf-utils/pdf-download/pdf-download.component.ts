@@ -86,7 +86,7 @@ public convertToPDF(id: string): void {
 
   const formatted = `${yyyy}-${mm}-${dd}`;
   const opt = {
-    margin: [10, 0, 0, 0], // mm
+    margin: [5, 0, 0, 0], // mm
     
     filename: 'generated-file-' + formatted + '.pdf',
     image: { type: 'jpeg', quality: 1 },
