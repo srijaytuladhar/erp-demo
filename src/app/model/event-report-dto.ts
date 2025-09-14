@@ -10,7 +10,7 @@ export class EventReportDto {
     objective: string;
     mainResult: string;
     assignedTeamMember: number;
-
+    assignedTeamMemberName: string;
     // user details
     submittedById: number;
     submittedBy: string;

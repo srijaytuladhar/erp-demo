@@ -66,6 +66,7 @@
 
 <ng-template #checkAssigned>
   <ng-container *ngIf="isAssignedUser(eventReport); else pendingApproval">
+    <p><strong>Assigned To:</strong> {{eventReport.assignedTeamMemberName}}</p>
     <button mat-flat-button (click)="approveRejectAction(eventReport)">
       Approve / Reject
     </button>
@@ -74,6 +75,7 @@
 
 <ng-template #pendingApproval>
   <span><strong>PENDING (Sent for Approval)</strong></span>
+  <p><strong>Assigned To:</strong> {{eventReport.assignedTeamMemberName}}</p>
 </ng-template>
 
 <ng-template #rejectedApproval>

@@ -16,6 +16,7 @@ export interface ProgramProcurementAdvanceRequestDto {
     accountNumber?: string;
     expenses: ExpenseDto[];
     assignedTeamMember: number;
+    assignedTeamMemberName: string;
 
     // user details
     submittedById: number;

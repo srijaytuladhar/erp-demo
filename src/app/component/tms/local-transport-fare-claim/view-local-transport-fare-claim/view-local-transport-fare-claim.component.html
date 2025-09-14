@@ -125,6 +125,7 @@
 
 <ng-template #checkAssigned>
   <ng-container *ngIf="isAssignedUser(localTransportFareClaim); else pendingApproval">
+    <p><strong>Assigned To:</strong> {{localTransportFareClaim.assignedTeamMemberName}}</p>
     <button mat-flat-button (click)="approveRejectAction(localTransportFareClaim)">
       Approve / Reject
     </button>
@@ -133,6 +134,7 @@
 
 <ng-template #pendingApproval>
   <span><strong>PENDING (Sent for Approval)</strong></span>
+  <p><strong>Assigned To:</strong> {{localTransportFareClaim.assignedTeamMemberName}}</p>
 </ng-template>
 
 <ng-template #rejectedApproval>

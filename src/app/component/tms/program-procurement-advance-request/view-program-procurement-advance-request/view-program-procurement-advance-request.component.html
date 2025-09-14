@@ -106,6 +106,7 @@
 
 <ng-template #checkAssigned>
   <ng-container *ngIf="isAssignedUser(programProcurementAdvanceRequest); else pendingApproval">
+    <p><strong>Assigned To:</strong> {{programProcurementAdvanceRequest.assignedTeamMemberName}}</p>
     <button mat-flat-button (click)="approveRejectAction(programProcurementAdvanceRequest)">
       Approve / Reject
     </button>
@@ -114,6 +115,7 @@
 
 <ng-template #pendingApproval>
     <span><strong>PENDING (Sent for Approval)</strong></span>
+    <p><strong>Assigned To:</strong> {{programProcurementAdvanceRequest.assignedTeamMemberName}}</p>
 </ng-template>
 <ng-template #rejectedApproval>
     <span><strong class="text-danger">REJECTED BY: </strong></span>

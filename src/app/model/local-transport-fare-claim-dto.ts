@@ -9,6 +9,7 @@ export class LocalTransportFareClaimDto {
     totalAmountInWords: string;
     remarks: string;
     assignedTeamMember: number;
+    assignedTeamMemberName: string;
     selectedMemberNames:string[];
 
     // user details
