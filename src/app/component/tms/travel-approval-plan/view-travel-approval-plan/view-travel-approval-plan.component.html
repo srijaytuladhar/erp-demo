@@ -5,19 +5,44 @@
 <div *ngIf="travelApprovalPlan" class="mb-5 border view" id="download">
     <img src="">
     <h3 class="">
-      <app-logo></app-logo>
+      <!-- <app-logo></app-logo> -->
+      <app-logo-view></app-logo-view>
     </h3>
     <h4 class="mb-5 text-center text"><u>TRAVEL APPROVAL PLAN DETAILS</u></h4>
-    <br><br><br><br>
-    <div class="container">
+   
+    <div class="">
+      <div class="table-responsive">
+      <table class="container table table-bordered"  style="border: 2px solid; width:100%">
+        <thead>
+        <tr>
+          <th>Research Site</th>
+          <th>Mode of Transport</th>
+          <th>Types of Travel</th>
+          <th>Work Plan</th>
+          <th>Purpose</th>
+          <th>Remarks</th>
+        </tr>
+        </thead>
+        <tbody class="table-group-divider">
+        <tr>
+          <td>{{ travelApprovalPlan.researchSite }}</td>
+          <td>{{ travelApprovalPlan.modeOfTransport }}</td>
+          <td>{{ travelApprovalPlan.typesOfTravel }}</td>
+          <td>{{ travelApprovalPlan.workPlan }}</td>
+          <td style="word-break: break-all; white-space: normal;">{{ travelApprovalPlan.purpose }}</td>
+          <td>{{ travelApprovalPlan.remarks }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
       <div class="row">
         <div class="col-md-6">
-          <p>Research Site: <b>{{travelApprovalPlan.researchSite}}</b></p>
+          <!-- <p>Research Site: <b>{{travelApprovalPlan.researchSite}}</b></p>
           <p class="mt-2">Mode Of Transport: <b>{{travelApprovalPlan.modeOfTransport}}</b></p>
           <p class="mt-2">Types of travel: <b>{{travelApprovalPlan.typesOfTravel}}</b></p>
           <p class="mt-2">Work Plan: <b>{{travelApprovalPlan.workPlan ? travelApprovalPlan.workPlan : 'N/A'}}</b></p>
           <p class="mt-2">Purpose: <b>{{travelApprovalPlan.purpose}}</b></p>
-          <p class="mt-2">Remarks: <b>{{travelApprovalPlan.remarks ? travelApprovalPlan.remarks : 'N/A'}}</b></p>
+          <p class="mt-2">Remarks: <b>{{travelApprovalPlan.remarks ? travelApprovalPlan.remarks : 'N/A'}}</b></p> -->
 <!--          <p class="mt-2">Travel Date: <b>{{travelApprovalPlan.travelStartDate}} - {{travelApprovalPlan.travelEndDate}}</b></p>-->
           <p class="mt-2">Is this in your project/workplan budget?: <b>{{ travelApprovalPlan.inBudget ? 'Yes' : 'No' }}</b></p>
           <p class="mt-2">Sharing the vehicle with other team members: <b>{{travelApprovalPlan.shared ? 'Yes' : 'No'}}</b></p>
@@ -133,7 +158,6 @@
       </table>
     </div>
   </div>
-    <br><br><br><br>
     <div class="container mt-5">
       <div class="row">
         <div class="col-md-6">

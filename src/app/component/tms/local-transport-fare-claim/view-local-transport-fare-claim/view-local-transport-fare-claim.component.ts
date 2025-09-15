@@ -8,15 +8,15 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
-import { LogoComponent } from "../../../common/logo/logo.component";
 import { AmountUtilService } from '../../../utils/amount-utils/amount-util.service';
 import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 import { MatButtonModule } from '@angular/material/button';
+import { LogoViewComponent } from "../../../common/logo/logo-view.component";
 
 @Component({
   selector: 'app-view-local-transport-fare-claim',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent, MatButtonModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent],
   templateUrl: './view-local-transport-fare-claim.component.html',
   styleUrl: './view-local-transport-fare-claim.component.css',
   providers: [LocalTransportFareClaimService, UtilService, DialogUtilService]

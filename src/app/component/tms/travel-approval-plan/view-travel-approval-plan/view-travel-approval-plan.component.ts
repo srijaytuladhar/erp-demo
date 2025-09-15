@@ -13,10 +13,11 @@ import { LogoComponent } from "../../../common/logo/logo.component";
 import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 import { MatButtonModule } from '@angular/material/button';
+import { LogoViewComponent } from "../../../common/logo/logo-view.component";
 
 @Component({
   selector: 'app-view-travel-approval-plan',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent, MatButtonModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent],
   templateUrl: './view-travel-approval-plan.component.html',
   styleUrl: './view-travel-approval-plan.component.css',
   providers:[TravelApprovalPlanService, UtilService, DialogUtilService]

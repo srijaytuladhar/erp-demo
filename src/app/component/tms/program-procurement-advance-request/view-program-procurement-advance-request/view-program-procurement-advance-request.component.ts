@@ -9,14 +9,14 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { AmountUtilService } from '../../../utils/amount-utils/amount-util.service';
-import { LogoComponent } from "../../../common/logo/logo.component";
 import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 import { MatButtonModule } from '@angular/material/button';
+import { LogoViewComponent } from "../../../common/logo/logo-view.component";
 
 @Component({
   selector: 'app-view-program-procurement-advance-request',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent, MatButtonModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent],
   templateUrl: './view-program-procurement-advance-request.component.html',
   styleUrl: './view-program-procurement-advance-request.component.css',
   providers:[ProgramProcurementAdvanceRequestService, UtilService, DialogUtilService]

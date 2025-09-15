@@ -12,10 +12,11 @@ import { StageProgressUtil } from '../../common/stage-progress/stage-progress-ut
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatButtonModule } from '@angular/material/button';
 import { PdfDownloadComponent } from '../../utils/pdf-utils/pdf-download/pdf-download.component';
+import { LogoViewComponent } from "../../common/logo/logo-view.component";
 
 @Component({
   selector: 'app-view-product-request',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, MatButtonModule, PdfDownloadComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, MatButtonModule, PdfDownloadComponent, LogoViewComponent],
   templateUrl: './view-product-request.component.html',
   styleUrl: './view-product-request.component.css',
   providers:[ProductFormService, UtilService, DialogUtilService],

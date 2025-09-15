@@ -12,10 +12,11 @@ import { DialogUtilService } from '../../utils/dialog-util.service';
 import { StageProgressUtil } from '../../common/stage-progress/stage-progress-util';
 import { PdfDownloadComponent } from '../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { MatButtonModule } from '@angular/material/button';
+import { LogoViewComponent } from "../../common/logo/logo-view.component";
 
 @Component({
   selector: 'app-view-store-requisition',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, PdfDownloadComponent, MatButtonModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent],
   templateUrl: './view-store-requisition.component.html',
   styleUrl: './view-store-requisition.component.css',
   providers:[StoreRequisitionService, DialogUtilService]

@@ -2,16 +2,36 @@
 
 <button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
 <div *ngIf="travelExpense" class="mb-5 border view" id="download">
-    <app-logo></app-logo>
+    <app-logo-view></app-logo-view>
     <h4 class="mb-5 text-center text"><u>TRAVEL EXPENSE DETAILS</u></h4>
     <div class="container">
-        <p>Name: <b>{{travelExpense.name}}</b></p>
+         <table class="table table-bordered">
+                <thead>
+                    <tr>
+                    <th>Name</th>
+                    <th>Designation</th>
+                    <th>Travel Dates</th>
+                    <th>Purpose</th>
+                    <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{travelExpense.name}}</td>
+                        <td>{{travelExpense.designation}}</td>
+                        <td>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</td>
+                        <td class="">{{travelExpense.purpose}}</td>
+                        <td>{{travelExpense.remarks ? travelExpense.remarks : 'N/A'}}</td>
+                    </tr>
+                </tbody>
+                </table>
+        <!-- <p>Name: <b>{{travelExpense.name}}</b></p>
         <p class="mt-2">Designation: <b>{{travelExpense.designation}}</b></p>
         <p class="mt-2">Travel Dates: <b>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</b></p>
         <p class="mt-2">Purpose: <b>{{travelExpense.purpose}}</b></p>
-        <p class="mt-2">Remarks: <b>{{travelExpense.remarks ? travelExpense.remarks : 'N/A'}}</b></p>
+        <p class="mt-2">Remarks: <b>{{travelExpense.remarks ? travelExpense.remarks : 'N/A'}}</b></p> -->
         <p class="mt-2">GrandTotal: <b>{{ travelExpenseGrandtotal | number:'1.2-2' }}</b></p>
-        <p class="mt-2">Advance: <b>{{ travelExpense.advance | number:'1.2-2'}}</b></p>
+        <p class="mt-2">Advance: <b>{{ travelExpense.advance ? (travelExpense.advance | number:'1.2-2') : 'N/A'}}</b></p>
         <p class="mt-2">Surplus/Deficit: <b>{{ surplusDeficit | number:'1.2-2' }}</b></p>
         <div *ngIf="travelExpense.accommodations.length > 0">
             <h3>Accommodation</h3>

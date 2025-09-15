@@ -8,14 +8,14 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from "../../../utils/pdf-utils/pdf-download/pdf-download.component";
-import { LogoComponent } from "../../../common/logo/logo.component";
 import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
 import { MatButtonModule } from '@angular/material/button';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
+import { LogoViewComponent } from "../../../common/logo/logo-view.component";
 
 @Component({
   selector: 'app-view-travel-expense-report',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent, MatButtonModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent],
   templateUrl: './view-travel-expense-report.component.html',
   styleUrl: './view-travel-expense-report.component.css',
    providers:[TravelExpenseReportService, UtilService, DialogUtilService]

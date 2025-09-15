@@ -12,10 +12,11 @@ import { LogoComponent } from "../../../common/logo/logo.component";
 import { StageProgressUtil } from '../../../common/stage-progress/stage-progress-util';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 import { MatButtonModule } from '@angular/material/button';
+import { LogoViewComponent } from "../../../common/logo/logo-view.component";
 
 @Component({
   selector: 'app-view-event-report',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoComponent, MatButtonModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent],
   templateUrl: './view-event-report.component.html',
   styleUrl: './view-event-report.component.css',
   providers: [EventReportService, UtilService, DialogUtilService]

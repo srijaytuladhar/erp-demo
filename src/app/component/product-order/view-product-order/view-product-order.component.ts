@@ -7,16 +7,16 @@ import { ProductOrderService } from '../../../service/product-order.service';
 import { ProductDto, ProductOrderFormDto } from '../../../model/productOrder-dto';
 import { Router, ActivatedRoute } from '@angular/router';
 import { UtilService } from '../../../service/util.service';
-import { LogoComponent } from "../../common/logo/logo.component";
 import { AmountUtilService } from '../../utils/amount-utils/amount-util.service';
 import { StageProgressUtil } from '../../common/stage-progress/stage-progress-util';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatButtonModule } from '@angular/material/button';
 import { PdfDownloadComponent } from '../../utils/pdf-utils/pdf-download/pdf-download.component';
+import { LogoViewComponent } from "../../common/logo/logo-view.component";
 
 @Component({
   selector: 'app-view-product-order',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, MatButtonModule, PdfDownloadComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, MatButtonModule, PdfDownloadComponent, LogoViewComponent],
   templateUrl: './view-product-order.component.html',
   styleUrl: './view-product-order.component.css',
   providers:[ProductOrderService, DialogUtilService]

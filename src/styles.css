@@ -17,3 +17,8 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 .rhs {
   text-align: right;
 }
+
+.wrap-text {
+  word-break: break-all; 
+  white-space: normal;
+}

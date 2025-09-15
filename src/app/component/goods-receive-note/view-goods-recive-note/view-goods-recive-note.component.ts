@@ -7,13 +7,13 @@ import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { LogoComponent } from "../../common/logo/logo.component";
 import { AmountUtilService } from '../../utils/amount-utils/amount-util.service';
 import { PdfDownloadComponent } from '../../utils/pdf-utils/pdf-download/pdf-download.component';
+import { LogoViewComponent } from "../../common/logo/logo-view.component";
 
 @Component({
   selector: 'app-view-goods-recive-note',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, LogoComponent, PdfDownloadComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, LogoViewComponent],
   templateUrl: './view-goods-recive-note.component.html',
   styleUrl: './view-goods-recive-note.component.css',
   providers:[GoodsReceiveNoteService]
