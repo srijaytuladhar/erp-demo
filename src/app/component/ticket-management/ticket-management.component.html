@@ -83,6 +83,17 @@
         </mat-select>
       </mat-form-field>
       <img [src]="'data:image/png;base64,' + ticket.base64ProfileImage" class="user-profile" matTooltip="{{ticket.assignedUser}}" ><br>
+      <button class="btn btn-sm btn-primary mt-2" *ngIf="ticket.status === 'CLOSED'" (click)="openPopup(ticket.id)">Archieve</button><br>
     </div>
+  </div>
+</div>
+
+<!-- Popup Overlay -->
+<div class="overlay" *ngIf="isPopupOpen" (click)="closePopup($event)">
+  <div class="popup" (click)="$event.stopPropagation()">
+    <h2>Archieve Ticket?</h2>
+    <p>Are you sure you want to archieve this ticket?</p>
+    <button class="btn btn-success" style="margin-right: 10px;" (click)="archieveTicket()">Archieve</button>
+    <button class="btn btn-secondary" (click)="closePopup()">Cancel</button>
   </div>
 </div>

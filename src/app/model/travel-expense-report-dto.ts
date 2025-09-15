@@ -9,7 +9,7 @@ export interface TravelExpenseDto {
   remarks: string;
   surplusDeficit: number;
   assignedTeamMember: number;
-
+  assignedTeamMemberName: string;
   accommodations: AccommodationDto[];
   perDiems: PerDiemDto[];
   transportations: TransportationDto[];

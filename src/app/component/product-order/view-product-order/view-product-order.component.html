@@ -122,6 +122,7 @@
 
 <ng-template #checkAssigned>
   <ng-container *ngIf="isAssignedUser(viewDto); else pendingApproval">
+    <p><strong>Assigned To:</strong> {{viewDto.assignedTeamMemberName}}</p>
     <button mat-flat-button (click)="approveRejectAction(viewDto)">
       Approve / Reject
     </button>
@@ -130,6 +131,7 @@
 
 <ng-template #pendingApproval>
   <span><strong>PENDING (Sent for Approval)</strong></span>
+  <p><strong>Assigned To:</strong> {{viewDto.assignedTeamMemberName}}</p>
 </ng-template>
 
 <ng-template #rejectedApproval>

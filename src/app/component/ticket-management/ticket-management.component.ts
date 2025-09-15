@@ -42,6 +42,24 @@ export class TicketManagementComponent {
     this.minDate = new Date(); // today's date
   }
 
+  isPopupOpen = false;
+  ticketId;
+  openPopup(id) {
+    this.isPopupOpen = true;
+    this.ticketId = id
+  }
+
+  closePopup(event?: MouseEvent) {
+    if (!event || (event.target as HTMLElement).classList.contains('overlay')) {
+      this.isPopupOpen = false;
+    }
+  }
+
+  archieveTicket() {
+    this.updateStatus(this.ticketId, 'ARCHIEVED');
+    this.closePopup();
+  }
+
   showTicket() {
     this.showCreate = !this.showCreate;
   }

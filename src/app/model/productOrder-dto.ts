@@ -12,7 +12,7 @@ export class ProductOrderFormDto{
     amountWords?:string;
     assignedTeamMember?: number;
     proceededToGrn?: boolean;
-
+    assignedTeamMemberName?: string;
     stage: string;
     status: string;
     products:ProductDto[];
