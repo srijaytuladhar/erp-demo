@@ -33,6 +33,8 @@ export class SignDocusignComponent {
   userEmail;
   idParam: string;
 
+  status: string;
+
   constructor(private docusignService: DocusignService, private route: ActivatedRoute, private util: UtilService, private router: Router) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
   }
@@ -51,6 +53,7 @@ export class SignDocusignComponent {
       const dto = await this.docusignService.getDocusignById(id).toPromise();
       this.originalPdfBytes = this.base64ToUint8Array(dto.data as any);
       this.docusignDto = dto;
+      this.status = dto.status;
 
       this.pdfDocLib = await PDFDocument.load(this.originalPdfBytes);
       await this.renderPdfToCanvas(this.originalPdfBytes);

@@ -104,19 +104,27 @@ export class DocusignServiceComponent {
       this.scale = this.canvasContainer.nativeElement.clientWidth / viewport.width;
       const scaledViewport = page.getViewport({ scale: this.scale });
 
+      // ✅ Create a wrapper div for each page
+      const pageWrapper = document.createElement('div');
+      pageWrapper.style.position = 'relative';  // important for tag placement
+      pageWrapper.style.display = 'inline-block'; 
+      pageWrapper.style.marginBottom = '10px';
+
       const canvas = document.createElement('canvas');
       canvas.width = scaledViewport.width;
       canvas.height = scaledViewport.height;
       canvas.style.border = '1px solid #999';
-      canvas.style.marginBottom = '10px';
-      canvas.style.position = 'relative';
 
       const ctx = canvas.getContext('2d')!;
       await page.render({ canvasContext: ctx, viewport: scaledViewport }).promise;
 
       canvas.addEventListener('click', (e) => this.onCanvasClick(e, i - 1, canvas));
 
-      this.canvasContainer.nativeElement.appendChild(canvas);
+      // append canvas inside wrapper
+      pageWrapper.appendChild(canvas);
+
+      // ✅ append wrapper instead of canvas
+      this.canvasContainer.nativeElement.appendChild(pageWrapper);
     }
   }
 
@@ -147,6 +155,7 @@ export class DocusignServiceComponent {
 
   bytesStr;
   async downloadPdf() {
+    this.isLoading = true;
     this.bytesStr = localStorage.getItem('pdf-bytes');
     if (!this.bytesStr) {
       alert('Please upload a PDF first');
@@ -157,6 +166,7 @@ export class DocusignServiceComponent {
     console.log('📥 Downloading. Loaded bytes:', byteArray.length);
 
     try {
+
       const pdfDoc = await PDFDocument.load(byteArray);
       const metadata = JSON.stringify(this.invisibleTags);
       pdfDoc.setTitle(metadata);
@@ -180,7 +190,6 @@ export class DocusignServiceComponent {
       formData.append('emails', validEmails);
       formData.append('ccEmails', validCcEmails);
 
-      this.isLoading = true;
       this.docusignService.sendDocument(formData).subscribe({
         next: (res) => {
           this.util.toastr('PDF uploaded and email sent successfully!', false);
@@ -192,10 +201,11 @@ export class DocusignServiceComponent {
           this.isLoading = false;
         },
       });
-      this.isLoading = false;
+      // this.isLoading = false;
     } catch (error) {
       console.error('Error saving PDF:', error);
       alert('Failed to save PDF.');
+      this.isLoading = false;
     }
   }
 

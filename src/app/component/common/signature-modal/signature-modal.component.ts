@@ -52,6 +52,7 @@ export class SignatureModalComponent{
     this.userService.fetchAllUsers().subscribe(
       res => { 
           this.teamMembers = res;
+          console.log(this.teamMembers)
           if (this.data.department) {
             this.teamMembers = res.filter(member => (member.department === this.data.department[0] || member.department === this.data.department[1]));
           }

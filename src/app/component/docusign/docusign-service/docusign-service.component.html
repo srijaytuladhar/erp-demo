@@ -1,5 +1,5 @@
 <h2>Request for Digital Signature</h2>
-<button class="btn btn-secondary" (click)="goBack()">Go Back</button> 
+<button class="btn btn-secondary" (click)="goBack()" [disabled]="isLoading">Go Back</button> 
 <br><br>
 
   <div class="form-field">
@@ -90,7 +90,7 @@
 </select>
 
 
-<button (click)="downloadPdf()" class="btn btn-success submit">Submit Docusign</button>
+<button (click)="downloadPdf()" class="btn btn-success submit" [disabled]="isLoading">Submit Docusign</button>
 
 <div *ngIf="isLoading">
   <app-loading-page></app-loading-page>
