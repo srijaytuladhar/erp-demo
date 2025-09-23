@@ -1,0 +1,55 @@
+<h2>Edit Event Report</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Edit Event Report Form:</h4>
+
+  <form [formGroup]="eventReportForm" class="event-report-form mt-4" (ngSubmit)="onSubmit()">
+
+    <app-projects 
+      controlName="projectName" 
+      label="Select Project" 
+      [multiple]="false">
+    </app-projects><br>
+
+    <mat-form-field>
+        <mat-label>Event Title</mat-label>
+        <input matInput type="text" placeholder="Enter event title" formControlName="eventTitle">
+    </mat-form-field><br>
+
+    <mat-form-field class="mt-2 mb-3">
+        <mat-label>Select Date Range</mat-label>
+        <mat-date-range-input [rangePicker]="picker" [formGroup]="eventReportForm">
+          <input matStartDate placeholder="Start date" formControlName="startDate">
+          <input matEndDate placeholder="End date" formControlName="endDate">
+        </mat-date-range-input>
+        <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+      </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Location(Venue, District)</mat-label>
+        <input matInput type="text" placeholder="Enter location" formControlName="location">
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Objective</mat-label>
+        <textarea matInput type="text" placeholder="Enter Objective" formControlName="objective"></textarea>
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Main Result</mat-label>
+        <textarea matInput type="text" placeholder="Enter main result" formControlName="mainResult"></textarea>
+    </mat-form-field><br>
+
+
+    <mat-form-field>
+        <mat-label>Remarks</mat-label>
+        <textarea matInput type="text" placeholder="Enter remarks" formControlName="remarks"></textarea>
+    </mat-form-field><br>
+
+    <button class="btn btn-success mt-4" type="submit" [disabled]="eventReportForm.invalid">Edit</button>
+  </form>
+</div>

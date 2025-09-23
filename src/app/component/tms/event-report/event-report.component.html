@@ -41,6 +41,10 @@
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>
+              <button mat-menu-item (click)="routeToEdit(eventReport.id)" *ngIf="eventReport.stage === 'REVIEW' && eventReport.status === 'PENDING'">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+              </button>
               <button mat-menu-item *ngIf="isLoggedInUser() === eventReport.submittedById" (click)="deleteAction(eventReport.id)">
                 <mat-icon>delete</mat-icon>
                 <span>Delete</span>

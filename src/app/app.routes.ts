@@ -55,6 +55,7 @@ import { PaymentAutomationComponent } from './component/payment-automation/payme
 import {
   EditProductRequestComponent
 } from './component/product-request/edit-product-request/edit-product-request.component';
+import { EditEventReportComponent } from './component/tms/event-report/edit-event-report/edit-event-report.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -124,6 +125,7 @@ export const routes: Routes = [
         { path: 'event-report', component: EventReportComponent },
         { path: 'event-report/request', component: CreateEventReportComponent},
         { path: 'event-report/view/:id', component: ViewEventReportComponent},
+        { path: 'event-report/edit/:id', component: EditEventReportComponent},
         { path: 'local-transport-fare-claim', component: LocalTransportFareClaimComponent },
         { path: 'local-transport-fare-claim/request', component: CreateLocalTransportFareClaimComponent},
         { path: 'local-transport-fare-claim/view/:id', component: ViewLocalTransportFareClaimComponent},

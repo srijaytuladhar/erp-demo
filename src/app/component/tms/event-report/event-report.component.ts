@@ -62,6 +62,10 @@ export class EventReportComponent implements OnInit{
     this.router.navigate([`/home/event-report/view/${id}`]);
   }
 
+  routeToEdit(id: number): void {
+    this.router.navigate([`/home/event-report/edit/${id}`]);
+  }
+
   approveRejectAction(eventReport: EventReportDto) {
     this.dialogUtilService.accept(eventReport, 'EVENT_REPORT').subscribe(
       result => {

@@ -29,4 +29,9 @@ export class EventReportService {
   fetchById(id: number): Observable<EventReportDto> {
     return this._http.get<EventReportDto>(PathConstant.API_ENDPOINT + `event-report/${id}`);
   }
+
+  updateEventReport(report: EventReportDto) {
+    let id = report.id;
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + `event-report/edit/${id}`, report);
+  }
 }

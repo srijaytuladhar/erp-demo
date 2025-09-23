@@ -42,7 +42,7 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
       name: ['', Validators.required],
       projectName: ['', Validators.required],
       // requiredAmountInWords: ['', Validators.required],
-      purpose: ['', null],
+      purpose: ['', Validators.required],
       bankName: ['', null],
       bankBranch: ['', null],
       accountName: ['', null],
