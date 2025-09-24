@@ -41,7 +41,7 @@
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>
-              <button mat-menu-item (click)="routeToEdit(eventReport.id)" *ngIf="eventReport.stage === 'REVIEW' && eventReport.status === 'PENDING'">
+              <button mat-menu-item (click)="routeToEdit(eventReport.id)" *ngIf="isAbleToEdit(eventReport)">
                 <mat-icon>edit</mat-icon>
                 <span>Edit</span>
               </button>

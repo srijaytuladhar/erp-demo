@@ -54,6 +54,14 @@ export class EventReportComponent implements OnInit{
     );
   }
 
+  isAbleToEdit(eventReport: EventReportDto): boolean {
+    if ((eventReport.stage === 'REVIEW' && eventReport.status === 'PENDING') && eventReport.submittedById === Number(localStorage.getItem('userId'))) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   makeRequest() {
     this.router.navigate(['/home/event-report/request']);
   }
