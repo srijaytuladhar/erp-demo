@@ -40,6 +40,16 @@
           <a mat-list-item (click)="route('/home/travel-expense')"><label class="label-badge">Travel Expense <span class="circle-badge" *ngIf="badge.travelExpense">{{badge.travelExpense}}</span></label></a>
         </mat-expansion-panel>
 
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>P&C Management</mat-panel-title>
+          </mat-expansion-panel-header>
+            <a mat-list-item (click)="route('/home/travel-approval-plan')"><label class="label-badge">Vendor Profile</label></a>
+            <a mat-list-item (click)="route('/home/travel-approval-plan')"><label class="label-badge">Asset Handover Form</label></a>
+            <a mat-list-item (click)="route('/home/travel-approval-plan')"><label class="label-badge">Fixed Asset Register</label></a>
+            <a mat-list-item (click)="route('/home/travel-approval-plan')"><label class="label-badge">Depreciation Scheduling</label></a>
+          </mat-expansion-panel>
+
         <!-- <mat-expansion-panel *ngIf="isFinance()">
           <mat-expansion-panel-header>
             <mat-panel-title>Utilities</mat-panel-title>
