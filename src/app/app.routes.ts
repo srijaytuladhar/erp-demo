@@ -58,6 +58,8 @@ import {
 import { EditEventReportComponent } from './component/tms/event-report/edit-event-report/edit-event-report.component';
 import { VendorProfileFormComponent } from './component/tranche-ii/vendor-profile-form/vendor-profile-form.component';
 import { CreateVendorProfileComponent } from './component/tranche-ii/vendor-profile-form/create-vendor-profile/create-vendor-profile.component';
+import { ViewVendorProfileFormComponent } from './component/tranche-ii/vendor-profile-form/view-vendor-profile-form/view-vendor-profile-form.component';
+import { AssetHandoverFormComponent } from './component/tranche-ii/asset-handover-form/asset-handover-form/asset-handover-form.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -140,6 +142,8 @@ export const routes: Routes = [
         // TRANCHE II
         { path: 'vendor-profile', component: VendorProfileFormComponent},
         { path: 'vendor-profile/create', component: CreateVendorProfileComponent},
+        { path: 'vendor-profile/view/:id', component: ViewVendorProfileFormComponent},
+        { path: 'asset-handover', component: AssetHandoverFormComponent},
 
 
     ]

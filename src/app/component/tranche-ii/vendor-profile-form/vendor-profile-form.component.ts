@@ -47,4 +47,7 @@ export class VendorProfileFormComponent implements OnInit {
       }
     );
   }
+  routeToView(id) {
+    this.router.navigate(['/home/vendor-profile/view/' + id]);
+  }
 }

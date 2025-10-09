@@ -1,0 +1,124 @@
+<h2>View Vendor Profile Form</h2>
+
+<button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
+<div *ngIf="travelExpense" class="mb-5 border view" id="download">
+  <app-logo-view></app-logo-view>
+  <h4 class="mb-5 text-center text"><u>VENDOR PROFILE FORM</u></h4>
+  <div class="container">
+    <h5>Vendor Details</h5>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Vendor ID</th>
+          <th>Vendor Name</th>
+          <th>Vendor Type</th>
+          <th>Vendor Category</th>
+          <th>Vendor Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ travelExpense.vendorId }}</td>
+          <td>{{ travelExpense.vendorName }}</td>
+          <td>{{ travelExpense.vendorType }}</td>
+          <td class="">{{ travelExpense.vendorCategory }}</td>
+          <td>
+            {{
+              travelExpense.vendorAddress ? travelExpense.vendorAddress : "N/A"
+            }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h5>VAT / PAN Details</h5>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>VAT Number</th>
+          <th>PAN Number</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            {{ travelExpense.vatNumber ? travelExpense.vatNumber : "N/A" }}
+          </td>
+          <td>
+            {{ travelExpense.panNumber ? travelExpense.panNumber : "N/A" }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h5>Bank Details</h5>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Account Name</th>
+          <th>Account Number</th>
+          <th>Bank Name</th>
+          <th>Bank Location</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ travelExpense.accountName }}</td>
+          <td>{{ travelExpense.accountNumber }}</td>
+          <td>{{ travelExpense.bankName }}</td>
+          <td class="">{{ travelExpense.bankLocation }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <h5>Contact Details</h5>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Contact Person</th>
+          <th>Email</th>
+          <th>Mobile Number</th>
+          <th>Landline Number</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ travelExpense.contactPerson }}</td>
+          <td>{{ travelExpense.email }}</td>
+          <td>
+            {{
+              travelExpense.mobileNumber ? travelExpense.mobileNumber : "N/A"
+            }}
+          </td>
+          <td class="">
+            {{
+              travelExpense.landlineNumber
+                ? travelExpense.landlineNumber
+                : "N/A"
+            }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h5>Vendor Document Details</h5>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Company Registration</th>
+          <th>Tax Clearance</th>
+          <th>Other Document</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ travelExpense.companyRegistration ? "YES" : "NO" }}</td>
+          <td>{{ travelExpense.taxClearance ? "YES" : "NO" }}</td>
+          <td>{{ travelExpense.otherDocument ? "YES" : "NO" }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="mb-2">
+      <b>Created By: </b> {{ travelExpense.createdByName }}
+      <br />
+      <b>Created Date: </b> {{ travelExpense.createdDate | date: 'yyyy-MM-dd HH:mm:ss' }}
+    </div>
+  </div>
+</div>
+<app-pdf-download></app-pdf-download>
