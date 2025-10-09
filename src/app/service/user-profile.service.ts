@@ -5,6 +5,7 @@ import { userProfileDto } from '../model/userProfile-dto';
 import { Observable } from 'rxjs';
 import { PasswordResetDto } from '../model/passwordReset-dto';
 import { UserProfilePageDto } from '../model/user-profile-page-dto';
+import { ServerResponse } from '../model/server-response-dto';
 
 @Injectable({
   providedIn: 'root'
@@ -54,6 +55,19 @@ export class UserProfileService {
 
   fetchProfilePage():Observable<UserProfilePageDto>{
     return this._http.get<UserProfilePageDto>(PathConstant.API_ENDPOINT + `user-profile/fetchProfile`)
+  }
+
+
+  // vendor profile
+   createVendorProfile(data:FormData){
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'vendor-profile/create',data);
+   }
+  fetchVendorProfile(){
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `vendor-profile`);
+  }
+
+  fetchVendorProfileById(id:number){
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `vendor-profile/${id}`);
   }
   
 }

@@ -56,6 +56,8 @@ import {
   EditProductRequestComponent
 } from './component/product-request/edit-product-request/edit-product-request.component';
 import { EditEventReportComponent } from './component/tms/event-report/edit-event-report/edit-event-report.component';
+import { VendorProfileFormComponent } from './component/tranche-ii/vendor-profile-form/vendor-profile-form.component';
+import { CreateVendorProfileComponent } from './component/tranche-ii/vendor-profile-form/create-vendor-profile/create-vendor-profile.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -134,6 +136,11 @@ export const routes: Routes = [
         { path: 'travel-expense/view/:id', component: ViewTravelExpenseReportComponent},
 
         { path: 'cheque-generator', component: ChequeGeneratorComponent},
+
+        // TRANCHE II
+        { path: 'vendor-profile', component: VendorProfileFormComponent},
+        { path: 'vendor-profile/create', component: CreateVendorProfileComponent},
+
 
     ]
   },

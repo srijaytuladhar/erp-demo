@@ -1,0 +1,62 @@
+<h2>Vendor Profile Form</h2>
+
+<button (click)="create()" class="btn btn-success mt-4">Make Request</button>
+
+<h4 class="mt-4">List of Vendor Profile Form</h4>
+
+
+<div *ngIf="travelApprovalPlanList.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <!-- <th scope="col">Action</th> -->
+          <th scope="col">ID</th>
+          <th scope="col">Vendor ID</th>
+          <th scope="col">Vendor Name</th>
+          <th scope="col">Vendor Address</th>
+          <th scope="col">Vendor Type</th>
+          <th scope="col">Created By</th>
+          <th scope="col">Created Date</th>
+        </tr>
+      </thead>
+      <tbody class="table-group-divider">
+        <!-- (click)="routeToView(travelApprovalPlan.id)" -->
+        <tr *ngFor="let travelApprovalPlan of travelApprovalPlanList" >
+          <!-- <td (click)="$event.stopPropagation()">
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(travelApprovalPlan)">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(travelApprovalPlan)">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="routeToView(travelApprovalPlan.id)">
+                <mat-icon>visibility</mat-icon>
+                <span>View</span>
+              </button>
+              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(travelApprovalPlan)" *ngIf="isLoggedInUser() !== travelApprovalPlan.submittedById && travelApprovalPlan.status === 'PENDING'">
+                <mat-icon>check_circle</mat-icon>
+                <span>Approve / Reject</span>
+              </button>
+              <button mat-menu-item *ngIf="isLoggedInUser() === travelApprovalPlan.submittedById" (click)="deleteAction(travelApprovalPlan.id)">
+                <mat-icon>delete</mat-icon>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
+          </td> -->
+          <td>{{travelApprovalPlan.id}}</td>
+          <td>{{travelApprovalPlan.vendorId}}</td>
+          <td>{{travelApprovalPlan.vendorName}}</td>
+          <td>{{travelApprovalPlan.vendorAddress}}</td>
+          <td>{{travelApprovalPlan.vendorType}}</td>
+          <td>{{travelApprovalPlan.createdBy}}</td>
+          <td>{{travelApprovalPlan.createdDate}}</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+
+<mat-card appearance="outlined" *ngIf="travelApprovalPlanList.length == 0" class="mt-4">
+    <mat-card-content>No Data Found</mat-card-content>
+</mat-card>
+
