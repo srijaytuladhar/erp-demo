@@ -1,0 +1,94 @@
+<h2>Depreciation Scheduling</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Create Depreciation Schedule:</h4>
+
+  <form [formGroup]="vendorForm" (ngSubmit)="saveVendorForm()" class="depreciation-form mt-4">
+
+    <h4>Asset Details</h4>
+
+    <mat-form-field>
+      <mat-label>Asset ID</mat-label>
+      <input matInput type="text" placeholder="Enter Asset ID" formControlName="assetId">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Particular</mat-label>
+      <input matInput type="text" placeholder="Enter Particular" formControlName="particular">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Depreciation SLM Rate</mat-label>
+      <input matInput type="number" placeholder="Enter Depreciation SLM Rate" formControlName="slmRate">
+    </mat-form-field><br>
+
+    <h4>Cost</h4>
+
+    <mat-form-field>
+      <mat-label>Opening Balance</mat-label>
+      <input matInput type="number" placeholder="Enter Opening Balance" formControlName="openingBalance">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Addition</mat-label>
+      <input matInput type="number" placeholder="Enter Addition" formControlName="addition">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Disposal / Adjustments</mat-label>
+      <input matInput type="number" placeholder="Enter Disposal / Adjustments" formControlName="disposalAdjustments">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Closing Balance</mat-label>
+      <input matInput type="number" placeholder="Enter Closing Balance" formControlName="closingBalance">
+    </mat-form-field><br>
+
+    <h4>Depreciation</h4>
+
+    <mat-form-field>
+      <mat-label>Upto Last Year</mat-label>
+      <input matInput type="number" placeholder="Enter Depreciation upto last year" formControlName="depreciationLastYear">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>For the Year</mat-label>
+      <input matInput type="number" placeholder="Enter Depreciation for the year" formControlName="depreciationThisYear">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>For the Month</mat-label>
+      <input matInput type="number" placeholder="Enter Depreciation for the month" formControlName="depreciationThisMonth">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>No of Months Used</mat-label>
+      <input matInput type="number" placeholder="Enter No of Months Used" formControlName="monthsUsed">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Total</mat-label>
+      <input matInput type="number" placeholder="Enter Total Depreciation" formControlName="totalDepreciation">
+    </mat-form-field><br>
+
+    <h4>Closing Asset Value</h4>
+
+    <mat-form-field>
+      <mat-label>Current Year</mat-label>
+      <input matInput type="number" placeholder="Enter Current Year Value" formControlName="currentYearValue">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Previous Year</mat-label>
+      <input matInput type="number" placeholder="Enter Previous Year Value" formControlName="previousYearValue">
+    </mat-form-field><br>
+
+    <br>
+    <button mat-raised-button color="primary" type="submit" [disabled]="vendorForm.invalid">
+      Submit
+    </button>
+
+  </form>
+</div>

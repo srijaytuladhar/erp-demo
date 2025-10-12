@@ -70,6 +70,18 @@ export class UserProfileService {
     return this._http.get<any>(PathConstant.API_ENDPOINT + `vendor-profile/${id}`);
   }
   
+
+  // depreciation scheduling
+   createDepreciationScheduling(data:FormData){
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'depreciation-scheduling/create',data);
+   }
+  fetchDepreciationScheduling(){
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `depreciation-scheduling`);
+  }
+
+  fetchDepreciationSchedulingById(id:number){
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `depreciation-scheduling/${id}`);
+  }
 }
 
 

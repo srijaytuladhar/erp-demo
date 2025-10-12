@@ -60,6 +60,9 @@ import { VendorProfileFormComponent } from './component/tranche-ii/vendor-profil
 import { CreateVendorProfileComponent } from './component/tranche-ii/vendor-profile-form/create-vendor-profile/create-vendor-profile.component';
 import { ViewVendorProfileFormComponent } from './component/tranche-ii/vendor-profile-form/view-vendor-profile-form/view-vendor-profile-form.component';
 import { AssetHandoverFormComponent } from './component/tranche-ii/asset-handover-form/asset-handover-form/asset-handover-form.component';
+import { DepreciationSchedulingComponent } from './component/tranche-ii/depreciation-scheduling/depreciation-scheduling.component';
+import { CreateDepreciationSchedulingComponent } from './component/tranche-ii/depreciation-scheduling/create-depreciation-scheduling/create-depreciation-scheduling.component';
+import { ViewDepreciationSchedulingComponent } from './component/tranche-ii/depreciation-scheduling/view-depreciation-scheduling/view-depreciation-scheduling.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -144,6 +147,10 @@ export const routes: Routes = [
         { path: 'vendor-profile/create', component: CreateVendorProfileComponent},
         { path: 'vendor-profile/view/:id', component: ViewVendorProfileFormComponent},
         { path: 'asset-handover', component: AssetHandoverFormComponent},
+
+        { path: 'depreciation-scheduling', component: DepreciationSchedulingComponent},
+        { path: 'depreciation-scheduling/create', component: CreateDepreciationSchedulingComponent},
+        { path: 'depreciation-scheduling/view/:id', component: ViewDepreciationSchedulingComponent},
 
 
     ]
