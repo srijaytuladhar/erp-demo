@@ -1,0 +1,96 @@
+<h2>Asset Handover</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Create Asset Handover:</h4>
+
+  <form [formGroup]="assetHandoverForm" (ngSubmit)="saveAssetHandoverForm()" class="depreciation-form mt-4">
+
+    <h4>Asset Handover</h4>
+
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput type="text" placeholder="Enter Name" formControlName="name">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>ID no.</mat-label>
+      <input matInput type="text" placeholder="Enter Id number" formControlName="idNo">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Handover date</mat-label>
+      <input matInput [matDatepicker]="pickerout" formControlName="handoverDate" placeholder="Choose check out date">
+      <mat-datepicker-toggle matSuffix [for]="pickerout"></mat-datepicker-toggle>
+      <mat-datepicker #pickerout></mat-datepicker>
+    </mat-form-field><br>
+
+    <mat-form-field>
+        <mat-label>Department</mat-label>
+        <mat-select formControlName="department">
+          <mat-option *ngFor="let role of department" [value]="role.value">
+            {{ role.value }}
+          </mat-option>
+        </mat-select>
+    </mat-form-field><br>
+
+    <div class="section">
+      <h4>Items:</h4>
+      <div formArrayName="itemDetails">
+        <div *ngFor="let item of itemDetails.controls; let i = index" [formGroupName]="i" class="entry-row">
+
+
+          <mat-form-field appearance="outline">
+            <mat-label>Particulars</mat-label>
+            <input
+              type="text"
+              matInput
+              [formControl]="getParticularControl(i)"
+              [matAutocomplete]="auto"
+              (input)="filterItems(i)"
+            />
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onItemSelected($event, i)">
+              <mat-option *ngFor="let option of filteredItemLists[i]" [value]="option.name">
+                {{ option.name }} | Remaining: {{ option.stock }}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>SN</mat-label>
+            <input matInput type="text" placeholder="Auto-filled SN" formControlName="serialNumber" readonly>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Asset Code</mat-label>
+            <input matInput type="text" placeholder="Optional asset code" formControlName="assetCode">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Quantity</mat-label>
+            <input matInput type="text" placeholder="Auto-filled from stock" formControlName="quantity" readonly>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Remarks</mat-label>
+            <input matInput type="text" placeholder="Optional remarks" formControlName="remarks">
+          </mat-form-field>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeItemDetails(i)">
+            <mat-icon>delete</mat-icon> Remove
+          </button>
+
+          <hr *ngIf="i !== itemDetails.controls.length - 1" />
+        </div>
+
+        <button mat-stroked-button color="primary" type="button" class="mb-4" (click)="addItemDetails()">
+          + Add Item
+        </button>
+      </div>
+    </div>
+    <button mat-raised-button color="primary" type="submit" [disabled]="assetHandoverForm.invalid">
+      Submit
+    </button>
+  </form>
+</div>

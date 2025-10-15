@@ -5,4 +5,5 @@ export class  ItemsDto {
     stock: number;
     research: string;
     vendor: string;
+    serialNo: string;
 }

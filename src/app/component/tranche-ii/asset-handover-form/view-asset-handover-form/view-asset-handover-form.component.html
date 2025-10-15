@@ -1,0 +1,71 @@
+<h2>View Asset Handover Form</h2>
+
+<button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
+
+<div *ngIf="travelExpense" class="mb-5 border view" id="download">
+  <app-logo-view></app-logo-view>
+  <h4 class="mb-5 text-center text"><u>ASSET HANDOVER</u></h4>
+
+  <div class="container">
+    <p>Name: <b>{{ travelExpense.name }}</b></p>
+    <p class="mt-2">Handover By: <b>{{ travelExpense.handoverBy }}</b></p>
+    <p class="mt-2">Handover To: <b>{{ travelExpense.handoverTo }}</b></p>
+    <p class="mt-2">Department: <b>{{ travelExpense.department }}</b></p>
+    <p class="mt-2">Handover Date: <b>{{ travelExpense.handoverDate }}</b></p>
+
+    <p class="mt-2" *ngIf="travelExpense.status === 'APPROVED'">
+      Received Date: <b>{{ travelExpense.receivedDate }}</b>
+    </p>
+
+    <div class="mt-4" *ngIf="travelExpense.itemDetails.length > 0">
+      <h3>Item Details</h3>
+      <div class="table-responsive">
+        <table class="container table table-bordered" style="border: 2px solid; width:100%">
+          <thead>
+          <tr>
+            <th>SN</th>
+            <th>Particulars</th>
+            <th>Asset Code</th>
+            <th>Quantity</th>
+            <th>Remarks</th>
+          </tr>
+          </thead>
+          <tbody class="table-group-divider">
+          <tr *ngFor="let item of travelExpense.itemDetails">
+            <td>{{ item.serialNumber ? item.serialNumber : 'N/A' }}</td>
+            <td>{{ item.particulars }}</td>
+            <td>{{ item.assetCode ? item.assetCode : 'N/A' }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.remarks ? item.remarks : 'N/A' }}</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <br>
+
+    <p *ngIf="travelExpense.status === 'APPROVED'">{{ travelExpense.declaration }}</p>
+
+
+    <div class="mt-4 mb-4 text-center">
+      <button
+              *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverTo === loggedInUser"
+        class="btn btn-success mx-2"
+        (click)="acceptRejectHandover()"
+      >
+        Accept / Reject
+      </button>
+
+      <button
+        *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverBy === loggedInUser"
+        class="btn btn-warning mx-2"
+        (click)="cancelHandover()"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-pdf-download></app-pdf-download>
