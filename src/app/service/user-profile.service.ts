@@ -98,14 +98,14 @@ export class UserProfileService {
 
   //fixed-asset-register
   createFixedAssetRegister(data:FormData){
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'vendor-profile/create',data);
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'fixed-asset/create',data);
   }
   fetchFixedAssetRegister(){
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `vendor-profile`);
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `fixed-asset`);
   }
 
   fetchFixedAssetRegisterById(id:number){
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `vendor-profile/${id}`);
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `fixed-asset/${id}`);
   }
 }
 

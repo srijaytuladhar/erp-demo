@@ -72,6 +72,12 @@ import {
 import {
   ViewAssetHandoverFormComponent
 } from './component/tranche-ii/asset-handover-form/view-asset-handover-form/view-asset-handover-form.component';
+import {
+  CreateFixedAssetRegisterFormComponent
+} from './component/tranche-ii/fixed-asset-register/create-fixed-asset-register-form/create-fixed-asset-register-form.component';
+import {
+  ViewFixedAssetRegisterFormComponent
+} from './component/tranche-ii/fixed-asset-register/view-fixed-asset-register-form/view-fixed-asset-register-form.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -161,6 +167,8 @@ export const routes: Routes = [
         { path: 'asset-handover/view/:id', component: ViewAssetHandoverFormComponent},
 
         { path: 'fixed-asset', component: FixedAssetRegisterComponent},
+        { path: 'fixed-asset/create', component: CreateFixedAssetRegisterFormComponent},
+        { path: 'fixed-asset/view/:id', component: ViewFixedAssetRegisterFormComponent},
 
         { path: 'depreciation-scheduling', component: DepreciationSchedulingComponent},
         { path: 'depreciation-scheduling/create', component: CreateDepreciationSchedulingComponent},

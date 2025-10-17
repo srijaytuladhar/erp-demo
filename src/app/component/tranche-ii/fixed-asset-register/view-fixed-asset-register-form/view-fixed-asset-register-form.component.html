@@ -1,1 +1,41 @@
-<p>view-fixed-asset-register-form works!</p>
+<h2>View Fixed Asset Registration</h2>
+
+<button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
+<div *ngIf="travelExpense" class="mb-5 border view" id="download">
+  <app-logo-view></app-logo-view>
+  <h4 class="mb-5 text-center text"><u>Fixed Asset Registration</u></h4>
+  <div class="container">
+    <h5>Fixed Asset Details</h5>
+    <p class="mt-2">ID: <b>{{travelExpense.fixedAssetId}}</b></p>
+    <p class="mt-2">Description: <b>{{travelExpense.description}}</b></p>
+    <p class="mt-2">Serial No./ License: <b>{{travelExpense.serialNumber}}</b></p>
+    <p class="mt-2">Category: <b>{{travelExpense.categories}}</b></p>
+    <p class="mt-2">Location: <b>{{travelExpense.location}}</b></p>
+    <p class="mt-2">Method of Acquisition: <b>{{travelExpense.acquisition}}</b></p>
+    <p class="mt-2">Purchase Date: <b>{{travelExpense.purchaseDate | date: 'yyyy-MM-dd HH:mm:ss'}}</b></p>
+    <p class="mt-2" *ngIf="currency(travelExpense)">Purchase Amount (NPR): <b>Rs {{travelExpense.purchaseCostInNPR}}</b></p>
+    <p class="mt-2" *ngIf="currency(travelExpense)">Purchase Amount ($): <b>$ {{travelExpense.purchaseCostInUSD}}</b></p>
+    <p class="mt-2">Purchase From: <b>{{travelExpense.vendorName}}</b></p>
+    <p class="mt-2">Project: <b>{{travelExpense.project}}</b></p>
+    <p class="mt-2">Warranty Remaining Days: <b>{{ remainingWarrantyDays }}</b></p>
+    <p class="mt-2">Condition: <b>{{travelExpense.condition}}</b></p>
+    <p class="mt-2">Assigned to: <b>{{travelExpense.assignedTeamMember}}</b></p>
+    <p class="mt-2">Assigned Date: <b>{{travelExpense.assignedDate | date: 'yyyy-MM-dd HH:mm:ss'}}</b></p>
+    <p *ngIf="travelExpense.status === 'APPROVED'">{{ travelExpense.declaration }}</p>
+
+
+    <div class="mt-4 mb-4 text-center">
+      <button
+        *ngIf="travelExpense.status === 'PENDING' && travelExpense.assignedTeamMember === loggedInUser" class="btn btn-success mx-2"
+        (click)="acceptRejectHandover()">
+        Accept / Reject
+      </button>
+
+      <button *ngIf="travelExpense.status === 'PENDING' && travelExpense.assignedBy === loggedInUser" class="btn btn-warning mx-2"
+        (click)="cancelHandover()">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+<app-pdf-download></app-pdf-download>
