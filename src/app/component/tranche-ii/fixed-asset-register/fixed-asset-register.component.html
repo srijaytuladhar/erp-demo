@@ -2,7 +2,7 @@
 
 <button (click)="create()" class="btn btn-success mt-4">Make Request</button>
 
-<h4 class="mt-4">List of fixed asset registration</h4>
+<h4 class="mt-4">List of Fixed Asset Registration</h4>
 
 
 <div *ngIf="travelApprovalPlanList.length > 0">
@@ -10,9 +10,10 @@
     <thead>
     <tr>
       <th scope="col">Action</th>
+      <th>ID</th>
       <th scope="col">Stage</th>
       <th scope="col">Status</th>
-      <th scope="col">ID</th>
+      <th scope="col">Fixed Asset ID</th>
       <th scope="col">Serial Number</th>
       <th scope="col">Categories</th>
       <th scope="col">Purchase From</th>
@@ -52,8 +53,9 @@
           </button>
         </mat-menu>
       </td>
-      <td>{{travelApprovalPlan.stage}}</td>
-      <td>{{travelApprovalPlan.status}}</td>
+      <td>{{travelApprovalPlan.id}}</td>
+      <td><label class="badge bg-light text-dark">{{travelApprovalPlan.stage}}</label></td>
+      <td><span class="badge {{travelApprovalPlan.status === 'APPROVED' ? 'bg-success' : travelApprovalPlan.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{travelApprovalPlan.status}}</span></td>
       <td>{{travelApprovalPlan.fixedAssetId}}</td>
       <td>{{travelApprovalPlan.serialNumber}}</td>
       <td>{{travelApprovalPlan.categories}}</td>
