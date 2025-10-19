@@ -14,7 +14,6 @@ import {MatButton} from '@angular/material/button';
   standalone: true,
   imports: [
     CommonModule,
-    DatePipe,
     NgIf,
     HttpClientModule,
     LogoViewComponent,
@@ -88,4 +87,5 @@ export class ViewAssetHandoverFormComponent implements OnInit {
   canCancel(): boolean {
     return this.travelExpense?.status === 'PENDING' && this.travelExpense?.handoverBy === this.loggedInUser;
   }
+
 }

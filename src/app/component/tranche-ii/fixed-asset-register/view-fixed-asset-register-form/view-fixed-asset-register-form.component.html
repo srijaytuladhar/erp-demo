@@ -6,36 +6,109 @@
   <h4 class="mb-5 text-center text"><u>Fixed Asset Registration</u></h4>
   <div class="container">
     <h5>Fixed Asset Details</h5>
-    <p class="mt-2">ID: <b>{{travelExpense.fixedAssetId}}</b></p>
-    <p class="mt-2">Description: <b>{{travelExpense.description}}</b></p>
-    <p class="mt-2">Serial No./ License: <b>{{travelExpense.serialNumber}}</b></p>
-    <p class="mt-2">Category: <b>{{travelExpense.categories}}</b></p>
-    <p class="mt-2">Location: <b>{{travelExpense.location}}</b></p>
-    <p class="mt-2">Method of Acquisition: <b>{{travelExpense.acquisition}}</b></p>
-    <p class="mt-2">Purchase Date: <b>{{travelExpense.purchaseDate | date: 'yyyy-MM-dd HH:mm:ss'}}</b></p>
-    <p class="mt-2" *ngIf="currency(travelExpense)">Purchase Amount (NPR): <b>Rs {{travelExpense.purchaseCostInNPR}}</b></p>
-    <p class="mt-2" *ngIf="currency(travelExpense)">Purchase Amount ($): <b>$ {{travelExpense.purchaseCostInUSD}}</b></p>
-    <p class="mt-2">Purchase From: <b>{{travelExpense.vendorName}}</b></p>
-    <p class="mt-2">Project: <b>{{travelExpense.project}}</b></p>
-    <p class="mt-2">Warranty Remaining Days: <b>{{ remainingWarrantyDays }}</b></p>
-    <p class="mt-2">Condition: <b>{{travelExpense.condition}}</b></p>
-    <p class="mt-2">Assigned to: <b>{{travelExpense.assignedTeamMember}}</b></p>
-    <p class="mt-2">Assigned Date: <b>{{travelExpense.assignedDate | date: 'yyyy-MM-dd HH:mm:ss'}}</b></p>
+    <div class="table-responsive mt-4">
+      <table class="table table-bordered">
+        <tbody>
+        <tr>
+          <th>ID</th>
+          <td>{{ travelExpense.fixedAssetId }}</td>
+        </tr>
+        <tr>
+          <th>Description</th>
+          <td>{{ travelExpense.description }}</td>
+        </tr>
+        <tr>
+          <th>Serial No./ License</th>
+          <td>{{ travelExpense.serialNumber }}</td>
+        </tr>
+        <tr>
+          <th>Category</th>
+          <td>{{ travelExpense.categories }}</td>
+        </tr>
+        <tr>
+          <th>Location</th>
+          <td>{{ travelExpense.location }}</td>
+        </tr>
+        <tr>
+          <th>Method of Acquisition</th>
+          <td>{{ travelExpense.acquisition }}</td>
+        </tr>
+        <tr>
+          <th>Purchase Date</th>
+          <td>{{ travelExpense.purchaseDate | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+        </tr>
+        <tr *ngIf="currency(travelExpense)">
+          <th>Purchase Amount (NPR)</th>
+          <td>Rs {{ travelExpense.purchaseCostInNPR }}</td>
+        </tr>
+        <tr *ngIf="currency(travelExpense)">
+          <th>Purchase Amount ($)</th>
+          <td>$ {{ travelExpense.purchaseCostInUSD }}</td>
+        </tr>
+        <tr>
+          <th>Purchase From</th>
+          <td>{{ travelExpense.vendorName }}</td>
+        </tr>
+        <tr>
+          <th>Project</th>
+          <td>{{ travelExpense.project }}</td>
+        </tr>
+        <tr>
+          <th>Warranty Remaining Days</th>
+          <td>{{ remainingWarrantyDays }}</td>
+        </tr>
+        <tr>
+          <th>Condition</th>
+          <td>{{ travelExpense.condition }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <br>
     <p *ngIf="travelExpense.status === 'APPROVED'">{{ travelExpense.declaration }}</p>
-
-
-    <div class="mt-4 mb-4 text-center">
-      <button
-        *ngIf="travelExpense.status === 'PENDING' && travelExpense.assignedTeamMember === loggedInUser" class="btn btn-success mx-2"
-        (click)="acceptRejectHandover()">
-        Accept / Reject
-      </button>
-
-      <button *ngIf="travelExpense.status === 'PENDING' && travelExpense.assignedBy === loggedInUser" class="btn btn-warning mx-2"
-        (click)="cancelHandover()">
-        Cancel
-      </button>
+    <div class="container mt-5">
+      <div class="row gy-4">
+        <div class="col-md-6">
+          <h5>Assigned By:</h5>
+          <div *ngIf="travelExpense.assignedBy !== 'N/A'">
+            <p><strong>Name:</strong> {{travelExpense.assignedBy}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + travelExpense.assignedBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{travelExpense.assignedDate}}</p>
+          </div>
+        </div>
+        <div class="col-md-6" *ngIf="travelExpense.status === 'PENDING' && travelExpense.assignedBy === loggedInUser">
+          <h5>Assigned To:</h5>
+          <span><strong>PENDING (Sent for Approval)</strong></span>
+          <p><strong>Assigned To:</strong> {{travelExpense.assignedTeamMember}}</p>
+        </div>
+        <div class="col-md-6" *ngIf="travelExpense.assignedTeamMember === loggedInUser">
+          <h5>Assigned To:</h5>
+          <div *ngIf="travelExpense.assignedTeamMember === loggedInUser && travelExpense.status === 'APPROVED'; else checkAssigned">
+            <p><strong>Name:</strong> {{travelExpense.assignedTeamMember}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + travelExpense.approvedBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{travelExpense.approvedDate}}</p>
+          </div>
+        </div>
+        <div class="col-md-6" *ngIf="travelExpense.status === 'REJECTED'">
+          <h5>Rejected By </h5>
+          <p><strong>Name:</strong> {{travelExpense.assignedTeamMember}}</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 <app-pdf-download></app-pdf-download>
+
+<ng-template #checkAssigned>
+  <ng-container *ngIf="travelExpense.status === 'PENDING' && travelExpense.assignedTeamMember === loggedInUser">
+    <p><strong>Assigned To:</strong> {{travelExpense.assignedTeamMember}}</p>
+    <button mat-flat-button (click)="acceptRejectHandover()">
+      Approve / Reject
+    </button>
+  </ng-container>
+</ng-template>

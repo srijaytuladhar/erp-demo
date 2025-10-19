@@ -7,6 +7,7 @@ import {HttpClientModule} from '@angular/common/http';
 import {UtilService} from '../../../../service/util.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {DialogUtilService} from '../../../utils/dialog-util.service';
+import {MatButton} from '@angular/material/button';
 
 @Component({
   selector: 'app-view-fixed-asset-register-form',
@@ -15,6 +16,7 @@ import {DialogUtilService} from '../../../utils/dialog-util.service';
     PdfDownloadComponent,
     CommonModule,
     HttpClientModule,
+    MatButton,
   ],
   providers: [UtilService, UserProfileService, DialogUtilService],
   templateUrl: './view-fixed-asset-register-form.component.html',

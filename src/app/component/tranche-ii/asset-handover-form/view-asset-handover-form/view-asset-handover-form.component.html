@@ -8,15 +8,7 @@
 
   <div class="container">
     <p>Name: <b>{{ travelExpense.name }}</b></p>
-    <p class="mt-2">Handover By: <b>{{ travelExpense.handoverBy }}</b></p>
-    <p class="mt-2">Handover To: <b>{{ travelExpense.handoverTo }}</b></p>
     <p class="mt-2">Department: <b>{{ travelExpense.department }}</b></p>
-    <p class="mt-2">Handover Date: <b>{{ travelExpense.handoverDate }}</b></p>
-
-    <p class="mt-2" *ngIf="travelExpense.status === 'APPROVED'">
-      Received Date: <b>{{ travelExpense.receivedDate }}</b>
-    </p>
-
     <div class="mt-4" *ngIf="travelExpense.itemDetails.length > 0">
       <h3>Item Details</h3>
       <div class="table-responsive">
@@ -42,30 +34,55 @@
         </table>
       </div>
     </div>
-
     <br>
-
     <p *ngIf="travelExpense.status === 'APPROVED'">{{ travelExpense.declaration }}</p>
 
-
-    <div class="mt-4 mb-4 text-center">
-      <button
-              *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverTo === loggedInUser"
-        class="btn btn-success mx-2"
-        (click)="acceptRejectHandover()"
-      >
-        Accept / Reject
-      </button>
-
-      <button
-        *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverBy === loggedInUser"
-        class="btn btn-warning mx-2"
-        (click)="cancelHandover()"
-      >
-        Cancel
-      </button>
+    <div class="container mt-5">
+      <div class="row gy-4">
+        <div class="col-md-6">
+          <h5>Handover By:</h5>
+          <div *ngIf="travelExpense.handoverBy !== 'N/A'">
+            <p><strong>Name:</strong> {{travelExpense.handoverBy}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + travelExpense.handoverBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{travelExpense.handoverDate}}</p>
+          </div>
+        </div>
+        <div class="col-md-6" *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverBy === loggedInUser">
+          <h5>Handover To:</h5>
+          <span><strong>PENDING (Sent for Approval)</strong></span>
+          <p><strong>Assigned To:</strong> {{travelExpense.handoverTo}}</p>
+        </div>
+        <div class="col-md-6" *ngIf="travelExpense.handoverTo === loggedInUser">
+          <h5>Handover To:</h5>
+          <div *ngIf="travelExpense.handoverTo === loggedInUser && travelExpense.status === 'APPROVED'; else checkAssigned">
+            <p><strong>Name:</strong> {{travelExpense.handoverTo}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + travelExpense.handoverToBySignature" class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong>  {{travelExpense.receivedDate}}</p>
+          </div>
+        </div>
+        <div class="col-md-6" *ngIf="travelExpense.status === 'REJECTED'">
+          <h5>Rejected By</h5>
+          <p><strong>Name:</strong> {{travelExpense.assignedTeamMember}}</p>
+        </div>
+      </div>
     </div>
+
   </div>
-</div>
+  </div>
 
 <app-pdf-download></app-pdf-download>
+
+<ng-template #checkAssigned>
+  <ng-container *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverTo === loggedInUser">
+    <p><strong>Handover To:</strong> {{travelExpense.handoverTo}}</p>
+    <button mat-flat-button (click)="acceptRejectHandover()">
+      Approve / Reject
+    </button>
+  </ng-container>
+</ng-template>
+
+
