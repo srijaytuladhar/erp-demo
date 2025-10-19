@@ -46,7 +46,7 @@
           </mat-expansion-panel-header>
             <a mat-list-item (click)="route('/home/vendor-profile')"><label class="label-badge">Vendor Profile</label></a>
             <a mat-list-item (click)="route('/home/asset-handover')"><label class="label-badge">Asset Handover Form</label></a>
-            <a mat-list-item (click)="route('/home/asset-handover')"><label class="label-badge">Fixed Asset Register</label></a>
+            <a mat-list-item (click)="route('/home/fixed-asset')"><label class="label-badge">Fixed Asset Register</label></a>
             <a mat-list-item (click)="route('/home/depreciation-scheduling')"><label class="label-badge">Depreciation Scheduling</label></a>
           </mat-expansion-panel>
 
@@ -73,9 +73,9 @@
 
   <!-- Container for logo and welcome -->
   <div class="user-section">
-    <img  [src]="'data:image/png;base64,' + logo" class="logo" style="height: 100px;"/> 
+    <img  [src]="'data:image/png;base64,' + logo" class="logo" style="height: 100px;"/>
     <span class="welcome">
-      Welcome, 
+      Welcome,
       <b [matMenuTriggerFor]="menu" class="profile">{{ name }}</b>
       <img [matMenuTriggerFor]="menu" [src]="'data:image/png;base64,' + profileImageBase64" class="user-profile">
     </span>

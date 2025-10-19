@@ -1,0 +1,15 @@
+mat-icon:hover {
+  cursor: pointer;
+}
+.hover:hover {
+  cursor: pointer;
+}
+
+.vert {
+  margin-top: -10px;
+}
+
+tr:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}

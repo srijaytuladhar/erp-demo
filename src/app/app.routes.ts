@@ -59,10 +59,25 @@ import { EditEventReportComponent } from './component/tms/event-report/edit-even
 import { VendorProfileFormComponent } from './component/tranche-ii/vendor-profile-form/vendor-profile-form.component';
 import { CreateVendorProfileComponent } from './component/tranche-ii/vendor-profile-form/create-vendor-profile/create-vendor-profile.component';
 import { ViewVendorProfileFormComponent } from './component/tranche-ii/vendor-profile-form/view-vendor-profile-form/view-vendor-profile-form.component';
-import { AssetHandoverFormComponent } from './component/tranche-ii/asset-handover-form/asset-handover-form/asset-handover-form.component';
+import { AssetHandoverFormComponent } from './component/tranche-ii/asset-handover-form/asset-handover-form.component';
 import { DepreciationSchedulingComponent } from './component/tranche-ii/depreciation-scheduling/depreciation-scheduling.component';
 import { CreateDepreciationSchedulingComponent } from './component/tranche-ii/depreciation-scheduling/create-depreciation-scheduling/create-depreciation-scheduling.component';
 import { ViewDepreciationSchedulingComponent } from './component/tranche-ii/depreciation-scheduling/view-depreciation-scheduling/view-depreciation-scheduling.component';
+import {
+  FixedAssetRegisterComponent
+} from './component/tranche-ii/fixed-asset-register/fixed-asset-register.component';
+import {
+  CreateAssetHandoverFormComponent
+} from './component/tranche-ii/asset-handover-form/create-asset-handover-form/create-asset-handover-form.component';
+import {
+  ViewAssetHandoverFormComponent
+} from './component/tranche-ii/asset-handover-form/view-asset-handover-form/view-asset-handover-form.component';
+import {
+  CreateFixedAssetRegisterFormComponent
+} from './component/tranche-ii/fixed-asset-register/create-fixed-asset-register-form/create-fixed-asset-register-form.component';
+import {
+  ViewFixedAssetRegisterFormComponent
+} from './component/tranche-ii/fixed-asset-register/view-fixed-asset-register-form/view-fixed-asset-register-form.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -146,7 +161,14 @@ export const routes: Routes = [
         { path: 'vendor-profile', component: VendorProfileFormComponent},
         { path: 'vendor-profile/create', component: CreateVendorProfileComponent},
         { path: 'vendor-profile/view/:id', component: ViewVendorProfileFormComponent},
+
         { path: 'asset-handover', component: AssetHandoverFormComponent},
+        { path: 'asset-handover/create', component: CreateAssetHandoverFormComponent},
+        { path: 'asset-handover/view/:id', component: ViewAssetHandoverFormComponent},
+
+        { path: 'fixed-asset', component: FixedAssetRegisterComponent},
+        { path: 'fixed-asset/create', component: CreateFixedAssetRegisterFormComponent},
+        { path: 'fixed-asset/view/:id', component: ViewFixedAssetRegisterFormComponent},
 
         { path: 'depreciation-scheduling', component: DepreciationSchedulingComponent},
         { path: 'depreciation-scheduling/create', component: CreateDepreciationSchedulingComponent},

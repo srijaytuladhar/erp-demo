@@ -1,0 +1,68 @@
+<h2>Asset Handover Form</h2>
+
+<button (click)="create()" class="btn btn-success mt-4">Make Request</button>
+
+<h4 class="mt-4">List of Asset Handover</h4>
+
+
+<div *ngIf="travelApprovalPlanList.length > 0">
+  <table class="table">
+    <thead>
+    <tr>
+      <th scope="col">Action</th>
+      <th scope="col">Name</th>
+      <th scope="col">Stage</th>
+      <th scope="col">Status</th>
+      <th scope="col">Handover By</th>
+      <th scope="col">Handover To</th>
+      <th scope="col">Handover Date</th>
+      <th scope="col">Received Date</th>
+    </tr>
+    </thead>
+    <tbody class="table-group-divider">
+    <!-- (click)="routeToView(travelApprovalPlan.id)" -->
+    <tr *ngFor="let travelApprovalPlan of travelApprovalPlanList" (click)="routeToView(travelApprovalPlan.id)">
+      <td (click)="$event.stopPropagation()">
+        <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(travelApprovalPlan)">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(travelApprovalPlan)">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item (click)="routeToView(travelApprovalPlan.id)">
+            <mat-icon>visibility</mat-icon>
+            <span>View</span>
+          </button>
+          <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(travelApprovalPlan)"
+            *ngIf="canApproveOrReject(travelApprovalPlan)"
+          >
+            <mat-icon>check_circle</mat-icon>
+            <span>Approve / Reject</span>
+          </button>
+          <button
+            mat-menu-item
+            (click)="cancelHandover(travelApprovalPlan.id)"
+            *ngIf="canCancel(travelApprovalPlan)"
+          >
+            <mat-icon>cancel</mat-icon>
+            <span>Cancel</span>
+          </button>
+        </mat-menu>
+      </td>
+      <td>{{travelApprovalPlan.name}}</td>
+      <td>{{travelApprovalPlan.stage}}</td>
+      <td>{{travelApprovalPlan.status}}</td>
+      <td>{{travelApprovalPlan.handoverBy}}</td>
+      <td>{{travelApprovalPlan.handoverTo}}</td>
+      <td>{{travelApprovalPlan.handoverDate | date: 'yyyy-MM-dd HH:mm:ss'}}</td>
+      <td>{{ travelApprovalPlan.receivedDate ? (travelApprovalPlan.receivedDate | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<mat-card appearance="outlined" *ngIf="travelApprovalPlanList.length == 0" class="mt-4">
+  <mat-card-content>No Data Found</mat-card-content>
+</mat-card>
+

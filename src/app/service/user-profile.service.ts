@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { PasswordResetDto } from '../model/passwordReset-dto';
 import { UserProfilePageDto } from '../model/user-profile-page-dto';
 import { ServerResponse } from '../model/server-response-dto';
+import {AssetHandoverDto} from '../model/asset-handover';
 
 @Injectable({
   providedIn: 'root'
@@ -19,7 +20,7 @@ export class UserProfileService {
     return this._http.get<userProfileDto[]>(PathConstant.API_ENDPOINT+"user-profile");
   }
 
-  
+
   createUserProfile(data:FormData, profileType: string):Observable<any>{
     let headers = new HttpHeaders({
       'profileType': profileType,
@@ -30,7 +31,7 @@ export class UserProfileService {
   //  updatePassword(data:any):Observable<any>{
   //   return this._http.post(PathConstant.API_ENDPOINT+'user-profile/password-reset',
   //     data,
-    // { 
+    // {
     //   headers: {
     //      'Content-Type': 'application/json',
     //        'Accept': 'application/json'
@@ -69,7 +70,7 @@ export class UserProfileService {
   fetchVendorProfileById(id:number){
     return this._http.get<any>(PathConstant.API_ENDPOINT + `vendor-profile/${id}`);
   }
-  
+
 
   // depreciation scheduling
    createDepreciationScheduling(data:FormData){
@@ -81,6 +82,30 @@ export class UserProfileService {
 
   fetchDepreciationSchedulingById(id:number){
     return this._http.get<any>(PathConstant.API_ENDPOINT + `depreciation-scheduling/${id}`);
+  }
+
+  //asset-handover-register
+  createAssetHandoverRegister(data: AssetHandoverDto){
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'asset-handover/create',data);
+  }
+  fetchAssetHandoverRegister(){
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `asset-handover`);
+  }
+
+  fetchAssetHandoverRegisterById(id:number){
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `asset-handover/${id}`);
+  }
+
+  //fixed-asset-register
+  createFixedAssetRegister(data:FormData){
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT+'fixed-asset/create',data);
+  }
+  fetchFixedAssetRegister(){
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `fixed-asset`);
+  }
+
+  fetchFixedAssetRegisterById(id:number){
+    return this._http.get<any>(PathConstant.API_ENDPOINT + `fixed-asset/${id}`);
   }
 }
 

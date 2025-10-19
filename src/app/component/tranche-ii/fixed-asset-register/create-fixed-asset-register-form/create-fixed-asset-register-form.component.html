@@ -1,0 +1,99 @@
+<h2>Fixed Asset Register</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Fixed Asset Register Form:</h4>
+
+  <form [formGroup]="fixedAssetForm" (ngSubmit)="saveFixedAssetForm()" class="depreciation-form mt-4">
+    <mat-form-field>
+      <mat-label>ID</mat-label>
+      <input matInput type="text" placeholder="Enter fixed asset id" formControlName="fixedAssetId">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Description</mat-label>
+      <input matInput type="text" placeholder="Enter description" formControlName="description">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Serial No./ License</mat-label>
+      <input matInput type="text" placeholder="Enter serial no or license" formControlName="serialNumber">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="categories">
+        <mat-option *ngFor="let category of categories" [value]="category.value">
+          {{ category.value }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Location</mat-label>
+      <mat-select formControlName="location">
+        <mat-option *ngFor="let loc of location" [value]="loc">
+          {{ loc }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Method of Acquisition</mat-label>
+      <mat-select formControlName="acquisition">
+        <mat-option *ngFor="let acq of acquisition" [value]="acq.value">
+          {{ acq.value }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Purchase Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="purchaseDate" readonly>
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Purchase Amount (NPR)</mat-label>
+      <input matInput type="number" placeholder="Enter purchase amount in NPR " formControlName="purchaseCostInNPR" >
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Purchase Amount ($)</mat-label>
+      <input matInput type="number" placeholder="Enter purchase amount in $ " formControlName="purchaseCostInUSD">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Select Vendor</mat-label>
+      <mat-select formControlName="vendorName">
+        <mat-option *ngFor="let vendor of vendorList" [value]="vendor.vendorName">
+          {{ vendor.vendorName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field> <br>
+
+    <app-projects
+      controlName="project"
+      label="Select Project"
+      [multiple]="false">
+    </app-projects><br>
+
+    <mat-form-field>
+      <mat-label>Warranty (days)</mat-label>
+      <input matInput type="number" placeholder="Enter warranty in days " formControlName="warranty">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Condition</mat-label>
+      <mat-select formControlName="condition">
+        <mat-option *ngFor="let acq of condition" [value]="acq.value">
+          {{ acq.value }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <button class="btn btn-success mt-4" type="submit" [disabled]="fixedAssetForm.invalid">Create</button>
+  </form>
+</div>

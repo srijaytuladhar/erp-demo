@@ -4,12 +4,12 @@
     <button class="btn btn-success" (click)="toggleApprove(true)">Approve</button>&nbsp;
     <button class="btn btn-danger ml-4" (click)="toggleApprove(false)">Reject</button>
   </section>
-  
+
 </div>
 <section *ngIf="!isProfileValid" class="dialog">
     <mat-dialog-content>
       <h5>Profile setup required before taking actions.</h5>
-    <h6>Make sure you have uploaded your signature.</h6> 
+    <h6>Make sure you have uploaded your signature.</h6>
     </mat-dialog-content>
     <mat-dialog-actions>
       <button mat-button (click)="closeDialog()">Okay</button>
@@ -19,9 +19,13 @@
   <div *ngIf="isApprove || !data.isApproveReject">
   <mat-vertical-stepper [linear]="true">
 
-    <mat-step *ngIf="data.stage !== 'APPROVE' && !data.hideAssignStep" [completed]="selectedMember" label="Assign Team Member">
+    <mat-step *ngIf="data.stage !== 'APPROVE' && !data.hideAssignStep" [completed]="selectedMember"
+              [label]="data.controlName === 'handoverTo' ? 'Handover To' : 'Assign Team Member'"
+    >
       <mat-form-field class="p-0">
-        <mat-label>Assign team member</mat-label>
+        <mat-label>
+          {{ data.controlName === 'handoverTo' ? 'Handover To' : 'Assign team member' }}
+        </mat-label>
         <mat-select
           [formControlName]="data.controlName"
           [multiple]="data.multiple"
@@ -34,7 +38,7 @@
               class="search-input"
               (keydown)="stopKeyEvents($event)"
             />
-      
+
           <!-- Always render all options; hide visually -->
           <mat-option
             *ngFor="let member of teamMembers"
@@ -47,7 +51,7 @@
             />
             {{ member.fullName }}
           </mat-option>
-      
+
         </mat-select>
       </mat-form-field>
       <div mat-dialog-actions>
@@ -69,7 +73,7 @@
     </mat-step>
 
     <mat-step label="Confirm Action">
-      
+
       <div mat-dialog-actions>
         <button mat-button (click)="closeDialog()">Cancel</button>
         <button mat-button matStepperPrevious>Back</button>
