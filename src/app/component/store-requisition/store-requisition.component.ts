@@ -79,11 +79,11 @@ export class StoreRequisitionComponent implements OnInit {
   }
 
   isAssigned(storeRequisition: any): boolean {
-    return this.isLoggedInUser() !== storeRequisition.submittedById && localStorage.getItem('department') === 'Operations' && storeRequisition.status === 'PENDING';
+    return this.isLoggedInUser() !== storeRequisition.submittedById && (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance') && storeRequisition.status === 'PENDING';
   }
 
   isOperations(): boolean {
-    return localStorage.getItem('department') === 'Operations';
+    return localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance';
   }
   deleteAction(id: number) {
     this.dialogUtilService.openDeleteDialog(id, 'STORE_REQUISITION').subscribe(

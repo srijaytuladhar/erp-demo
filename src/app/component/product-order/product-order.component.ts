@@ -156,7 +156,7 @@ export class ProductOrderComponent implements OnInit {
     console.log(localStorage.getItem('department') === 'Operations',
       productOrder.status === 'APPROVED', productOrder.proceededToGrn, productOrder)
     return (
-      localStorage.getItem('department') === 'Operations' &&
+      (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance') &&
       productOrder.status === 'APPROVED' && productOrder.proceededToGrn !== true
     );
   }
