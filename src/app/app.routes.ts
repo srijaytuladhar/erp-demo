@@ -78,6 +78,7 @@ import {
 import {
   ViewFixedAssetRegisterFormComponent
 } from './component/tranche-ii/fixed-asset-register/view-fixed-asset-register-form/view-fixed-asset-register-form.component';
+import { EditStoreRequisitionComponent } from './component/store-requisition/edit-store-requisition/edit-store-requisition.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -113,6 +114,7 @@ export const routes: Routes = [
         { path:'store-requisition', component:StoreRequisitionComponent },
         { path:'create-store-requisition', component:CreateStoreRequisitionComponent },
         { path:'store-requisition/:id', component:ViewStoreRequisitionComponent },
+        { path:'edit-store-requisition/:id', component:EditStoreRequisitionComponent },
         { path:'items/edit/:id', component:EditItemComponent },
         { path:'users/edit/:id', component:EditUserComponent },
         { path: 'user', component:UserComponent },

@@ -41,6 +41,10 @@
                         <mat-icon>delete</mat-icon>
                         <span>Delete</span>
                     </button>
+                    <button mat-menu-item *ngIf="isLoggedInUser() === s.submittedById && s.status === 'PENDING'" (click)="editAction(s.id)">
+                        <mat-icon>edit</mat-icon>
+                        <span>Edit</span>
+                    </button>
                 </mat-menu>
             </td>
             <td>{{ s.id}}</td>

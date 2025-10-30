@@ -94,4 +94,7 @@ export class StoreRequisitionComponent implements OnInit {
       }
     );
   }
+  editAction(id: number) {
+    this.router.navigate(['/home/edit-store-requisition/' + id]);
+  }
 }
