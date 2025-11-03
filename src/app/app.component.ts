@@ -3,12 +3,14 @@ import { Component, NgModule, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { UtilService } from './service/util.service';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, HttpClientModule, ReactiveFormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
+  providers: [UtilService]
 })
 export class AppComponent implements OnInit {
   constructor(private router: Router) {}

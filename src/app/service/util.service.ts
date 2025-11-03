@@ -1,5 +1,8 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ServerResponse } from '../model/server-response-dto';
+import { PathConstant } from '../config/path-constant';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +19,7 @@ export class UtilService {
   }
   getUsers: any;
 
-  constructor() { }
+  constructor(private _http: HttpClient) { }
 
   private _snackBar = inject(MatSnackBar);
 
@@ -31,5 +34,15 @@ export class UtilService {
       verticalPosition: 'top',
       panelClass: ['custom-snackbar']  
     });
+  }
+
+  updateAssignee(id: any, assigneeId: any, feature: any){
+    let headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'feature':feature,
+      'assigneeId':assigneeId,
+      'id':id,
+    });
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'action/updateAssignee', null, {headers: headers});
   }
 }

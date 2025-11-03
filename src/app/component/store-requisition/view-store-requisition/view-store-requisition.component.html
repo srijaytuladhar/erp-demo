@@ -2,8 +2,15 @@
 <h2>View Store Requisition</h2>
 
 <button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
-
-<div class="mb-5 border view" id="download">
+<form  [formGroup]="ticketForm">
+ 
+<app-assign-member
+    controlName="assignedTo" 
+    label="Assign member" 
+    [multiple]="false">
+  </app-assign-member>
+</form>
+  <div class="mb-5 border view" id="download">
     <img src="">
     <app-logo-view></app-logo-view>
     <h4 class="mb-5 text-center text"><u>STORE REQUISITION FORM </u></h4>

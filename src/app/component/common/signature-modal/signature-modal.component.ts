@@ -20,7 +20,7 @@ import { debounceTime } from 'rxjs';
   imports: [CommonModule, HttpClientModule, FormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, ReactiveFormsModule, MatStepperModule],
   templateUrl: './signature-modal.component.html',
   styleUrl: './signature-modal.component.css',
-  providers: [UserProfileService, UsersService],
+  providers: [UserProfileService, UsersService, UtilService],
   // viewProviders: [{ provide: ControlContainer, useExisting: FormGroupDirective }]
 })
 export class SignatureModalComponent{

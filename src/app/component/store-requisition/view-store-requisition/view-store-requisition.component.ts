@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StoreRequisitionDto } from '../../../model/store-requistion-dto';
 import { StoreRequisitionService } from '../../../service/store-requisition.service';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { UtilService } from '../../../service/util.service';
@@ -13,30 +13,39 @@ import { StageProgressUtil } from '../../common/stage-progress/stage-progress-ut
 import { PdfDownloadComponent } from '../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { MatButtonModule } from '@angular/material/button';
 import { LogoViewComponent } from "../../common/logo/logo-view.component";
+import { AssignMemberComponent } from "../../common/assign-member/assign-member.component";
 
 @Component({
   selector: 'app-view-store-requisition',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent],
+  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent, AssignMemberComponent],
   templateUrl: './view-store-requisition.component.html',
   styleUrl: './view-store-requisition.component.css',
-  providers:[StoreRequisitionService, DialogUtilService]
+  providers:[StoreRequisitionService, DialogUtilService],
+  standalone: true
 })
-export class ViewStoreRequisitionComponent {
+export class ViewStoreRequisitionComponent implements OnInit {
   storeList:StoreRequisitionDto[]=[];
   viewDto:  StoreRequisitionDto= new StoreRequisitionDto();
   selectedItem: any;
+  ticketForm: FormGroup;
   constructor(
     private router: Router,
     public storeRequisitionServices:StoreRequisitionService,
     private util: UtilService,
     private route:ActivatedRoute,
-    private dialogUtilService: DialogUtilService
-  ) {}
+    private dialogUtilService: DialogUtilService,
+    private fb: FormBuilder
+  ) {
+     this.ticketForm = this.fb.group({
+      assignedTo: [''],
+    });
+  }
 
   progressMap = StageProgressUtil.progressMap;
 
   ngOnInit(): void {
     this.fetchAll();
+   
   }
   
   fetchAll() {
@@ -46,6 +55,7 @@ export class ViewStoreRequisitionComponent {
         res.items = JSON.parse(res.item);
         this.viewDto=res;
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
+        this.ticketForm.get('assignedTo')?.setValue('');
       }, err =>{
         this.util.toastr(err.error.message,true);
       }

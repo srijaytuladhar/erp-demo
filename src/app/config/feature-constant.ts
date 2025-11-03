@@ -1,0 +1,13 @@
+export class FeatureConstant {
+  public static TRAVEL_APPROVAL_PLAN = 'TRAVEL_APPROVAL_PLAN';
+  public static PROGRAM_PROCUREMENT = 'PROGRAM_PROCUREMENT';
+  public static EVENT_REPORT = 'EVENT_REPORT';
+  public static LOCAL_TRANSPORT = 'LOCAL_TRANSPORT';
+  public static TRAVEL_EXPENSE = 'TRAVEL_EXPENSE';
+  public static PRODUCT_ORDER = 'PRODUCT_ORDER';
+  public static PRODUCT_REQUEST = 'PRODUCT_REQUEST';
+  public static STORE_REQUISITION = 'STORE_REQUISITION';
+  public static GOODS_RECEIVE_NOTE = 'GOODS_RECEIVE_NOTE';
+  public static ASSET_HANDOVER = 'ASSET_HANDOVER';
+  public static FIXED_ASSET = 'FIXED_ASSET';
+}

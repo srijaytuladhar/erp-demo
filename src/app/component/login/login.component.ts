@@ -12,7 +12,7 @@ import { MatCardModule } from '@angular/material/card';
   imports: [HttpClientModule, MatCardModule, LogoComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
-  providers: [AuthService],
+  providers: [AuthService, UtilService],
 })
 export class LoginComponent {
   
