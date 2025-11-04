@@ -53,7 +53,7 @@ export class TravelApprovalPlanComponent implements OnInit{
   }
 
   isAssigned(travelApprovalPlan: any): boolean {
-    return this.isLoggedInUser() !== travelApprovalPlan.submittedById && travelApprovalPlan.status === 'PENDING';
+    return this.isLoggedInUser() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING';
   }
 
   makeRequest() {

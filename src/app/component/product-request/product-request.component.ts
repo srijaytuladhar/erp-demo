@@ -118,7 +118,7 @@ export class ProductRequestComponent implements OnInit {
   }
 
   isAssigned(productRequest: ProductRequestFormDto): boolean {
-    return this.isLoggedInUser() !== productRequest.submittedById && this.isLoggedInUser() === productRequest.assignedTeamMember && productRequest.status === 'PENDING';
+    return this.isLoggedInUser() === productRequest.assignedTeamMember && productRequest.status === 'PENDING';
   }
 
   deleteAction(id: number) {

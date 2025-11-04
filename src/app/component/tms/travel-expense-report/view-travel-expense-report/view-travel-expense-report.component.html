@@ -1,6 +1,21 @@
 <h2>View Travel Expense</h2>
 
 <button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
+<form [formGroup]="assigneeForm" style="display: flex; align-items: center; gap: 12px;" *ngIf="travelExpense.status === 'PENDING'">
+    <div style="width: 250px;">
+      <app-assign-member
+        controlName="assignedTo"
+        label="Assign member"
+        [multiple]="false">
+      </app-assign-member>
+    </div>
+
+    <div style="margin-top: -20px">
+      <button type="button" class="btn btn-primary" (click)="change()" [disabled]="isSame()">
+        Update Assignee
+      </button>
+    </div>
+  </form>
 <div *ngIf="travelExpense" class="mb-5 border view" id="download">
     <app-logo-view></app-logo-view>
     <h4 class="mb-5 text-center text"><u>TRAVEL EXPENSE DETAILS</u></h4>

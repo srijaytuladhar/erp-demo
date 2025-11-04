@@ -5,7 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { UtilService } from '../../../../service/util.service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PdfDownloadComponent } from '../../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { AmountUtilService } from '../../../utils/amount-utils/amount-util.service';
@@ -13,10 +13,12 @@ import { StageProgressUtil } from '../../../common/stage-progress/stage-progress
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 import { MatButtonModule } from '@angular/material/button';
 import { LogoViewComponent } from "../../../common/logo/logo-view.component";
+import { FeatureConstant } from '../../../../config/feature-constant';
+import { AssignMemberComponent } from "../../../common/assign-member/assign-member.component";
 
 @Component({
   selector: 'app-view-local-transport-fare-claim',
-  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent, AssignMemberComponent],
   templateUrl: './view-local-transport-fare-claim.component.html',
   styleUrl: './view-local-transport-fare-claim.component.css',
   providers: [LocalTransportFareClaimService, UtilService, DialogUtilService]
@@ -24,6 +26,7 @@ import { LogoViewComponent } from "../../../common/logo/logo-view.component";
 export class ViewLocalTransportFareClaimComponent implements OnInit{
   localTransportFareClaim:  LocalTransportFareClaimDto;
   amountInWords: string = '';
+  assigneeForm: FormGroup;
 
   constructor(
     private route: ActivatedRoute,
@@ -31,9 +34,14 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
     private router: Router,
     private dialogUtilService: DialogUtilService,
     private localTransportFareClaimService: LocalTransportFareClaimService,
-    private amountUtil: AmountUtilService
+    private amountUtil: AmountUtilService,
+    private fb: FormBuilder
+
   ){
 
+ this.assigneeForm = this.fb.group({
+      assignedTo: [''],
+    });
   }
 
   progressMap = StageProgressUtil.progressMap;
@@ -42,10 +50,28 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
     this.fetchAll();
   }
 
+ isSame(): boolean {
+      return this.assigneeForm.get('assignedTo').value === this.localTransportFareClaim.assignedTeamMember;
+    }
+    change() {  
+      this.util.updateAssignee(
+        this.route.snapshot.paramMap.get('id'),
+        this.assigneeForm.get('assignedTo').value,
+        FeatureConstant.LOCAL_TRANSPORT
+      ).subscribe(
+        res => {
+            this.util.toastr(res.message, false);
+            this.fetchAll();
+        }, err => {
+            this.util.toastr(err.error.message, true);
+        }
+      )
+    }
   fetchAll() {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.localTransportFareClaimService.fetchById(Number(idParam)).subscribe(
       res =>{
+        this.assigneeForm.get('assignedTo')?.setValue(res.assignedTeamMember);
         this.localTransportFareClaim=res;
         this.localTransportFareClaim.totalAmountInWords = this.amountUtil.amountInWords(Number(this.perTransportGrandTotal), false);
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);

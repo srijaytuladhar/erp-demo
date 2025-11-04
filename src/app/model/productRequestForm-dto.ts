@@ -8,6 +8,7 @@ export class ProductRequestFormDto{
     status:string;
     items:ItemsDto[];
     assignedTeamMember?: number;
+    assignedTeamMemberName?: number;
 
     submittedById?: number;
     submittedBy?: string;

@@ -39,7 +39,7 @@
                 <mat-icon>visibility</mat-icon>
                 <span>View</span>
               </button>
-              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(travelApprovalPlan)" *ngIf="isLoggedInUser() !== travelApprovalPlan.submittedById && travelApprovalPlan.status === 'PENDING'">
+              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(travelApprovalPlan)" *ngIf="isLoggedInUser() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING'">
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>

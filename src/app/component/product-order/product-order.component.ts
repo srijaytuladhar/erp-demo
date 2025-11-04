@@ -106,7 +106,7 @@ export class ProductOrderComponent implements OnInit {
   }
 
   isAssigned(productOrder: ProductOrderFormDto): boolean {
-    return this.isLoggedInUser() !== productOrder.submittedById && this.isLoggedInUser() === productOrder.assignedTeamMember && productOrder.status === 'PENDING';
+    return this.isLoggedInUser() === productOrder.assignedTeamMember && productOrder.status === 'PENDING';
   }
 
   approveRejectAction(productOrder: ProductOrderFormDto) {

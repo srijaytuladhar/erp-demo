@@ -89,7 +89,7 @@ export class EventReportComponent implements OnInit{
   }
 
   isAssigned(eventReport: any): boolean {
-    return this.isLoggedInUser() !== eventReport.submittedById && this.isLoggedInUser() === eventReport.assignedTeamMember && eventReport.status === 'PENDING';
+    return this.isLoggedInUser() === eventReport.assignedTeamMember && eventReport.status === 'PENDING';
   }
 
   deleteAction(id: number) {
