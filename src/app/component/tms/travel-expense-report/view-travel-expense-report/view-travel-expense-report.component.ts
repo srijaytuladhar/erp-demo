@@ -94,7 +94,7 @@ export class ViewTravelExpenseReportComponent {
   }
 
   isAssignedUser(travelExpense: TravelExpenseDto): boolean {
-    return this.isLoggedInUser() !== travelExpense.submittedById && this.isLoggedInUser() === travelExpense.assignedTeamMember && travelExpense.status === 'PENDING';
+    return this.isLoggedInUser() === travelExpense.submittedById && this.isLoggedInUser() === travelExpense.assignedTeamMember && travelExpense.status === 'PENDING';
   }
 
   approveRejectAction(travelExpense: TravelExpenseDto) {

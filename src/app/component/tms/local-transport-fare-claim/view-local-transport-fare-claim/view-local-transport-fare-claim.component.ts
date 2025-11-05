@@ -98,7 +98,7 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
   }
 
   isAssignedUser(localTransportFareClaim: LocalTransportFareClaimDto): boolean {
-    return this.isLoggedInUser() !== localTransportFareClaim.submittedById && this.isLoggedInUser() === localTransportFareClaim.assignedTeamMember && localTransportFareClaim.status === 'PENDING';
+    return this.isLoggedInUser() === localTransportFareClaim.submittedById && this.isLoggedInUser() === localTransportFareClaim.assignedTeamMember && localTransportFareClaim.status === 'PENDING';
   }
 
   get perTransportGrandTotal(): number {

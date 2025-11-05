@@ -99,7 +99,7 @@ import { LogoComponent } from "../common/logo/logo.component";
     HttpClientModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [AuthService],
+  providers: [AuthService, UtilService],
 })
 export class DialogContentExampleDialog {
   private _formBuilder = inject(FormBuilder);

@@ -96,7 +96,7 @@ export class ViewEventReportComponent implements OnInit{
   }
 
   isAssignedUser(eventReport: EventReportDto): boolean {
-    return this.isLoggedInUser() !== eventReport.submittedById && this.isLoggedInUser() === eventReport.assignedTeamMember && eventReport.status === 'PENDING';
+    return this.isLoggedInUser() === eventReport.submittedById && this.isLoggedInUser() === eventReport.assignedTeamMember && eventReport.status === 'PENDING';
   }
 
   approveRejectAction(eventReport: EventReportDto) {

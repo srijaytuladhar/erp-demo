@@ -120,7 +120,7 @@ export class ViewProductRequestComponent implements OnInit {
 
   isAssignedUser(productRequest: ProductRequestFormDto): boolean {
     return (
-      this.isLoggedInUser() !== productRequest.submittedById &&
+      // this.isLoggedInUser() !== productRequest.submittedById &&
       this.isLoggedInUser() === productRequest.assignedTeamMember &&
       productRequest.status === 'PENDING'
     );

@@ -31,13 +31,15 @@ import { UserProfileService } from '../../../../service/user-profile.service';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 import {MatCheckbox} from '@angular/material/checkbox';
 import {ProjectsComponent} from '../../../common/projects/projects.component';
-import {MatIcon} from '@angular/material/icon';
+import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {ProjectDto} from '../../../../model/project-dto';
 import {ProjectService} from '../../../../service/project.service';
+import { Subscription } from 'rxjs';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-request-travel-approval-plan',
-  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule,  MatIcon],
+  imports: [MatIconModule, MatTooltipModule, AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule,  MatIcon],
   templateUrl: './request-travel-approval-plan.component.html',
   styleUrl: './request-travel-approval-plan.component.css',
   providers:[provideNativeDateAdapter(), ProjectService, TravelApprovalPlanService, UtilService, UserProfileService, DialogUtilService]
@@ -46,6 +48,9 @@ export class RequestTravelApprovalPlanComponent {
   travelApprovalPlanForm: FormGroup;
   projectList: ProjectDto[] = [];
 
+  private formChangesSubscription!: Subscription;
+  private readonly STORAGE_KEY = 'travelApprovalPlanDraft';
+  
   @Input() multiple: boolean = false;
   constructor(
     private fb: FormBuilder,
@@ -94,6 +99,37 @@ export class RequestTravelApprovalPlanComponent {
         this.util.toastr(err.error.message, true);
       }
     );
+
+     const savedDraft = localStorage.getItem(this.STORAGE_KEY);
+  if (savedDraft) {
+    try {
+      const draft = JSON.parse(savedDraft);
+
+      // Recreate FormArray items before patching
+      if (draft.travel?.length) {
+        draft.travel.forEach(() => this.addTravel());
+      }
+      if (draft.lodgin?.length) {
+        draft.lodgin.forEach(() => this.addLodgin());
+      }
+      if (draft.vehicleSection?.length) {
+        draft.vehicleSection.forEach(() => this.addVehicleSection());
+      }
+
+      // Now patch
+      this.travelApprovalPlanForm.patchValue(draft);
+      if (this.checkIfFormHasData()) {
+        this.util.toastr('Draft loaded for Travel Approval Plan!', false);
+      }
+    } catch (e) {
+      console.warn('Invalid draft data:', e);
+    }
+  }
+
+  // Watch form changes and save
+  this.formChangesSubscription = this.travelApprovalPlanForm.valueChanges.subscribe(value => {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(value));
+  });
   }
 
   get lodgin() { return this.travelApprovalPlanForm.get('lodgin') as FormArray; }
@@ -238,6 +274,33 @@ export class RequestTravelApprovalPlanComponent {
     this.router.navigate(['/home/travel-approval-plan']);
   }
 
+  clearDraft() {
+    localStorage.removeItem(this.STORAGE_KEY);
+    this.travelApprovalPlanForm.reset();
+    this.util.toastr('Form reset successful', false);
+  }
+
+  checkIfFormHasData(): boolean {
+    const formValue = this.travelApprovalPlanForm.value;
+    return this.hasAnyValue(formValue);
+  }
+
+  hasAnyValue(obj: any): boolean {
+    if (obj === null || obj === undefined) return false;
+
+    if (typeof obj !== 'object') {
+      // For primitive values (string, number, boolean)
+      return obj !== '' && obj !== null && obj !== undefined;
+    }
+
+    if (Array.isArray(obj)) {
+      return obj.some(item => this.hasAnyValue(item));
+    }
+
+    // For objects (FormGroup values)
+    return Object.values(obj).some(value => this.hasAnyValue(value));
+  }
+
   getProfileImage(base64: string): string {
     let image = '';
     if (base64 !== null && base64 !== undefined && base64 !== '') {
@@ -299,6 +362,12 @@ export class RequestTravelApprovalPlanComponent {
 
   removeVehicleSection(index: number): void {
     this.vehicleSection.removeAt(index);
+  }
+
+  ngOnDestroy(): void {
+    if (this.formChangesSubscription) {
+      this.formChangesSubscription.unsubscribe();
+    }
   }
 
 }

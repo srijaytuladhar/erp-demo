@@ -101,7 +101,7 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
     }
   
     isAssignedUser(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto): boolean {
-      return this.isLoggedInUser() !== programProcurementAdvanceRequest.submittedById && this.isLoggedInUser() === programProcurementAdvanceRequest.assignedTeamMember && programProcurementAdvanceRequest.status === 'PENDING';
+      return this.isLoggedInUser() === programProcurementAdvanceRequest.submittedById && this.isLoggedInUser() === programProcurementAdvanceRequest.assignedTeamMember && programProcurementAdvanceRequest.status === 'PENDING';
     }
   
     approveRejectAction(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {

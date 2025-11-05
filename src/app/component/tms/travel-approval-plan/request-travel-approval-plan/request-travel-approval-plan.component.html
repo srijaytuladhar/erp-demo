@@ -5,6 +5,8 @@
 <div class="mt-5">
   <h4>Request Travel Approval Plan Form:</h4>
 
+  <button mat-stroked-button (click)="clearDraft()" matTooltip="This will clear all current data" *ngIf="checkIfFormHasData()"><mat-icon>backspace</mat-icon>Reset Form</button>
+
   <form [formGroup]="travelApprovalPlanForm" (ngSubmit)="saveRequestTravelForm()" class="travel-approval-plan-form mt-4">
 
     <mat-form-field>

@@ -99,7 +99,7 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
   }
 
   isAssignedUser(travelApprovalPlan: TravelApprovalPlanDto): boolean {
-    return this.isLoggedInUser() !== travelApprovalPlan.submittedById && this.isLoggedInUser() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING';
+    return this.isLoggedInUser() === travelApprovalPlan.submittedById && this.isLoggedInUser() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING';
   }
 
   approveRejectAction(travelApprovalPlan: TravelApprovalPlanDto) {
