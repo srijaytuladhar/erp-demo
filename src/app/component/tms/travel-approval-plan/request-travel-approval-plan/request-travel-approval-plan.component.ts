@@ -333,6 +333,7 @@ export class RequestTravelApprovalPlanComponent {
   addLodgin() {
     this.lodgin.push(this.fb.group({
       projectName: ['', Validators.required],
+      preferredHotel: ['', null],
       budget:['', null],
       // lodginStartDate: [null, Validators.required],
       // lodginEndDate: [null, Validators.required],

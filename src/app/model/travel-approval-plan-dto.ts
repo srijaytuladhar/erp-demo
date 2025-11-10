@@ -50,6 +50,7 @@ export interface TravelDto{
 
 export interface LodginDto{
   projectName: string;
+  preferredHotel: string;
   budget: number;
   lodginStartDate: Date;
   lodginEndDate: Date;
