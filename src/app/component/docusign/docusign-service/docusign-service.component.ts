@@ -13,12 +13,13 @@ import { UtilService } from '../../../service/util.service';
 import { HttpClientModule } from '@angular/common/http';
 import { LoadingPageComponent } from '../../common/loading-page/loading-page.component';
 import { MatIconModule } from '@angular/material/icon';
+import { IndexedDbService } from '../../common/indexed-db/indexeddb.service';
 @Component({
   selector: 'app-docusign-service',
   imports: [HttpClientModule,CommonModule, FormsModule, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, LoadingPageComponent, MatIconModule],
   templateUrl: './docusign-service.component.html',
   styleUrl: './docusign-service.component.css',
-  providers:[ DocusignService]
+  providers:[ DocusignService, IndexedDbService]
 })
 export class DocusignServiceComponent {
  @ViewChild('canvasContainer', { static: true }) canvasContainer!: ElementRef<HTMLDivElement>;
@@ -34,7 +35,10 @@ export class DocusignServiceComponent {
   invisibleTags: { page: number; x: number; y: number; tag: string }[] = [];
   isLoading: boolean = false;
 
-  constructor(private router: Router, private docusignService: DocusignService, private util: UtilService, private fb:FormBuilder) {
+  constructor(private router: Router, private docusignService: DocusignService, private util: UtilService, private fb:FormBuilder,
+      private indexedDb: IndexedDbService
+
+  ) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
     this.docusignForm = this.fb.group({
       emails: this.fb.array([this.createEmailForm()]),
@@ -90,7 +94,9 @@ export class DocusignServiceComponent {
     const buffer = await file.arrayBuffer();
     const uint8Array = new Uint8Array(buffer);
 
-    localStorage.setItem('pdf-bytes', JSON.stringify(Array.from(uint8Array)));
+    await this.indexedDb.savePdf('uploaded-pdf', uint8Array);
+
+    // sessionStorage.setItem('pdf-bytes', JSON.stringify(Array.from(uint8Array)));
 
     console.log('✅ File uploaded, length:', uint8Array.length);
 
@@ -155,59 +161,58 @@ export class DocusignServiceComponent {
 
   bytesStr;
   async downloadPdf() {
-    this.isLoading = true;
-    this.bytesStr = localStorage.getItem('pdf-bytes');
-    if (!this.bytesStr) {
-      alert('Please upload a PDF first');
-      return;
-    }
+  this.isLoading = true;
+  const storedPdf = await this.indexedDb.getPdf('uploaded-pdf');
 
-    const byteArray = new Uint8Array(JSON.parse(this.bytesStr));
-    console.log('📥 Downloading. Loaded bytes:', byteArray.length);
-
-    try {
-
-      const pdfDoc = await PDFDocument.load(byteArray);
-      const metadata = JSON.stringify(this.invisibleTags);
-      pdfDoc.setTitle(metadata);
-
-      const finalPdfBytes = await pdfDoc.save();
-      const blob = new Blob([finalPdfBytes], { type: 'application/pdf' });
-
-      const validEmails = this.emails.value
-        .map((e: any) => e.email?.trim())
-        .filter((email: string) => !!email)        // removes empty or undefined
-        .join(',');
-
-      const validCcEmails = this.ccEmails.value
-        .map((e: any) => e.ccEmail?.trim())
-        .filter((email: string) => !!email)
-        .join(',');
-        console.log(this.ccEmails.value)
-
-      const formData = new FormData();
-      formData.append('file', blob, 'DigitalSignatureDocument.pdf');
-      formData.append('emails', validEmails);
-      formData.append('ccEmails', validCcEmails);
-
-      this.docusignService.sendDocument(formData).subscribe({
-        next: (res) => {
-          this.util.toastr('PDF uploaded and email sent successfully!', false);
-          this.isLoading = false;
-          this.goBack();
-        },
-        error: (err) => {
-          this.util.toastr('Failed to upload PDF to server.', true);
-          this.isLoading = false;
-        },
-      });
-      // this.isLoading = false;
-    } catch (error) {
-      console.error('Error saving PDF:', error);
-      alert('Failed to save PDF.');
-      this.isLoading = false;
-    }
+  if (!storedPdf) {
+    alert('Please upload a PDF first');
+    this.isLoading = false;
+    return;
   }
+
+  console.log('📥 Loaded PDF from IndexedDB:', storedPdf.length);
+
+  try {
+    const pdfDoc = await PDFDocument.load(storedPdf);
+    const metadata = JSON.stringify(this.invisibleTags);
+    pdfDoc.setTitle(metadata);
+
+    const finalPdfBytes = await pdfDoc.save();
+    const blob = new Blob([finalPdfBytes], { type: 'application/pdf' });
+
+    const validEmails = this.emails.value
+      .map((e: any) => e.email?.trim())
+      .filter((email: string) => !!email)
+      .join(',');
+
+    const validCcEmails = this.ccEmails.value
+      .map((e: any) => e.ccEmail?.trim())
+      .filter((email: string) => !!email)
+      .join(',');
+
+    const formData = new FormData();
+    formData.append('file', blob, 'DigitalSignatureDocument.pdf');
+    formData.append('emails', validEmails);
+    formData.append('ccEmails', validCcEmails);
+
+    this.docusignService.sendDocument(formData).subscribe({
+      next: (res) => {
+        this.util.toastr('PDF uploaded and email sent successfully!', false);
+        this.isLoading = false;
+        this.goBack();
+      },
+      error: (err) => {
+        this.util.toastr('Failed to upload PDF to server.', true);
+        this.isLoading = false;
+      },
+    });
+  } catch (error) {
+    console.error('Error saving PDF:', error);
+    alert('Failed to save PDF.');
+    this.isLoading = false;
+  }
+}
+
 
   goBack(){
     this.router.navigate(['/home/docusign']);
