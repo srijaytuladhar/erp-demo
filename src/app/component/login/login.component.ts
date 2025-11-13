@@ -28,6 +28,7 @@ export class LoginComponent {
     this.authService.login(username, password).subscribe(
       (res) => {
         localStorage.setItem('token', res.token);
+        localStorage.setItem('email', res.email);
         localStorage.setItem('role', res.role);
         localStorage.setItem('name', res.name);
         localStorage.setItem('userId', res.userId);

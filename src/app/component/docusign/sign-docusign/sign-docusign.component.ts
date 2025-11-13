@@ -34,6 +34,7 @@ export class SignDocusignComponent {
   idParam: string;
 
   status: string;
+  isSigned = false;
 
   constructor(private docusignService: DocusignService, private route: ActivatedRoute, private util: UtilService, private router: Router) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
@@ -46,6 +47,10 @@ export class SignDocusignComponent {
       return;
     }
     this.loadPdf(Number(this.idParam));
+  }
+
+  isSafeToProceed(): boolean {
+    return this.status !== 'COMPLETED' && localStorage.getItem('email') === this.docusignDto.email;
   }
 
   private async loadPdf(id: number) {
@@ -129,6 +134,7 @@ export class SignDocusignComponent {
     const updatedPdfBytes = await this.pdfDocLib.save();
 
     await this.renderPdfToCanvas(updatedPdfBytes);
+    this.isSigned = true;
   }
 
   private async renderPdfToCanvas(pdfBytes: Uint8Array) {
