@@ -79,6 +79,9 @@ import {
   ViewFixedAssetRegisterFormComponent
 } from './component/tranche-ii/fixed-asset-register/view-fixed-asset-register-form/view-fixed-asset-register-form.component';
 import { EditStoreRequisitionComponent } from './component/store-requisition/edit-store-requisition/edit-store-requisition.component';
+import {
+  EditVendorProfileFormComponent
+} from './component/tranche-ii/vendor-profile-form/edit-vendor-profile-form/edit-vendor-profile-form.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -163,8 +166,10 @@ export const routes: Routes = [
         { path: 'vendor-profile', component: VendorProfileFormComponent},
         { path: 'vendor-profile/create', component: CreateVendorProfileComponent},
         { path: 'vendor-profile/view/:id', component: ViewVendorProfileFormComponent},
+        { path: 'vendor-profile/edit/:id', component: EditVendorProfileFormComponent},
 
-        { path: 'asset-handover', component: AssetHandoverFormComponent},
+
+      { path: 'asset-handover', component: AssetHandoverFormComponent},
         { path: 'asset-handover/create', component: CreateAssetHandoverFormComponent},
         { path: 'asset-handover/view/:id', component: ViewAssetHandoverFormComponent},
 

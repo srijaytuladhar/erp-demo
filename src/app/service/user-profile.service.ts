@@ -71,6 +71,16 @@ export class UserProfileService {
     return this._http.get<any>(PathConstant.API_ENDPOINT + `vendor-profile/${id}`);
   }
 
+  updateVendorProfile(id: number,  payload: any) {
+    const token = localStorage.getItem('token');
+    return this._http.post<string>(PathConstant.API_ENDPOINT + `vendor-profile/edit/${id}`, payload,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
+}
 
   // depreciation scheduling
    createDepreciationScheduling(data:FormData){
@@ -107,6 +117,8 @@ export class UserProfileService {
   fetchFixedAssetRegisterById(id:number){
     return this._http.get<any>(PathConstant.API_ENDPOINT + `fixed-asset/${id}`);
   }
+
+
 }
 
 
