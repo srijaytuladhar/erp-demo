@@ -56,7 +56,9 @@
       <td><label class="badge bg-light text-dark">{{travelApprovalPlan.stage}}</label></td>
       <td><span class="badge {{travelApprovalPlan.status === 'APPROVED' ? 'bg-success' : travelApprovalPlan.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{travelApprovalPlan.status}}</span></td>
       <td>{{travelApprovalPlan.handoverBy}}</td>
-      <td>{{travelApprovalPlan.handoverTo}}</td>
+      <td>
+        {{ travelApprovalPlan.status === 'APPROVED' ? 'N/A' : travelApprovalPlan.handoverTo }}
+      </td>
       <td>{{travelApprovalPlan.handoverDate | date: 'yyyy-MM-dd HH:mm:ss'}}</td>
       <td>{{ travelApprovalPlan.receivedDate ? (travelApprovalPlan.receivedDate | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
     </tr>

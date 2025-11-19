@@ -65,7 +65,7 @@ export class AssetHandoverFormComponent implements OnInit {
   }
 
   approveRejectAction (assetHandover: AssetHandoverDto) {
-    this.dialogUtilService.accept(assetHandover, 'ASSET_HANDOVER').subscribe(
+    this.dialogUtilService.accept(assetHandover, 'ASSET_HANDOVER', { requireAcknowledgement: true }).subscribe(
       result => {
         if (result) {
           this.fetchAll();

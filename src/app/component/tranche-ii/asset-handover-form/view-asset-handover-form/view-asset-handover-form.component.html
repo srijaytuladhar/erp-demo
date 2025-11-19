@@ -4,7 +4,8 @@
 
 <div *ngIf="travelExpense" class="mb-5 border view" id="download">
   <app-logo-view></app-logo-view>
-  <h4 class="mb-5 text-center text"><u>ASSET HANDOVER</u></h4>
+  <h4 class="text-center text">Asset Handover form for</h4>
+  <h4 class="mb-5 text-center text">EMPLOYEE/CONSULTANT/ADVISOR/PARTNER</h4>
 
   <div class="container">
     <p>Name: <b>{{ travelExpense.name }}</b></p>
@@ -35,8 +36,6 @@
       </div>
     </div>
     <br>
-    <p *ngIf="travelExpense.status === 'APPROVED'">{{ travelExpense.declaration }}</p>
-
     <div class="container mt-5">
       <div class="row gy-4">
         <div class="col-md-6">
@@ -50,20 +49,11 @@
           </div>
         </div>
         <div class="col-md-6" *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverBy === loggedInUser">
-          <h5>Handover To:</h5>
-          <span><strong>PENDING (Sent for Approval)</strong></span>
+          <h5>Received By</h5>
+          <span><strong>PENDING (Sent for Acknowledgement)</strong></span>
           <p><strong>Assigned To:</strong> {{travelExpense.handoverTo}}</p>
         </div>
-        <div class="col-md-6" *ngIf="travelExpense.handoverTo === loggedInUser">
-          <h5>Handover To:</h5>
-          <div *ngIf="travelExpense.handoverTo === loggedInUser && travelExpense.status === 'APPROVED'; else checkAssigned">
-            <p><strong>Name:</strong> {{travelExpense.handoverTo}}</p>
-            <p><strong>Signature:</strong>
-              <img [src]="'data:image/png;base64,' + travelExpense.handoverToBySignature" class="user-signature" /><br />
-            </p>
-            <p><strong>Date:</strong>  {{travelExpense.receivedDate}}</p>
-          </div>
-        </div>
+
         <div class="col-md-6" *ngIf="travelExpense.status === 'REJECTED'">
           <h5>Rejected By</h5>
           <p><strong>Name:</strong> {{travelExpense.assignedTeamMember}}</p>
