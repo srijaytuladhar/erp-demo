@@ -40,7 +40,8 @@ export class CreateItemComponent {
       research: ['', Validators.required],
       category: ['', Validators.required],
       name: ['', Validators.required],
-      stock: ['', [Validators.required, Validators.min(1)]]
+      stock: ['', [Validators.required, Validators.min(1)]],
+      unit: ['', [Validators.required]]
       });
     this.loadCategories();
   }

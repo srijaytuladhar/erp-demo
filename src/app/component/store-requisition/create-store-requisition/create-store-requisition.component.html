@@ -38,7 +38,7 @@
           />
           <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onCategoryChange(i)">
             <mat-option *ngFor="let option of filteredItemLists[i]" [value]="option.name">
-              {{ option.name }} | Remaining: {{ option.stock }}
+              {{ option.name }} | Remaining: {{ option.stock }} | Unit: {{ option.unit }}
             </mat-option>
           </mat-autocomplete>
 

@@ -128,4 +128,9 @@ export class HomeComponent implements OnInit {
     return department === 'Operations' || department === 'Finance' || this.isSuperAdmin();
   }
 
+  isPandC(): boolean {
+    let department = localStorage.getItem('department');
+    return department === 'People and Culture';
+  }
+
 }

@@ -22,6 +22,7 @@
         <th scope="col">Research Site</th>
         <th scope="col">Item Name</th>
         <th scope="col">Stocks</th>
+        <th scope="col">Unit</th>
         <th scope="col">Created Date</th>
       </tr>
     </thead>
@@ -42,6 +43,7 @@
             {{item.stock > 0 ? item.stock : 'Out of Stock'}}
           </label>
         </td>
+        <td>{{item.unit ? item.unit : 'N/A'}}</td>
         <td>{{item.createdDate}}</td>
       </tr>
     </tbody>

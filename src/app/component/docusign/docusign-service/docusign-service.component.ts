@@ -72,7 +72,8 @@ export class DocusignServiceComponent {
 
   createCCEmailForm(): FormGroup {
     return this.fb.group({
-      ccEmail: ['', [Validators.required, Validators.email]]
+      // ccEmail: ['', [Validators.required, Validators.email]]
+      ccEmail: ['', null]
     });
   }
 

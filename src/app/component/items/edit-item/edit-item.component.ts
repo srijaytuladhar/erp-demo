@@ -35,6 +35,7 @@ constructor(
         research: ['', Validators.required],
         name:['',Validators.required],
         stock: [0, [Validators.required,Validators.min(1)]],
+        unit: ['', [Validators.required]],
     });
 
     this.route.paramMap.subscribe(params =>{

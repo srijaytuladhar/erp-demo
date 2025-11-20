@@ -6,4 +6,5 @@ export class  ItemsDto {
     research: string;
     vendor: string;
     serialNo: string;
+    unit: string;
 }
