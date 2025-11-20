@@ -83,7 +83,8 @@
         </mat-select>
       </mat-form-field>
       <img [src]="'data:image/png;base64,' + ticket.base64ProfileImage" class="user-profile" matTooltip="{{ticket.assignedUser}}" ><br>
-      <button class="btn btn-sm btn-primary mt-2" *ngIf="ticket.status === 'CLOSED'" (click)="openPopup(ticket.id)">Archieve</button><br>
+      <button class="btn btn-sm btn-primary mt-2" *ngIf="ticket.status === 'CLOSED'" (click)="openPopup(ticket.id, 'Archieve')">Archieve</button>
+      <button class="btn btn-sm btn-danger mt-2" style="margin-left: 5px;" *ngIf="createdByYou(ticket)" (click)="openPopup(ticket.id, 'Delete')">Delete</button><br>
     </div>
   </div>
 </div>
@@ -91,9 +92,9 @@
 <!-- Popup Overlay -->
 <div class="overlay" *ngIf="isPopupOpen" (click)="closePopup($event)">
   <div class="popup" (click)="$event.stopPropagation()">
-    <h2>Archieve Ticket?</h2>
-    <p>Are you sure you want to archieve this ticket?</p>
-    <button class="btn btn-success" style="margin-right: 10px;" (click)="archieveTicket()">Archieve</button>
+    <h2>{{ feature === 'Delete' ? 'Delete Ticket?' : 'Archieve Ticket?' }}</h2>
+    <p>Are you sure you want to {{ feature === 'Delete' ? 'delete' : 'archieve' }} this ticket?</p>
+    <button class="btn btn-success" style="margin-right: 10px;" (click)="archieveTicket()">{{ feature === 'Delete' ? 'Delete' : 'Archieve' }}</button>
     <button class="btn btn-secondary" (click)="closePopup()">Cancel</button>
   </div>
 </div>

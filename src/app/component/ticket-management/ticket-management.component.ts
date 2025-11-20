@@ -42,11 +42,21 @@ export class TicketManagementComponent {
     this.minDate = new Date(); // today's date
   }
 
+  feature = '';
+
   isPopupOpen = false;
   ticketId;
-  openPopup(id) {
+  openPopup(id, feature: string) {
     this.isPopupOpen = true;
-    this.ticketId = id
+    this.ticketId = id;
+    this.feature = feature;
+  }
+
+  createdByYou(ticket: any): boolean {
+    if (ticket.createdBy === Number(localStorage.getItem('userId'))) {
+      return true;
+    }
+    return false;
   }
 
   closePopup(event?: MouseEvent) {
@@ -56,7 +66,7 @@ export class TicketManagementComponent {
   }
 
   archieveTicket() {
-    this.updateStatus(this.ticketId, 'ARCHIEVED');
+    this.updateStatus(this.ticketId, this.feature === 'Delete' ? 'DELETED' : 'ARCHIEVED' );
     this.closePopup();
   }
 
