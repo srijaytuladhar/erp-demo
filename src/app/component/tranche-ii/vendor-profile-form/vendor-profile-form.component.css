@@ -1,4 +1,28 @@
-tr:hover{
-    text-decoration: underline;
-    cursor: pointer
+mat-icon:hover {
+  cursor: pointer;
+}
+.hover:hover {
+  cursor: pointer;
+}
+.vert {
+  margin-top: -10px;
+}
+tr:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.table tbody tr.blacklisted td {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.table tbody tr.blacklisted:hover td {
+  background-color: #f5c6cb !important;
+  color: #721c24 !important;
+  text-decoration: none;
+}
+
+.active-vendor {
+  background-color: white;
+  color: black;
 }

@@ -14,10 +14,11 @@ import { MatSelectModule } from '@angular/material/select';
 import {MatStepperModule} from '@angular/material/stepper';
 import {FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { debounceTime } from 'rxjs';
+import {MatCheckbox} from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-signature-modal',
-  imports: [CommonModule, HttpClientModule, FormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, ReactiveFormsModule, MatStepperModule],
+  imports: [CommonModule, HttpClientModule, FormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, ReactiveFormsModule, MatStepperModule, MatCheckbox],
   templateUrl: './signature-modal.component.html',
   styleUrl: './signature-modal.component.css',
   providers: [UserProfileService, UsersService, UtilService],
@@ -31,6 +32,7 @@ export class SignatureModalComponent{
     private userService: UsersService,
     private util: UtilService
   ) {}
+  acknowledgeControl: FormControl = new FormControl(false);
   signature: string;
   selectedSignature: string | null = null;
   remarksControl = new FormControl('', [Validators.required]);
@@ -50,7 +52,7 @@ export class SignatureModalComponent{
     console.log(this.data)
     this.loadUserProfile();
     this.userService.fetchAllUsers().subscribe(
-      res => { 
+      res => {
           this.teamMembers = res;
           console.log(this.teamMembers)
           if (this.data.department) {
@@ -82,7 +84,7 @@ export class SignatureModalComponent{
         // this.util.toastr('Error fetching UserProfile Details', true);
       });
   }
-  
+
   selectSignature(signature: string) {
     this.selectedSignature = signature;
   }
@@ -104,7 +106,7 @@ export class SignatureModalComponent{
       this.remarksControl.markAsTouched();
       return;
     }
-  
+
     this.dialogRef.close({
       isApprove: this.isApprove,
       selectedSignature: this.selectedSignature,

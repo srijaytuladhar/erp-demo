@@ -20,7 +20,7 @@
     </mat-form-field><br>
 
     <mat-form-field>
-      <mat-label>Handover date</mat-label>
+      <mat-label>Choose check out date</mat-label>
       <input matInput [matDatepicker]="pickerout" formControlName="handoverDate" placeholder="Choose check out date">
       <mat-datepicker-toggle matSuffix [for]="pickerout"></mat-datepicker-toggle>
       <mat-datepicker #pickerout></mat-datepicker>
@@ -59,7 +59,7 @@
 
           <mat-form-field appearance="outline">
             <mat-label>SN</mat-label>
-            <input matInput type="text" placeholder="Auto-filled SN" formControlName="serialNumber" readonly>
+            <input matInput type="text" placeholder="Auto-filled SN" formControlName="serialNumber">
           </mat-form-field>
 
           <mat-form-field appearance="outline">
@@ -69,7 +69,7 @@
 
           <mat-form-field appearance="outline">
             <mat-label>Quantity</mat-label>
-            <input matInput type="text" placeholder="Auto-filled from stock" formControlName="quantity" readonly>
+            <input matInput type="text" placeholder="Auto-filled from stock" formControlName="quantity" >
           </mat-form-field>
 
           <mat-form-field appearance="outline">

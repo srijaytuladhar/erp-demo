@@ -16,6 +16,7 @@ import {DialogUtilService} from '../../../utils/dialog-util.service';
 import {ProjectService} from '../../../../service/project.service';
 import {Router} from '@angular/router';
 import {UsersService} from '../../../../service/users.service';
+import {MatCheckbox} from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-create-fixed-asset-register-form',
@@ -31,6 +32,7 @@ import {UsersService} from '../../../../service/users.service';
     MatButtonModule,
     MatDatepickerModule,
     ProjectsComponent,
+    MatCheckbox,
 
   ],
   providers: [
@@ -58,6 +60,7 @@ export class CreateFixedAssetRegisterFormComponent implements OnInit{
   ]
 
   location: any[] = [];
+  officeLocation:any[] = [];
 
   acquisition: any[] = [
     { id: 1, value: 'HQ Purchase' },
@@ -97,12 +100,19 @@ export class CreateFixedAssetRegisterFormComponent implements OnInit{
       project: ['', Validators.required],
       warranty: ['', Validators.required],
       condition: ['', Validators.required],
-      assignedTeamMember:['', null]
+      assignedTeamMember:['', null],
+      isSpares:['', null],
+      officeLocation: ['', null]
     });
     this.fetchAllVendor();
     this.userServices.fetchFixedAssetLocationDropdown().subscribe(
       res => {
         this.location = res;
+      }
+    );
+    this.userServices.fetchDropdown().subscribe(
+      res => {
+        this.officeLocation = res;
       }
     )
   }
@@ -139,5 +149,20 @@ export class CreateFixedAssetRegisterFormComponent implements OnInit{
 
   goBack() {
     this.router.navigate(['/home/fixed-asset']);
+  }
+
+  toggleOfficeLocation(event: any) {
+    const isChecked = event.checked;
+
+    const officeLocationControl = this.fixedAssetForm.get('officeLocation');
+
+    if (isChecked) {
+      officeLocationControl?.setValidators([Validators.required]);
+    } else {
+      officeLocationControl?.clearValidators();
+      officeLocationControl?.setValue('');
+    }
+
+    officeLocationControl?.updateValueAndValidity();
   }
 }

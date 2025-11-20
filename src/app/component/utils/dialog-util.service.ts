@@ -16,15 +16,15 @@ import { DialogComponent } from './dialog/dialog.component';
 export class DialogUtilService {
 
   constructor(
-    private dialog: MatDialog, 
-    private overlay: Overlay, 
-    private fb: FormBuilder, 
+    private dialog: MatDialog,
+    private overlay: Overlay,
+    private fb: FormBuilder,
     private util: UtilService,
     private _http: HttpClient,
   ) {}
 
-    
-  accept(detail: any, featureName: string): Observable<boolean> {
+
+  accept(detail: any, featureName: string, options?: { requireAcknowledgement?: boolean }): Observable<boolean> {
     const assignMemberForm = this.fb.group({
       assignedTeamMember: [null]
     });
@@ -33,7 +33,7 @@ export class DialogUtilService {
       department = detail.department;
     }
     return new Observable<boolean>((observer) => {
-    this.openSignatureDialogWithDepartment(assignMemberForm,'assignedTeamMember', false, detail.stage, true, null, department).subscribe(res => {
+    this.openSignatureDialogWithDepartment(assignMemberForm,'assignedTeamMember', false, detail.stage, true, null, department, options).subscribe(res => {
       if (!res.isApprove) {
         const payload = {
           ...assignMemberForm.value,
@@ -75,7 +75,7 @@ export class DialogUtilService {
   });
   }
 
-   openSignatureDialogWithDepartment(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean, hideAssignStep: boolean = false, department: string[]): Observable<any> {
+   openSignatureDialogWithDepartment(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean, hideAssignStep: boolean = false, department: string[],  options?: { requireAcknowledgement?: boolean }): Observable<any> {
     const dialogRef = this.dialog.open(SignatureModalComponent, {
       width: '500px',
       scrollStrategy: this.overlay.scrollStrategies.noop(),
@@ -86,7 +86,8 @@ export class DialogUtilService {
         stage: stage,
         isApproveReject: isApproveReject,
         hideAssignStep: hideAssignStep,
-        department: department
+        department: department,
+        requireAcknowledgement: options?.requireAcknowledgement || false
       }
     });
 

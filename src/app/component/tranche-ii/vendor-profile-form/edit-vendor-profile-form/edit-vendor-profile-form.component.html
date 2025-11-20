@@ -1,0 +1,115 @@
+<h2>Edit Vendor Profile Form</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Edit Vendor Profile:</h4>
+
+  <form [formGroup]="vendorForm" (ngSubmit)="onUpdate()" class="vendor-form mt-4">
+
+    <h4>Vendor Details</h4>
+    <mat-form-field>
+      <mat-label>Vendor ID</mat-label>
+      <input matInput placeholder="Enter vendor ID" formControlName="vendorId">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Vendor Name</mat-label>
+      <input matInput placeholder="Enter vendor name" formControlName="vendorName">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>VAT Number</mat-label>
+      <input matInput placeholder="Enter VAT number" formControlName="vatNumber">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>PAN Number</mat-label>
+      <input matInput placeholder="Enter PAN number" formControlName="panNumber">
+    </mat-form-field><br>
+
+    <h4>Contact Details</h4>
+    <mat-form-field>
+      <mat-label>Contact Person</mat-label>
+      <input matInput placeholder="Enter contact person name" formControlName="contactPerson">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Mobile Number</mat-label>
+      <input matInput placeholder="Enter mobile number" formControlName="mobileNumber">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Landline Number</mat-label>
+      <input matInput placeholder="Enter landline number" formControlName="landlineNumber">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input matInput placeholder="Enter email address" formControlName="email">
+    </mat-form-field><br>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Vendor Address</mat-label>
+      <textarea matInput placeholder="Enter vendor address" formControlName="vendorAddress"></textarea>
+    </mat-form-field><br>
+
+    <h4>Vendor Category*</h4>
+    <mat-form-field>
+      <mat-select formControlName="vendorCategory">
+        <mat-option value="" disabled>Please Select Vendor Category</mat-option>
+        <mat-option value="Stationery">Stationery</mat-option>
+        <mat-option value="Logistics">Logistics</mat-option>
+        <mat-option value="Medical">Medical</mat-option>
+        <mat-option value="IT">IT</mat-option>
+        <mat-option value="Office Supplies">Office Supplies</mat-option>
+        <mat-option value="Furniture and Fixtures">Furniture and Fixtures</mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <h4>Bank Details</h4>
+    <mat-form-field>
+      <mat-label>Account Name</mat-label>
+      <input matInput placeholder="Enter account name" formControlName="accountName">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Account Number</mat-label>
+      <input matInput placeholder="Enter account number" formControlName="accountNumber">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Bank Name</mat-label>
+      <input matInput placeholder="Enter bank name" formControlName="bankName">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Bank Location</mat-label>
+      <input matInput placeholder="Enter bank location" formControlName="bankLocation">
+    </mat-form-field><br>
+
+    <h4>Vendor Type*</h4>
+    <mat-form-field>
+      <mat-select formControlName="vendorType">
+        <mat-option value="" disabled>Please Select Vendor Type</mat-option>
+        <mat-option value="Annual">Annual</mat-option>
+        <mat-option value="Blacklisted">Blacklisted</mat-option>
+        <mat-option value="Pre-approved">Pre-approved</mat-option>
+        <mat-option value="Preferred">Preferred</mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <h4>Vendor Documents</h4>
+    <div class="section">
+      <mat-checkbox formControlName="companyRegistration">Company Registration</mat-checkbox><br>
+      <mat-checkbox formControlName="taxClearance">Tax Clearance</mat-checkbox><br>
+      <mat-checkbox formControlName="otherDocument">Other Document</mat-checkbox>
+    </div>
+
+    <br>
+    <button mat-raised-button color="primary" type="submit" [disabled]="vendorForm.invalid">
+      Update
+    </button>
+
+  </form>
+</div>

@@ -1,11 +1,27 @@
 <div *ngIf="!isBtnClicked && data.isApproveReject && isProfileValid" class="dialog">
   <section *ngIf="isProfileValid">
-    <h6>Please proceed forward by approving or rejecting the requested form.</h6><br>
-    <button class="btn btn-success" (click)="toggleApprove(true)">Approve</button>&nbsp;
+    <h6><b>Please proceed forward by approving or rejecting the requested form.</b></h6><br>
+
+    <mat-checkbox *ngIf="data.requireAcknowledgement"
+                  [formControl]="acknowledgeControl"
+                  class="acknowledge-checkbox">
+      <div class="acknowledge-text">
+        <p>
+          I hereby acknowledge that I have received the above-mentioned assets.
+        </p>
+        <p>
+          I understand that this asset belongs to <strong>Sambhav (Possible)</strong> and will be used for official purposes only.
+        </p>
+      </div>
+    </mat-checkbox>
+
+    <button class="btn btn-success"
+            [disabled]="data.requireAcknowledgement && !acknowledgeControl.value"
+            (click)="toggleApprove(true)">Approve</button>&nbsp;
     <button class="btn btn-danger ml-4" (click)="toggleApprove(false)">Reject</button>
   </section>
-
 </div>
+
 <section *ngIf="!isProfileValid" class="dialog">
     <mat-dialog-content>
       <h5>Profile setup required before taking actions.</h5>

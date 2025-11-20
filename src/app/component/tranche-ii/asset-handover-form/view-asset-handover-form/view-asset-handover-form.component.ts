@@ -61,12 +61,11 @@ export class ViewAssetHandoverFormComponent implements OnInit {
   }
 
   acceptRejectHandover(): void {
-    this.dialogUtilService.accept(this.travelExpense, 'ASSET_HANDOVER').subscribe((result) => {
-      if (result) {
-        this.fetchAll();
-      }
+    this.dialogUtilService.accept(this.travelExpense, 'ASSET_HANDOVER', { requireAcknowledgement: true }).subscribe(result => {
+      if (result) this.fetchAll();
     });
   }
+
 
 
   cancelHandover(): void {

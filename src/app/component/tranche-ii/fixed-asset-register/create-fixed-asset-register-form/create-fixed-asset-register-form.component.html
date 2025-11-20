@@ -94,6 +94,22 @@
       </mat-select>
     </mat-form-field><br>
 
+    <mat-checkbox formControlName="isSpares" (change)="toggleOfficeLocation($event)">
+      Is Spares?
+    </mat-checkbox>
+    <br><br>
+
+    <div *ngIf="fixedAssetForm.get('isSpares')?.value">
+      <mat-form-field>
+        <mat-label>Select Office Location</mat-label>
+        <mat-select formControlName="officeLocation">
+          <mat-option *ngFor="let loc of officeLocation" [value]="loc">
+            {{ loc }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <br>
+    </div>
     <button class="btn btn-success mt-4" type="submit" [disabled]="fixedAssetForm.invalid">Create</button>
   </form>
 </div>

@@ -18,17 +18,19 @@ import { ItemsService } from '../../../service/items.service';
 import { UsersService } from '../../../service/users.service';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import {UserProfileService} from '../../../service/user-profile.service';
 
 @Component({
   selector: 'app-create-product-order',
   imports: [CommonModule,HttpClientModule,FormsModule,ReactiveFormsModule,MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule, MatCheckboxModule],
   templateUrl: './create-product-order.component.html',
   styleUrl: './create-product-order.component.css',
-  providers:[ProductOrderService,UtilService,provideNativeDateAdapter(),ItemsService,UsersService,DialogUtilService]
+  providers:[ProductOrderService,UserProfileService, UtilService,provideNativeDateAdapter(),ItemsService,UsersService,DialogUtilService]
 })
 export class CreateProductOrderComponent implements OnInit {
   productOrderDto:ProductOrderFormDto []=[];
   productOrderForm:FormGroup;
+  vendorList: any[] = [];
   countryCodes = [
     { name: 'NEP', value: '+977' },
     { name: 'IND', value: '+91' },
@@ -42,6 +44,7 @@ export class CreateProductOrderComponent implements OnInit {
     private userService:UsersService,
     private dialogUtilService: DialogUtilService,
     private itemService: ItemsService,
+    private userProfileService:UserProfileService
 
 
 
@@ -62,7 +65,32 @@ export class CreateProductOrderComponent implements OnInit {
       products:this.fb.array([])
     });
     this.addProductOrder();
+    this.fetchVendorList();
+
+    this.productOrderForm.get('vendorId')?.valueChanges.subscribe(vendorId => {
+      const selectedVendor = this.vendorList.find(v => v.id === vendorId);
+      if (selectedVendor) {
+        this.productOrderForm.patchValue({
+          vendorName: selectedVendor.vendorName,
+          vendorPanVat: selectedVendor.panNumber || selectedVendor.vatNumber,
+          address: selectedVendor.vendorAddress,
+          email: selectedVendor.email,
+          phoneNumber: selectedVendor.mobileNumber
+        });
+      }
+    });
     // this.productOrderForm.reset();
+  }
+
+  fetchVendorList(): void {
+    this.userProfileService.fetchVendorProfile().subscribe(
+      (res: any[]) => {
+        this.vendorList = res.filter(v => v.status === 'ACTIVE'); // optional filter
+      },
+      err => {
+        this.util.toastr('Failed to load vendor list', true);
+      }
+    );
   }
   addProductOrder():void{
     const productOrderList=this.fb.group({
