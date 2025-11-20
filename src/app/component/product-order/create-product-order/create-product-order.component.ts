@@ -53,6 +53,7 @@ export class CreateProductOrderComponent implements OnInit {
     this.productOrderForm=this.fb.group({
       vendorPanVat: ['', Validators.required],
       vendorName:['',Validators.required],
+      vendorId:['',Validators.required],
       address:['',Validators.required],
       email:['',Validators.required],
       countryCode: ['', Validators.required],
@@ -79,13 +80,18 @@ export class CreateProductOrderComponent implements OnInit {
         });
       }
     });
+
+    console.log(this.vendorList)
     // this.productOrderForm.reset();
   }
 
   fetchVendorList(): void {
     this.userProfileService.fetchVendorProfile().subscribe(
       (res: any[]) => {
-        this.vendorList = res.filter(v => v.status === 'ACTIVE'); // optional filter
+        console.log('vendor');
+        console.log(res);
+        this.vendorList = res;
+        // this.vendorList = res.filter(v => v.status === 'ACTIVE'); // optional filter
       },
       err => {
         this.util.toastr('Failed to load vendor list', true);
