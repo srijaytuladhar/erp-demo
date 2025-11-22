@@ -53,7 +53,7 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
  isSame(): boolean {
       return this.assigneeForm.get('assignedTo').value === this.localTransportFareClaim.assignedTeamMember;
     }
-    change() {  
+    change() {
       this.util.updateAssignee(
         this.route.snapshot.paramMap.get('id'),
         this.assigneeForm.get('assignedTo').value,
@@ -117,4 +117,11 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
     );
   }
 
+  personalVehicleGrandTotal(): number {
+    if (!this.localTransportFareClaim.personalVehicleTrips) return 0;
+    return this.localTransportFareClaim.personalVehicleTrips.reduce((total, trip) => {
+      if (trip.wheelers === '2') return total + (trip.totalAmountForTravelTwo || 0);
+      else return total + (trip.totalAmountForTravelFour || 0);
+    }, 0);
+  }
 }
