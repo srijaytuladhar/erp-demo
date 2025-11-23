@@ -53,7 +53,12 @@
           <span><strong>PENDING (Sent for Acknowledgement)</strong></span>
           <p><strong>Assigned To:</strong> {{travelExpense.handoverTo}}</p>
         </div>
-
+        <div class="col-md-6 mb-3" *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverBy === loggedInUser">
+          <p><strong>Handover To:</strong> {{travelExpense.handoverTo}}</p>
+          <button mat-flat-button (click)="acceptRejectHandover()">
+            Approve / Reject
+          </button>
+        </div>
         <div class="col-md-6" *ngIf="travelExpense.status === 'REJECTED'">
           <h5>Rejected By</h5>
           <p><strong>Name:</strong> {{travelExpense.assignedTeamMember}}</p>

@@ -67,6 +67,50 @@
           </div>
         </div>
     </div>
+  <div class="section" *ngIf="localTransportFareClaim.personalVehicle && localTransportFareClaim.personalVehicleTrips.length > 0">
+    <h4>Personal Vehicle Trips:</h4>
+    <div class="table-responsive">
+      <table class="container table table-bordered" style="border: 2px solid; width:100%">
+        <thead>
+        <tr>
+          <th>Date</th>
+          <th>Pick IN</th>
+          <th>Pick OUT</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Wheelers</th>
+          <th>Start Kms</th>
+          <th>End Kms</th>
+          <th>Distance Travelled (km)</th>
+          <th>Total Amount (Rs)</th>
+        </tr>
+        </thead>
+        <tbody class="table-group-divider">
+        <tr *ngFor="let pv of localTransportFareClaim.personalVehicleTrips">
+          <td>{{ pv.pvDate }}</td>
+          <td>{{ pv.inTime }}</td>
+          <td>{{ pv.outTime }}</td>
+          <td>{{ pv.from }}</td>
+          <td>{{ pv.to }}</td>
+          <td>{{ pv.wheelers }}</td>
+          <td>{{ pv.startKms }}</td>
+          <td>{{ pv.endKms }}</td>
+          <td>{{ pv.distanceTravelled }}</td>
+          <td>
+            <span *ngIf="pv.wheelers === '2'">Rs {{ pv.totalAmountForTravelTwo }}</span>
+            <span *ngIf="pv.wheelers === '4'">Rs {{ pv.totalAmountForTravelFour }}</span>
+          </td>
+        </tr>
+        <tr style="font-weight: bold;">
+          <td colspan="9" class="text-right">Grand Total:</td>
+          <td>
+            Rs {{ personalVehicleGrandTotal() | number:'1.2-2' }}
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
     <div class="container mt-5">
       <div class="row gy-4">
         <div class="col-md-6">
