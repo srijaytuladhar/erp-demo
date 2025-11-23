@@ -57,5 +57,4 @@ export interface PersonalVehicleDto {
   distanceTravelled: number;
   totalAmountForTravelTwo: number;
   totalAmountForTravelFour: number;
-  remarks: string;
 }
