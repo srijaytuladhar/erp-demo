@@ -26,7 +26,13 @@ export class AppComponent implements OnInit {
         let token = localStorage.getItem('token');
 
         if (token === null || token === undefined) {
-          this.router.navigate(['/login']);
+          if (currentUrl.includes('docusign/view/tp')) {
+            this.router.navigate([currentUrl]);
+            localStorage.setItem('tp-docusign', 'true')
+          } else {
+            this.router.navigate(['/login']);
+            localStorage.setItem('tp-docusign', '')
+          }
         } else {
           console.log('routing....')
           console.log(currentUrl)

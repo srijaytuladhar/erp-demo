@@ -88,8 +88,22 @@ export class DocusignServiceComponent {
   }
 
   async onFileSelected(event: Event) {
+
+    
     const input = event.target as HTMLInputElement;
     if (!input.files?.length) return;
+
+      const filet = input.files?.[0];
+    
+      if (!filet) return; // Safety check
+
+      const maxSize = 5 * 1024 * 1024; // 5MB
+
+      if (filet.size > maxSize) {
+        this.util.toastr('File size exceeded: File size must be below 5MB.', true);
+        input.value = ""; // Clear file input
+        return;
+      }
 
     const file = input.files[0];
     const buffer = await file.arrayBuffer();

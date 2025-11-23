@@ -55,6 +55,17 @@ export class HomeComponent implements OnInit {
     this.counter = this.counter + 1;
   }
 
+  getUserName() {
+    if (this.name !== '' && this.name !== null) {
+      console.log(this.name)
+      return this.name;
+    } else if (localStorage.getItem('temp-docusign-email')) {
+      return localStorage.getItem('temp-docusign-email');
+    } else {
+      return '';
+    }
+  }
+
   ngOnInit(): void {
     this.name = localStorage.getItem('name');
     const profileImage = localStorage.getItem('profileImage');
@@ -101,6 +112,10 @@ export class HomeComponent implements OnInit {
         this.router.navigate(['/login']);
       }
     });
+  }
+
+  isTempDocusign(): boolean {
+    return localStorage.getItem('tp-docusign') === 'true';
   }
 
   profile() {

@@ -12,10 +12,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-sign-docusign',
-  imports: [HttpClientModule, LoadingPageComponent, CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [HttpClientModule, LoadingPageComponent, CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatIcon],
   templateUrl: './sign-docusign.component.html',
   styleUrl: './sign-docusign.component.css',
   providers: [DocusignService],
@@ -49,8 +50,18 @@ export class SignDocusignComponent {
     this.loadPdf(Number(this.idParam));
   }
 
+  isTempDocusign(): boolean {
+    return localStorage.getItem('tp-docusign') === 'true';
+  }
+
   isSafeToProceed(): boolean {
-    return this.status !== 'COMPLETED' && localStorage.getItem('email') === this.docusignDto.email;
+    if (this.isTempDocusign()) {
+      console.log(this.base64Image)
+      localStorage.setItem('temp-docusign-email', this.docusignDto.email)
+      return this.status !== 'COMPLETED' && this.textValue && (this.base64Image !== null && this.base64Image !== undefined);
+    } else {
+      return this.status !== 'COMPLETED' && localStorage.getItem('email') === this.docusignDto.email;
+    }
   }
 
   private async loadPdf(id: number) {
@@ -87,13 +98,16 @@ export class SignDocusignComponent {
     const nameTag = `[[NAME${this.docusignDto.position}]]`;
     const dateTag = `[[DATE${this.docusignDto.position}]]`;
 
-    const base64Signature = localStorage.getItem('signatureImage');
+    let base64Signature = localStorage.getItem('signatureImage');
+    if (this.isTempDocusign()) {
+      base64Signature = this.base64Image;
+    }
     const name = localStorage.getItem('name') || '';
     const date = new Date().toLocaleDateString();
 
     const replacementMap: { [tag: string]: string } = {
       [signatureTag]: base64Signature || '',
-      [nameTag]: name,
+      [nameTag]: this.isTempDocusign() ? this.textValue : name,
       [dateTag]: date,
     };
 
@@ -193,7 +207,7 @@ export class SignDocusignComponent {
 
       const formData = new FormData();
       formData.append('file', blob, 'SignedDocument.pdf');
-      formData.append('email', this.userEmail);
+      formData.append('email', this.isTempDocusign() ? localStorage.getItem('temp-docusign-email') : this.userEmail);
       formData.append('documentId', this.idParam)
 
       this.isLoading=true;
@@ -218,4 +232,38 @@ export class SignDocusignComponent {
   goBack(){
     this.router.navigate(['/home/docusign']);
   }
+
+  base64Image: string | null = null;
+fileName: string = '';
+
+onImageSelected(event: Event): void {
+  const input = event.target as HTMLInputElement;
+
+  if (!input.files || input.files.length === 0) {
+    return;
+  }
+
+  const file = input.files[0];
+
+  if (!file.type.match('image/png') && !file.type.match('image/jpeg')) {
+    console.error('Only PNG or JPG images are allowed');
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    this.base64Image = reader.result as string;
+    console.log(this.base64Image); // base64 value
+  };
+
+  reader.readAsDataURL(file); // converts to base64 automatically
+}
+
+textValue: string = '';
+
+onTextChange(event: Event) {
+  const input = event.target as HTMLInputElement;
+  this.textValue = input.value;
+  console.log(this.textValue);
+}
 }

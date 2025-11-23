@@ -98,6 +98,7 @@ export const routes: Routes = [
         { path: 'docusign/sign', component: SignDocusignComponent },
         { path: 'docusign/upload', component: DocusignServiceComponent },
         { path: 'docusign/view/:id', component:SignDocusignComponent },
+        { path: 'docusign/view/tp/:id', component:SignDocusignComponent },
         { path: 'ticket-management', component: TicketManagementComponent },
         { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
         { path: 'payment-automation', component: PaymentAutomationComponent },

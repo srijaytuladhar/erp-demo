@@ -1,10 +1,57 @@
 <h3 class="mb-4">Sign Digital Signature</h3>
 <button class="btn btn-secondary mb-4" (click)="goBack()">Go Back</button> <br>
 
+<div *ngIf="!isSigned && isTempDocusign() && docusignDto.status !== 'COMPLETED'">
+<!-- Name Input -->
+<mat-form-field appearance="outline" style="width: 100%; margin-bottom: 12px;">
+  <mat-label>Enter name</mat-label>
+  <input matInput type="text" (input)="onTextChange($event)">
+</mat-form-field>
+
+<!-- File Upload -->
+<mat-form-field appearance="outline" style="width: 100%; margin-bottom: 12px;">
+
+  <mat-label class="upload">Upload Image (JPG/PNG)</mat-label>
+
+  <!-- Click on this whole field triggers the file input -->
+  <div style="cursor: pointer;" (click)="fileInput.click()">
+    <input matInput [value]="fileName" placeholder="Choose file" readonly class="upload">
+  </div>
+
+  <!-- Hidden real input -->
+  <input
+    class="upload"
+    #fileInput
+    type="file"
+    accept="image/png, image/jpeg"
+    (change)="onImageSelected($event)"
+    hidden
+  >
+
+
+  <button mat-icon-button matSuffix (click)="fileInput.click()">
+    <mat-icon>upload</mat-icon>
+  </button>
+</mat-form-field>
+
+<!-- Preview -->
+<p *ngIf="textValue">Name: {{ textValue }}</p>
+<p *ngIf="base64Image">Your Signature:</p>
+<img
+  *ngIf="base64Image"
+  [src]="base64Image"
+  alt="Preview"
+  style="max-width: 200px; margin-top: 10px; border-radius: 8px;"
+>
+<br><br>
+</div>
 <button class="btn btn-primary mb-4" (click)="signAndRender()" *ngIf="isSafeToProceed() && !isSigned">Sign Document</button>
 
-<div class="alert alert-warning" role="alert" *ngIf="!isSafeToProceed()">
+<div class="alert alert-warning" role="alert" *ngIf="!isSafeToProceed() && docusignDto.status !== 'COMPLETED' && !isTempDocusign()">
   You are not allowed to sign the document as it is currently assigned to <b>{{docusignDto.email}}</b>.
+</div>
+<div class="alert alert-success" role="alert" *ngIf="docusignDto.status === 'COMPLETED'">
+  The document life cycle has been <b>COMPLETED</b>.
 </div>
 <div>
   <!-- <mat-form-field class="mt-4 form-field">

@@ -1,5 +1,6 @@
 <mat-sidenav-container class="sidenav-container">
-    <mat-sidenav #drawer class="sidenav" [mode]="isHandset ? 'over' : 'side'" [opened]="!isHandset">
+    <mat-sidenav #drawer class="sidenav" [mode]="isHandset ? 'over' : 'side'" [opened]="!isHandset && !isTempDocusign()">
+      <div *ngIf="!isTempDocusign()">
       <mat-toolbar color="primary" class="menu"><b class="text-white">Possible ERP</b></mat-toolbar>
       <mat-nav-list>
         <a mat-list-item (click)="route('/home/dashboard')" class="bg"><label class="item ">Dashboard</label></a>
@@ -62,11 +63,12 @@
         </div> -->
       </mat-accordion>
       </mat-nav-list>
+      </div>
     </mat-sidenav>
 
     <mat-sidenav-content>
       <mat-toolbar color="primary">
-  <button mat-icon-button (click)="drawer.toggle()">
+  <button mat-icon-button (click)="drawer.toggle()" *ngIf="!isTempDocusign()">
     <mat-icon>menu</mat-icon>
   </button>
   <span class="flex-spacer"></span>
@@ -76,7 +78,7 @@
     <img  [src]="'data:image/png;base64,' + logo" class="logo" style="height: 100px;"/>
     <span class="welcome">
       Welcome,
-      <b [matMenuTriggerFor]="menu" class="profile">{{ name }}</b>
+      <b [matMenuTriggerFor]="menu" class="profile">{{ getUserName() }}</b>
       <img [matMenuTriggerFor]="menu" [src]="'data:image/png;base64,' + profileImageBase64" class="user-profile">
     </span>
   </div>
