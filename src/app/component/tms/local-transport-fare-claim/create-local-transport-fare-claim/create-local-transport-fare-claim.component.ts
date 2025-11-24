@@ -37,14 +37,9 @@ import { MatCardModule } from '@angular/material/card';
   styleUrl: './create-local-transport-fare-claim.component.css',
   providers: [provideNativeDateAdapter(), LocalTransportFareClaimService, UtilService, UsersService, DialogUtilService]
 })
-export class CreateLocalTransportFareClaimComponent implements OnInit{
+export class CreateLocalTransportFareClaimComponent implements OnInit {
   localTransportFareClaimForm: FormGroup;
   teamMembers: any[] = [];
-  isTwoWheelers= true;
-  distanceTravelled = 0;
-  totalAmountForTravelTwo = 0;
-  totalAmountForTravelFour = 0;
-
 
   constructor(
     private fb: FormBuilder,
@@ -58,60 +53,103 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
   ngOnInit(): void {
     this.localTransportFareClaimForm = this.fb.group({
       name: ['', Validators.required],
-      vehicleNo: ['', null],
+      vehicleNo: [''],
       purposeOfVisit: ['', Validators.required],
       projectName: ['', Validators.required],
       selectedMember: [null],
       perTransfers: this.fb.array([]),
-      totalAmountInWords: ['', null],
-      remarks: ['', null],
-      assignedTeamMember:[null],
-
-      // for personal vechicle
       personalVehicle: [false],
-      pvDate: [],
-      inTime:[],
-      pvFrom:[],
-      pvTo:[],
-      pvTwoWheeler: [],
-      pvFourWheeler: [],
-      wheelers:['2'],
-      startKms:[],
-      endKms:[],
-
-
+      personalVehicleTrips: this.fb.array([]),
+      remarks: [''],
+      assignedTeamMember:[null]
     });
 
-    this.userService.fetchAllUsers().subscribe(
-      res => {
-          this.teamMembers = res;
-      }, err => {
+    this.userService.fetchAllUsers().subscribe(res => this.teamMembers = res);
 
-      }
-    );
-  }
-
-  onKmChange() {
-    const start = this.localTransportFareClaimForm.get('startKms').value;
-    const end = this.localTransportFareClaimForm.get('endKms').value;
-    this.distanceTravelled = Number(end) - Number(start);
-
-    this.totalAmountForTravelTwo = 14 * this.distanceTravelled;
-    this.totalAmountForTravelFour = 55 * this.distanceTravelled;
-
-   
-  }
-
-  onRadioChange() {
-     const wheelers = this.localTransportFareClaimForm.get('wheelers').value;
-    if (wheelers === '2') {
-        this.isTwoWheelers = true;
+    if (this.localTransportFareClaimForm.get('personalVehicle')?.value) {
+      this.addPvTrip();
     } else {
-        this.isTwoWheelers = false;
+      this.addperTransfers();
     }
+
+    this.localTransportFareClaimForm.get('personalVehicle')?.valueChanges.subscribe(value => {
+      if (value) {
+        while (this.perTransfers.length) this.perTransfers.removeAt(0);
+
+        if (this.personalVehicleTrips.length === 0) this.addPvTrip();
+
+        this.personalVehicleTrips.controls.forEach(trip => {
+          trip.get('pvDate')?.setValidators(Validators.required);
+          trip.get('from')?.setValidators(Validators.required);
+          trip.get('to')?.setValidators(Validators.required);
+          trip.updateValueAndValidity();
+        });
+      } else {
+        while (this.personalVehicleTrips.length) this.personalVehicleTrips.removeAt(0);
+
+        if (this.perTransfers.length === 0) this.addperTransfers();
+
+        this.perTransfers.controls.forEach(trip => {
+          trip.get('date')?.setValidators(Validators.required);
+          trip.get('fromLocation')?.setValidators(Validators.required);
+          trip.get('toLocation')?.setValidators(Validators.required);
+          trip.get('amount')?.setValidators(Validators.required);
+          trip.updateValueAndValidity();
+        });
+      }
+    });
+  }
+  get perTransfers(): FormArray {
+    return this.localTransportFareClaimForm.get('perTransfers') as FormArray;
   }
 
-  get perTransfers(){return this.localTransportFareClaimForm.get('perTransfers') as FormArray;}
+  get personalVehicleTrips(): FormArray {
+    return this.localTransportFareClaimForm.get('personalVehicleTrips') as FormArray;
+  }
+
+  addPvTrip(): void {
+    this.personalVehicleTrips.push(this.fb.group({
+      pvDate: ['', Validators.required],
+      inTime: [''],
+      outTime: [''],
+      from: ['', Validators.required],
+      to: ['', Validators.required],
+      wheelers: ['2'],
+      startKms: [0],
+      endKms: [0],
+      distanceTravelled: [0],
+      totalAmountForTravelTwo: [0],
+      totalAmountForTravelFour: [0]
+    }));
+  }
+
+  removePvTrip(index: number): void {
+    this.personalVehicleTrips.removeAt(index);
+  }
+
+  onPvKmChange(index: number): void {
+    const trip = this.personalVehicleTrips.at(index);
+    const start = trip.get('startKms')?.value || 0;
+    const end = trip.get('endKms')?.value || 0;
+    const distance = Number(end) - Number(start);
+    trip.patchValue({
+      distanceTravelled: distance,
+      totalAmountForTravelTwo: 14 * distance,
+      totalAmountForTravelFour: 55 * distance
+    });
+  }
+
+  onPvRadioChange(index: number): void {
+    const trip = this.personalVehicleTrips.at(index);
+    const distance = Number(trip.get('endKms')?.value || 0) - Number(trip.get('startKms')?.value || 0);
+
+    trip.patchValue({
+      distanceTravelled: distance,
+      totalAmountForTravelTwo: distance * 14,
+      totalAmountForTravelFour: distance * 55
+    });
+  }
+
 
   addperTransfers(): void {
     this.perTransfers.push(this.fb.group({
@@ -119,7 +157,7 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
       toLocation: ['', Validators.required],
       amount: [0, Validators.required],
       date: ['', Validators.required],
-      remarks: ['', null]
+      remarks: ['']
     }));
   }
 
@@ -127,34 +165,31 @@ export class CreateLocalTransportFareClaimComponent implements OnInit{
     this.perTransfers.removeAt(index);
   }
 
+  clearZeroOnFocus(control: AbstractControl | null) {
+    if (control?.value === 0) control.setValue(null);
+  }
 
+  goBack(): void {
+    this.router.navigate(['/home/local-transport-fare-claim']);
+  }
 
   saveLocalTransportFareClaim(): void {
     if (this.localTransportFareClaimForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.localTransportFareClaimForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog(
+        this.localTransportFareClaimForm, 'assignedTeamMember', false, null, false
+      ).subscribe(selectedSignature => {
         if (selectedSignature) {
-          const localTransportFareClaim:LocalTransportFareClaimDto = this.localTransportFareClaimForm.value;
-
+          const localTransportFareClaim: LocalTransportFareClaimDto = this.localTransportFareClaimForm.value;
           this.localTransportFareClaimServicecal.createLocalTransportFareClaim(localTransportFareClaim).subscribe(
-            res=> {
+            res => {
               this.util.toastr(res.message, false);
               this.localTransportFareClaimForm.reset();
               this.goBack();
-            }, err=> {
-              this.util.toastr(err.error.message, true);
-            }
-          )
+            },
+            err => this.util.toastr(err.error.message, true)
+          );
         }
-      })
+      });
     }
-  }
-
-  clearZeroOnFocus(control: AbstractControl | null) {
-    if (control?.value === 0) {
-      control.setValue(null);
-    }
-  }
-  goBack() {
-    this.router.navigate(['/home/local-transport-fare-claim']);
   }
 }
