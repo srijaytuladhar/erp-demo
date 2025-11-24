@@ -142,3 +142,7 @@ mat-panel-title {
   height: 32px;
   border-radius: 50%;
 }
+
+.hover:hover { 
+  cursor: pointer;
+}

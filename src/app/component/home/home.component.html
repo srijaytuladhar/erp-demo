@@ -78,6 +78,10 @@
     <img  [src]="'data:image/png;base64,' + logo" class="logo" style="height: 100px;"/>
     <span class="welcome">
       Welcome,
+     
+      <div [matMenuTriggerFor]="menu2" class="hover rounded-circle bg-{{status}} d-flex justify-content-center align-items-center"
+        style="width:20px; height:20px; color:white;">
+      </div>
       <b [matMenuTriggerFor]="menu" class="profile">{{ getUserName() }}</b>
       <img [matMenuTriggerFor]="menu" [src]="'data:image/png;base64,' + profileImageBase64" class="user-profile">
     </span>
@@ -103,3 +107,45 @@
       </div>
     </mat-sidenav-content>
   </mat-sidenav-container>
+ <mat-menu #menu2="matMenu">
+        <button mat-menu-item (click)="test()">
+            <div class="alert alert-success d-flex align-items-center gap-2 mb-0 p-2">
+            <div
+              [matMenuTriggerFor]="menu2"
+              class="rounded-circle bg-{{status}}"
+              style="width:14px; height:14px;"
+            ></div>
+              <span class="fw-semibold">Online</span>
+            </div>
+        </button>
+        <button mat-menu-item (click)="test()">
+            <div class="alert alert-secondary d-flex align-items-center gap-2 mb-0 p-2">
+            <div
+              [matMenuTriggerFor]="menu2"
+              class="rounded-circle bg-secondary"
+              style="width:14px; height:14px;"
+            ></div>
+              <span class="fw-semibold">Offline</span>
+            </div>
+        </button>
+        <button mat-menu-item (click)="test()">
+            <div class="alert alert-warning d-flex align-items-center gap-2 mb-0 p-2">
+            <div
+              [matMenuTriggerFor]="menu2"
+              class="rounded-circle bg-warning"
+              style="width:14px; height:14px;"
+            ></div>
+              <span class="fw-semibold">Be right back</span>
+            </div>
+        </button>
+        <button mat-menu-item >
+          <div class="alert alert-danger d-flex align-items-center gap-2 mb-0 p-2">
+            <div
+              [matMenuTriggerFor]="menu2"
+              class="rounded-circle bg-danger"
+              style="width:14px; height:14px;"
+            ></div>
+              <span class="fw-semibold">Away from office</span>
+            </div>
+        </button>
+      </mat-menu>

@@ -190,7 +190,7 @@ export class EditStoreRequisitionComponent implements OnInit {
       .editStoreRequisition(this.storeForm.value, this.requisitionId)
       .subscribe(
         (res) => {
-          this.util.toastr(res.message, true);
+          this.util.toastr(res.message, false);
           this.goBack();
         },
         (err) => {

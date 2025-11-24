@@ -39,6 +39,8 @@ export class HomeComponent implements OnInit {
   isHandset: boolean = false;
   profileImageBase64: string = DummyData.USER;
 
+  status = 'success';
+
   constructor(
     private router:Router,
     private dialog: MatDialog,
@@ -53,6 +55,10 @@ export class HomeComponent implements OnInit {
 
   counterInit() {
     this.counter = this.counter + 1;
+  }
+
+  test() {
+    
   }
 
   getUserName() {
