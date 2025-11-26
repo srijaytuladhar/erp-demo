@@ -151,8 +151,4 @@ export class ProductRequestComponent implements OnInit {
     });
   }
 
-  // resendAction(id: number) {
-  //   localStorage.setItem('resendMode', 'true');
-  //   this.router.navigate(['/home/pr-form/edit', id]);
-  // }
 }

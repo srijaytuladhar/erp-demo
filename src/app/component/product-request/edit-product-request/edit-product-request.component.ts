@@ -62,15 +62,6 @@ export class EditProductRequestComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // this.resendMode = localStorage.getItem('resendMode') === 'true';
-    // localStorage.removeItem('resendMode');
-    // console.log("Resend" + this.resendMode);
-
-    //
-    // this.route.queryParams.subscribe(queryParams => {
-    //   this.resendMode = queryParams['resendMode'] === 'true';
-    //   console.log("Resend:", this.resendMode);
-    // });
 
     this.resendMode = history.state.resendMode ?? false;
 
@@ -92,15 +83,6 @@ export class EditProductRequestComponent implements OnInit {
       }
     });
   }
-
-  // createItemGroup(): FormGroup {
-  //   return this.fb.group({
-  //     items: ['', Validators.required],
-  //     specification: ['', Validators.required],
-  //     quantity: [1, [Validators.required, Validators.min(1)]],
-  //     rate: [0, [Validators.required, Validators.min(0)]]
-  //   });
-  // }
 
   createItemGroup(item?: any): FormGroup {
     return this.fb.group({

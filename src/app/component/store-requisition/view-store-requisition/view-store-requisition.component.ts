@@ -45,9 +45,9 @@ export class ViewStoreRequisitionComponent implements OnInit {
 
   ngOnInit(): void {
     this.fetchAll();
-   
+
   }
-  
+
   fetchAll() {
     const idParam=this.route.snapshot.paramMap.get('id');
     this.storeRequisitionServices.fetchById(Number(idParam)).subscribe(
@@ -93,5 +93,9 @@ export class ViewStoreRequisitionComponent implements OnInit {
         }
       }
     );
+  }
+
+  isNotLoggedInUser(viewDto: StoreRequisitionDto) {
+    return localStorage.getItem('name') !== viewDto.submittedBy;
   }
 }
