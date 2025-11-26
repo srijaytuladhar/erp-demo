@@ -7,4 +7,5 @@ export class AuthDto {
     department: string;
     profileImage: string;
     signatureImage: string;
+    officeStatus: string;
 }

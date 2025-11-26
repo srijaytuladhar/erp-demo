@@ -40,7 +40,7 @@ export class HomeComponent implements OnInit {
   profileImageBase64: string = DummyData.USER;
 
   status = 'success';
-
+  
   constructor(
     private router:Router,
     private dialog: MatDialog,
@@ -51,19 +51,36 @@ export class HomeComponent implements OnInit {
       .subscribe(result => {
         this.isHandset = result.matches;
       });
+      let officeStatus = localStorage.getItem('officeStatus');
+      console.log('status: ' + officeStatus)
+      if (officeStatus !== '' || officeStatus !== undefined || officeStatus !== null) {
+        console.log('inside here')
+        this.status = officeStatus;
+      } else { 
+        console.log('inside there')
+        this.status = 'success';
+      }
   }
 
   counterInit() {
     this.counter = this.counter + 1;
   }
 
-  test() {
-    
+  updateStatus(status: any) {
+    this.dashboardService.updateStatus(status).subscribe(
+      res => {
+        this.status = status; 
+        
+      }, err => {
+        
+      }
+    )
+
   }
 
   getUserName() {
     if (this.name !== '' && this.name !== null) {
-      console.log(this.name)
+      // console.log(this.name)
       return this.name;
     } else if (localStorage.getItem('temp-docusign-email')) {
       return localStorage.getItem('temp-docusign-email');

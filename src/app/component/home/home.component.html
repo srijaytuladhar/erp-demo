@@ -88,6 +88,50 @@
   </div>
 </mat-toolbar>
 
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+ <mat-menu #menu2="matMenu">
+        <button mat-menu-item (click)="updateStatus('success')">
+            <div class="alert alert-success d-flex align-items-center gap-2 mb-0 p-2">
+            <div
+              class="rounded-circle bg-{{status}}"
+              style="width:14px; height:14px;"
+            ></div>
+              <span class="fw-semibold">Online</span>
+            </div>
+        </button>
+        <button mat-menu-item (click)="updateStatus('secondary')">
+            <div class="alert alert-secondary d-flex align-items-center gap-2 mb-0 p-2">
+            <div
+              class="rounded-circle bg-secondary"
+              style="width:14px; height:14px;"
+            ></div>
+              <span class="fw-semibold">Away</span>
+            </div>
+        </button>
+        <button mat-menu-item (click)="updateStatus('warning')">
+            <div class="alert alert-warning d-flex align-items-center gap-2 mb-0 p-2">
+            <div
+              class="rounded-circle bg-warning"
+              style="width:14px; height:14px;"
+            ></div>
+              <span class="fw-semibold">Be right back</span>
+            </div>
+        </button>
+        <button mat-menu-item (click)="updateStatus('danger')">
+          <div class="alert alert-danger d-flex align-items-center gap-2 mb-0 p-2">
+            <div
+              class="rounded-circle bg-danger"
+              style="width:14px; height:14px;"
+            ></div>
+              <span class="fw-semibold">Travel</span>
+            </div>
+        </button>
+      </mat-menu>
+
       <mat-menu #menu="matMenu">
         <button mat-menu-item (click)="profile()">
           <mat-icon>supervised_user_circle</mat-icon>
@@ -100,52 +144,5 @@
         <button mat-menu-item (click)="supportLink()">
           <mat-icon>headset_mic</mat-icon>
           <span>Contact Support</span>
-        </button>
-      </mat-menu>
-      <div class="content">
-        <router-outlet></router-outlet>
-      </div>
-    </mat-sidenav-content>
-  </mat-sidenav-container>
- <mat-menu #menu2="matMenu">
-        <button mat-menu-item (click)="test()">
-            <div class="alert alert-success d-flex align-items-center gap-2 mb-0 p-2">
-            <div
-              [matMenuTriggerFor]="menu2"
-              class="rounded-circle bg-{{status}}"
-              style="width:14px; height:14px;"
-            ></div>
-              <span class="fw-semibold">Online</span>
-            </div>
-        </button>
-        <button mat-menu-item (click)="test()">
-            <div class="alert alert-secondary d-flex align-items-center gap-2 mb-0 p-2">
-            <div
-              [matMenuTriggerFor]="menu2"
-              class="rounded-circle bg-secondary"
-              style="width:14px; height:14px;"
-            ></div>
-              <span class="fw-semibold">Offline</span>
-            </div>
-        </button>
-        <button mat-menu-item (click)="test()">
-            <div class="alert alert-warning d-flex align-items-center gap-2 mb-0 p-2">
-            <div
-              [matMenuTriggerFor]="menu2"
-              class="rounded-circle bg-warning"
-              style="width:14px; height:14px;"
-            ></div>
-              <span class="fw-semibold">Be right back</span>
-            </div>
-        </button>
-        <button mat-menu-item >
-          <div class="alert alert-danger d-flex align-items-center gap-2 mb-0 p-2">
-            <div
-              [matMenuTriggerFor]="menu2"
-              class="rounded-circle bg-danger"
-              style="width:14px; height:14px;"
-            ></div>
-              <span class="fw-semibold">Away from office</span>
-            </div>
         </button>
       </mat-menu>
