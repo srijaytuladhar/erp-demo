@@ -44,7 +44,7 @@
           </div>
         </div>
         <div class="col-md-6" *ngIf="showStageDiv(3)">
-          <div *ngIf="!isRejected(3) && isNotLoggedInUser(viewDto)">
+          <div *ngIf="!isRejected(3)">
             <h5>Approved By (Operations):</h5>
             <div *ngIf="viewDto.approvedBy !== 'N/A'; else checkAssigned">
               <p><strong>Name:</strong> {{viewDto.approvedBy}}</p>
@@ -71,7 +71,7 @@
 <app-pdf-download></app-pdf-download>
 
 <ng-template #checkAssigned>
-  <ng-container *ngIf="isAssignedUser(viewDto); else pendingApproval">
+  <ng-container *ngIf="isAssignedUser(viewDto) && isNotLoggedInUser(viewDto); else pendingApproval">
     <button mat-flat-button (click)="approveRejectAction(viewDto)">
       Approve / Reject
     </button>
