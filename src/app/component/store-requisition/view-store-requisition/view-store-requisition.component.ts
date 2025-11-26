@@ -82,7 +82,7 @@ export class ViewStoreRequisitionComponent implements OnInit {
   }
 
   isAssignedUser(storeRequisition: StoreRequisitionDto): boolean {
-    return this.isLoggedInUser() === storeRequisition.submittedById && (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance') && storeRequisition.status === 'PENDING';
+    return this.isLoggedInUser() !== storeRequisition.submittedById && (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance') && storeRequisition.status === 'PENDING';
   }
 
   approveRejectAction(storeRequisition: StoreRequisitionDto) {
@@ -96,6 +96,8 @@ export class ViewStoreRequisitionComponent implements OnInit {
   }
 
   isNotLoggedInUser(viewDto: StoreRequisitionDto) {
+    console.log("name" + localStorage.getItem("name"));
+    console.log("viewDto", viewDto.submittedBy);
     return localStorage.getItem('name') !== viewDto.submittedBy;
   }
 }
