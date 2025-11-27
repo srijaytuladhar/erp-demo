@@ -42,7 +42,7 @@ export class StoreRequisitionComponent implements OnInit {
   fetchAll() {
     this.isLoading = true;
     this.storeRequisitionServices.fetchAllStore().subscribe(
-      res => { 
+      res => {
           this.storeList = res;
           this.isLoading = false;
       }, err => {
@@ -96,5 +96,11 @@ export class StoreRequisitionComponent implements OnInit {
   }
   editAction(id: number) {
     this.router.navigate(['/home/edit-store-requisition/' + id]);
+  }
+
+  resendAction(id: number) {
+    this.router.navigate(['/home/edit-store-requisition/' + id], {
+      state: {resendMode: true}
+    });
   }
 }

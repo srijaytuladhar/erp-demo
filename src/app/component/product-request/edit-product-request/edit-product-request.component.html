@@ -8,23 +8,26 @@
       controlName="nameOfProject"
       label="Select Project"
       [multiple]="false">
-    </app-projects><br>
+    </app-projects>
+    <br>
 
     <mat-form-field>
       <mat-label>Purpose</mat-label>
       <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
-    </mat-form-field><br>
+    </mat-form-field>
+    <br>
     <!-- TODO -->
-<!--    <mat-form-field>-->
-<!--      <mat-label>Budget Line</mat-label>-->
-<!--      <input matInput type="text" placeholder="Enter Budget Line" formControlName="budgetLine">-->
-<!--    </mat-form-field><br>-->
+    <!--    <mat-form-field>-->
+    <!--      <mat-label>Budget Line</mat-label>-->
+    <!--      <input matInput type="text" placeholder="Enter Budget Line" formControlName="budgetLine">-->
+    <!--    </mat-form-field><br>-->
     <mat-form-field>
       <mat-label>Requirement Date</mat-label>
       <input matInput [matDatepicker]="picker" formControlName="dateOfRequirement" placeholder="Choose a date">
       <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
-    </mat-form-field><br>
+    </mat-form-field>
+    <br>
 
 
     <!-- <mat-form-field>
@@ -38,40 +41,52 @@
 
         <mat-form-field>
           <mat-label>Items</mat-label>
-          <input matInput formControlName="items" type="text" />
-        </mat-form-field> <br>
+          <input matInput formControlName="items" type="text"/>
+        </mat-form-field>
+        <br>
 
         <mat-form-field>
           <mat-label>Specification</mat-label>
-          <input matInput formControlName="specification" type="text" />
-        </mat-form-field> <br>
+          <input matInput formControlName="specification" type="text"/>
+        </mat-form-field>
+        <br>
 
         <mat-form-field>
           <mat-label>Quantity</mat-label>
-          <input matInput formControlName="quantity" type="number" />
-        </mat-form-field> <br>
+          <input matInput formControlName="quantity" type="number"/>
+        </mat-form-field>
+        <br>
 
         <mat-form-field>
           <mat-label>Rate</mat-label>
-          <input matInput formControlName="rate" type="number" />
+          <input matInput formControlName="rate" type="number"/>
         </mat-form-field>
+        <br>
+        <mat-form-field>
+          <mat-label>Budget Line</mat-label>
+          <textarea matInput placeholder="Enter BudgetLine" formControlName="budgetLine"></textarea>
+        </mat-form-field>
+        <br>
 
         <div class="item-actions">
           <button mat-raised-button color="primary" type="button" (click)="addProductDetails()">
-            <mat-icon>add</mat-icon> Add Items
+            <mat-icon>add</mat-icon>
+            Add Items
           </button>
 
           <ng-container *ngIf="items.length > 1">
             <button mat-raised-button color="warn" type="button" (click)="removeProductDetails(i)">
-              <mat-icon>remove</mat-icon> Remove Items
+              <mat-icon>remove</mat-icon>
+              Remove Items
             </button>
           </ng-container>
         </div>
-      <br>
+        <br>
       </div>
     </div>
     <div class="form-actions mt-2">
-      <button class="btn btn-success" type="submit">Update</button>
+      <button class="btn btn-success" type="submit">{{ resendMode ? 'Resend' : 'Update' }}
+      </button>
     </div>
   </form>
 </div>

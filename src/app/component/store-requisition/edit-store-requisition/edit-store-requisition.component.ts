@@ -65,6 +65,7 @@ export class EditStoreRequisitionComponent implements OnInit {
   filteredItemLists: any[][] = [];
   requisitionId!: number;
   itemList: ItemsDto[] = [];
+  resendMode = false;
 
   constructor(
     private fb: FormBuilder,
@@ -78,8 +79,10 @@ export class EditStoreRequisitionComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.initForm();
 
+    this.resendMode = history.state.resendMode ?? false;
+    console.log("resend mode" + this.resendMode);
+    this.initForm();
     this.itemService.fetchAllItems().subscribe(
       (res) => {
         this.itemList = res;
@@ -186,8 +189,9 @@ export class EditStoreRequisitionComponent implements OnInit {
     if (this.storeForm.invalid) return;
     console.log(this.storeForm.getRawValue());
     const updatedData = this.storeForm.getRawValue(); // getRawValue to include disabled fields
+    updatedData.resendMode = this.resendMode;
     this.storeService
-      .editStoreRequisition(this.storeForm.value, this.requisitionId)
+      .editStoreRequisition(updatedData, this.requisitionId)
       .subscribe(
         (res) => {
           this.util.toastr(res.message, false);

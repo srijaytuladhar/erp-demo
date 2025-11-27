@@ -133,11 +133,22 @@ export class ProductRequestComponent implements OnInit {
 
 
   pendingStatus(request: ProductRequestFormDto) {
-    return this.isLoggedInUser() === request.submittedById && request.status !== 'APPROVED';
+    return this.isLoggedInUser() === request.submittedById && !['APPROVED', 'REJECTED'].includes(request.status);
   }
 
   editAction(id: number) {
     this.router.navigate(['/home/pr-form/edit', id]);
+  }
+
+  rejectStatus(request: ProductRequestFormDto) {
+    return this.isLoggedInUser() === request.submittedById && request.status === 'REJECTED';
+
+  }
+
+  resendAction(id: number) {
+    this.router.navigate(['/home/pr-form/edit', id], {
+      state: { resendMode: true }
+    });
   }
 
 }

@@ -94,8 +94,9 @@
       class="mt-4 btn btn-success"
       type="submit"
       [disabled]="storeForm.invalid">
-      Update
+      {{ resendMode ? 'Resend' : 'Update' }}
     </button>
+
 
   </form>
 </div>

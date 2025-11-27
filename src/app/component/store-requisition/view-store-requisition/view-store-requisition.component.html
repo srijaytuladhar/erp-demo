@@ -10,7 +10,7 @@
         <p>Requested By: <b>{{viewDto?.requestedBy || '-----'  }}</b></p>
         <p> Name of the Project: <b>{{viewDto?.usedProject}}</b></p>
         <p>Purpose: <b>{{viewDto?.purpose}}</b></p>
-      
+
         <table class="table mt-4" style="border: 2px solid ;">
             <thead>
                 <tr>
@@ -23,12 +23,12 @@
 
             <tbody class="table-group-divider">
                 <tr *ngFor="let item of viewDto?.items; let i= index">
-               
+
                   <td>{{ i +1 }}</td>
                   <td>{{item.name}}</td>
                   <td class="rhs">{{item.quantity | number:'1.2-2'}}</td>
-                
-                  
+
+
                 </tr>
               </tbody>
         </table>
@@ -65,13 +65,13 @@
         </div>
       </div>
     </div>
-    
+
 </div>
 
 <app-pdf-download></app-pdf-download>
 
 <ng-template #checkAssigned>
-  <ng-container *ngIf="isAssignedUser(viewDto); else pendingApproval">
+  <ng-container *ngIf="isAssignedUser(viewDto) && isNotLoggedInUser(viewDto); else pendingApproval">
     <button mat-flat-button (click)="approveRejectAction(viewDto)">
       Approve / Reject
     </button>

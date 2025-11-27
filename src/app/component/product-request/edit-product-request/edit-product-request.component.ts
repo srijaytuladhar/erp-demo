@@ -50,23 +50,29 @@ export class EditProductRequestComponent implements OnInit {
 
   editForm!: FormGroup;
   Id!: number;
+  resendMode = false;
 
   constructor(
     private fb: FormBuilder,
     private router: Router,
     private route: ActivatedRoute,
     private productFormServices: ProductFormService,
-    private util: UtilService
+    private util: UtilService,
+    private dialogUtilService: DialogUtilService,
   ) {}
 
   ngOnInit(): void {
+
+    this.resendMode = history.state.resendMode ?? false;
+
     this.editForm = this.fb.group({
       id: [null],
       nameOfProject: ['', Validators.required],
       purpose: ['', Validators.required],
       dateOfRequirement: [null, Validators.required],
       budgetLine: ['', null],
-      items: this.fb.array([this.createItemGroup()])
+      items: this.fb.array([this.createItemGroup()]),
+      assignedTeamMember: [null]
     });
 
     this.route.paramMap.subscribe(params => {
@@ -78,12 +84,13 @@ export class EditProductRequestComponent implements OnInit {
     });
   }
 
-  createItemGroup(): FormGroup {
+  createItemGroup(item?: any): FormGroup {
     return this.fb.group({
-      items: ['', Validators.required],
-      specification: ['', Validators.required],
-      quantity: [1, [Validators.required, Validators.min(1)]],
-      rate: [0, [Validators.required, Validators.min(0)]]
+      items: [item?.items || '', Validators.required],
+      specification: [item?.specification || '', Validators.required],
+      quantity: [item?.quantity != null ? Number(item.quantity) : 1, [Validators.required, Validators.min(1)]],
+      rate: [item?.rate != null ? Number(item.rate) : 0, [Validators.required, Validators.min(0)]],
+      budgetLine: [item?.budgetLine || ''],
     });
   }
 
@@ -104,24 +111,22 @@ export class EditProductRequestComponent implements OnInit {
   loadData(id: number): void {
     this.productFormServices.fetchById(id).subscribe(
       (data) => {
-        // Clear and set items array
-        if (data.items && Array.isArray(data.items)) {
-          this.items.clear();
+        this.items.clear();
+        if (data.items && Array.isArray(data.items) && data.items.length > 0) {
           data.items.forEach((item: any) => {
-            this.items.push(this.fb.group({
-              items: [item.items, Validators.required],
-              specification: [item.specification, Validators.required],
-              quantity: [item.quantity, [Validators.required, Validators.min(1)]],
-              rate: [item.rate, [Validators.required, Validators.min(0)]]
-            }));
+            this.items.push(this.createItemGroup(item));
           });
+        } else {
+          this.items.push(this.createItemGroup());
         }
+
         this.editForm.patchValue({
           id: data.id,
-          nameOfProject: data.nameOfProject,
-          purpose: data.purpose,
-          dateOfRequirement: data.dateOfRequirement,
-          budgetLine: data.budgetLine
+          nameOfProject: data.nameOfProject || '',
+          purpose: data.purpose || '',
+          dateOfRequirement: data.dateOfRequirement ? new Date(data.dateOfRequirement) : null,
+          budgetLine: data.budgetLine || '',
+          assignedTeamMember: data.assignedTeamMember || null
         });
       },
       () => {
@@ -130,21 +135,86 @@ export class EditProductRequestComponent implements OnInit {
     );
   }
 
+  // editProductRequest(): void {
+  //   if (this.editForm.valid) {
+  //     this.productFormServices.update(this.editForm.value).subscribe(
+  //       () => {
+  //         this.util.toastr("Product request updated successfully", false);
+  //         this.router.navigate(['/home/pr-form']);
+  //       },
+  //       () => {
+  //         this.util.toastr("Error updating product request", true);
+  //       }
+  //     );
+  //   } else {
+  //     this.util.toastr("Please fill all required fields", true);
+  //   }
+  // }
+
   editProductRequest(): void {
-    if (this.editForm.valid) {
-      this.productFormServices.update(this.editForm.value).subscribe(
-        () => {
-          this.util.toastr("Product request updated successfully", false);
-          this.router.navigate(['/home/pr-form']);
-        },
-        () => {
-          this.util.toastr("Error updating product request", true);
-        }
-      );
-    } else {
+    if (!this.editForm.valid) {
       this.util.toastr("Please fill all required fields", true);
+      return;
     }
+
+    if (this.resendMode) {
+      this.dialogUtilService
+        .openSignatureDialog(this.editForm, 'assignedTeamMember', false, null, false)
+        .subscribe(selectedSignature => {
+          if (!selectedSignature) return;
+
+          const payload = this.editForm.value;
+          payload.resendMode = true;
+          if (payload.items && Array.isArray(payload.items)) {
+            payload.items = payload.items.map((item: any) => ({
+              ...item,
+              quantity: Number(item.quantity),
+              rate: Number(item.rate),
+              budgetLine: item.budgetLine || ''
+            }));
+          }
+
+          console.log('Payload sent to backend (resend):', JSON.stringify(payload, null, 2));
+
+          this.productFormServices.update(payload).subscribe(
+            () => {
+              this.util.toastr("Product request resent successfully", false);
+              this.router.navigate(['/home/pr-form']);
+            },
+            () => {
+              this.util.toastr("Error resending request", true);
+            }
+          );
+        });
+      return;
+    }
+
+    const payload = this.editForm.value;
+
+    if (payload.items && Array.isArray(payload.items)) {
+      payload.items = payload.items.map((item: any) => ({
+        ...item,
+        quantity: Number(item.quantity),
+        rate: Number(item.rate),
+        budgetLine: item.budgetLine || ''
+      }));
+    }
+
+    payload.resendMode = false;
+
+    console.log('Payload sent to backend (update):', JSON.stringify(payload, null, 2));
+
+    this.productFormServices.update(payload).subscribe(
+      () => {
+        this.util.toastr("Product request updated successfully", false);
+        this.router.navigate(['/home/pr-form']);
+      },
+      () => {
+        this.util.toastr("Error updating product request", true);
+      }
+    );
   }
+
 
   goBack(): void {
     this.router.navigate(['/home/pr-form']);
