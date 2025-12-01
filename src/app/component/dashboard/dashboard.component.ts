@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
 import { DashboardService } from '../../service/dashboard.service';
 import { NotificationBadgeDto } from '../../model/notification-badge-dto';
 import { interval, Subscription } from 'rxjs';
-import { PathConstant } from '../../config/path-constant';
 import { Router } from '@angular/router';
 import { LogoComponent } from "../common/logo/logo.component";
 @Component({
@@ -23,6 +22,8 @@ export class DashboardComponent implements OnInit {
 
   badge: NotificationBadgeDto = new NotificationBadgeDto();
 
+  userList: any = [];
+
   constructor(
     private dashboardService: DashboardService,
     private router: Router
@@ -34,6 +35,16 @@ export class DashboardComponent implements OnInit {
     this.interval = interval(2000).subscribe(() => {
       this.fetchNotificationBadge();
     });
+    this.dashboardService.fetchAllUsers().subscribe(
+      res => {
+        this.userList = res;
+        this.userList = this.userList.filter(
+          member => member.officeStatus === 'danger'
+        );
+      }, err => {
+        
+      }
+    )
   }
 
   ngOnDestroy(): void {

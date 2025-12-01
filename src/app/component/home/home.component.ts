@@ -70,7 +70,7 @@ export class HomeComponent implements OnInit {
     this.dashboardService.updateStatus(status).subscribe(
       res => {
         this.status = status; 
-        
+        localStorage.setItem('officeStatus', status);
       }, err => {
         
       }

@@ -9,6 +9,18 @@
 
 <div class="">
   <!-- Search Bar -->
+       <div class="alert alert-info" style="width: 100%;" *ngIf="userList.length > 0 ">
+          <p class="main">Currently the following employees are travelling:</p>
+          <p *ngFor="let u of userList">
+            - {{ u.fullName }}
+          </p>
+       </div>
+       <!-- <div class="alert alert-danger" style="width: 100%;">Success alert</div> -->
+       <!-- <div class="alert alert-secondary" style="width: 100%;">Success alert</div> -->
+       <!-- <div class="alert alert-warning" style="width: 100%;">Success alert</div> -->
+       <!-- <div class="alert alert-primary" style="width: 100%;">Success alert</div> -->
+       <!-- <div class="alert alert-success" style="width: 100%;">Success alert</div> -->
+
  <div class="search-bar-container">
   <mat-form-field appearance="outline">
     <mat-label>Search Task Here</mat-label>
