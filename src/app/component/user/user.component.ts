@@ -76,6 +76,17 @@ export class UserComponent implements OnInit {
     });
   }
 
+  returnStatus(status: string): string {
+    if (status === 'danger') {
+      return 'Travel';
+    } else if (status === 'warning') {
+      return 'Be right back';
+    } else if (status === 'secondary') {
+      return 'Away';
+    } 
+    return 'Online';
+  }
+
   routeToCreatePage() {
     this.router.navigate(['/home/users/create']);
   }

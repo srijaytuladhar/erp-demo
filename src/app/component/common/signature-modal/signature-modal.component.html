@@ -57,16 +57,32 @@
 
           <!-- Always render all options; hide visually -->
           <mat-option
-            *ngFor="let member of teamMembers"
-            [value]="member.userid"
-            [style.display]="isVisible(member) ? 'flex' : 'none'"
-          >
-            <img
-              [src]="'data:image/png;base64,' + getProfileImage(member.profileImage)"
-              class="user-profile"
-            />
-            {{ member.fullName }}
-          </mat-option>
+  *ngFor="let member of teamMembers"
+  [value]="member.userid"
+  [style.display]="isVisible(member) ? 'flex' : 'none'"
+>
+  <div style="display:flex; align-items:center; gap:10px; width:100%;">
+    <img
+      [src]="'data:image/png;base64,' + getProfileImage(member.profileImage)"
+      class="user-profile"
+    />
+
+    <span>{{ member.fullName }}</span>
+
+    <div
+      class="alert alert-{{ member.officeStatus == null ? 'success' : member.officeStatus }} 
+      d-flex align-items-center gap-2 mb-0 p-2"
+      style="display:flex; align-items:center; margin-left:auto;"
+    >
+      <div
+        class="rounded-circle bg-{{ member.officeStatus == null ? 'success' : member.officeStatus }}"
+        style="width:14px; height:14px;"
+      ></div>
+      <span class="fw-semibold">{{ returnStatus(member.officeStatus) }}</span>
+    </div>
+  </div>
+</mat-option>
+
 
         </mat-select>
       </mat-form-field>

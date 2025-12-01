@@ -41,6 +41,7 @@
         <th scope="col">Role</th>
         <th scope="col">Department</th>
         <th scope="col">Status</th>
+        <th scope="col">Office Status</th>
       </tr>
     </thead>
     <tbody class="table-group-divider">
@@ -85,6 +86,14 @@
         <td>{{ user.role ? user.role : "N/A" }}</td>
         <td>{{ user.department ? user.department : "N/A" }}</td>
         <td>{{ user.status == null ? 'N/A' : (user.status === 2 ? 'ACTIVE' : 'DEACTIVE') }}</td>
+        <td>
+          <div class="alert alert-{{ user.officeStatus == null ? 'success' : user.officeStatus }} d-flex align-items-center gap-2 mb-0 p-2">
+            <div
+              class="rounded-circle bg-{{ user.officeStatus == null ? 'success' : user.officeStatus }}"
+              style="width:14px; height:14px;"
+            ></div>
+              <span class="fw-semibold">{{ returnStatus(user.officeStatus) }}</span>
+            </div></td>
       </tr>
     </tbody>
   </table>

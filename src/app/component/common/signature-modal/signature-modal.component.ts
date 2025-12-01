@@ -70,6 +70,17 @@ export class SignatureModalComponent{
     });
   }
 
+  returnStatus(status: string): string {
+    if (status === 'danger') {
+      return 'Travel';
+    } else if (status === 'warning') {
+      return 'Be right back';
+    } else if (status === 'secondary') {
+      return 'Away';
+    } 
+    return 'Online';
+  }
+
   loadUserProfile(){
     this.userProfileService.fetchProfilePage().subscribe(
       (data)=>{
