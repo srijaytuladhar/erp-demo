@@ -71,3 +71,7 @@ mat-form-field {
   font-weight: bold;
   text-decoration: underline;
 }
+
+.alert-div {
+  width: 500px;
+}
