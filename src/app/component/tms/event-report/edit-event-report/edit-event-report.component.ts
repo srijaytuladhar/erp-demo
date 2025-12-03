@@ -31,19 +31,21 @@ export class EditEventReportComponent implements OnInit{
   progressMap = StageProgressUtil.progressMap;
   eventReportForm: FormGroup;
   reportId: number;
+  resendMode = false;
 
   constructor(
-    private fb: FormBuilder, 
-    private router: Router, 
+    private fb: FormBuilder,
+    private router: Router,
     private route: ActivatedRoute,
     private eventReportService: EventReportService,
     private dialogUtilService: DialogUtilService,
-    private util: UtilService, 
+    private util: UtilService,
   ) {
 
   }
 
   ngOnInit(): void {
+    this.resendMode = history.state.resendMode ?? false;
     this.fetchAll();
     this.reportId = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -70,7 +72,7 @@ export class EditEventReportComponent implements OnInit{
     const idParam = this.route.snapshot.paramMap.get('id');
     this.eventReportService.fetchById(Number(idParam)).subscribe(
       res =>{
-        this.eventReport=res;   
+        this.eventReport=res;
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
         // 🔹 Patch values into form
         this.eventReportForm.patchValue({
@@ -94,10 +96,41 @@ export class EditEventReportComponent implements OnInit{
   onSubmit() {
     if (this.eventReportForm.invalid) return;
 
+    if (this.resendMode) {
+      this.dialogUtilService
+        .openSignatureDialog(this.eventReportForm, 'assignedTeamMember', false, null, false)
+        .subscribe(selectedSignature => {
+
+          if (!selectedSignature) return;
+
+          const payload: EventReportDto = {
+            ...this.eventReport,
+            ...this.eventReportForm.value,
+            id: this.reportId,
+            resendMode: true
+          };
+
+          console.log("Payload sent to backend (resend):", JSON.stringify(payload, null, 2));
+
+          this.eventReportService.updateEventReport(payload).subscribe(
+            () => {
+              this.util.toastr("Event report resent successfully", false);
+              this.router.navigate(['/home/event-report']);
+            },
+            err => {
+              this.util.toastr(err.error.message, true);
+            }
+          );
+        });
+
+      return;
+    }
+
     const updatedReport: EventReportDto = {
       ...this.eventReport,
       ...this.eventReportForm.value,
-      id: this.reportId // ensure ID is included
+      id: this.reportId, // ensure ID is included
+      resendMode: false
     };
 
     this.eventReportService.updateEventReport(updatedReport).subscribe({

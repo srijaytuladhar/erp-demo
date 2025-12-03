@@ -11,6 +11,7 @@ export class EventReportDto {
     mainResult: string;
     assignedTeamMember: number;
     assignedTeamMemberName: string;
+    resendMode: boolean;
     // user details
     submittedById: number;
     submittedBy: string;

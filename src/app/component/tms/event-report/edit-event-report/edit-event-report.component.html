@@ -7,9 +7,9 @@
 
   <form [formGroup]="eventReportForm" class="event-report-form mt-4" (ngSubmit)="onSubmit()">
 
-    <app-projects 
-      controlName="projectName" 
-      label="Select Project" 
+    <app-projects
+      controlName="projectName"
+      label="Select Project"
       [multiple]="false">
     </app-projects><br>
 
@@ -50,6 +50,6 @@
         <textarea matInput type="text" placeholder="Enter remarks" formControlName="remarks"></textarea>
     </mat-form-field><br>
 
-    <button class="btn btn-success mt-4" type="submit" [disabled]="eventReportForm.invalid">Edit</button>
+    <button class="btn btn-success mt-4" type="submit" [disabled]="eventReportForm.invalid">{{ resendMode ? 'Resend' : 'Update' }}</button>
   </form>
 </div>
