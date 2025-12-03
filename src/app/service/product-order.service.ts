@@ -37,4 +37,8 @@ export class ProductOrderService {
 
     return this._http.post<ServerResponse>(url, null, { headers });
   }
+
+  updateProductOrder(payload: ProductOrderFormDto) {
+    return this._http.post<String>(PathConstant.API_ENDPOINT + 'product-order/edit', payload);
+  }
 }

@@ -17,6 +17,7 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import {MatDialog} from '@angular/material/dialog';
 import {DialogComponent} from '../utils/dialog/dialog.component';
+import {ProductRequestFormDto} from '../../model/productRequestForm-dto';
 
 @Component({
   selector: 'app-product-order',
@@ -70,7 +71,8 @@ export class ProductOrderComponent implements OnInit {
               grandTotal: entry.grandTotal,
               proceededToGrn: entry.proceededToGrn,
               products:[],
-              department:[]
+              department:[],
+              resendMode:entry.resendMode,
             });
           }
           const product: ProductDto={
@@ -159,5 +161,23 @@ export class ProductOrderComponent implements OnInit {
       (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance') &&
       productOrder.status === 'APPROVED' && productOrder.proceededToGrn !== true
     );
+  }
+
+  pendingStatus(request: ProductOrderFormDto) {
+    return this.isLoggedInUser() === request.submittedById && !['APPROVED', 'REJECTED'].includes(request.status);
+  }
+
+  editAction(id: number) {
+    this.router.navigate(['/home/po-form/edit', id]);
+  }
+
+  rejectStatus(request: ProductOrderFormDto) {
+    return this.isLoggedInUser() === request.submittedById && request.status === 'REJECTED';
+  }
+
+  resendAction(id: number) {
+    this.router.navigate(['/home/po-form/edit', id], {
+      state: { resendMode: true }
+    });
   }
 }

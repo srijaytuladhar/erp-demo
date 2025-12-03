@@ -82,6 +82,7 @@ import { EditStoreRequisitionComponent } from './component/store-requisition/edi
 import {
   EditVendorProfileFormComponent
 } from './component/tranche-ii/vendor-profile-form/edit-vendor-profile-form/edit-vendor-profile-form.component';
+import {EditProductOrderComponent} from './component/product-order/edit-product-order/edit-product-order.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -135,6 +136,8 @@ export const routes: Routes = [
         { path:'po-form',component:ProductOrderComponent},
         { path:'po-form/request',component:CreateProductOrderComponent},
         { path:'po-form/view/:id', component:ViewProductOrderComponent},
+        { path:'po-form/edit/:id', component:EditProductOrderComponent},
+
 
         { path: 'grn-form', component:GoodsReceiveNoteComponent },
         { path: 'grn-form/view/:id', component:ViewGoodsReciveNoteComponent },

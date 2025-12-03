@@ -1,0 +1,101 @@
+<h2>Edit Purchase Order</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Edit Purchase Order Form:</h4>
+
+  <form [formGroup]="productOrderForm" (ngSubmit)="updateProductOrder()" class="product-request-form mt-4">
+
+    <mat-form-field>
+      <mat-label>Vendor PAN/VAT</mat-label>
+      <input matInput type="text" placeholder="Enter vendor PAN/VAT" formControlName="vendorPanVat"
+             readonly
+             (keydown)="$event.preventDefault()"
+             (paste)="$event.preventDefault()">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Select Vendor</mat-label>
+      <mat-select formControlName="vendorId" required>
+        <mat-option *ngFor="let vendor of vendorList" [value]="vendor.id">
+          {{ vendor.vendorName }} ({{ vendor.vendorType }})
+        </mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Address</mat-label>
+      <input matInput type="text" placeholder="Enter address" formControlName="address"
+             readonly
+             (keydown)="$event.preventDefault()"
+             (paste)="$event.preventDefault()">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input matInput placeholder="Enter email" formControlName="email" readonly  (keydown)="$event.preventDefault()"
+             (paste)="$event.preventDefault()">
+    </mat-form-field><br>
+
+    <div class="phone-number-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Code</mat-label>
+        <mat-select formControlName="countryCode">
+          <mat-option *ngFor="let code of countryCodes" [value]="code.value">
+            {{ code.name }} ({{ code.value }})
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Phone number</mat-label>
+        <input matInput type="number" placeholder="Enter phone number" formControlName="phoneNumber"
+               readonly
+               (keydown)="$event.preventDefault()"
+               (paste)="$event.preventDefault()">
+      </mat-form-field>
+    </div>
+
+    <div formArrayName="products">
+      <h6>Product Details</h6>
+
+      <div *ngFor="let product of Products.controls; let i = index" [formGroupName]="i" class="product-order">
+
+        <mat-form-field>
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description"></textarea>
+        </mat-form-field> <br>
+
+        <mat-form-field>
+          <mat-label>Quantity</mat-label>
+          <input matInput type="number" formControlName="quantity">
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Unit price</mat-label>
+          <input matInput type="number" formControlName="unitPrice">
+        </mat-form-field>
+
+        <mat-checkbox formControlName="vatApplicable">VAT</mat-checkbox>
+
+        <div class="item-actions">
+          <button mat-raised-button color="primary" type="button" (click)="addProductOrder()">
+            <mat-icon>add</mat-icon> Add
+          </button>
+
+          <ng-container *ngIf="Products.length > 1">
+            <button mat-raised-button color="warn" type="button" (click)="removeProductOrder(i)">
+              <mat-icon>remove</mat-icon> Remove
+            </button>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-success mt-4" type="submit">
+      {{ resendMode ? 'Resend' : 'Update' }}
+    </button>
+
+  </form>
+</div>

@@ -32,6 +32,14 @@
                           <mat-icon>visibility</mat-icon>
                           <span>View</span>
                       </button>
+                      <button mat-menu-item *ngIf="pendingStatus(request)" (click)="editAction(request.id)">
+                        <mat-icon>edit</mat-icon>
+                        <span>Edit</span>
+                      </button>
+                      <button mat-menu-item *ngIf="rejectStatus(request)" (click)="resendAction(request.id)">
+                        <mat-icon class="rotate">autorenew</mat-icon>
+                        <span>Resend</span>
+                      </button>
                       <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(request)" *ngIf="isAssigned(request)">
                         <mat-icon>check_circle</mat-icon>
                         <span>Approve / Reject</span>

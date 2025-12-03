@@ -1,0 +1,15 @@
+.product-request-form mat-form-field {
+  width: 100%;
+  max-width: 400px;
+}
+
+.phone-number-grid {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  gap: 1%;
+  width: 400px;
+}
+
+.product-order mat-form-field {
+  margin-right: 5px;
+}

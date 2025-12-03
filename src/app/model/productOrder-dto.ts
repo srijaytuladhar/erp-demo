@@ -15,6 +15,7 @@ export class ProductOrderFormDto{
     assignedTeamMemberName?: string;
     stage: string;
     status: string;
+    resendMode: boolean;
     products:ProductDto[];
 
     submittedById?: number;
