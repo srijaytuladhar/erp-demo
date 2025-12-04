@@ -83,6 +83,9 @@ import {
   EditVendorProfileFormComponent
 } from './component/tranche-ii/vendor-profile-form/edit-vendor-profile-form/edit-vendor-profile-form.component';
 import {EditProductOrderComponent} from './component/product-order/edit-product-order/edit-product-order.component';
+import {
+  EditLocalTransportFareClaimComponent
+} from './component/tms/local-transport-fare-claim/edit-local-transport-fare-claim/edit-local-transport-fare-claim.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -157,10 +160,14 @@ export const routes: Routes = [
         { path: 'event-report/request', component: CreateEventReportComponent},
         { path: 'event-report/view/:id', component: ViewEventReportComponent},
         { path: 'event-report/edit/:id', component: EditEventReportComponent},
+
         { path: 'local-transport-fare-claim', component: LocalTransportFareClaimComponent },
         { path: 'local-transport-fare-claim/request', component: CreateLocalTransportFareClaimComponent},
         { path: 'local-transport-fare-claim/view/:id', component: ViewLocalTransportFareClaimComponent},
-        { path: 'travel-expense', component: TravelExpenseReportComponent },
+        { path: 'local-transport-fare-claim/edit/:id', component: EditLocalTransportFareClaimComponent},
+
+
+      { path: 'travel-expense', component: TravelExpenseReportComponent },
         { path: 'travel-expense/request', component: CreateTravelExpenseReportComponent},
         { path: 'travel-expense/view/:id', component: ViewTravelExpenseReportComponent},
 

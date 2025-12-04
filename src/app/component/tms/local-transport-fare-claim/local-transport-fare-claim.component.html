@@ -41,6 +41,15 @@
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>
+              <button mat-menu-item (click)="routeToEdit(localTransportFareClaim.id)" *ngIf="isAbleToEdit(localTransportFareClaim)">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+              </button>
+
+              <button mat-menu-item *ngIf="rejectStatus(localTransportFareClaim)" (click)="resendAction(localTransportFareClaim.id)">
+                <mat-icon class="rotate">autorenew</mat-icon>
+                <span>Resend</span>
+              </button>
               <button mat-menu-item *ngIf="isLoggedInUser() === localTransportFareClaim.submittedById" (click)="deleteAction(localTransportFareClaim.id)">
                 <mat-icon>delete</mat-icon>
                 <span>Delete</span>

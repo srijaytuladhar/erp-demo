@@ -1,0 +1,13 @@
+.local-transport-fare-claim-form mat-form-field, mat-form-field {
+  width: 100%;
+  max-width: 400px;
+}
+
+.select-member {
+  max-width: 400px;
+}
+
+.text-success{
+  font-weight: bold;
+}
+
