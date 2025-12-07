@@ -44,7 +44,7 @@ export class TravelApprovalPlanComponent implements OnInit{
 
   public fetchAll() {
     this.travelApprovalPlanService.fetchAllTravelApprovalPlan().subscribe(
-      res => { 
+      res => {
           this.travelApprovalPlanList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
@@ -86,5 +86,27 @@ export class TravelApprovalPlanComponent implements OnInit{
         }
       }
     );
+  }
+
+  routeToEdit(id: number) {
+    this.router.navigate([`/home/travel-approval-plan/edit/${id}`]);
+  }
+
+  rejectStatus(travelApprovalPlan: TravelApprovalPlanDto) {
+    return this.isLoggedInUser() === travelApprovalPlan.submittedById && travelApprovalPlan.status === 'REJECTED';
+  }
+
+  isAbleToEdit(travelApprovalPlan: TravelApprovalPlanDto) {
+    if ((travelApprovalPlan.stage === 'APPROVE' && travelApprovalPlan.status === 'PENDING') && travelApprovalPlan.submittedById === Number(localStorage.getItem('userId'))) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  resendAction(id: number) {
+    this.router.navigate([`/home/travel-approval-plan/edit`, id], {
+      state: { resendMode: true }
+    });
   }
 }

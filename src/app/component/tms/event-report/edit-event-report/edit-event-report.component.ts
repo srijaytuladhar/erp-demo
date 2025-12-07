@@ -129,7 +129,7 @@ export class EditEventReportComponent implements OnInit{
     const updatedReport: EventReportDto = {
       ...this.eventReport,
       ...this.eventReportForm.value,
-      id: this.reportId, // ensure ID is included
+      id: this.reportId,
       resendMode: false
     };
 

@@ -1,0 +1,25 @@
+.travel-expense-form mat-form-field,
+.travel-expense-form mat-checkbox {
+  width: 100%;
+  max-width: 400px;
+}
+
+.section {
+  margin-top: 20px;
+}
+
+.section mat-form-field,
+.section mat-checkbox {
+  margin-right: 5px;
+}
+
+.custom-red-button {
+  color: #fff !important;
+  border-color: #e53935 !important;
+  background-color: #e53935 !important;
+  transition: all 1s ease;
+}
+
+.custom-red-button:hover {
+  background-color: #d32f2f !important;
+}

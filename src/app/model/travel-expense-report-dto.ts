@@ -14,6 +14,7 @@ export interface TravelExpenseDto {
   perDiems: PerDiemDto[];
   transportations: TransportationDto[];
   otherExpenses: OtherExpenseDto[];
+  resendMode: boolean;
 
   // user details
   submittedById: number;
@@ -39,6 +40,7 @@ export interface TravelExpenseDto {
 }
 
 export interface AccommodationDto {
+  id:number;
   projectName: string;
   budgetLine: string;
   accomodationStartDate: Date;
@@ -52,6 +54,7 @@ export interface AccommodationDto {
 }
 
 export interface PerDiemDto {
+  id: number;
   projectName: string;
   budgetLine: string;
   perDiemStartDate: Date;
@@ -66,6 +69,7 @@ export interface PerDiemDto {
 }
 
 export interface TransportationDto {
+  id: number;
   projectName: string;
   budgetLine: string;
   date: Date;
@@ -77,6 +81,7 @@ export interface TransportationDto {
 }
 
 export interface OtherExpenseDto {
+  id: number;
   projectName: string;
   budgetLine: string;
   date: string;

@@ -86,6 +86,15 @@ import {EditProductOrderComponent} from './component/product-order/edit-product-
 import {
   EditLocalTransportFareClaimComponent
 } from './component/tms/local-transport-fare-claim/edit-local-transport-fare-claim/edit-local-transport-fare-claim.component';
+import {
+  EditProgramProcurementAdvanceRequestComponent
+} from './component/tms/program-procurement-advance-request/edit-program-procurement-advance-request/edit-program-procurement-advance-request.component';
+import {
+  EditTravelExpenseReportComponent
+} from './component/tms/travel-expense-report/edit-travel-expense-report/edit-travel-expense-report.component';
+import {
+  EditTravelApprovalPlanComponent
+} from './component/tms/travel-approval-plan/edit-travel-approval-plan/edit-travel-approval-plan.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -153,9 +162,15 @@ export const routes: Routes = [
         { path: 'travel-approval-plan', component: TravelApprovalPlanComponent },
         { path: 'travel-approval-plan/request', component: RequestTravelApprovalPlanComponent},
         { path: 'travel-approval-plan/view/:id', component: ViewTravelApprovalPlanComponent},
+        { path: 'travel-approval-plan/edit/:id', component: EditTravelApprovalPlanComponent},
+
+
         { path: 'program-procurement-advance-request', component: ProgramProcurementAdvanceRequestComponent},
         { path: 'program-procurement-advance-request/create', component: CreateProgramProcurementAdvanceRequestComponent},
         { path: 'program-procurement-advance-request/view/:id', component: ViewProgramProcurementAdvanceRequestComponent},
+        { path: 'program-procurement-advance-request/edit/:id', component: EditProgramProcurementAdvanceRequestComponent},
+
+
         { path: 'event-report', component: EventReportComponent },
         { path: 'event-report/request', component: CreateEventReportComponent},
         { path: 'event-report/view/:id', component: ViewEventReportComponent},
@@ -167,9 +182,10 @@ export const routes: Routes = [
         { path: 'local-transport-fare-claim/edit/:id', component: EditLocalTransportFareClaimComponent},
 
 
-      { path: 'travel-expense', component: TravelExpenseReportComponent },
+        { path: 'travel-expense', component: TravelExpenseReportComponent },
         { path: 'travel-expense/request', component: CreateTravelExpenseReportComponent},
         { path: 'travel-expense/view/:id', component: ViewTravelExpenseReportComponent},
+        { path: 'travel-expense/edit/:id', component: EditTravelExpenseReportComponent},
 
         { path: 'cheque-generator', component: ChequeGeneratorComponent},
 

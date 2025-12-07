@@ -1,1 +1,104 @@
-<p>edit-program-procurement-advance-request works!</p>
+<h2>Edit Program / Procurement Advance Request</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Edit Program / Procurement Advance Request Form:</h4>
+
+  <form
+    [formGroup]="programProcurementAdvanceRequestForm"
+    (ngSubmit)="submit()"
+    class="program-procurement-advance-request-form mt-4"
+  >
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput type="text" formControlName="name" placeholder="Enter name" />
+    </mat-form-field><br>
+
+    <app-projects
+      controlName="projectName"
+      label="Select Project"
+      [multiple]="false"
+    ></app-projects> <br>
+
+    <mat-form-field appearance="outline" class="full-width mt-3">
+      <mat-label>Purpose</mat-label>
+      <textarea matInput formControlName="purpose" placeholder="Enter purpose"></textarea>
+    </mat-form-field><br>
+
+    <h6 class="mt-4">Bank Details (Only if different than salary account)</h6>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Bank Name</mat-label>
+      <input matInput formControlName="bankName" placeholder="Enter bank name" />
+    </mat-form-field><br>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Bank Branch</mat-label>
+      <input matInput formControlName="bankBranch" placeholder="Enter bank branch" />
+    </mat-form-field><br>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Account Number</mat-label>
+      <input matInput formControlName="accountNumber" placeholder="Enter account number" />
+    </mat-form-field><br>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Account Name</mat-label>
+      <input matInput formControlName="accountName" placeholder="Enter account name" />
+    </mat-form-field><br>
+
+    <div formArrayName="expenses" class="mt-4">
+      <h6>Expenses</h6>
+
+      <div
+        *ngFor="let expense of expenses.controls; let i = index"
+        [formGroupName]="i"
+        class="expense-row"
+      >
+        <mat-form-field appearance="outline" class="expense-field" style="margin-right: 5px;">
+          <mat-label>Nature of Expense {{ i + 1 }}</mat-label>
+          <input matInput formControlName="nature" placeholder="Enter expense nature" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="expense-field">
+          <mat-label>Amount</mat-label>
+          <input matInput formControlName="amount" type="number" placeholder="0.00" />
+        </mat-form-field>
+
+        <button
+          mat-mini-fab
+          color="warn"
+          *ngIf="i > 0"
+          type="button"
+          (click)="removeExpense(i)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        class="mt-2"
+        (click)="addExpense()"
+      >
+        <mat-icon>add</mat-icon> Add Expense
+      </button>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width mt-4">
+      <mat-label>Remarks</mat-label>
+      <textarea matInput formControlName="remarks" placeholder="Enter remarks"></textarea>
+    </mat-form-field> <br>
+
+    <button
+      class="btn btn-success mt-4"
+      type="submit"
+      [disabled]="programProcurementAdvanceRequestForm.invalid"
+    >
+      {{ resendMode ? 'Resend' : 'Update' }}
+    </button>
+  </form>
+</div>

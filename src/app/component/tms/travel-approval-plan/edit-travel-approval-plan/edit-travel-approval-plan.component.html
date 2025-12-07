@@ -1,1 +1,229 @@
-<p>edit-travel-approval-plan works!</p>
+<h2>Edit Travel Plan</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Edit Travel Approval Plan Form:</h4>
+  <form [formGroup]="travelApprovalPlanForm" (ngSubmit)="submit()" class="travel-approval-plan-form mt-4">
+
+    <mat-form-field>
+      <mat-label>Research Site</mat-label>
+      <input matInput type="text" placeholder="Enter research site" formControlName="researchSite">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Mode of Transport</mat-label>
+      <input matInput type="text" placeholder="Enter mode of transport" formControlName="modeOfTransport">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Type of Travel</mat-label>
+      <mat-select formControlName="typesOfTravel">
+        <mat-option value="National">National</mat-option>
+        <mat-option value="International">International</mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <div class="mb-2">
+      <label>Accommodation</label><br>
+      <mat-radio-group formControlName="accommodation">
+        <mat-radio-button [value]="true">Yes</mat-radio-button>
+        <mat-radio-button [value]="false">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <mat-form-field>
+      <mat-label>Work Plan (List of top 3 goals)</mat-label>
+      <textarea matInput placeholder="Enter work plan" formControlName="workPlan"></textarea>
+    </mat-form-field><br>
+
+
+    <mat-form-field>
+      <mat-label>Additional Note (Assana Link, Others, etc.)</mat-label>
+      <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
+    </mat-form-field><br>
+
+
+    <div>
+      <label>Is this in your project/workplan budget?</label><br>
+      <mat-radio-group formControlName="inBudget">
+        <mat-radio-button [value]="true">Yes</mat-radio-button>
+        <mat-radio-button [value]="false">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <div>
+      <label>Sharing the vehicle with other team members?</label><br>
+      <mat-radio-group formControlName="shared">
+        <mat-radio-button [value]="true">Yes</mat-radio-button>
+        <mat-radio-button [value]="false">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <div *ngIf="travelApprovalPlanForm.controls['shared'].value" class="shared-member mt-2">
+      <app-assign-member
+        controlName="selectedMemberNames"
+        label="Shared members"
+        [multiple]="true">
+      </app-assign-member>
+    </div>
+
+
+    <div class="section">
+      <h3>Travel Details</h3>
+      <div formArrayName="travel">
+        <div *ngFor="let acc of travel.controls; let i = index" [formGroupName]="i" class="entry-row">
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <br>
+          <mat-form-field>
+            <mat-label>Budget</mat-label>
+            <input matInput type="text" placeholder="Enter Budget" formControlName="budget">
+          </mat-form-field><br>
+          <mat-form-field class="mt-2 mb-3">
+            <mat-label>Travel Date Range</mat-label>
+            <mat-date-range-input [rangePicker]="pickertdr">
+              <input matStartDate placeholder="Start date" formControlName="travelStartDate">
+              <input matEndDate placeholder="End date" formControlName="travelEndDate">
+            </mat-date-range-input>
+            <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="pickertdr"></mat-datepicker-toggle>
+            <mat-date-range-picker #pickertdr></mat-date-range-picker>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>From Location</mat-label>
+            <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>To Location</mat-label>
+            <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
+          </mat-form-field><br>
+          <mat-form-field appearance="outline">
+            <mat-label>Preferred Time</mat-label>
+            <input matInput type="time" formControlName="preferredTime">
+          </mat-form-field><br>
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeTravel(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Travel Details
+          </button>
+
+          <hr *ngIf="i !== travel.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addTravel()">+ Add Travel Details</button> <br>
+      </div>
+    </div>
+
+    <div class="section">
+      <br><h3>Lodging</h3>
+      <div formArrayName="lodgin">
+        <div *ngFor="let acc of lodgin.controls; let i = index" [formGroupName]="i" class="entry-row">
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Preferred Hotel</mat-label>
+            <input matInput type="text" placeholder="Enter Preferred Hotel" formControlName="preferredHotel">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Budget</mat-label>
+            <input matInput type="text" placeholder="Enter Budget" formControlName="budget">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Check In Date</mat-label>
+            <input matInput [matDatepicker]="pickerin" formControlName="checkInDate" placeholder="Choose check in date">
+            <mat-datepicker-toggle matSuffix [for]="pickerin"></mat-datepicker-toggle>
+            <mat-datepicker #pickerin></mat-datepicker>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Check Out Date</mat-label>
+            <input matInput [matDatepicker]="pickerout" formControlName="checkOutDate" placeholder="Choose check out date">
+            <mat-datepicker-toggle matSuffix [for]="pickerout"></mat-datepicker-toggle>
+            <mat-datepicker #pickerout></mat-datepicker>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Location</mat-label>
+            <input matInput type="text" placeholder="Enter Location" formControlName="location">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>No. of Nights</mat-label>
+            <input matInput type="number" placeholder="Enter No. of Nights" formControlName="noOfNights">
+          </mat-form-field><br>
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeLodgin(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Lodging
+          </button>
+
+          <hr *ngIf="i !== lodgin.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addLodgin()">+ Add Lodging</button> <br>
+      </div>
+    </div>
+
+    <div class="section">
+      <br>  <h3>Vehicle</h3>
+      <div formArrayName="vehicleSection">
+        <div *ngFor="let acc of vehicleSection.controls; let i = index" [formGroupName]="i" class="entry-row">
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Budget</mat-label>
+            <input matInput type="text" placeholder="Enter Budget" formControlName="budget">
+          </mat-form-field><br>
+          <mat-form-field class="mt-2 mb-3">
+            <mat-label>Vehicle Date Range</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+              <input matStartDate placeholder="Start date" formControlName="vehicleStartDate">
+              <input matEndDate placeholder="End date" formControlName="vehicleEndDate">
+            </mat-date-range-input>
+            <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>From Location</mat-label>
+            <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>To Location</mat-label>
+            <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
+          </mat-form-field><br>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeVehicleSection(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Vehicle
+          </button>
+
+          <hr *ngIf="i !== vehicleSection.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addVehicleSection()">+ Add Vehicle</button> <br>
+      </div>
+    </div>
+
+    <br>
+    <mat-form-field>
+      <mat-label>Remarks</mat-label>
+      <textarea matInput placeholder="Enter remarks" formControlName="remarks"></textarea>
+    </mat-form-field><br>
+
+    <br><button class="btn btn-success" type="submit" [disabled]="travelApprovalPlanForm.invalid">
+    {{resendMode ? 'Resend' : 'Update'}}
+  </button>
+  </form>
+</div>

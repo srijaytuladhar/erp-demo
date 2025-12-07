@@ -11,6 +11,7 @@ export class TravelApprovalPlanDto {
     selectedMember: string;
     remarks: string;
     numberOfNightOrDay:number;
+    resendMode: boolean;
 
     //added
     travel: TravelDto[];
