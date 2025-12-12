@@ -1,0 +1,9 @@
+.program-procurement-advance-request-form mat-form-field {
+  width: 100%;
+  max-width: 400px;
+}
+
+.delete-button{
+  margin-left: 10px;
+  margin-bottom: 5px;
+}

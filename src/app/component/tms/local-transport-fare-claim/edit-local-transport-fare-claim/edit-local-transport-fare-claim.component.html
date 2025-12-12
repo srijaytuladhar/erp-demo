@@ -1,1 +1,157 @@
-<p>edit-local-transport-fare-claim works!</p>
+<h2>Edit Local Transportation Fare Claim</h2>
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Edit Local Transportation Fare Claim Form:</h4>
+
+  <form [formGroup]="localTransportFareClaimForm" (ngSubmit)="updateLocalTransportFareClaim()">
+
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput type="text" placeholder="Enter name" formControlName="name">
+    </mat-form-field><br>
+
+    <div class="select-member">
+      <app-assign-member controlName="selectedMember" label="Select team member" [multiple]="true"></app-assign-member>
+    </div>
+
+    <mat-form-field>
+      <mat-label>Vehicle No.</mat-label>
+      <input matInput type="text" placeholder="Enter vehicle no" formControlName="vehicleNo">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Purpose of visit</mat-label>
+      <input matInput type="text" placeholder="Enter purpose of visit" formControlName="purposeOfVisit">
+    </mat-form-field><br>
+
+    <app-projects controlName="projectName" label="Select Project" [multiple]="false"></app-projects><br>
+
+    <mat-checkbox formControlName="personalVehicle">*Only If you are using personal vehicle</mat-checkbox>
+
+    <div class="section" *ngIf="localTransportFareClaimForm.get('personalVehicle')?.value">
+      <h4>Personal Vehicle Trips:</h4>
+      <div formArrayName="personalVehicleTrips">
+        <div *ngFor="let pv of personalVehicleTrips.controls; let i = index" [formGroupName]="i">
+
+          <mat-form-field>
+            <mat-label>Select a date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="pvDate" readonly>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field> <br>
+
+          <mat-form-field style="display: inline-block; width: 150px;">
+            <mat-label>Pick IN time</mat-label>
+            <input matInput type="time" formControlName="inTime">
+          </mat-form-field>
+
+          <mat-form-field style="display: inline-block; width: 150px; margin-left: 16px;">
+            <mat-label>Pick OUT time</mat-label>
+            <input matInput type="time" formControlName="outTime">
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>From</mat-label>
+            <input matInput placeholder="Enter From" formControlName="from">
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>To</mat-label>
+            <input matInput placeholder="Enter To" formControlName="to">
+          </mat-form-field><br>
+
+          <mat-radio-group formControlName="wheelers" (change)="onPvRadioChange(i)">
+            <mat-radio-button value="2">2 Wheeler</mat-radio-button>
+            <mat-radio-button value="4" style="margin-left: 30px;">4 Wheeler</mat-radio-button>
+          </mat-radio-group><br>
+
+          <h4>Odometer Reading:</h4>
+          <p *ngIf="pv.get('distanceTravelled')?.value < 0" class="text-danger"><i>* Start distance cannot be greater than End distance</i></p>
+
+          <mat-form-field>
+            <mat-label>Start (in kms)</mat-label>
+            <input matInput type="number" formControlName="startKms" (input)="onPvKmChange(i)">
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>End (in kms)</mat-label>
+            <input matInput type="number" formControlName="endKms" (input)="onPvKmChange(i)">
+          </mat-form-field><br>
+
+          <mat-card style="width:400px;">
+            <mat-card-header><mat-card-title *ngIf="pv.get('distanceTravelled')?.value >=0">Travel Calculations</mat-card-title></mat-card-header>
+            <mat-card-content *ngIf="pv.get('distanceTravelled')?.value >=0">
+              Distance Travelled: {{pv.get('distanceTravelled')?.value}} km<br>
+              <span [class.text-success]="pv.get('wheelers')?.value==='2'">2 Wheeler: Rs {{pv.get('totalAmountForTravelTwo')?.value}}</span><br>
+              <span [class.text-success]="pv.get('wheelers')?.value==='4'">4 Wheeler: Rs {{pv.get('totalAmountForTravelFour')?.value}}</span>
+            </mat-card-content>
+          </mat-card> <br>
+
+          <button mat-stroked-button color="warn" type="button" (click)="removePvTrip(i)">
+            <mat-icon>delete</mat-icon> Remove
+          </button>
+
+          <hr>
+
+        </div>
+
+        <button mat-stroked-button color="primary" type="button" (click)="addPvTrip()">+ Add Personal Vehicle Trip</button><br>
+      </div>
+    </div>
+
+    <!-- ==================== PER TRANSFERS ==================== -->
+    <div class="section" *ngIf="!localTransportFareClaimForm.get('personalVehicle')?.value">
+      <h4>Transport Fare Details:</h4>
+      <div formArrayName="perTransfers">
+        <div *ngFor="let pd of perTransfers.controls; let i = index" [formGroupName]="i">
+
+          <mat-form-field>
+            <mat-label>Select a date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date" readonly>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>From Location</mat-label>
+            <input matInput placeholder="Enter from location" formControlName="fromLocation">
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>To Location</mat-label>
+            <input matInput placeholder="Enter to location" formControlName="toLocation">
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Total Amount (NPR)</mat-label>
+            <input matInput type="number" formControlName="amount">
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Remarks</mat-label>
+            <input matInput placeholder="Enter Remarks" formControlName="remarks">
+          </mat-form-field><br>
+
+          <button mat-stroked-button color="warn" type="button" (click)="removeperTransfers(i)">
+            <mat-icon>delete</mat-icon> Remove
+          </button>
+          <hr>
+
+        </div>
+
+        <button mat-stroked-button color="primary" type="button" (click)="addperTransfers()">+ Add Transport Fare</button> <br>
+      </div>
+    </div>
+
+    <mat-form-field class="mt-2">
+      <mat-label>Remarks</mat-label>
+      <textarea matInput placeholder="Enter remarks" formControlName="remarks"></textarea>
+    </mat-form-field><br>
+
+    <button class="btn btn-success" type="submit" [disabled]="localTransportFareClaimForm.invalid">
+      {{ resendMode ? 'Resend' : 'Update' }}
+    </button>
+
+  </form>
+</div>

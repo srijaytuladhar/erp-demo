@@ -17,7 +17,7 @@ export class LocalTransportFareClaimService {
     return this._http.get<LocalTransportFareClaimDto[]>(PathConstant.API_ENDPOINT + 'local-transport-fare-claim');
   }
 
- 
+
   createLocalTransportFareClaim(localTransportFareClaim: LocalTransportFareClaimDto){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -28,5 +28,9 @@ export class LocalTransportFareClaimService {
 
   fetchById(id: number): Observable<LocalTransportFareClaimDto> {
     return this._http.get<LocalTransportFareClaimDto>(PathConstant.API_ENDPOINT + `local-transport-fare-claim/${id}`);
+  }
+
+  update(payload: any) {
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'local-transport-fare-claim/edit', payload);
   }
 }

@@ -17,7 +17,7 @@ export class TravelExpenseReportService {
     return this._http.get<TravelExpenseDto[]>(PathConstant.API_ENDPOINT + 'travel-expense');
   }
 
- 
+
   createTravelExpense(travelExpense: TravelExpenseDto){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -28,5 +28,13 @@ export class TravelExpenseReportService {
 
   fetchById(id: number): Observable<TravelExpenseDto> {
     return this._http.get<TravelExpenseDto>(PathConstant.API_ENDPOINT + `travel-expense/${id}`);
+  }
+
+  updateTravelExpense(travelExpense: TravelExpenseDto){
+    let headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    });
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-expense/edit',travelExpense, {headers: headers});
   }
 }

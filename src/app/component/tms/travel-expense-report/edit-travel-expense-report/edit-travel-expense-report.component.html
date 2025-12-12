@@ -1,1 +1,294 @@
-<p>edit-travel-expense-report works!</p>
+<h2>Edit Travel Expense</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Edit Travel Expense Form:</h4>
+  <form [formGroup]="travelExpenseForm" (ngSubmit)="submit()" class="travel-expense-form mt-4">
+    <div class="section">
+
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input matInput type="text" placeholder="Enter name" formControlName="name">
+      </mat-form-field><br>
+
+      <mat-form-field>
+        <mat-label>Designation</mat-label>
+        <input matInput type="text" placeholder="Enter designation" formControlName="designation">
+      </mat-form-field><br>
+
+      <mat-form-field class="mt-2 mb-3">
+        <mat-label>Travel Date Range</mat-label>
+        <mat-date-range-input [rangePicker]="picker" [formGroup]="travelExpenseForm">
+          <input matStartDate placeholder="Start date" formControlName="travelStartDate">
+          <input matEndDate placeholder="End date" formControlName="travelEndDate">
+        </mat-date-range-input>
+        <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+      </mat-form-field><br>
+
+      <mat-form-field>
+        <mat-label>Purpose</mat-label>
+        <input matInput type="text" placeholder="Enter purpose" formControlName="purpose">
+      </mat-form-field><br>
+
+      <mat-form-field>
+        <mat-label>Advance</mat-label>
+        <input matInput type="number" placeholder="Enter advance" formControlName="advance" (focus)="clearZeroOnFocus('advance')">
+      </mat-form-field><br>
+
+      <mat-form-field>
+        <mat-label>Remarks</mat-label>
+        <textarea matInput placeholder="Enter remarks" formControlName="remarks"></textarea>
+      </mat-form-field><br>
+
+
+    </div>
+
+    <div class="section">
+      <h3>Accommodation</h3>
+      <div formArrayName="accommodations">
+        <div *ngFor="let acc of accommodations.controls; let i = index" [formGroupName]="i" class="entry-row">
+
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Budget Line</mat-label>
+            <input matInput type="text" placeholder="Enter budget line" formControlName="budgetLine">
+          </mat-form-field> <br>
+
+          <mat-form-field class="mt-2 mb-3">
+            <mat-label>Accomodation Date Range</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+              <input matStartDate placeholder="Start date" formControlName="accomodationStartDate">
+              <input matEndDate placeholder="End date" formControlName="accomodationEndDate">
+            </mat-date-range-input>
+            <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Rate per night</mat-label>
+            <input matInput type="number"
+                   formControlName="ratePerNight"
+                   placeholder="Enter rate per night"
+                   (focus)="clearZeroOnFocus(acc.get('ratePerNight'))">
+          </mat-form-field>
+
+          <mat-checkbox formControlName="vatApplicable">VAT</mat-checkbox>
+
+          <mat-form-field>
+            <mat-label>Remarks</mat-label>
+            <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
+          </mat-form-field>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeAccommodation(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Accommodation
+          </button>
+
+          <hr *ngIf="i !== accommodations.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addAccommodation()">+ Add Accommodation</button>
+      </div>
+    </div>
+
+    <hr>
+    <div class="section">
+      <h3>Per Diem</h3>
+      <div formArrayName="perDiems">
+        <div *ngFor="let pd of perDiems.controls; let i = index" [formGroupName]="i" class="entry-row">
+
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Budget Line</mat-label>
+            <input matInput type="text" placeholder="Enter budget line" formControlName="budgetLine">
+          </mat-form-field> <br>
+
+          <mat-form-field class="mt-2 mb-3">
+            <mat-label>Per Diem Date Range</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+              <input matStartDate placeholder="Start date" formControlName="perDiemStartDate">
+              <input matEndDate placeholder="End date" formControlName="perDiemEndDate">
+            </mat-date-range-input>
+            <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>From Location</mat-label>
+            <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>To Location</mat-label>
+            <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
+          </mat-form-field>
+          <mat-checkbox formControlName="halfDay" class="p-0">HALF DAY</mat-checkbox>
+          <mat-form-field>
+            <mat-label>Rate Per Diem</mat-label>
+            <input matInput type="number" placeholder="Enter rate per diem" formControlName="perDiemRate" (focus)="clearZeroOnFocus(pd.get('perDiemRate'))">
+          </mat-form-field>
+          <!-- <mat-form-field>
+              <mat-label>Total Per Diem</mat-label>
+              <input matInput type="number" placeholder="Enter total per diem" formControlName="totalPerDiem">
+          </mat-form-field> -->
+          <mat-form-field>
+            <mat-label>Remarks</mat-label>
+            <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
+          </mat-form-field>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removePerDiem(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Per Diem
+          </button>
+
+          <hr *ngIf="i !== perDiems.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addPerDiem()">+ Add Per Diem</button>
+      </div>
+    </div>
+
+    <hr>
+    <div class="section">
+      <h3>Transportation</h3>
+      <div formArrayName="transportations">
+        <div *ngFor="let trans of transportations.controls; let i = index" [formGroupName]="i" class="entry-row">
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Budget Line</mat-label>
+            <input matInput type="text" placeholder="Enter budget line" formControlName="budgetLine">
+          </mat-form-field> <br>
+
+          <mat-form-field>
+            <mat-label>Select a date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date" readonly>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>From Location</mat-label>
+            <input matInput type="text" placeholder="Enter from location" formControlName="fromLocation">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>To Location</mat-label>
+            <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Rate</mat-label>
+            <input matInput type="number"
+                   formControlName="rate"
+                   placeholder="Enter rate"
+                   (focus)="clearZeroOnFocus(trans.get('rate'))">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Total</mat-label>
+            <input matInput type="number"
+                   placeholder="Enter total"
+                   formControlName="total"
+                   (focus)="clearZeroOnFocus(trans.get('total'))">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Remarks</mat-label>
+            <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
+          </mat-form-field>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeTransportation(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Transportation
+          </button>
+
+          <hr *ngIf="i !== transportations.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addTransportation()">+ Add Transport</button>
+      </div>
+    </div>
+
+    <hr>
+    <div class="section">
+      <h3>Other Expenses (Fuel, Parking, Stationery, etc.)</h3>
+      <div formArrayName="otherExpenses">
+        <div *ngFor="let others of otherExpenses.controls; let i = index" [formGroupName]="i" class="entry-row">
+          <mat-form-field>
+            <mat-label>Select Project</mat-label>
+            <mat-select formControlName="projectName">
+              <mat-option *ngFor="let project of projectList" [value]="project.projectName">
+                {{ project.projectName }} - {{project.projectCode}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field><br>
+
+          <mat-form-field>
+            <mat-label>Budget Line</mat-label>
+            <input matInput type="text" placeholder="Enter budget line" formControlName="budgetLine">
+          </mat-form-field> <br>
+
+          <mat-form-field>
+            <mat-label>Select a date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date" readonly>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Purpose</mat-label>
+            <input matInput type="text" placeholder="Enter purpose" formControlName="purpose">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Quantity</mat-label>
+            <input matInput type="number"
+                   placeholder="Enter quantity"
+                   formControlName="quantity"
+                   (focus)="clearZeroOnFocus(others.get('quantity'))">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Rate</mat-label>
+            <input matInput type="number"
+                   formControlName="rate"
+                   placeholder="Enter rate"
+                   (focus)="clearZeroOnFocus(others.get('rate'))">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Remarks</mat-label>
+            <input matInput type="text" placeholder="Enter remarks" formControlName="remarks">
+          </mat-form-field>
+
+          <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeOtherExpense(i)">
+            <mat-icon>delete</mat-icon>
+            Remove Other Expenses
+          </button>
+
+          <hr *ngIf="i !== otherExpenses.controls.length - 1" />
+        </div>
+        <button mat-stroked-button color="primary" type="button" (click)="addOtherExpense()">+ Add Other Expenses</button>
+      </div>
+    </div>
+
+    <button class="btn btn-success mt-4" type="submit" [disabled]="travelExpenseForm.invalid">
+      {{resendMode ? 'Resend' : 'Update'}}
+    </button>
+  </form>
+</div>

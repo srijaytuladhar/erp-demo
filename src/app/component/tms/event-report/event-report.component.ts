@@ -46,7 +46,7 @@ export class EventReportComponent implements OnInit{
 
   fetchAll() {
     this.eventReportService.fetchAllEventReport().subscribe(
-      res => { 
+      res => {
           this.eventReportList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
@@ -100,5 +100,15 @@ export class EventReportComponent implements OnInit{
         }
       }
     );
+  }
+
+  rejectStatus(eventReport: EventReportDto) {
+    return this.isLoggedInUser() === eventReport.submittedById && eventReport.status === 'REJECTED';
+  }
+
+  resendAction(id: number) {
+    this.router.navigate([`/home/event-report/edit`, id], {
+      state: { resendMode: true }
+    });
   }
 }

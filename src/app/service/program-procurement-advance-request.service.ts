@@ -17,7 +17,7 @@ export class ProgramProcurementAdvanceRequestService {
     return this._http.get<ProgramProcurementAdvanceRequestDto[]>(PathConstant.API_ENDPOINT + 'program-procurement-advance-request');
   }
 
- 
+
   createProgramProcurementAdvanceRequest(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto){
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -29,4 +29,12 @@ export class ProgramProcurementAdvanceRequestService {
   fetchById(id: number): Observable<ProgramProcurementAdvanceRequestDto> {
     return this._http.get<ProgramProcurementAdvanceRequestDto>(PathConstant.API_ENDPOINT + `program-procurement-advance-request/${id}`);
   }
+
+  updateProgramProcurementAdvanceRequest(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto){
+  let headers = new HttpHeaders({
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + localStorage.getItem('token')
+  });
+  return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'program-procurement-advance-request/edit',programProcurementAdvanceRequest, {headers: headers});
+}
 }

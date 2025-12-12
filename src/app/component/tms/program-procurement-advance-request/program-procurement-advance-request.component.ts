@@ -23,7 +23,7 @@ import { MatBadgeModule } from '@angular/material/badge';
 })
 export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   programProcurementAdvanceRequestList: ProgramProcurementAdvanceRequestDto[] = [];
-  
+
   faPen = faPen;
   faDelete = faTrash;
 
@@ -42,7 +42,7 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
 
   fetchAll() {
     this.programProcurementAdvanceRequestService.fetchAllProgramProcurementAdvanceRequest().subscribe(
-      res => { 
+      res => {
           this.programProcurementAdvanceRequestList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
@@ -88,5 +88,28 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
         }
       }
     );
+  }
+
+
+  rejectStatus(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
+    return this.isLoggedInUser() === programProcurementAdvanceRequest.submittedById && programProcurementAdvanceRequest.status === 'REJECTED';
+  }
+
+  routeToEdit(id: number) {
+    this.router.navigate([`/home/program-procurement-advance-request/edit/${id}`]);
+  }
+
+  isAbleToEdit(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
+    if ((programProcurementAdvanceRequest.stage === 'REVIEW' && programProcurementAdvanceRequest.status === 'PENDING') && programProcurementAdvanceRequest.submittedById === Number(localStorage.getItem('userId'))) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  resendAction(id: number) {
+    this.router.navigate([`/home/program-procurement-advance-request/edit`, id], {
+      state: { resendMode: true }
+    });
   }
 }
