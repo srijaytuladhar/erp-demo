@@ -20,15 +20,82 @@
     <app-logo-view></app-logo-view>
     <h4 class="mb-5 text-center text"><u>PURCHASE ORDER FORM</u></h4>
 
-    <div class="container d-flex justify-content-between">
+    <div class="row mt-4">
+    <div class="col-md-7">
+        <table class="table" style="border: 2px solid; width: 100%;">
+            <tbody class="table-group-divider">
+                <tr>
+                    <th>To</th>
+                    <td>{{viewDto.vendorName}}</td>
+                </tr>    
+                <tr>
+                    <th>Address</th>
+                    <td>{{viewDto.address}}</td>
+                </tr>
+                <tr>
+                    <th>E-mail</th>
+                    <td>{{viewDto.email}}</td>
+                </tr>
+                <tr>
+                    <th>Phone number</th>
+                    <td>{{viewDto.phoneNumber}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-        <div>
+    <div class="col-md-5">
+        <table class="table" style="border: 2px solid; width: 100%;">
+            <tbody class="table-group-divider">
+                <tr>
+                    <th>Date</th>
+                    <td>{{viewDto.submittedDate}}</td>
+                </tr>    
+                <tr>
+                    <th>PO #</th>
+                    <td>PO-{{viewDto.id}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+    <table class=" table mt-4" style="border: 2px solid; width: 50%;">
+        <tbody class="table-group-divider">
+            <tr>
+                <th>From</th>
+                <td>Sambhav (Possible)</td>
+            </tr>    
+             <tr>
+                <th>Address</th>
+                <td>Naxal, Kathmandu</td>
+            </tr>
+            <tr>
+                <th>E-mail</th>
+                <td>{{'procurement@possiblehealth.org'}}</td>
+            </tr>
+            <tr>
+                <th>Phone number</th>
+                <td>+977-9860281776</td>
+            </tr>
+            <tr>
+                <th>PAN Number</th>
+                <td>614634668</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class=" d-flex justify-content-between">
+    <label><i><b>Note:</b> Sambhav (Possible) will not accept any bills without the PAN number</i></label>
+
+        <!-- <div>
             <p>Vendor name: <b>{{viewDto?.vendorName}}</b></p>
             <p>Vendor PAN/VAT: <b>{{viewDto?.vendorPanVat}}</b></p>
             <p>Address : <b>{{viewDto?.address || '-----'}}</b></p>
             <p>Email: <b>{{viewDto?.email}}</b></p>
             <p>Phone number: <b>{{viewDto?.phoneNumber}}</b></p>
-        </div>
+        </div> -->
 
         <!-- <div style="text-align: right;">
             <p>Date: <b>28-04-2025</b></p>
