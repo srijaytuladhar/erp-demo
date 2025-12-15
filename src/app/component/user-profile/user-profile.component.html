@@ -5,7 +5,7 @@
   <mat-accordion>
   <mat-expansion-panel>
     <mat-expansion-panel-header>
-      <mat-panel-title> Reset Password</mat-panel-title>
+      <mat-panel-title> Change Password</mat-panel-title>
     </mat-expansion-panel-header>
 
     <form [formGroup]="resetPasswordForm" (ngSubmit)="resetPassword()">
@@ -45,7 +45,7 @@
     </form>
 
   </mat-expansion-panel>
-  
+
 <mat-expansion-panel>
   <mat-expansion-panel-header>
     <mat-panel-title> Upload Your Profile </mat-panel-title>
@@ -81,7 +81,7 @@
 
   <form [formGroup]="userProfileForm">
     <div>
-  
+
     <form [formGroup]="userProfileForm" (ngSubmit)="saveUserSignature()">
       <div class="mb-3">
       <img [src]="'data:image/png;base64,' + base64SignatureImage" class="user-signature" /><br />

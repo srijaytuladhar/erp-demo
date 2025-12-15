@@ -32,7 +32,8 @@ export class UtilService {
     this._snackBar.open(message, 'Close', {
       horizontalPosition: 'right',
       verticalPosition: 'top',
-      panelClass: ['custom-snackbar']  
+      panelClass: ['custom-snackbar'],
+      duration: 2000
     });
   }
 

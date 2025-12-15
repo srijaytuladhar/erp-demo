@@ -30,7 +30,7 @@ import { interval, Subscription } from 'rxjs';
 })
 export class HomeComponent implements OnInit {
   private interval!: Subscription;
-  logo: string = DummyData.LOGO;
+  logo: string = DummyData.LOGOV2;
 
   name: string = '';
   showFiller = true;
@@ -40,7 +40,7 @@ export class HomeComponent implements OnInit {
   profileImageBase64: string = DummyData.USER;
 
   status = 'success';
-  
+
   constructor(
     private router:Router,
     private dialog: MatDialog,
@@ -56,7 +56,7 @@ export class HomeComponent implements OnInit {
       if (officeStatus !== '' || officeStatus !== undefined || officeStatus !== null) {
         console.log('inside here')
         this.status = officeStatus;
-      } else { 
+      } else {
         console.log('inside there')
         this.status = 'success';
       }
@@ -69,10 +69,10 @@ export class HomeComponent implements OnInit {
   updateStatus(status: any) {
     this.dashboardService.updateStatus(status).subscribe(
       res => {
-        this.status = status; 
+        this.status = status;
         localStorage.setItem('officeStatus', status);
       }, err => {
-        
+
       }
     )
 

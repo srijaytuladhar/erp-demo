@@ -24,10 +24,16 @@ import { AssignMemberComponent } from '../common/assign-member/assign-member.com
 export class TicketManagementComponent {
   tickets: any[] = [];
   ticketForm!: FormGroup;
-  constructor(private ticketService: TicketManagementService, private fb: FormBuilder, private util: UtilService, private router:Router) {}
   statuses: string[] = ['OPEN', 'IN-PROGRESS', 'HOLD', 'CLOSED'];
+  archivedStatuses: string[] = ['ARCHIEVED'];
   showCreate = false;
   minDate: Date;
+  viewMode: 'ACTIVE' | 'ARCHIVED' = 'ACTIVE';
+  feature = '';
+  isPopupOpen = false;
+  ticketId;
+
+  constructor(private ticketService: TicketManagementService, private fb: FormBuilder, private util: UtilService, private router:Router) {}
 
   ngOnInit() {
     this.ticketForm = this.fb.group({
@@ -42,10 +48,7 @@ export class TicketManagementComponent {
     this.minDate = new Date(); // today's date
   }
 
-  feature = '';
 
-  isPopupOpen = false;
-  ticketId;
   openPopup(id, feature: string) {
     this.isPopupOpen = true;
     this.ticketId = id;
@@ -79,8 +82,42 @@ export class TicketManagementComponent {
   }
 
   loadTickets() {
-    this.ticketService.getTickets().subscribe(data => this.tickets = data);
+    this.ticketService.getTickets().subscribe(data => {
+      this.tickets = data;
+    });
   }
+
+  get activeTickets() {
+    return this.tickets.filter(t => t.status !== 'ARCHIEVED');
+  }
+
+  get archivedTickets() {
+    return this.tickets.filter(t => t.status === 'ARCHIEVED');
+  }
+
+  getTicketsByStatus(status: string) {
+    const source =
+      this.viewMode === 'ARCHIVED'
+        ? this.archivedTickets
+        : this.activeTickets;
+
+    return source.filter(t => t.status === status);
+  }
+
+  hasArchivedTickets(): boolean {
+    return this.archivedTickets.length > 0;
+  }
+
+
+  openArchivedTickets() {
+    this.viewMode = 'ARCHIVED';
+  }
+
+  backToActiveTickets() {
+    this.viewMode = 'ACTIVE';
+  }
+
+
 
   submitTicket() {
     if (this.ticketForm.valid) {
@@ -94,7 +131,7 @@ export class TicketManagementComponent {
           this.util.toastr(err.error.message, true);
         }
       )
-     
+
     }
   }
 
@@ -102,13 +139,15 @@ export class TicketManagementComponent {
     this.ticketService.updateStatus(id, status).subscribe(() => this.loadTickets());
   }
 
-  getTicketsByStatus(status: string) {
-    return this.tickets.filter(t => t.status === status);
-  }
 
   goView(id){
     this.router.navigate(['/home/ticket-management/view/' + id]);
   }
-  
-  
+
+
+  unarchiveTicket(id: number) {
+    this.ticketService.updateStatus(id, 'CLOSED').subscribe(() => {
+      this.loadTickets();
+    });
+  }
 }

@@ -8,5 +8,5 @@ import { DummyData } from '../../../config/dummy-data';
   styleUrl: './logo-view.component.css'
 })
 export class LogoViewComponent {
-  logo: string = DummyData.LOGO;
+  logo: string = DummyData.LOGOV2;
 }

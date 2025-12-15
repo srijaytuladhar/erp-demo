@@ -6,27 +6,27 @@
             <div class="row g-0">
               <div class="col-lg-6">
                 <div class="card-body p-md-5 mx-md-4">
-  
+
                   <div class="text-center">
                     <!-- <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/lotus.webp"
                       style="width: 185px;" alt="logo"> -->
                     <!-- <h4 class="mt-1 mb-5 pb-1">Sambhav</h4> -->
                     <app-logo></app-logo>
                   </div>
-  
+
                   <form>
-  
+
                     <div data-mdb-input-init class="form-outline mb-4">
                       <label class="form-label" for="form2Example11">Username</label>
                       <input type="text" id="form2Example11" class="form-control"
-                        placeholder="Username" #username (keyup.enter)="login(username.value, password.value)"/>
+                        placeholder="Enter Username" #username (keyup.enter)="login(username.value, password.value)"/>
                     </div>
-  
+
                     <div class="form-outline mb-4 position-relative">
                       <label class="form-label" for="form2Example22">Password</label>
-                      
-                      <input [type]="showPassword ? 'text' : 'password'" id="form2Example22" class="form-control" #password  (keyup.enter)="login(username.value, password.value)"/>
-                      
+
+                      <input [type]="showPassword ? 'text' : 'password'" id="form2Example22" class="form-control" placeholder="Enter password" #password  (keyup.enter)="login(username.value, password.value)"/>
+
                       <!-- Eye toggle button -->
                       <button type="button"
                               class="btn position-absolute end-0 top-50 translate-middle-y me-2 p-0 border-0 bg-transparent eye"
@@ -37,7 +37,7 @@
                         </i>
                       </button>
                     </div>
-  
+
                     <div class="text-center pt-1 mb-5 pb-1">
                       <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block fa-lg gradient-custom-2 mb-3" type="button" (click)="login(username.value, password.value)">Log
                         in</button>
@@ -46,7 +46,7 @@
                         </div>
                     </div>
                   </form>
-  
+
                 </div>
               </div>
               <div class="col-lg-6 d-flex align-items-center gradient-custom-2">
@@ -61,7 +61,7 @@
 
       <footer class="text-center text-lg-start text-muted" hidden>
         <div class="text-center p-3" >
-          Need help? 
+          Need help?
           <!-- <a class="text-primary fw-bold" href="mailto:support@yourdomain.com">Contact Support</a> -->
           <a class="text-primary fw-bold"  href="https://www.google.com/url?q=https://drive.google.com/drive/folders/1VxQP5NHJzPI_stgXiMP11nuVIaa2CPPC?usp%3Dsharing&sa=D&source=editors&ust=1754369789919296&usg=AOvVaw0KcoBzesi8XRaClCgFZH4W" target="_blank">Contact Support</a>
         </div>
@@ -72,7 +72,7 @@
 
   </section>
 
-<!-- 
+<!--
  <div>
   <div class="skeleton-card">
     <div class="skeleton-title shimmer"></div>

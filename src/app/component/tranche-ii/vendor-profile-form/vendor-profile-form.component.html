@@ -42,7 +42,7 @@
           </button>
           <button mat-menu-item matBadge="." matBadgeSize="small"
                   (click)="routeToEdit(travelApprovalPlan.id)"
-                  *ngIf="isLoggedInUser() === travelApprovalPlan.createdBy && travelApprovalPlan.status === 'ACTIVE'">
+                  *ngIf="isLoggedInUser() === travelApprovalPlan.createdBy && travelApprovalPlan.status === 2">
             <mat-icon>check_circle</mat-icon>
             <span>Edit</span>
           </button>
