@@ -86,7 +86,7 @@
 </mat-card>
 <div class="overlay" *ngIf="isExtendPopupOpen" (click)="closeExtendPopup($event)">
   <div class="popup" (click)="$event.stopPropagation()">
-    <h2>Extend Travel Approval</h2>
+    <h2>Are you sure want to extend travel?</h2>
     <p>Please provide a reason for the extension:</p>
     <textarea [(ngModel)]="extendReason" rows="4" cols="50" placeholder="Enter reason..." required></textarea>
     <div style="margin-top: 16px; gap: 1rem; display: flex; justify-content: center">
