@@ -224,13 +224,16 @@ export class EditTravelApprovalPlanComponent implements OnInit {
       return;
     }
 
-    if (this.resendMode) {
+
+    if (this.resendMode || history.state.extendReason) {
       this.dialogUtilService.openSignatureDialog(this.travelApprovalPlanForm, 'assignedTeamMember', false, null, false)
         .subscribe(selectedSignature => {
           if (!selectedSignature) return;
-
           const payload = this.preparePayload();
           payload.resendMode = true;
+          if (history.state.extendReason) {
+            payload.extendReason = history.state.extendReason;
+          }
 
           console.log('Payload sent to backend (resend):', JSON.stringify(payload, null, 2));
 
@@ -244,7 +247,6 @@ export class EditTravelApprovalPlanComponent implements OnInit {
         });
       return;
     }
-
     const payload = this.preparePayload();
     payload.resendMode = false;
 

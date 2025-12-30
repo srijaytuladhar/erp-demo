@@ -15,10 +15,11 @@ import { MatMenuModule } from '@angular/material/menu';
 import {MatBadgeModule} from '@angular/material/badge';
 import { DialogComponent } from '../../utils/dialog/dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import {FormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-travel-approval-plan',
-  imports: [MatButtonModule, MatMenuModule, MatIconModule,CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule],
+  imports: [MatButtonModule, MatMenuModule, MatIconModule, CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule, FormsModule],
   templateUrl: './travel-approval-plan.component.html',
   styleUrl: './travel-approval-plan.component.css',
   providers:[TravelApprovalPlanService, DialogUtilService]
@@ -28,6 +29,9 @@ export class TravelApprovalPlanComponent implements OnInit{
   travelApprovalPlanList: TravelApprovalPlanDto[] = [];
   faPen = faPen;
   faDelete = faTrash;
+  isExtendPopupOpen = false;
+  extendReason: string = '';
+  extendTravelPlanId: number | null = null;
 
   constructor(
     private router: Router,
@@ -108,5 +112,34 @@ export class TravelApprovalPlanComponent implements OnInit{
     this.router.navigate([`/home/travel-approval-plan/edit`, id], {
       state: { resendMode: true }
     });
+  }
+
+  isAbleToExtend(travelApprovalPlan: TravelApprovalPlanDto) {
+    if (travelApprovalPlan.stage === 'APPROVE' && travelApprovalPlan.status === 'APPROVED') {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  openExtendPopup(travelApprovalPlan: TravelApprovalPlanDto) {
+    this.extendTravelPlanId = travelApprovalPlan.id;
+    this.extendReason = '';
+    this.isExtendPopupOpen = true;
+  }
+
+  closeExtendPopup(event?: MouseEvent) {
+    if (!event || (event.target as HTMLElement).classList.contains('overlay')) {
+      this.isExtendPopupOpen = false;
+    }
+  }
+
+  confirmExtend() {
+    if (this.extendTravelPlanId && this.extendReason && this.extendReason.trim() !== '') {
+      this.router.navigate([`/home/travel-approval-plan/edit`, this.extendTravelPlanId], {
+        state: { extendReason: this.extendReason }
+      });
+      this.closeExtendPopup();
+    }
   }
 }
