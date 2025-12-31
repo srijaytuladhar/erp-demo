@@ -47,6 +47,10 @@
                 <mat-icon>edit</mat-icon>
                 <span>Edit</span>
               </button>
+              <button mat-menu-item (click)="openExtendPopup(travelApprovalPlan)" *ngIf="isAbleToExtend(travelApprovalPlan)">
+                <mat-icon>open_in_new</mat-icon>
+                <span>Extend</span>
+              </button>
 
               <button mat-menu-item *ngIf="rejectStatus(travelApprovalPlan)" (click)="resendAction(travelApprovalPlan.id)">
                 <mat-icon class="rotate">autorenew</mat-icon>
@@ -80,3 +84,14 @@
 <mat-card appearance="outlined" *ngIf="travelApprovalPlanList.length == 0" class="mt-4">
     <mat-card-content>No Data Found</mat-card-content>
 </mat-card>
+<div class="overlay" *ngIf="isExtendPopupOpen" (click)="closeExtendPopup($event)">
+  <div class="popup" (click)="$event.stopPropagation()">
+    <h2>Are you sure want to extend travel?</h2>
+    <p>Please provide a reason for the extension:</p>
+    <textarea [(ngModel)]="extendReason" rows="4" cols="50" placeholder="Enter reason..." required></textarea>
+    <div style="margin-top: 16px; gap: 1rem; display: flex; justify-content: center">
+      <button class="btn btn-success" [disabled]="!extendReason || extendReason.trim() === ''" (click)="confirmExtend()">Yes</button>
+      <button class="btn btn-secondary" (click)="closeExtendPopup()">Cancel</button>
+    </div>
+  </div>
+</div>
