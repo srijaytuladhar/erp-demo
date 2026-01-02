@@ -51,6 +51,12 @@ export class CreateProductOrderComponent implements OnInit {
   ){}
   ngOnInit(): void {
     this.productOrderForm=this.fb.group({
+      possibleFrom: ['', Validators.required],
+      possibleAddress: ['', Validators.required],
+      possibleEmail: ['', Validators.required],
+      possiblePhoneNumber: ['', Validators.required],
+      possiblePanNumber: ['', Validators.required],
+
       vendorPanVat: ['', Validators.required],
       vendorName:['',Validators.required],
       vendorId:['',Validators.required],

@@ -81,6 +81,11 @@ export class EditProductOrderComponent implements OnInit {
 
     // Initialize form
     this.productOrderForm = this.fb.group({
+      possibleFrom: ['', Validators.required],
+      possibleAddress: ['', Validators.required],
+      possibleEmail: ['', Validators.required],
+      possiblePanNumber: ['', Validators.required],
+      possiblePhoneNumber: ['', Validators.required],
       vendorPanVat: ['', Validators.required],
       vendorName: ['', Validators.required],
       vendorId: ['', Validators.required],
@@ -127,6 +132,12 @@ export class EditProductOrderComponent implements OnInit {
         const selectedVendor = this.vendorList.find(v => v.vendorName === res.vendorName);
 
         this.productOrderForm.patchValue({
+          possibleFrom: res.possibleFrom ? res.possibleFrom : 'Sambhav (Possible)',
+          possibleAddress: res.possibleAddress ? res.possibleAddress : 'Naxal, Kathmandu',
+          possibleEmail: res.possibleEmail ? res.possibleEmail : 'procurement@possiblehealth.org',
+          possiblePhoneNumber: res.possiblePhoneNumber ? res.possiblePhoneNumber : '+977-9860281776',
+          possiblePanNumber: res.possiblePanNumber ? res.possiblePanNumber : '614634668',
+
           vendorId: selectedVendor ? selectedVendor.id : null,
           vendorPanVat: res.vendorPanVat,
           vendorName: res.vendorName,

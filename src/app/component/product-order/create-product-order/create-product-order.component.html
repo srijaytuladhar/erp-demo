@@ -4,9 +4,32 @@
 
 <div class="mt-5">
   <h4>Create Purchase Order Form:</h4>
-
+  <br>
+  <h5>From Details (Possible Health): </h5>
   <form [formGroup]="productOrderForm" (ngSubmit)="saveProductOrder()" class="product-request-form mt-4">
+    <mat-form-field>
+      <mat-label>From</mat-label>
+      <input matInput type="text" placeholder="Enter from" formControlName="possibleFrom">
+    </mat-form-field><br>
      <mat-form-field>
+      <mat-label>Address</mat-label>
+      <input matInput type="text" placeholder="Enter address" formControlName="possibleAddress">
+    </mat-form-field><br>
+     <mat-form-field>
+      <mat-label>E-Mail</mat-label>
+      <input matInput type="text" placeholder="Enter email" formControlName="possibleEmail">
+    </mat-form-field><br>
+     <mat-form-field>
+      <mat-label>Phone Number</mat-label>
+      <input matInput type="text" placeholder="Enter phone number" formControlName="possiblePhoneNumber">
+    </mat-form-field><br>
+     <mat-form-field>
+      <mat-label>PAN Number</mat-label>
+      <input matInput type="text" placeholder="Enter PAN number" formControlName="possiblePanNumber">
+    </mat-form-field>
+  <hr> <br>
+    <h5>To Details (Vendor): </h5><br>
+    <mat-form-field>
       <mat-label>Vendor PAN/VAT</mat-label>
       <input matInput type="text" placeholder="Enter vendor name" formControlName="vendorPanVat">
     </mat-form-field><br>

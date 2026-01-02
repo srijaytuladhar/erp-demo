@@ -1,5 +1,11 @@
 export class ProductOrderFormDto{
     id:number;
+    possibleFrom: string;
+    possibleAddress: string;
+    possibleEmail: string;
+    possiblePanNumber: string;
+    possiblePhoneNumber: string;
+
     vendorPanVat: string;
     vendorName: string;
     address:string;

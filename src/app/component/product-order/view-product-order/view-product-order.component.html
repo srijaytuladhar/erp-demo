@@ -65,23 +65,23 @@
         <tbody class="table-group-divider">
             <tr>
                 <th>From</th>
-                <td>Sambhav (Possible)</td>
+                <td>{{viewDto.possibleFrom ? viewDto.possibleFrom :  'Sambhav (Possible)'}}</td>
             </tr>    
              <tr>
                 <th>Address</th>
-                <td>Naxal, Kathmandu</td>
+                <td>{{viewDto.possibleAddress ? viewDto.possibleAddress : 'Naxal, Kathmandu'}}</td>
             </tr>
             <tr>
                 <th>E-mail</th>
-                <td>{{'procurement@possiblehealth.org'}}</td>
+                <td>{{ viewDto.possibleEmail ? viewDto.possibleEmail : 'procurement@possiblehealth.org'}}</td>
             </tr>
             <tr>
                 <th>Phone number</th>
-                <td>+977-9860281776</td>
+                <td>{{viewDto.possiblePhoneNumber ? '+977-' + viewDto.possiblePhoneNumber : '+977-9860281776'}}</td>
             </tr>
             <tr>
                 <th>PAN Number</th>
-                <td>614634668</td>
+                <td>{{viewDto.possiblePanNumber ? viewDto.possiblePanNumber : '614634668'}}</td>
             </tr>
         </tbody>
     </table>

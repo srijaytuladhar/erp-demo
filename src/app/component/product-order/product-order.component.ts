@@ -59,6 +59,11 @@ export class ProductOrderComponent implements OnInit {
           if(!groupedMap.has(id)){
             groupedMap.set(id,{
               id:entry.id,
+              possibleFrom: entry.possibleFrom,
+              possibleAddress: entry.possibleAddress,
+              possiblePanNumber: entry.possiblePanNumber,
+              possibleEmail: entry.possibleEmail,
+              possiblePhoneNumber: entry.possiblePhoneNumber,
               vendorName: entry.vendorName,
               vendorPanVat:entry.vendorPanVat,
               address:entry.address,
