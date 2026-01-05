@@ -90,8 +90,17 @@
 </select>
 
 
-<button (click)="downloadPdf()" class="btn btn-success submit" [disabled]="isLoading">Submit Docusign</button>
-
+<button (click)="downloadPdf()" class="btn btn-success submit" [disabled]="isLoading || !filePresent">Submit Docusign</button>
+<br><br>
+<hr>
+<button
+  class="btn btn-primary mt-2 d-flex align-items-center gap-2"
+  (click)="undoLastTag()"
+  [disabled]="!invisibleTags.length || isLoading"
+>
+  <mat-icon fontIcon="undo"></mat-icon>
+  Undo
+</button>
 <div *ngIf="isLoading">
   <app-loading-page></app-loading-page>
 </div>

@@ -39,6 +39,7 @@ export class DocusignServiceComponent {
       private indexedDb: IndexedDbService
 
   ) {
+    this.filePresent = false;
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.js';
     this.docusignForm = this.fb.group({
       emails: this.fb.array([this.createEmailForm()]),
@@ -87,6 +88,10 @@ export class DocusignServiceComponent {
     }
   }
 
+  filePresent: boolean = false;
+  isFileSelected() {
+    return this.filePresent;
+  }
   async onFileSelected(event: Event) {
 
     
@@ -146,6 +151,7 @@ export class DocusignServiceComponent {
 
       // ✅ append wrapper instead of canvas
       this.canvasContainer.nativeElement.appendChild(pageWrapper);
+      this.filePresent = true;
     }
   }
 
@@ -172,6 +178,9 @@ export class DocusignServiceComponent {
     tag.style.pointerEvents = 'none';
     tag.style.border = '1px dashed #999';
     canvas.parentElement!.appendChild(tag);
+
+    this.renderedTags.push(tag);
+
   }
 
   bytesStr;
@@ -232,5 +241,20 @@ export class DocusignServiceComponent {
   goBack(){
     this.router.navigate(['/home/docusign']);
   }
+
+  renderedTags: HTMLElement[] = [];
+
+  undoLastTag(): void {
+  if (!this.invisibleTags.length || !this.renderedTags.length) {
+    return;
+  }
+
+  // Remove last logical tag
+  this.invisibleTags.pop();
+
+  // Remove last rendered tag from DOM
+  const lastRenderedTag = this.renderedTags.pop();
+  lastRenderedTag?.remove();
+}
   
 }
