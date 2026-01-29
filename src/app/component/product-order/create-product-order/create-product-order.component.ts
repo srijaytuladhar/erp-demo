@@ -124,7 +124,7 @@ export class CreateProductOrderComponent implements OnInit {
 
   saveProductOrder(){
     if(this.productOrderForm.valid){
-      this.dialogUtilService.openSignatureDialogWithDepartment(this.productOrderForm, 'assignedTeamMember', false, null, false, null, ['Operations', 'Finance']).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialogWithDepartment(this.productOrderForm, 'assignedTeamMember', false, null, false, null, ['Operations', 'Finance', 'Finance and Ops']).subscribe(selectedSignature => {
       if (selectedSignature) {
         const formValue = { ...this.productOrderForm.value };
         formValue.phoneNumber = formValue.countryCode + formValue.phoneNumber;

@@ -158,12 +158,12 @@ export class HomeComponent implements OnInit {
   }
 
   isFinance(): boolean {
-    return this.isSuperAdmin() || localStorage.getItem('department')=== 'Finance';
+    return this.isSuperAdmin() || localStorage.getItem('department')=== 'Finance' || localStorage.getItem('department')=== 'Finance and Ops';
   }
 
   isOperationDepartment():boolean {
     let department = localStorage.getItem('department');
-    return department === 'Operations' || department === 'Finance' || this.isSuperAdmin();
+    return department === 'Operations' || department === 'Finance' || this.isSuperAdmin() || localStorage.getItem('department')=== 'Finance and Ops';
   }
 
   isPandC(): boolean {

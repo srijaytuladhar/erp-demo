@@ -56,7 +56,8 @@ export class UserComponent implements OnInit {
     'People and Culture',
     'Information System',
     'Research',
-    'Line Manager'
+    'Line Manager',
+    'Finance and Ops'
   ];
   selectedDepartment: string = 'All';
   faPen = faPen;

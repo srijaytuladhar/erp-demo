@@ -37,8 +37,8 @@ export class EditUserComponent implements OnInit{
     { id: 3, value: 'People and Culture' },
     { id: 4, value: 'Information System' },
     { id: 5, value: 'Research' },
-    { id: 6, value: 'Line Manager' }
-
+    { id: 6, value: 'Line Manager' },
+    { id: 7, value: 'Finance and Ops' },
   ];
 
   location: any[] = [];

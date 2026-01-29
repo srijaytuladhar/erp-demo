@@ -117,7 +117,7 @@ export class ProductOrderComponent implements OnInit {
   }
 
   approveRejectAction(productOrder: ProductOrderFormDto) {
-    productOrder.department = ['Operations', 'Finance'];
+    productOrder.department = ['Operations', 'Finance' , 'Finance and Ops'];
     this.dialogUtilService.accept(productOrder, 'PRODUCT_ORDER').subscribe(
       result => {
         if (result) {
@@ -163,7 +163,7 @@ export class ProductOrderComponent implements OnInit {
     console.log(localStorage.getItem('department') === 'Operations',
       productOrder.status === 'APPROVED', productOrder.proceededToGrn, productOrder)
     return (
-      (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance') &&
+      (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department')=== 'Finance and Ops') &&
       productOrder.status === 'APPROVED' && productOrder.proceededToGrn !== true
     );
   }

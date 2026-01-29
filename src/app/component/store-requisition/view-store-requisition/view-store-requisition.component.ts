@@ -82,7 +82,7 @@ export class ViewStoreRequisitionComponent implements OnInit {
   }
 
   isAssignedUser(storeRequisition: StoreRequisitionDto): boolean {
-    return this.isLoggedInUser() !== storeRequisition.submittedById && (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance') && storeRequisition.status === 'PENDING';
+    return this.isLoggedInUser() !== storeRequisition.submittedById && (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department')=== 'Finance and Ops') && storeRequisition.status === 'PENDING';
   }
 
   approveRejectAction(storeRequisition: StoreRequisitionDto) {
