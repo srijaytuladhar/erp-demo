@@ -41,13 +41,13 @@
   <div class="search-bar-container">
     <mat-form-field appearance="outline">
       <mat-label>Search Task Here</mat-label>
-      <input matInput placeholder="Search Task Here" />
+      <input matInput placeholder="Search Task Here" [(ngModel)]="searchQuery" />
       <mat-icon matPrefix>search</mat-icon>
     </mat-form-field>
   </div>
   <!-- Card Grid -->
   <div class="card-grid">
-    <mat-card class="task-card" *ngFor="let task of tasks" (click)="redirect(task.redirect)">
+    <mat-card class="task-card" *ngFor="let task of filteredTasks" (click)="redirect(task.redirect)">
       <mat-progress-bar *ngIf="task.soon" mode="buffer" class="mb-4"></mat-progress-bar>
       <div class="card-header">
         <mat-icon>{{ task.icon }}</mat-icon>

@@ -8,6 +8,7 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import { MatButtonModule } from '@angular/material/button';
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DashboardService } from '../../service/dashboard.service';
 import { BroadcastService } from '../../service/broadcast.service';
 import { NotificationBadgeDto } from '../../model/notification-badge-dto';
@@ -19,7 +20,7 @@ import { LogoComponent } from "../common/logo/logo.component";
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
-  imports: [CommonModule, HttpClientModule, MatProgressBarModule, MatCardModule, MatInputModule, MatIconModule, MatFormFieldModule, MatGridListModule, MatCard, MatButtonModule, LogoComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, MatProgressBarModule, MatCardModule, MatInputModule, MatIconModule, MatFormFieldModule, MatGridListModule, MatCard, MatButtonModule, LogoComponent],
   providers: [BroadcastService]
 })
 export class DashboardComponent implements OnInit {
@@ -29,6 +30,7 @@ export class DashboardComponent implements OnInit {
 
   userList: any = [];
   broadcastMessages: any[] = [];
+  searchQuery: string = '';
 
   constructor(
     private dashboardService: DashboardService,
@@ -78,6 +80,14 @@ export class DashboardComponent implements OnInit {
     if (uri) {
       this.router.navigate(['/home/' + uri]);
     }
+  }
+
+  get filteredTasks() {
+    if (!this.searchQuery || this.searchQuery.trim() === '') {
+      return this.tasks;
+    }
+    const query = this.searchQuery.toLowerCase();
+    return this.tasks.filter(task => task.title.toLowerCase().includes(query));
   }
 
   fetchNotificationBadge() {
