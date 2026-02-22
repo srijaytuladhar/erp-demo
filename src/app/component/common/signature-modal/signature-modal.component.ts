@@ -58,6 +58,17 @@ export class SignatureModalComponent{
           if (this.data.department) {
             this.teamMembers = res.filter(member => (member.department === this.data.department[0] || member.department === this.data.department[1]));
           }
+
+          // Auto-select the Line Manager as the default assignee
+          if (!this.data.hideAssignStep && this.data.stage !== 'APPROVE') {
+            const lineManager = this.teamMembers.find(
+              member => member.department === 'Line Manager'
+            );
+            if (lineManager && this.data.controlName) {
+              this.selectedMember = lineManager;
+              this.data.formGroup.controls[this.data.controlName].setValue(lineManager.userid);
+            }
+          }
       }, err => {
 
       }
