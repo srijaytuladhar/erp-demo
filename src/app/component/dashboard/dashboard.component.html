@@ -7,30 +7,44 @@
 
 <!-- <app-logo></app-logo> -->
 
+<!-- Super Admin: Broadcast Management Button -->
+<div class="d-flex justify-content-end mb-2 px-3" *ngIf="isSuperAdmin()">
+  <button mat-raised-button color="primary" (click)="redirect('broadcast-management')">
+    <mat-icon>campaign</mat-icon> Broadcast Management
+  </button>
+</div>
+
+<!-- Broadcast Messages Banner (visible to all users) -->
+<div *ngFor="let msg of broadcastMessages" class="alert alert-primary d-flex align-items-start gap-2 mx-3 mb-2"
+  style="border-left: 4px solid #1976d2;">
+  <mat-icon style="color: #1976d2; margin-top: 2px;">campaign</mat-icon>
+  <div>
+    <strong>{{ msg.message }}</strong>
+    <br><small class="text-muted">— {{ msg.createdBy }}</small>
+  </div>
+</div>
+
 <div class="">
   <!-- Search Bar -->
-      <div 
-        class="alert alert-info alert-div mx-auto text-center" 
-        *ngIf="userList.length > 0"
-      >
-        <p class="main">The following employees are travelling:</p>
-        <p *ngFor="let u of userList">
-          - {{ u.fullName }}
-        </p>
-      </div>
-       <!-- <div class="alert alert-danger" style="width: 100%;">Success alert</div> -->
-       <!-- <div class="alert alert-secondary" style="width: 100%;">Success alert</div> -->
-       <!-- <div class="alert alert-warning" style="width: 100%;">Success alert</div> -->
-       <!-- <div class="alert alert-primary" style="width: 100%;">Success alert</div> -->
-       <!-- <div class="alert alert-success" style="width: 100%;">Success alert</div> -->
+  <div class="alert alert-info alert-div mx-auto text-center" *ngIf="userList.length > 0">
+    <p class="main">The following employees are travelling:</p>
+    <p *ngFor="let u of userList">
+      - {{ u.fullName }}
+    </p>
+  </div>
+  <!-- <div class="alert alert-danger" style="width: 100%;">Success alert</div> -->
+  <!-- <div class="alert alert-secondary" style="width: 100%;">Success alert</div> -->
+  <!-- <div class="alert alert-warning" style="width: 100%;">Success alert</div> -->
+  <!-- <div class="alert alert-primary" style="width: 100%;">Success alert</div> -->
+  <!-- <div class="alert alert-success" style="width: 100%;">Success alert</div> -->
 
- <div class="search-bar-container">
-  <mat-form-field appearance="outline">
-    <mat-label>Search Task Here</mat-label>
-    <input matInput placeholder="Search Task Here" />
-    <mat-icon matPrefix>search</mat-icon>
-  </mat-form-field>
-</div>
+  <div class="search-bar-container">
+    <mat-form-field appearance="outline">
+      <mat-label>Search Task Here</mat-label>
+      <input matInput placeholder="Search Task Here" />
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+  </div>
   <!-- Card Grid -->
   <div class="card-grid">
     <mat-card class="task-card" *ngFor="let task of tasks" (click)="redirect(task.redirect)">

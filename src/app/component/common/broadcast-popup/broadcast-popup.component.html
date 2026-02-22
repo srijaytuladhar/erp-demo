@@ -1,0 +1,21 @@
+<div class="broadcast-popup">
+    <div class="popup-header">
+        <mat-icon class="campaign-icon">campaign</mat-icon>
+        <h2>Broadcast Message</h2>
+    </div>
+
+    <mat-dialog-content>
+        <div class="message-content">
+            <p>{{ data.message }}</p>
+        </div>
+        <div class="message-meta">
+            <small>— {{ data.createdBy }}</small>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        <button mat-raised-button color="primary" (click)="dismiss()">
+            <mat-icon>close</mat-icon> Dismiss
+        </button>
+    </mat-dialog-actions>
+</div>

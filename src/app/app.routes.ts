@@ -20,8 +20,8 @@ import { ProgramProcurementAdvanceRequestComponent } from './component/tms/progr
 import { CreateProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/create-program-procurement-advance-request/create-program-procurement-advance-request.component';
 import { ViewProgramProcurementAdvanceRequestComponent } from './component/tms/program-procurement-advance-request/view-program-procurement-advance-request/view-program-procurement-advance-request.component';
 import { PasswordResetComponent } from './component/user-profile/password-reset/password-reset.component';
-import {  CreateProductRequestComponent } from './component/product-request/create-product-request/create-product-request.component';
-import {  ProductRequestComponent } from './component/product-request/product-request.component';
+import { CreateProductRequestComponent } from './component/product-request/create-product-request/create-product-request.component';
+import { ProductRequestComponent } from './component/product-request/product-request.component';
 import { ViewProductRequestComponent } from './component/product-request/view-product-request/view-product-request.component';
 import { EventReportComponent } from './component/tms/event-report/event-report.component';
 import { CreateEventReportComponent } from './component/tms/event-report/create-event-report/create-event-report.component';
@@ -82,7 +82,7 @@ import { EditStoreRequisitionComponent } from './component/store-requisition/edi
 import {
   EditVendorProfileFormComponent
 } from './component/tranche-ii/vendor-profile-form/edit-vendor-profile-form/edit-vendor-profile-form.component';
-import {EditProductOrderComponent} from './component/product-order/edit-product-order/edit-product-order.component';
+import { EditProductOrderComponent } from './component/product-order/edit-product-order/edit-product-order.component';
 import {
   EditLocalTransportFareClaimComponent
 } from './component/tms/local-transport-fare-claim/edit-local-transport-fare-claim/edit-local-transport-fare-claim.component';
@@ -95,118 +95,120 @@ import {
 import {
   EditTravelApprovalPlanComponent
 } from './component/tms/travel-approval-plan/edit-travel-approval-plan/edit-travel-approval-plan.component';
+import { BroadcastManagementComponent } from './component/broadcast-management/broadcast-management.component';
 
 export const routes: Routes = [
-    { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   {
     path: 'home',
     component: HomeComponent,
     children: [
-        // misc
-        { path: 'dashboard', component: DashboardComponent },
-        { path: 'docusign', component: DocusignComponent },
-        { path: 'discord', component: DiscordComponent },
-        { path: 'docusign/send', component: SendDocusignComponent },
-        { path: 'docusign/sign', component: SignDocusignComponent },
-        { path: 'docusign/upload', component: DocusignServiceComponent },
-        { path: 'docusign/view/:id', component:SignDocusignComponent },
-        { path: 'docusign/view/tp/:id', component:SignDocusignComponent },
-        { path: 'ticket-management', component: TicketManagementComponent },
-        { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
-        { path: 'payment-automation', component: PaymentAutomationComponent },
+      // misc
+      { path: 'dashboard', component: DashboardComponent },
+      { path: 'docusign', component: DocusignComponent },
+      { path: 'discord', component: DiscordComponent },
+      { path: 'docusign/send', component: SendDocusignComponent },
+      { path: 'docusign/sign', component: SignDocusignComponent },
+      { path: 'docusign/upload', component: DocusignServiceComponent },
+      { path: 'docusign/view/:id', component: SignDocusignComponent },
+      { path: 'docusign/view/tp/:id', component: SignDocusignComponent },
+      { path: 'ticket-management', component: TicketManagementComponent },
+      { path: 'ticket-management/view/:id', component: ViewTicketsComponent },
+      { path: 'payment-automation', component: PaymentAutomationComponent },
+      { path: 'broadcast-management', component: BroadcastManagementComponent },
 
-        // for ADMIN
-        { path:'user', component:UserComponent },
-        { path:'users/create', component:UserCreateComponent },
-        { path:'projects', component:AdminProjectComponent },
-        { path:'projects/create', component:CreateProjectComponent },
-        { path:'categories/create', component:CreateCategoryComponent },
-        { path:'categories', component:AdminCategoryComponent },
+      // for ADMIN
+      { path: 'user', component: UserComponent },
+      { path: 'users/create', component: UserCreateComponent },
+      { path: 'projects', component: AdminProjectComponent },
+      { path: 'projects/create', component: CreateProjectComponent },
+      { path: 'categories/create', component: CreateCategoryComponent },
+      { path: 'categories', component: AdminCategoryComponent },
 
-        // for IMS
-        { path: 'items', component: ItemsComponent },
-        { path: 'profile', component: UserProfileComponent },
-        { path: 'items/create', component: CreateItemComponent },
-        { path:'store-requisition', component:StoreRequisitionComponent },
-        { path:'create-store-requisition', component:CreateStoreRequisitionComponent },
-        { path:'store-requisition/:id', component:ViewStoreRequisitionComponent },
-        { path:'edit-store-requisition/:id', component:EditStoreRequisitionComponent },
-        { path:'items/edit/:id', component:EditItemComponent },
-        { path:'users/edit/:id', component:EditUserComponent },
-        { path: 'user', component:UserComponent },
-        { path: 'users/create', component:UserCreateComponent },
-        { path: 'items/edit/:id', component:EditItemComponent },
-        { path: 'users/edit/:id', component:EditUserComponent },
-
-
-        { path: 'pr-form',component:ProductRequestComponent },
-        { path: 'pr-form/request', component:CreateProductRequestComponent },
-        { path:'pr-form/view/:id', component:ViewProductRequestComponent},
-        { path:'pr-form/edit/:id', component:EditProductRequestComponent},
-
-        { path:'po-form',component:ProductOrderComponent},
-        { path:'po-form/request',component:CreateProductOrderComponent},
-        { path:'po-form/view/:id', component:ViewProductOrderComponent},
-        { path:'po-form/edit/:id', component:EditProductOrderComponent},
+      // for IMS
+      { path: 'items', component: ItemsComponent },
+      { path: 'profile', component: UserProfileComponent },
+      { path: 'items/create', component: CreateItemComponent },
+      { path: 'store-requisition', component: StoreRequisitionComponent },
+      { path: 'create-store-requisition', component: CreateStoreRequisitionComponent },
+      { path: 'store-requisition/:id', component: ViewStoreRequisitionComponent },
+      { path: 'edit-store-requisition/:id', component: EditStoreRequisitionComponent },
+      { path: 'items/edit/:id', component: EditItemComponent },
+      { path: 'users/edit/:id', component: EditUserComponent },
+      { path: 'user', component: UserComponent },
+      { path: 'users/create', component: UserCreateComponent },
+      { path: 'items/edit/:id', component: EditItemComponent },
+      { path: 'users/edit/:id', component: EditUserComponent },
 
 
-        { path: 'grn-form', component:GoodsReceiveNoteComponent },
-        { path: 'grn-form/view/:id', component:ViewGoodsReciveNoteComponent },
+      { path: 'pr-form', component: ProductRequestComponent },
+      { path: 'pr-form/request', component: CreateProductRequestComponent },
+      { path: 'pr-form/view/:id', component: ViewProductRequestComponent },
+      { path: 'pr-form/edit/:id', component: EditProductRequestComponent },
+
+      { path: 'po-form', component: ProductOrderComponent },
+      { path: 'po-form/request', component: CreateProductOrderComponent },
+      { path: 'po-form/view/:id', component: ViewProductOrderComponent },
+      { path: 'po-form/edit/:id', component: EditProductOrderComponent },
 
 
-        { path: 'user-profile', component:UserProfileComponent },
-        { path: 'password-reset', component:PasswordResetComponent },
-
-        // for TMS
-        { path: 'travel-approval-plan', component: TravelApprovalPlanComponent },
-        { path: 'travel-approval-plan/request', component: RequestTravelApprovalPlanComponent},
-        { path: 'travel-approval-plan/view/:id', component: ViewTravelApprovalPlanComponent},
-        { path: 'travel-approval-plan/edit/:id', component: EditTravelApprovalPlanComponent},
+      { path: 'grn-form', component: GoodsReceiveNoteComponent },
+      { path: 'grn-form/view/:id', component: ViewGoodsReciveNoteComponent },
 
 
-        { path: 'program-procurement-advance-request', component: ProgramProcurementAdvanceRequestComponent},
-        { path: 'program-procurement-advance-request/create', component: CreateProgramProcurementAdvanceRequestComponent},
-        { path: 'program-procurement-advance-request/view/:id', component: ViewProgramProcurementAdvanceRequestComponent},
-        { path: 'program-procurement-advance-request/edit/:id', component: EditProgramProcurementAdvanceRequestComponent},
+      { path: 'user-profile', component: UserProfileComponent },
+      { path: 'password-reset', component: PasswordResetComponent },
+
+      // for TMS
+      { path: 'travel-approval-plan', component: TravelApprovalPlanComponent },
+      { path: 'travel-approval-plan/request', component: RequestTravelApprovalPlanComponent },
+      { path: 'travel-approval-plan/view/:id', component: ViewTravelApprovalPlanComponent },
+      { path: 'travel-approval-plan/edit/:id', component: EditTravelApprovalPlanComponent },
 
 
-        { path: 'event-report', component: EventReportComponent },
-        { path: 'event-report/request', component: CreateEventReportComponent},
-        { path: 'event-report/view/:id', component: ViewEventReportComponent},
-        { path: 'event-report/edit/:id', component: EditEventReportComponent},
-
-        { path: 'local-transport-fare-claim', component: LocalTransportFareClaimComponent },
-        { path: 'local-transport-fare-claim/request', component: CreateLocalTransportFareClaimComponent},
-        { path: 'local-transport-fare-claim/view/:id', component: ViewLocalTransportFareClaimComponent},
-        { path: 'local-transport-fare-claim/edit/:id', component: EditLocalTransportFareClaimComponent},
+      { path: 'program-procurement-advance-request', component: ProgramProcurementAdvanceRequestComponent },
+      { path: 'program-procurement-advance-request/create', component: CreateProgramProcurementAdvanceRequestComponent },
+      { path: 'program-procurement-advance-request/view/:id', component: ViewProgramProcurementAdvanceRequestComponent },
+      { path: 'program-procurement-advance-request/edit/:id', component: EditProgramProcurementAdvanceRequestComponent },
 
 
-        { path: 'travel-expense', component: TravelExpenseReportComponent },
-        { path: 'travel-expense/request', component: CreateTravelExpenseReportComponent},
-        { path: 'travel-expense/view/:id', component: ViewTravelExpenseReportComponent},
-        { path: 'travel-expense/edit/:id', component: EditTravelExpenseReportComponent},
+      { path: 'event-report', component: EventReportComponent },
+      { path: 'event-report/request', component: CreateEventReportComponent },
+      { path: 'event-report/view/:id', component: ViewEventReportComponent },
+      { path: 'event-report/edit/:id', component: EditEventReportComponent },
 
-        { path: 'cheque-generator', component: ChequeGeneratorComponent},
-
-        // TRANCHE II
-        { path: 'vendor-profile', component: VendorProfileFormComponent},
-        { path: 'vendor-profile/create', component: CreateVendorProfileComponent},
-        { path: 'vendor-profile/view/:id', component: ViewVendorProfileFormComponent},
-        { path: 'vendor-profile/edit/:id', component: EditVendorProfileFormComponent},
+      { path: 'local-transport-fare-claim', component: LocalTransportFareClaimComponent },
+      { path: 'local-transport-fare-claim/request', component: CreateLocalTransportFareClaimComponent },
+      { path: 'local-transport-fare-claim/view/:id', component: ViewLocalTransportFareClaimComponent },
+      { path: 'local-transport-fare-claim/edit/:id', component: EditLocalTransportFareClaimComponent },
 
 
-      { path: 'asset-handover', component: AssetHandoverFormComponent},
-        { path: 'asset-handover/create', component: CreateAssetHandoverFormComponent},
-        { path: 'asset-handover/view/:id', component: ViewAssetHandoverFormComponent},
+      { path: 'travel-expense', component: TravelExpenseReportComponent },
+      { path: 'travel-expense/request', component: CreateTravelExpenseReportComponent },
+      { path: 'travel-expense/view/:id', component: ViewTravelExpenseReportComponent },
+      { path: 'travel-expense/edit/:id', component: EditTravelExpenseReportComponent },
 
-        { path: 'fixed-asset', component: FixedAssetRegisterComponent},
-        { path: 'fixed-asset/create', component: CreateFixedAssetRegisterFormComponent},
-        { path: 'fixed-asset/view/:id', component: ViewFixedAssetRegisterFormComponent},
+      { path: 'cheque-generator', component: ChequeGeneratorComponent },
 
-        { path: 'depreciation-scheduling', component: DepreciationSchedulingComponent},
-        { path: 'depreciation-scheduling/create', component: CreateDepreciationSchedulingComponent},
-        { path: 'depreciation-scheduling/view/:id', component: ViewDepreciationSchedulingComponent},
+      // TRANCHE II
+      { path: 'vendor-profile', component: VendorProfileFormComponent },
+      { path: 'vendor-profile/create', component: CreateVendorProfileComponent },
+      { path: 'vendor-profile/view/:id', component: ViewVendorProfileFormComponent },
+      { path: 'vendor-profile/edit/:id', component: EditVendorProfileFormComponent },
+
+
+      { path: 'asset-handover', component: AssetHandoverFormComponent },
+      { path: 'asset-handover/create', component: CreateAssetHandoverFormComponent },
+      { path: 'asset-handover/view/:id', component: ViewAssetHandoverFormComponent },
+
+      { path: 'fixed-asset', component: FixedAssetRegisterComponent },
+      { path: 'fixed-asset/create', component: CreateFixedAssetRegisterFormComponent },
+      { path: 'fixed-asset/view/:id', component: ViewFixedAssetRegisterFormComponent },
+
+      { path: 'depreciation-scheduling', component: DepreciationSchedulingComponent },
+      { path: 'depreciation-scheduling/create', component: CreateDepreciationSchedulingComponent },
+      { path: 'depreciation-scheduling/view/:id', component: ViewDepreciationSchedulingComponent },
 
 
     ]

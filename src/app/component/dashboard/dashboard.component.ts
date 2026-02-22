@@ -5,17 +5,22 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatGridListModule } from '@angular/material/grid-list';
+import { MatButtonModule } from '@angular/material/button';
+import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { DashboardService } from '../../service/dashboard.service';
+import { BroadcastService } from '../../service/broadcast.service';
 import { NotificationBadgeDto } from '../../model/notification-badge-dto';
-import { interval, Subscription } from 'rxjs';
+import { interval, Subscription, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { LogoComponent } from "../common/logo/logo.component";
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
-  imports: [CommonModule, MatProgressBarModule, MatCardModule, MatInputModule, MatIconModule, MatFormFieldModule, MatGridListModule, MatCard, LogoComponent]
+  imports: [CommonModule, HttpClientModule, MatProgressBarModule, MatCardModule, MatInputModule, MatIconModule, MatFormFieldModule, MatGridListModule, MatCard, MatButtonModule, LogoComponent],
+  providers: [BroadcastService]
 })
 export class DashboardComponent implements OnInit {
   private interval!: Subscription;
@@ -23,9 +28,11 @@ export class DashboardComponent implements OnInit {
   badge: NotificationBadgeDto = new NotificationBadgeDto();
 
   userList: any = [];
+  broadcastMessages: any[] = [];
 
   constructor(
     private dashboardService: DashboardService,
+    private broadcastService: BroadcastService,
     private router: Router
   ) {
 
@@ -42,9 +49,11 @@ export class DashboardComponent implements OnInit {
           member => member.officeStatus === 'danger'
         );
       }, err => {
-        
+
       }
-    )
+    );
+
+    this.loadBroadcastMessages();
   }
 
   ngOnDestroy(): void {
@@ -53,17 +62,29 @@ export class DashboardComponent implements OnInit {
     }
   }
 
+  loadBroadcastMessages() {
+    this.broadcastService.getActiveMessages().pipe(
+      catchError(() => of([]))
+    ).subscribe((messages: any[]) => {
+      this.broadcastMessages = messages || [];
+    });
+  }
+
+  isSuperAdmin(): boolean {
+    return localStorage.getItem('role') === 'ADMIN' || localStorage.getItem('role') === 'SUPER_ADMIN';
+  }
+
   redirect(uri) {
     if (uri) {
-    this.router.navigate(['/home/' + uri]);
+      this.router.navigate(['/home/' + uri]);
     }
   }
 
   fetchNotificationBadge() {
     this.badge = JSON.parse(localStorage.getItem('badge') || '{}');
-     this.tasks = [
+    this.tasks = [
       { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false, redirect: 'store-requisition' },
-      { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan'},
+      { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan' },
       { title: 'Ticketing system', count: this.returnTicket(), unit: 'ticket assigned to you with ' + this.returnTicketProgress() + '% completion', delta: '12', icon: 'confirmation_number', soon: false, redirect: 'ticket-management' },
       { title: 'Payment Automation', count: this.returnPaymentAutomation(), unit: 'payment listed for processing', icon: 'payments', soon: false, redirect: 'payment-automation' },
       { title: 'Budget vs Expenditure', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
@@ -71,21 +92,21 @@ export class DashboardComponent implements OnInit {
     ];
   }
 
- tasks = [
-  { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false, redirect: 'store-requisition' },
-  { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan'},
-  { title: 'Ticketing system', count: this.returnTicket(), unit: 'ticket assigned to you with ' + this.returnTicketProgress() + '% completion', delta: '12', icon: 'confirmation_number', soon: false, redirect: 'ticket-management' },
-  { title: 'Payment Automation', count: null, unit: 'Coming soon....', icon: 'payments', soon: false, redirect: 'payment-automation'},
-  { title: 'Budget vs Expenditure', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
-  { title: 'Digital Signature', count: this.returnDocusignAssigned(), unit: 'assigned to you', icon: 'draw', soon: false , redirect: 'docusign'}
-];
+  tasks = [
+    { title: 'IMS (Inventory Management System)', count: this.returnIms(), unit: 'task assigned to you', delta: '12', icon: 'assignment', soon: false, redirect: 'store-requisition' },
+    { title: 'TMS (Travel Management System)', count: this.returnTms(), unit: 'task assigned to you', delta: '2', icon: 'flight', soon: false, redirect: 'travel-approval-plan' },
+    { title: 'Ticketing system', count: this.returnTicket(), unit: 'ticket assigned to you with ' + this.returnTicketProgress() + '% completion', delta: '12', icon: 'confirmation_number', soon: false, redirect: 'ticket-management' },
+    { title: 'Payment Automation', count: null, unit: 'Coming soon....', icon: 'payments', soon: false, redirect: 'payment-automation' },
+    { title: 'Budget vs Expenditure', count: null, unit: 'Coming Soon....', icon: 'calendar_today', soon: true },
+    { title: 'Digital Signature', count: this.returnDocusignAssigned(), unit: 'assigned to you', icon: 'draw', soon: false, redirect: 'docusign' }
+  ];
 
   returnIms(): number {
     return (this.badge.storeRequisition + this.badge.purchaseOrder + this.badge.purchaseRequest);
   }
 
   returnTms(): number {
-    return (this.badge.travelApprovalPlan + this.badge.programProcurement + this.badge.eventReport + 
+    return (this.badge.travelApprovalPlan + this.badge.programProcurement + this.badge.eventReport +
       this.badge.localTransportFare + this.badge.travelExpense
     );
   }
@@ -105,7 +126,6 @@ export class DashboardComponent implements OnInit {
   returnPaymentAutomation(): number {
     return (this.badge.paymentApproved);
   }
-
 
 
 
