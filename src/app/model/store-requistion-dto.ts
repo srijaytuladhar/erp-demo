@@ -1,16 +1,17 @@
 import { ItemsDto } from "./item-dto";
 
-export class StoreRequisitionDto{
+export class StoreRequisitionDto {
 
-    id:number;
-    requestedBy:string;
-    usedProject:string;
-    purpose:string;
-    item:string;
-    stage:string;
-    status:string;
-    items:ItemDto[]; 
-    assignedTeamMember:number
+    id: number;
+    requestedBy: string;
+    usedProject: string;
+    purpose: string;
+    projectorAction: string;
+    item: string;
+    stage: string;
+    status: string;
+    items: ItemDto[];
+    assignedTeamMember: number
 
     submittedById: number;
     submittedBy: string;
@@ -30,8 +31,8 @@ export class StoreRequisitionDto{
 
 }
 
-export class ItemDto{
-    name:string;
-    quantity:number;
+export class ItemDto {
+    name: string;
+    quantity: number;
 
 }
