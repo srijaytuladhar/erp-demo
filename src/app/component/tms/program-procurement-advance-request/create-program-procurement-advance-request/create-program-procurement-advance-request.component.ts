@@ -28,14 +28,14 @@ import { ProjectsComponent } from "../../../common/projects/projects.component";
 export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
   programProcurementAdvanceRequestForm: FormGroup;
   teamMembers: any[] = [];
-  
+
   constructor(
-    private fb: FormBuilder, 
-    private util: UtilService, 
-    private router:Router, 
+    private fb: FormBuilder,
+    private util: UtilService,
+    private router: Router,
     private dialogUtilService: DialogUtilService,
-    private programProcurementAdvanceRequestService:ProgramProcurementAdvanceRequestService
-  ) {}
+    private programProcurementAdvanceRequestService: ProgramProcurementAdvanceRequestService
+  ) { }
 
   ngOnInit(): void {
     this.programProcurementAdvanceRequestForm = this.fb.group({
@@ -48,7 +48,7 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
       accountName: ['', null],
       accountNumber: ['', null],
       expenses: this.fb.array([]),
-      assignedTeamMember:[null],
+      assignedTeamMember: [null],
       remarks: ['', null],
     });
     this.addExpense();
@@ -56,16 +56,16 @@ export class CreateProgramProcurementAdvanceRequestComponent implements OnInit {
 
   saveProgramProcurementAdvanceRequest(): void {
     if (this.programProcurementAdvanceRequestForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.programProcurementAdvanceRequestForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog(this.programProcurementAdvanceRequestForm, 'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
-          const programProcurementAdvanceRequest:ProgramProcurementAdvanceRequestDto=this.programProcurementAdvanceRequestForm.value;
-          
+          const programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto = this.programProcurementAdvanceRequestForm.value;
+
           this.programProcurementAdvanceRequestService.createProgramProcurementAdvanceRequest(programProcurementAdvanceRequest).subscribe(
-            res=> {
+            res => {
               this.util.toastr(res.message, false);
               this.programProcurementAdvanceRequestForm.reset();
               this.goBack();
-            }, err=> {
+            }, err => {
               this.util.toastr(err.error.message, true);
             }
           )

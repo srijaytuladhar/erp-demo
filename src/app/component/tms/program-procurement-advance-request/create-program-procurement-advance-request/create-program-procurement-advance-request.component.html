@@ -5,80 +5,80 @@
 <div class="mt-5">
   <h4>Create Program / Procurement Advance Request Form:</h4>
 
-  <form [formGroup]="programProcurementAdvanceRequestForm" (ngSubmit)="saveProgramProcurementAdvanceRequest()" class="program-procurement-advance-request-form mt-4">
+  <form [formGroup]="programProcurementAdvanceRequestForm" (ngSubmit)="saveProgramProcurementAdvanceRequest()"
+    class="program-procurement-advance-request-form mt-4">
     <mat-form-field>
-        <mat-label>Name</mat-label>
-        <input matInput type="text" placeholder="Enter name" formControlName="name">
+      <mat-label>Name</mat-label>
+      <input matInput type="text" placeholder="Enter name" formControlName="name">
     </mat-form-field><br>
 
-    <app-projects 
-      controlName="projectName" 
-      label="Select Project" 
-      [multiple]="false">
+    <app-projects controlName="projectName" label="Select Project" [multiple]="false">
     </app-projects><br>
-<!-- 
+    <!-- 
     <mat-form-field>
         <mat-label>Project Name</mat-label>
         <input matInput type="text" placeholder="Enter project name" formControlName="projectName">
     </mat-form-field><br> -->
 
     <mat-form-field>
-        <mat-label>Purpose</mat-label>
-        <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
+      <mat-label>Purpose</mat-label>
+      <textarea matInput placeholder="Enter purpose" formControlName="purpose"></textarea>
     </mat-form-field><br>
 
     <h6>Bank Details (Only if different than salary account)</h6>
 
     <mat-form-field>
-        <mat-label>Bank Name</mat-label>
-        <input matInput type="text" placeholder="Enter bank name" formControlName="bankName">
+      <mat-label>Bank Name</mat-label>
+      <input matInput type="text" placeholder="Enter bank name" formControlName="bankName">
     </mat-form-field><br>
 
     <mat-form-field>
-        <mat-label>Bank Branch</mat-label>
-        <input matInput type="text" placeholder="Enter bank branch" formControlName="bankBranch">
+      <mat-label>Bank Branch</mat-label>
+      <input matInput type="text" placeholder="Enter bank branch" formControlName="bankBranch">
     </mat-form-field><br>
 
     <mat-form-field>
-        <mat-label>Account Number</mat-label>
-        <input matInput type="text" placeholder="Enter account number" formControlName="accountNumber">
+      <mat-label>Account Number</mat-label>
+      <input matInput type="text" placeholder="Enter account number" formControlName="accountNumber">
     </mat-form-field><br>
 
     <mat-form-field>
-        <mat-label>Account Name</mat-label>
-        <input matInput type="text" placeholder="Enter account name" formControlName="accountName">
+      <mat-label>Account Name</mat-label>
+      <input matInput type="text" placeholder="Enter account name" formControlName="accountName">
     </mat-form-field><br>
 
     <div formArrayName="expenses">
-        <h6>Expenses</h6>
-        <div *ngFor="let expense of expenses.controls; let i = index" [formGroupName]="i">
-          <mat-form-field style="margin-right: 5px;">
-            
-            <mat-label>Nature of Expense {{ i + 1 }}</mat-label>
-            <input matInput formControlName="nature" />
-          </mat-form-field>
-  
-          <mat-form-field>
-            <mat-label>Amount</mat-label>
-            <input matInput formControlName="amount" type="number" />
-          </mat-form-field>
+      <h6>Expenses</h6>
+      <div *ngFor="let expense of expenses.controls; let i = index" [formGroupName]="i">
+        <mat-form-field style="margin-right: 5px;">
 
-          <button mat-mini-fab *ngIf="i>0" class="custom-red-button delete-button" type="button" (click)="removeExpense(i)">
-            <mat-icon>delete</mat-icon>
-          </button>
-        </div>
-  
-        <button mat-raised-button color="primary" type="button" (click)="addExpense()">
-          <mat-icon>add</mat-icon> Add Expense
+          <mat-label>Nature of Expense {{ i + 1 }}</mat-label>
+          <input matInput formControlName="nature" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Amount</mat-label>
+          <input matInput formControlName="amount" type="number" />
+        </mat-form-field>
+
+        <button mat-mini-fab *ngIf="i>0" class="custom-red-button delete-button" type="button"
+          (click)="removeExpense(i)">
+          <mat-icon>delete</mat-icon>
         </button>
+      </div>
+
+      <button mat-raised-button color="primary" type="button" (click)="addExpense()">
+        <mat-icon>add</mat-icon> Add Expense
+      </button>
     </div>
 
     <br>
     <mat-form-field>
-        <mat-label>Remarks</mat-label>
-        <textarea matInput placeholder="Enter remarks" formControlName="remarks"></textarea>
+      <mat-label>Remarks</mat-label>
+      <textarea matInput placeholder="Enter remarks" formControlName="remarks"></textarea>
     </mat-form-field><br>
 
-    <button class="btn btn-success mt-4" type="submit" [disabled]="programProcurementAdvanceRequestForm.invalid">Create</button>
+    <button class="btn btn-success mt-4" type="submit"
+      [disabled]="programProcurementAdvanceRequestForm.invalid">Create</button>
   </form>
 </div>
