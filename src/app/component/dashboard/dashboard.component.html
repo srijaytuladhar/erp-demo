@@ -24,6 +24,16 @@
   </div>
 </div>
 
+<!-- Travel Approval Notification Banners -->
+<div *ngFor="let notif of travelNotifications"
+  class="alert d-flex align-items-start gap-2 mx-3 mb-2 travel-notification-banner">
+  <mat-icon style="color: #b8860b; margin-top: 2px;">flight_takeoff</mat-icon>
+  <div>
+    <strong>{{ notif.message }}</strong>
+    <br><small class="text-muted">Travel Period: {{ notif.startDate }} — {{ notif.endDate }}</small>
+  </div>
+</div>
+
 <div class="">
   <!-- Search Bar -->
   <div class="alert alert-info alert-div mx-auto text-center" *ngIf="userList.length > 0">

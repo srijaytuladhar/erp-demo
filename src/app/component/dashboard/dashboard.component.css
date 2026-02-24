@@ -1,5 +1,3 @@
-
-
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -74,4 +72,12 @@ mat-form-field {
 
 .alert-div {
   width: 500px;
+}
+
+.travel-notification-banner {
+  background-color: #fff8dc;
+  border: 1px solid #f0e68c;
+  border-left: 4px solid #daa520;
+  color: #6b5900;
+  border-radius: 4px;
 }

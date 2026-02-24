@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DashboardService } from '../../service/dashboard.service';
 import { BroadcastService } from '../../service/broadcast.service';
+import { TravelApprovalPlanService } from '../../service/travel-approval-plan.service';
 import { NotificationBadgeDto } from '../../model/notification-badge-dto';
 import { interval, Subscription, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
@@ -21,7 +22,7 @@ import { LogoComponent } from "../common/logo/logo.component";
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
   imports: [CommonModule, FormsModule, HttpClientModule, MatProgressBarModule, MatCardModule, MatInputModule, MatIconModule, MatFormFieldModule, MatGridListModule, MatCard, MatButtonModule, LogoComponent],
-  providers: [BroadcastService]
+  providers: [BroadcastService, TravelApprovalPlanService]
 })
 export class DashboardComponent implements OnInit {
   private interval!: Subscription;
@@ -30,11 +31,13 @@ export class DashboardComponent implements OnInit {
 
   userList: any = [];
   broadcastMessages: any[] = [];
+  travelNotifications: any[] = [];
   searchQuery: string = '';
 
   constructor(
     private dashboardService: DashboardService,
     private broadcastService: BroadcastService,
+    private travelApprovalPlanService: TravelApprovalPlanService,
     private router: Router
   ) {
 
@@ -56,6 +59,7 @@ export class DashboardComponent implements OnInit {
     );
 
     this.loadBroadcastMessages();
+    this.loadTravelNotifications();
   }
 
   ngOnDestroy(): void {
@@ -69,6 +73,46 @@ export class DashboardComponent implements OnInit {
       catchError(() => of([]))
     ).subscribe((messages: any[]) => {
       this.broadcastMessages = messages || [];
+    });
+  }
+
+  loadTravelNotifications() {
+    this.travelApprovalPlanService.fetchActiveTravelNotifications().pipe(
+      catchError(() => of([]))
+    ).subscribe((plans: any[]) => {
+      const currentUserName = localStorage.getItem('name') || '';
+      this.travelNotifications = (plans || []).map(plan => {
+        const memberNames: string[] = plan.selectedMemberNames || [];
+        const otherNames = memberNames.filter(n => n !== currentUserName);
+        const nameList = ['You', ...otherNames];
+        let namesText: string;
+        if (nameList.length === 1) {
+          namesText = 'You are';
+        } else if (nameList.length === 2) {
+          namesText = nameList.join(' and ') + ' are';
+        } else {
+          namesText = nameList.slice(0, -1).join(', ') + ', and ' + nameList[nameList.length - 1] + ' are';
+        }
+
+        const travelDates = (plan.travel || []).map((t: any) => ({
+          start: new Date(t.travelStartDate),
+          end: new Date(t.travelEndDate)
+        }));
+        const startDate = travelDates.length > 0
+          ? new Date(Math.min(...travelDates.map((d: any) => d.start.getTime())))
+          : null;
+        const endDate = travelDates.length > 0
+          ? new Date(Math.max(...travelDates.map((d: any) => d.end.getTime())))
+          : null;
+
+        const formatDate = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+        return {
+          message: `${namesText} traveling to ${plan.researchSite || 'a research site'}.`,
+          startDate: startDate ? formatDate(startDate) : 'N/A',
+          endDate: endDate ? formatDate(endDate) : 'N/A'
+        };
+      });
     });
   }
 

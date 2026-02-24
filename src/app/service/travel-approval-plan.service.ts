@@ -18,23 +18,27 @@ export class TravelApprovalPlanService {
   }
 
 
-  createTravelPlan(travelApprovalPlan: TravelApprovalPlanDto){
+  createTravelPlan(travelApprovalPlan: TravelApprovalPlanDto) {
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-approval-plan/create',travelApprovalPlan, {headers: headers});
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-approval-plan/create', travelApprovalPlan, { headers: headers });
   }
 
   fetchById(id: number): Observable<TravelApprovalPlanDto> {
     return this._http.get<TravelApprovalPlanDto>(PathConstant.API_ENDPOINT + `travel-approval-plan/${id}`);
   }
 
-  updateTravelPlan(travelApprovalPlan: TravelApprovalPlanDto){
+  updateTravelPlan(travelApprovalPlan: TravelApprovalPlanDto) {
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-approval-plan/edit',travelApprovalPlan, {headers: headers});
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-approval-plan/edit', travelApprovalPlan, { headers: headers });
+  }
+
+  fetchActiveTravelNotifications(): Observable<any[]> {
+    return this._http.get<any[]>(PathConstant.API_ENDPOINT + 'travel-approval-plan/active-travel-notifications');
   }
 }
