@@ -76,7 +76,7 @@ export class EditStoreRequisitionComponent implements OnInit {
     private util: UtilService,
     private userService: UsersService,
     private dialogUtilService: DialogUtilService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
 
@@ -104,6 +104,7 @@ export class EditStoreRequisitionComponent implements OnInit {
     this.storeForm = this.fb.group({
       usedProject: [{ value: '', disabled: false }, Validators.required],
       purpose: ['', Validators.required],
+      projectorAction: [''],
       items: this.fb.array([]),
     });
   }
@@ -171,6 +172,7 @@ export class EditStoreRequisitionComponent implements OnInit {
       this.storeForm.patchValue({
         usedProject: data.usedProject,
         purpose: data.purpose,
+        projectorAction: data.projectorAction || '',
       });
 
       this.items.clear();

@@ -1,0 +1,30 @@
+.create-card {
+    max-width: 700px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.duration-field {
+    width: 200px;
+}
+
+.preset-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.message-cell {
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge {
+    font-size: 0.85em;
+    padding: 4px 10px;
+    border-radius: 12px;
+}

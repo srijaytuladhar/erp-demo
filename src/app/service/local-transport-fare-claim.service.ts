@@ -18,12 +18,12 @@ export class LocalTransportFareClaimService {
   }
 
 
-  createLocalTransportFareClaim(localTransportFareClaim: LocalTransportFareClaimDto){
+  createLocalTransportFareClaim(localTransportFareClaim: LocalTransportFareClaimDto) {
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'local-transport-fare-claim/create',localTransportFareClaim, {headers: headers});
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'local-transport-fare-claim/create', localTransportFareClaim, { headers: headers });
   }
 
   fetchById(id: number): Observable<LocalTransportFareClaimDto> {

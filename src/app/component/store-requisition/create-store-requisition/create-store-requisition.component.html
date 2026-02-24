@@ -8,10 +8,7 @@
   <form [formGroup]="storeForm" (ngSubmit)="saveStore()" class="store-requisition-form mt-4">
 
     <!-- Project Name -->
-    <app-projects
-      controlName="usedProject"
-      label="Select Project"
-      [multiple]="false">
+    <app-projects controlName="usedProject" label="Select Project" [multiple]="false">
     </app-projects><br>
 
     <!-- Purpose -->
@@ -19,6 +16,15 @@
       <mat-label>Purpose</mat-label>
       <textarea matInput placeholder="Enter purpose" formControlName="purpose" rows="3"></textarea>
     </mat-form-field>
+
+    <!-- Lend/Borrow -->
+    <div class="mb-3">
+      <label class="form-label d-block"><strong>Lend/Borrow</strong></label>
+      <mat-radio-group formControlName="projectorAction">
+        <mat-radio-button value="Lend" class="me-3">Lend</mat-radio-button>
+        <mat-radio-button value="Borrow">Borrow</mat-radio-button>
+      </mat-radio-group>
+    </div>
 
     <!-- Items -->
     <div formArrayName="items" class="section mt-4">
@@ -29,13 +35,8 @@
         <!-- Item Category -->
         <mat-form-field appearance="outline" class="flex-fill">
           <mat-label>Items</mat-label>
-          <input
-            type="text"
-            matInput
-            [formControl]="getNameControl(i)"
-            [matAutocomplete]="auto"
-            (input)="filterItems(i)"
-          />
+          <input type="text" matInput [formControl]="getNameControl(i)" [matAutocomplete]="auto"
+            (input)="filterItems(i)" />
           <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onCategoryChange(i)">
             <mat-option *ngFor="let option of filteredItemLists[i]" [value]="option.name">
               {{ option.name }} | Remaining: {{ option.stock }} | Unit: {{ option.unit }}
@@ -72,7 +73,7 @@
 
     </div>
     <button color="accent" class="mt-4 btn btn-success" type="submit" [disabled]="storeForm.invalid">
-        Create
-      </button>
+      Create
+    </button>
   </form>
 </div>

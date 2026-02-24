@@ -20,7 +20,7 @@ import { ItemsService } from '../../../service/items.service';
 import { UtilService } from '../../../service/util.service';
 import { UsersService } from '../../../service/users.service';
 import { UsersDto } from '../../../model/users-dto';
-import {MatIconModule} from '@angular/material/icon';
+import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -29,49 +29,50 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { ProjectsComponent } from '../../common/projects/projects.component';
-import {MatAutocomplete, MatAutocompleteTrigger} from '@angular/material/autocomplete';
+import { MatAutocomplete, MatAutocompleteTrigger } from '@angular/material/autocomplete';
 
 @Component({
   selector: 'app-create-store-requisition',
   imports: [HttpClientModule, ReactiveFormsModule, CommonModule, FormsModule, MatIconModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule, ProjectsComponent, MatAutocomplete, MatAutocompleteTrigger],
   templateUrl: './create-store-requisition.component.html',
   styleUrl: './create-store-requisition.component.css',
-  providers:[StoreRequisitionService,ItemsService,UtilService,UsersService,DialogUtilService]
+  providers: [StoreRequisitionService, ItemsService, UtilService, UsersService, DialogUtilService]
 })
-export class CreateStoreRequisitionComponent implements OnInit{
+export class CreateStoreRequisitionComponent implements OnInit {
 
-  storeForm:FormGroup
-  itemList: ItemsDto[]=[];
-  userList:UsersDto[]=[];
+  storeForm: FormGroup
+  itemList: ItemsDto[] = [];
+  userList: UsersDto[] = [];
   filteredItemLists: any[][] = [];
 
 
-  get items(): FormArray{
+  get items(): FormArray {
     return this.storeForm.get('items') as FormArray;
   }
 
   constructor(
-    private fb:FormBuilder,
+    private fb: FormBuilder,
     private router: Router,
-    private storeRequisitionServices:StoreRequisitionService,
+    private storeRequisitionServices: StoreRequisitionService,
     private itemService: ItemsService,
     private util: UtilService,
-    private userService:UsersService,
+    private userService: UsersService,
     private dialogUtilService: DialogUtilService
 
 
   ) {
-    this.storeForm=this.fb.group({
-      usedProject:['',Validators.required],
-      purpose:['',Validators.required],
+    this.storeForm = this.fb.group({
+      usedProject: ['', Validators.required],
+      purpose: ['', Validators.required],
+      projectorAction: [''],
 
-      items:this.fb.array([]),
+      items: this.fb.array([]),
       // for assign member
       assignedTeamMember: [null]
 
     });
     this.addItem();
-    }
+  }
 
 
   ngOnInit(): void {
@@ -81,20 +82,20 @@ export class CreateStoreRequisitionComponent implements OnInit{
         this.itemList = this.itemList.filter(item => item.stock > 0);
         this.filteredItemLists = this.items.controls.map(() => this.itemList);
       }, error => {
-          this.util.toastr('Unable to fetch items', true);
+        this.util.toastr('Unable to fetch items', true);
       }
     );
     this.userService.fetchAllUsers().subscribe(
-      res=>{
-        this.userList=res;
+      res => {
+        this.userList = res;
 
-      }, error=>{
+      }, error => {
         this.util.toastr('Unable to fetch user', true);
       }
     );
   }
 
-  goBack(){
+  goBack() {
     this.router.navigate(['/home/store-requisition']);
   }
 
@@ -121,19 +122,19 @@ export class CreateStoreRequisitionComponent implements OnInit{
     }
   }
 
-  addItem(){
+  addItem() {
     this.items.push(this.createdItemField());
 
   }
-  createdItemField():FormGroup{
+  createdItemField(): FormGroup {
     return this.fb.group({
-      name:['',Validators.required],
-      quantity:['',[Validators.required,Validators.min(1)]]
+      name: ['', Validators.required],
+      quantity: ['', [Validators.required, Validators.min(1)]]
     });
 
   }
 
-  removeItem(index:number){
+  removeItem(index: number) {
     const items = this.storeForm.get('items') as FormArray;
     if (items.length > 1) {
       items.removeAt(index);

@@ -1,70 +1,73 @@
-
 <h2>View Store Requisition</h2>
 
 <button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
-  <div class="mb-5 border view" id="download">
-    <img src="">
-    <app-logo-view></app-logo-view>
-    <h4 class="mb-5 text-center text"><u>STORE REQUISITION FORM </u></h4>
-    <div  class="container">
-        <p>Requested By: <b>{{viewDto?.requestedBy || '-----'  }}</b></p>
-        <p> Name of the Project: <b>{{viewDto?.usedProject}}</b></p>
-        <p>Purpose: <b>{{viewDto?.purpose}}</b></p>
+<div class="mb-5 border view" id="download">
+  <img src="">
+  <app-logo-view></app-logo-view>
+  <h4 class="mb-5 text-center text"><u>STORE REQUISITION FORM </u></h4>
+  <div class="container">
+    <p>Requested By: <b>{{viewDto?.requestedBy || '-----' }}</b></p>
+    <p> Name of the Project: <b>{{viewDto?.usedProject}}</b></p>
+    <p>Purpose: <b>{{viewDto?.purpose}}</b></p>
+    <p>Lend/Borrow: <b>{{viewDto?.projectorAction || '-----'}}</b></p>
 
-        <table class="table mt-4" style="border: 2px solid ;">
-            <thead>
-                <tr>
-                    <th scope="col">SN</th>
-                    <th scope="col">Items</th>
-                    <th scope="col">Quantity</th>
-                 </tr>
-            </thead>
-
-
-            <tbody class="table-group-divider">
-                <tr *ngFor="let item of viewDto?.items; let i= index">
-
-                  <td>{{ i +1 }}</td>
-                  <td>{{item.name}}</td>
-                  <td class="rhs">{{item.quantity | number:'1.2-2'}}</td>
+    <table class="table mt-4" style="border: 2px solid ;">
+      <thead>
+        <tr>
+          <th scope="col">SN</th>
+          <th scope="col">Items</th>
+          <th scope="col">Quantity</th>
+        </tr>
+      </thead>
 
 
-                </tr>
-              </tbody>
-        </table>
-    </div>
-    <div class="container mt-5">
-      <div class="row gy-4">
-        <div class="col-md-6">
-          <h5>Submitted By:</h5>
-          <div *ngIf="viewDto.submittedBy !== 'N/A'">
-            <p><strong>Name:</strong> {{viewDto?.submittedBy}}</p>
-            <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.submittedBySignature"class="user-signature" /></p>
-            <p><strong>Date:</strong> {{ viewDto.submittedDate }}</p>
-          </div>
-        </div>
-        <div class="col-md-6" *ngIf="showStageDiv(3)">
-          <div *ngIf="!isRejected(3)">
-            <h5>Approved By (Operations):</h5>
-            <div *ngIf="viewDto.approvedBy !== 'N/A'; else checkAssigned">
-              <p><strong>Name:</strong> {{viewDto.approvedBy}}</p>
-              <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.approvedBySignature"class="user-signature" /></p>
-              <p><strong>Date:</strong> {{ viewDto.approvedDate }}</p>
-            </div>
-          </div>
-          <div *ngIf="isRejected(3)">
-              <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{viewDto.approvedBy}}</strong>
-              <p><strong>Remarks: </strong>{{viewDto.rejectedRemarks}}</p>
-          </div>
-        </div>
-        <div class="col-md-6" *ngIf="viewDto.approvedBy !== 'N/A' && viewDto.status != 'REJECTED'">
-          <h5>Received By:</h5>
-          <p><strong>Name:</strong> {{viewDto.submittedBy}}</p>
-          <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.submittedBySignature" class="user-signature" /></p>
-          <p><strong>Date:</strong> {{ viewDto.approvedDate }}</p>
+      <tbody class="table-group-divider">
+        <tr *ngFor="let item of viewDto?.items; let i= index">
+
+          <td>{{ i +1 }}</td>
+          <td>{{item.name}}</td>
+          <td class="rhs">{{item.quantity | number:'1.2-2'}}</td>
+
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="container mt-5">
+    <div class="row gy-4">
+      <div class="col-md-6">
+        <h5>Submitted By:</h5>
+        <div *ngIf="viewDto.submittedBy !== 'N/A'">
+          <p><strong>Name:</strong> {{viewDto?.submittedBy}}</p>
+          <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.submittedBySignature"
+              class="user-signature" /></p>
+          <p><strong>Date:</strong> {{ viewDto.submittedDate }}</p>
         </div>
       </div>
+      <div class="col-md-6" *ngIf="showStageDiv(3)">
+        <div *ngIf="!isRejected(3)">
+          <h5>Approved By (Operations):</h5>
+          <div *ngIf="viewDto.approvedBy !== 'N/A'; else checkAssigned">
+            <p><strong>Name:</strong> {{viewDto.approvedBy}}</p>
+            <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.approvedBySignature"
+                class="user-signature" /></p>
+            <p><strong>Date:</strong> {{ viewDto.approvedDate }}</p>
+          </div>
+        </div>
+        <div *ngIf="isRejected(3)">
+          <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{viewDto.approvedBy}}</strong>
+          <p><strong>Remarks: </strong>{{viewDto.rejectedRemarks}}</p>
+        </div>
+      </div>
+      <div class="col-md-6" *ngIf="viewDto.approvedBy !== 'N/A' && viewDto.status != 'REJECTED'">
+        <h5>Received By:</h5>
+        <p><strong>Name:</strong> {{viewDto.submittedBy}}</p>
+        <p><strong>Signature:</strong> <img [src]="'data:image/png;base64,' + viewDto.submittedBySignature"
+            class="user-signature" /></p>
+        <p><strong>Date:</strong> {{ viewDto.approvedDate }}</p>
+      </div>
     </div>
+  </div>
 
 </div>
 
@@ -83,5 +86,5 @@
 </ng-template>
 
 <ng-template #rejectedApproval>
-    <span><strong class="text-danger">REJECTED BY: </strong></span>
+  <span><strong class="text-danger">REJECTED BY: </strong></span>
 </ng-template>

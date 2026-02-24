@@ -16,17 +16,17 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
-import {ProjectService} from '../../../../service/project.service';
-import {ProjectDto} from '../../../../model/project-dto';
+import { ProjectService } from '../../../../service/project.service';
+import { ProjectDto } from '../../../../model/project-dto';
 
 @Component({
   selector: 'app-create-travel-expense-report',
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-travel-expense-report.component.html',
   styleUrl: './create-travel-expense-report.component.css',
-  providers: [provideNativeDateAdapter(),ProjectService, TravelExpenseReportService, UtilService, DialogUtilService]
+  providers: [provideNativeDateAdapter(), ProjectService, TravelExpenseReportService, UtilService, DialogUtilService]
 })
-export class CreateTravelExpenseReportComponent implements OnInit{
+export class CreateTravelExpenseReportComponent implements OnInit {
   travelExpenseForm: FormGroup;
   teamMembers: any[] = [];
   projectList: ProjectDto[] = [];
@@ -38,7 +38,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
     private dialogUtilService: DialogUtilService,
     private travelExpenseReportService: TravelExpenseReportService,
     private projectService: ProjectService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.buildForm();
@@ -65,7 +65,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       perDiems: this.fb.array([]),
       transportations: this.fb.array([]),
       otherExpenses: this.fb.array([]),
-      assignedTeamMember:[null]
+      assignedTeamMember: [null]
     });
   }
 
@@ -99,7 +99,7 @@ export class CreateTravelExpenseReportComponent implements OnInit{
       fromLocation: ['', Validators.required],
       toLocation: ['', Validators.required],
       perDiemRate: [0, Validators.required],
-      halfDay:[false],
+      halfDay: [false],
       remarks: ['', null]
     }));
   }
@@ -143,17 +143,17 @@ export class CreateTravelExpenseReportComponent implements OnInit{
 
   saveTravelExpense(): void {
     if (this.travelExpenseForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.travelExpenseForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog(this.travelExpenseForm, 'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
-          const localTransportFareClaim:TravelExpenseDto = this.travelExpenseForm.value;
+          const localTransportFareClaim: TravelExpenseDto = this.travelExpenseForm.value;
 
           this.travelExpenseReportService.createTravelExpense(localTransportFareClaim).subscribe(
-            res=> {
+            res => {
               this.util.toastr(res.message, false);
               this.travelExpenseForm.reset();
               this.buildForm();
               this.goBack();
-            }, err=> {
+            }, err => {
               this.util.toastr(err.error.message, true);
             }
           )

@@ -2,131 +2,128 @@
   <section *ngIf="isProfileValid">
     <h6><b>Please proceed forward by approving or rejecting the requested form.</b></h6><br>
 
-    <mat-checkbox *ngIf="data.requireAcknowledgement"
-                  [formControl]="acknowledgeControl"
-                  class="acknowledge-checkbox">
+    <mat-checkbox *ngIf="data.requireAcknowledgement" [formControl]="acknowledgeControl" class="acknowledge-checkbox">
       <div class="acknowledge-text">
         <p>
           I hereby acknowledge that I have received the above-mentioned assets.
         </p>
         <p>
-          I understand that this asset belongs to <strong>Sambhav (Possible)</strong> and will be used for official purposes only.
+          I understand that this asset belongs to <strong>Sambhav (Possible)</strong> and will be used for official
+          purposes only.
         </p>
       </div>
     </mat-checkbox>
 
-    <button class="btn btn-success"
-            [disabled]="data.requireAcknowledgement && !acknowledgeControl.value"
-            (click)="toggleApprove(true)">Approve</button>&nbsp;
+    <button class="btn btn-success" [disabled]="data.requireAcknowledgement && !acknowledgeControl.value"
+      (click)="toggleApprove(true)">Approve</button>&nbsp;
     <button class="btn btn-danger ml-4" (click)="toggleApprove(false)">Reject</button>
   </section>
 </div>
 
 <section *ngIf="!isProfileValid" class="dialog">
-    <mat-dialog-content>
-      <h5>Profile setup required before taking actions.</h5>
+  <mat-dialog-content>
+    <h5>Profile setup required before taking actions.</h5>
     <h6>Make sure you have uploaded your signature.</h6>
-    </mat-dialog-content>
-    <mat-dialog-actions>
-      <button mat-button (click)="closeDialog()">Okay</button>
-    </mat-dialog-actions>
-  </section>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button (click)="closeDialog()">Okay</button>
+  </mat-dialog-actions>
+</section>
 <form [formGroup]="data.formGroup" *ngIf="(isBtnClicked || !data.isApproveReject) && isProfileValid">
   <div *ngIf="isApprove || !data.isApproveReject">
-  <mat-vertical-stepper [linear]="true">
+    <mat-vertical-stepper [linear]="true">
 
-    <mat-step *ngIf="data.stage !== 'APPROVE' && !data.hideAssignStep" [completed]="selectedMember"
-              [label]="data.controlName === 'handoverTo' ? 'Handover To' : 'Assign Team Member'"
-    >
-      <mat-form-field class="p-0">
-        <mat-label>
-          {{ data.controlName === 'handoverTo' ? 'Handover To' : 'Assign team member' }}
-        </mat-label>
-        <mat-select
-          [formControlName]="data.controlName"
-          [multiple]="data.multiple"
-          (selectionChange)="onMemberSelected($event)"
-        >
-          <!-- Search Input (spacebar + Ctrl+A safe) -->
-            <input style="width: 100%;"
-              [formControl]="searchControl"
-              placeholder="Search team member"
-              class="search-input"
-              (keydown)="stopKeyEvents($event)"
-            />
+      <mat-step *ngIf="data.stage !== 'APPROVE' && !data.hideAssignStep" [completed]="selectedMember"
+        [label]="data.controlName === 'handoverTo' ? 'Handover To' : 'Assign Team Member'">
+        <mat-form-field class="p-0">
+          <mat-label>
+            {{ data.controlName === 'handoverTo' ? 'Handover To' : 'Assign team member' }}
+          </mat-label>
+          <mat-select [formControlName]="data.controlName" [multiple]="data.multiple"
+            (selectionChange)="onMemberSelected($event)">
+            <!-- Custom trigger to show selected member with status badge -->
+            <mat-select-trigger *ngIf="selectedMember">
+              <div style="display:flex; align-items:center; gap:5px;">
+                <img [src]="'data:image/png;base64,' + getProfileImage(selectedMember.profileImage)"
+                  class="user-profile" style="height:24px; width:24px;" />
+                <span>{{ selectedMember.fullName }}</span>
+                <div
+                  class="alert alert-{{ selectedMember.officeStatus == null ? 'success' : selectedMember.officeStatus }} d-flex align-items-center gap-1 mb-0 p-1"
+                  style="display:flex; align-items:center; font-size:0.8em;">
+                  <div
+                    class="rounded-circle bg-{{ selectedMember.officeStatus == null ? 'success' : selectedMember.officeStatus }}"
+                    style="width:10px; height:10px;"></div>
+                  <span class="fw-semibold">{{ returnStatus(selectedMember.officeStatus) }}</span>
+                </div>
+              </div>
+            </mat-select-trigger>
 
-          <!-- Always render all options; hide visually -->
-          <mat-option
-  *ngFor="let member of teamMembers"
-  [value]="member.userid"
-  [style.display]="isVisible(member) ? 'flex' : 'none'"
->
-  <div style="display:flex; align-items:center; gap:10px; width:100%;">
-    <img
-      [src]="'data:image/png;base64,' + getProfileImage(member.profileImage)"
-      class="user-profile"
-    />
+            <!-- Search Input (spacebar + Ctrl+A safe) -->
+            <input style="width: 100%;" [formControl]="searchControl" placeholder="Search team member"
+              class="search-input" (keydown)="stopKeyEvents($event)" />
 
-    <span>{{ member.fullName }}</span>
+            <!-- Always render all options; hide visually -->
+            <mat-option *ngFor="let member of teamMembers" [value]="member.userid"
+              [style.display]="isVisible(member) ? 'flex' : 'none'">
+              <div style="display:flex; align-items:center; gap:10px; width:100%;">
+                <img [src]="'data:image/png;base64,' + getProfileImage(member.profileImage)" class="user-profile" />
 
-    <div
-      class="alert alert-{{ member.officeStatus == null ? 'success' : member.officeStatus }} 
-      d-flex align-items-center gap-2 mb-0 p-2"
-      style="display:flex; align-items:center; margin-left:auto;"
-    >
-      <div
-        class="rounded-circle bg-{{ member.officeStatus == null ? 'success' : member.officeStatus }}"
-        style="width:14px; height:14px;"
-      ></div>
-      <span class="fw-semibold">{{ returnStatus(member.officeStatus) }}</span>
-    </div>
-  </div>
-</mat-option>
+                <span>{{ member.fullName }}</span>
+
+                <div class="alert alert-{{ member.officeStatus == null ? 'success' : member.officeStatus }} 
+      d-flex align-items-center gap-2 mb-0 p-2" style="display:flex; align-items:center; margin-left:auto;">
+                  <div class="rounded-circle bg-{{ member.officeStatus == null ? 'success' : member.officeStatus }}"
+                    style="width:14px; height:14px;"></div>
+                  <span class="fw-semibold">{{ returnStatus(member.officeStatus) }}</span>
+                </div>
+              </div>
+            </mat-option>
 
 
-        </mat-select>
-      </mat-form-field>
-      <div mat-dialog-actions>
-        <button mat-button matStepperNext [disabled]="!data.controlName">Next</button>
-      </div>
-    </mat-step>
-
-    <mat-step [completed]="selectedSignature" label="Select Signature">
-      <h5>By selecting your signature, you are approving this action.</h5>
-      <div class="signature-options" *ngIf="selectedMember || data.stage === 'APPROVE' || data.hideAssignStep">
-        <div class="signature-img" (click)="selectSignature(signature)">
-          <img [src]="'data:image/png;base64,' + signature" [class.selected]="signature === selectedSignature" /><br />
+          </mat-select>
+        </mat-form-field>
+        <div mat-dialog-actions>
+          <button mat-button matStepperNext [disabled]="!data.controlName">Next</button>
         </div>
-      </div>
-      <div mat-dialog-actions>
-        <button *ngIf="data.stage !== 'APPROVE'" mat-button matStepperPrevious>Back</button>
-        <button mat-button matStepperNext [disabled]="!selectedSignature">Next</button>
-      </div>
-    </mat-step>
+      </mat-step>
 
-    <mat-step label="Confirm Action">
+      <mat-step [completed]="selectedSignature" label="Select Signature">
+        <h5>By selecting your signature, you are approving this action.</h5>
+        <div class="signature-options" *ngIf="selectedMember || data.stage === 'APPROVE' || data.hideAssignStep">
+          <div class="signature-img" (click)="selectSignature(signature)">
+            <img [src]="'data:image/png;base64,' + signature"
+              [class.selected]="signature === selectedSignature" /><br />
+          </div>
+        </div>
+        <div mat-dialog-actions>
+          <button *ngIf="data.stage !== 'APPROVE'" mat-button matStepperPrevious>Back</button>
+          <button mat-button matStepperNext [disabled]="!selectedSignature">Next</button>
+        </div>
+      </mat-step>
 
-      <div mat-dialog-actions>
-        <button mat-button (click)="closeDialog()">Cancel</button>
-        <button mat-button matStepperPrevious>Back</button>
-        <button mat-button (click)="submit()" [disabled]="!selectedSignature">Submit</button>
-      </div>
-    </mat-step>
-  </mat-vertical-stepper>
+      <mat-step label="Confirm Action">
+
+        <div mat-dialog-actions>
+          <button mat-button (click)="closeDialog()">Cancel</button>
+          <button mat-button matStepperPrevious>Back</button>
+          <button mat-button (click)="submit()" [disabled]="!selectedSignature">Submit</button>
+        </div>
+      </mat-step>
+    </mat-vertical-stepper>
   </div>
   <div *ngIf="!isApprove && data.isApproveReject">
     <h5 mat-dialog-title style="font-size: 1.2em; text-align: center;">Are you sure you want to reject this action?</h5>
     <mat-dialog-content>
       <mat-form-field class="remarks-field mt-4">
         <mat-label>Remarks (required)</mat-label>
-        <textarea matInput  [formControl]="remarksControl" rows="2" required></textarea>
+        <textarea matInput [formControl]="remarksControl" rows="2" required></textarea>
         <mat-error *ngIf="remarksControl.hasError('required')">
           Remarks is required.
         </mat-error>
       </mat-form-field>
     </mat-dialog-content>
     <mat-dialog-actions>
-      <button mat-button (click)="closeDialog()" >No</button>
+      <button mat-button (click)="closeDialog()">No</button>
       <button mat-button (click)="submit()" [disabled]="!this.remarksControl.value">Yes</button>
     </mat-dialog-actions>
   </div>
