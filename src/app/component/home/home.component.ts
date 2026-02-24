@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, OnDestroy, viewChild } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
@@ -28,7 +28,7 @@ import { interval, Subscription } from 'rxjs';
   styleUrl: './home.component.css',
   providers: [DashboardService]
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   private interval!: Subscription;
   logo: string = DummyData.LOGOV2;
 
@@ -40,6 +40,12 @@ export class HomeComponent implements OnInit {
   profileImageBase64: string = DummyData.USER;
 
   status = 'success';
+
+  // Idle auto-logout (5 minutes)
+  private readonly IDLE_TIMEOUT_MS = 5 * 60 * 1000;
+  private idleTimer: any;
+  private readonly idleEvents = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
+  private idleEventHandler = () => this.resetIdleTimer();
 
   constructor(
     private router: Router,
@@ -100,12 +106,16 @@ export class HomeComponent implements OnInit {
     this.interval = interval(10000).subscribe(() => {
       this.fetchNotificationBadge();
     });
+
+    // Start idle auto-logout timer
+    this.startIdleTimer();
   }
 
   ngOnDestroy(): void {
     if (this.interval) {
       this.interval.unsubscribe();
     }
+    this.stopIdleTimer();
   }
 
   badge: NotificationBadgeDto = new NotificationBadgeDto();
@@ -169,6 +179,33 @@ export class HomeComponent implements OnInit {
   isPandC(): boolean {
     let department = localStorage.getItem('department');
     return department === 'People and Culture';
+  }
+
+  // ── Idle auto-logout helpers ──
+
+  private startIdleTimer(): void {
+    this.idleEvents.forEach(event =>
+      document.addEventListener(event, this.idleEventHandler)
+    );
+    this.resetIdleTimer();
+  }
+
+  private resetIdleTimer(): void {
+    clearTimeout(this.idleTimer);
+    this.idleTimer = setTimeout(() => this.forceLogout(), this.IDLE_TIMEOUT_MS);
+  }
+
+  private stopIdleTimer(): void {
+    clearTimeout(this.idleTimer);
+    this.idleEvents.forEach(event =>
+      document.removeEventListener(event, this.idleEventHandler)
+    );
+  }
+
+  private forceLogout(): void {
+    this.stopIdleTimer();
+    localStorage.clear();
+    this.router.navigate(['/login']);
   }
 
 }
