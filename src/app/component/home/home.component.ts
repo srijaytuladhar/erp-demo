@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, viewChild } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
-import {MatBadgeModule} from '@angular/material/badge';
-import {MatButtonModule} from '@angular/material/button';
-import {MatSidenavModule} from '@angular/material/sidenav';
-import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatIconModule} from '@angular/material/icon';
-import {MatInputModule} from '@angular/material/input';
-import {MatMenuModule} from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatAccordion, MatExpansionModule } from '@angular/material/expansion';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
 import { CommonModule } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import {MatToolbarModule} from '@angular/material/toolbar';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatListModule } from '@angular/material/list';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -42,7 +42,7 @@ export class HomeComponent implements OnInit {
   status = 'success';
 
   constructor(
-    private router:Router,
+    private router: Router,
     private dialog: MatDialog,
     private breakpointObserver: BreakpointObserver,
     private dashboardService: DashboardService,
@@ -51,15 +51,15 @@ export class HomeComponent implements OnInit {
       .subscribe(result => {
         this.isHandset = result.matches;
       });
-      let officeStatus = localStorage.getItem('officeStatus');
-      console.log('status: ' + officeStatus)
-      if (officeStatus !== '' || officeStatus !== undefined || officeStatus !== null) {
-        console.log('inside here')
-        this.status = officeStatus;
-      } else {
-        console.log('inside there')
-        this.status = 'success';
-      }
+    let officeStatus = localStorage.getItem('officeStatus');
+    console.log('status: ' + officeStatus)
+    if (officeStatus !== '' || officeStatus !== undefined || officeStatus !== null) {
+      console.log('inside here')
+      this.status = officeStatus;
+    } else {
+      console.log('inside there')
+      this.status = 'success';
+    }
   }
 
   counterInit() {
@@ -92,7 +92,7 @@ export class HomeComponent implements OnInit {
   ngOnInit(): void {
     this.name = localStorage.getItem('name');
     const profileImage = localStorage.getItem('profileImage');
-    if(profileImage && profileImage !== 'null') {
+    if (profileImage && profileImage !== 'null') {
       this.profileImageBase64 = profileImage;
     }
     this.fetchNotificationBadge();
@@ -158,12 +158,12 @@ export class HomeComponent implements OnInit {
   }
 
   isFinance(): boolean {
-    return this.isSuperAdmin() || localStorage.getItem('department')=== 'Finance' || localStorage.getItem('department')=== 'Finance and Ops';
+    return this.isSuperAdmin() || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department') === 'Finance and Ops';
   }
 
-  isOperationDepartment():boolean {
+  isOperationDepartment(): boolean {
     let department = localStorage.getItem('department');
-    return department === 'Operations' || department === 'Finance' || this.isSuperAdmin() || localStorage.getItem('department')=== 'Finance and Ops';
+    return department === 'Operations' || department === 'Finance' || this.isSuperAdmin() || localStorage.getItem('department') === 'Finance and Ops';
   }
 
   isPandC(): boolean {
