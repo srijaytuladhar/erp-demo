@@ -1,0 +1,16 @@
+<h2>Edit Category</h2>
+
+<button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+
+<div class="mt-5">
+  <h4>Edit Category Form:</h4>
+
+  <form [formGroup]="editForm" (ngSubmit)="onUpdate()" class="category-form mt-4">
+    <mat-form-field>
+        <mat-label>Category Name</mat-label>
+        <input matInput type="text" placeholder="Enter category name" formControlName="categoryName">
+    </mat-form-field><br>
+
+    <button class="btn btn-success mt-4" type="submit" [disabled]="editForm.invalid">Update</button>
+  </form>
+</div>

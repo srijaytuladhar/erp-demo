@@ -41,6 +41,7 @@ import { AdminProjectComponent } from './component/admin/admin-project/admin-pro
 import { AdminCategoryComponent } from './component/admin/admin-category/admin-category.component';
 import { CreateProjectComponent } from './component/admin/admin-project/create-project/create-project.component';
 import { CreateCategoryComponent } from './component/admin/admin-category/create-category/create-category.component';
+import { EditCategoryComponent } from './component/admin/admin-category/edit-category/edit-category.component';
 import { TicketManagementComponent } from './component/ticket-management/ticket-management.component';
 import { ViewTicketsComponent } from './component/ticket-management/view-tickets/view-tickets.component';
 import { DocusignComponent } from './component/docusign/docusign.component';
@@ -124,6 +125,7 @@ export const routes: Routes = [
       { path: 'projects', component: AdminProjectComponent },
       { path: 'projects/create', component: CreateProjectComponent },
       { path: 'categories/create', component: CreateCategoryComponent },
+      { path: 'categories/edit/:id', component: EditCategoryComponent },
       { path: 'categories', component: AdminCategoryComponent },
 
       // for IMS

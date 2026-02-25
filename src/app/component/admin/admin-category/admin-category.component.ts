@@ -17,42 +17,45 @@ import { faSleigh } from '@fortawesome/free-solid-svg-icons';
   imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule],
   templateUrl: './admin-category.component.html',
   styleUrl: './admin-category.component.css',
-  providers:[CategoryService]
+  providers: [CategoryService]
 })
-export class AdminCategoryComponent implements OnInit{
+export class AdminCategoryComponent implements OnInit {
 
- categoryList:CategoryDto[]=[];
+  categoryList: CategoryDto[] = [];
 
- constructor(
-  private router:Router,
-  private util:UtilService,
-  private categoryService:CategoryService
- ){}
+  constructor(
+    private router: Router,
+    private util: UtilService,
+    private categoryService: CategoryService
+  ) { }
 
   ngOnInit(): void {
     this.fetchAll();
   }
-  fetchAll(){
+  fetchAll() {
     this.categoryService.fetchAllActiveCategory().subscribe(
-      res =>{
-        this.categoryList=res;
-      }, err =>{
-        this.util.toastr(err.error.message,true)
+      res => {
+        this.categoryList = res;
+      }, err => {
+        this.util.toastr(err.error.message, true)
       }
     );
   }
-  makeRequest(){
+  makeRequest() {
     this.router.navigate(['/home/categories/create'])
   }
-  deleteCategory(id:number){
+  deleteCategory(id: number) {
     this.categoryService.deleteCategory(id).subscribe(
-      res =>{
-        this.util.toastr("Category delete successfully",false);
+      res => {
+        this.util.toastr("Category delete successfully", false);
         this.fetchAll();
       },
-      err =>{
-        this.util.toastr("Error",true);
+      err => {
+        this.util.toastr("Error", true);
       }
     );
+  }
+  editCategory(id: number) {
+    this.router.navigate(['/home/categories/edit', id]);
   }
 }
