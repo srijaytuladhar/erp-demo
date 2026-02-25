@@ -1,16 +1,16 @@
-import {Component, OnInit} from '@angular/core';
-import {CommonModule, DatePipe, NgForOf, NgIf} from "@angular/common";
-import {MatCard, MatCardContent} from "@angular/material/card";
-import {MatMenu, MatMenuItem, MatMenuTrigger} from "@angular/material/menu";
-import {MatIconButton} from '@angular/material/button';
-import {MatIcon} from '@angular/material/icon';
-import {MatBadge} from '@angular/material/badge';
-import {HttpClientModule} from '@angular/common/http';
-import {UtilService} from '../../../service/util.service';
-import {UserProfileService} from '../../../service/user-profile.service';
-import {DialogUtilService} from '../../utils/dialog-util.service';
-import {Router} from '@angular/router';
-import {AssetHandoverDto} from '../../../model/asset-handover';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule, DatePipe, NgForOf, NgIf } from "@angular/common";
+import { MatCard, MatCardContent } from "@angular/material/card";
+import { MatMenu, MatMenuItem, MatMenuTrigger } from "@angular/material/menu";
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatBadge } from '@angular/material/badge';
+import { HttpClientModule } from '@angular/common/http';
+import { UtilService } from '../../../service/util.service';
+import { UserProfileService } from '../../../service/user-profile.service';
+import { DialogUtilService } from '../../utils/dialog-util.service';
+import { Router } from '@angular/router';
+import { AssetHandoverDto } from '../../../model/asset-handover';
 
 @Component({
   selector: 'app-fixed-asset-register',
@@ -33,15 +33,15 @@ import {AssetHandoverDto} from '../../../model/asset-handover';
   styleUrl: './fixed-asset-register.component.css',
   providers: [UtilService, UserProfileService, DialogUtilService]
 })
-export class FixedAssetRegisterComponent implements OnInit{
-  travelApprovalPlanList: any[] =[];
+export class FixedAssetRegisterComponent implements OnInit {
+  travelApprovalPlanList: any[] = [];
 
   constructor(
     private utilService: UtilService,
     private router: Router,
     private dialogUtilService: DialogUtilService,
     private service: UserProfileService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.fetchAll();
@@ -51,7 +51,7 @@ export class FixedAssetRegisterComponent implements OnInit{
   }
 
 
-  fetchAll(){
+  fetchAll() {
     this.service.fetchFixedAssetRegister().subscribe(
       (res) => (this.travelApprovalPlanList = res),
       (err) => this.utilService.toastr(err.error.message, true)
@@ -62,7 +62,7 @@ export class FixedAssetRegisterComponent implements OnInit{
     this.router.navigate(['/home/fixed-asset/view', id]);
   }
 
-  approveRejectAction (assetHandover: AssetHandoverDto) {
+  approveRejectAction(assetHandover: AssetHandoverDto) {
     this.dialogUtilService.accept(assetHandover, 'FIXED_ASSET').subscribe(
       result => {
         if (result) {
@@ -104,16 +104,28 @@ export class FixedAssetRegisterComponent implements OnInit{
   }
 
   deleteAction(id: number) {
-    this.dialogUtilService.openDeleteDialog(id, 'FIXED_ASSET').subscribe(
-      result => {
-        if (result) {
-          this.fetchAll();
-        }
-      }
+    this.service.deleteFixedAssetRegister(id).subscribe(
+      (res: any) => {
+        this.utilService.toastr(res.message || 'Deleted successfully', false);
+        this.fetchAll();
+      },
+      err => this.utilService.toastr(err.error?.message || 'Delete failed', true)
     );
   }
 
   isAssigned(travelApprovalPlan: any): boolean {
-    return this.userName() === travelApprovalPlan.handoverTo && travelApprovalPlan.status === 'PENDING';
+    return this.userName() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING';
+  }
+
+  routeToEdit(id: number) {
+    this.router.navigate(['/home/fixed-asset/edit', id]);
+  }
+
+  canEdit(plan: any): boolean {
+    return this.isLoggedInUser() === plan.assignedById && plan.status === 'PENDING';
+  }
+
+  isSuperAdmin(): boolean {
+    return localStorage.getItem('role') === 'ADMIN' || localStorage.getItem('role') === 'SUPER_ADMIN';
   }
 }

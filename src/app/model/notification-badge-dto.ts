@@ -21,5 +21,7 @@ export class NotificationBadgeDto {
     // payment automation
     paymentApproved: number;
 
+    // P&C management
+    fixedAsset: number;
 
 }

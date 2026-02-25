@@ -71,7 +71,7 @@
             <a mat-list-item (click)="route('/home/asset-handover')"><label class="label-badge">Asset Handover
                 Form</label></a>
             <a mat-list-item (click)="route('/home/fixed-asset')"><label class="label-badge">Fixed Asset
-                Register</label></a>
+                Register <span class="circle-badge" *ngIf="badge.fixedAsset">{{badge.fixedAsset}}</span></label></a>
             <a mat-list-item (click)="route('/home/depreciation-scheduling')"><label class="label-badge">Depreciation
                 Scheduling</label></a>
           </mat-expansion-panel>

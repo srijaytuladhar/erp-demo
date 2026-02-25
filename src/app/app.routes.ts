@@ -79,6 +79,9 @@ import {
 import {
   ViewFixedAssetRegisterFormComponent
 } from './component/tranche-ii/fixed-asset-register/view-fixed-asset-register-form/view-fixed-asset-register-form.component';
+import {
+  EditFixedAssetRegisterFormComponent
+} from './component/tranche-ii/fixed-asset-register/edit-fixed-asset-register-form/edit-fixed-asset-register-form.component';
 import { EditStoreRequisitionComponent } from './component/store-requisition/edit-store-requisition/edit-store-requisition.component';
 import {
   EditVendorProfileFormComponent
@@ -207,6 +210,7 @@ export const routes: Routes = [
       { path: 'fixed-asset', component: FixedAssetRegisterComponent },
       { path: 'fixed-asset/create', component: CreateFixedAssetRegisterFormComponent },
       { path: 'fixed-asset/view/:id', component: ViewFixedAssetRegisterFormComponent },
+      { path: 'fixed-asset/edit/:id', component: EditFixedAssetRegisterFormComponent },
 
       { path: 'depreciation-scheduling', component: DepreciationSchedulingComponent },
       { path: 'depreciation-scheduling/create', component: CreateDepreciationSchedulingComponent },
