@@ -8,58 +8,53 @@
 <div *ngIf="travelApprovalPlanList.length > 0">
   <table class="table">
     <thead>
-    <tr>
-      <th scope="col">Action</th>
-      <th scope="col">ID</th>
-      <th scope="col">Vendor ID</th>
-      <th scope="col">Vendor Name</th>
-      <th scope="col">Vendor Address</th>
-      <th scope="col">Vendor Type</th>
-      <th scope="col">Created By</th>
-      <th scope="col">Created Date</th>
-    </tr>
+      <tr>
+        <th scope="col">Action</th>
+        <th scope="col">ID</th>
+        <th scope="col">Vendor ID</th>
+        <th scope="col">Vendor Name</th>
+        <th scope="col">Vendor Address</th>
+        <th scope="col">Vendor Type</th>
+        <th scope="col">Created By</th>
+        <th scope="col">Created Date</th>
+      </tr>
     </thead>
     <tbody class="table-group-divider">
-    <tr *ngFor="let travelApprovalPlan of travelApprovalPlanList"
-        (click)="routeToView(travelApprovalPlan.id)"
+      <tr *ngFor="let travelApprovalPlan of travelApprovalPlanList" (click)="routeToView(travelApprovalPlan.id)"
         [ngClass]="{
       'blacklisted': travelApprovalPlan.vendorType === 'Blacklisted',
       'active-vendor': travelApprovalPlan.vendorType !== 'Blacklisted'
     }">
-      <td (click)="$event.stopPropagation()">
-        <!-- Action button with badge for visual effect -->
-        <button class="vert" mat-icon-button
-                [matMenuTriggerFor]="menu"
-                aria-label="Example icon-button with a menu"
-                matBadgeSize="medium">
-          <mat-icon>more_vert</mat-icon>
-        </button>
+        <td (click)="$event.stopPropagation()">
+          <!-- Action button with badge for visual effect -->
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+            matBadgeSize="medium">
+            <mat-icon>more_vert</mat-icon>
+          </button>
 
-        <mat-menu #menu="matMenu">
-          <button mat-menu-item (click)="routeToView(travelApprovalPlan.id)">
-            <mat-icon>visibility</mat-icon>
-            <span>View</span>
-          </button>
-          <button mat-menu-item matBadge="." matBadgeSize="small"
-                  (click)="routeToEdit(travelApprovalPlan.id)"
-                  *ngIf="isLoggedInUser() === travelApprovalPlan.createdBy && travelApprovalPlan.status === 2">
-            <mat-icon>check_circle</mat-icon>
-            <span>Edit</span>
-          </button>
-          <button mat-menu-item *ngIf="isSuperAdmin()" (click)="deleteAction(travelApprovalPlan.id)">
-            <mat-icon>delete</mat-icon>
-            <span>Delete</span>
-          </button>
-        </mat-menu>
-      </td>
-      <td>{{ travelApprovalPlan.id }}</td>
-      <td>{{ travelApprovalPlan.vendorId }}</td>
-      <td>{{ travelApprovalPlan.vendorName }}</td>
-      <td>{{ travelApprovalPlan.vendorAddress }}</td>
-      <td>{{ travelApprovalPlan.vendorType }}</td>
-      <td>{{ travelApprovalPlan.createdByName }}</td>
-      <td>{{ travelApprovalPlan.createdDate | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
-    </tr>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="routeToView(travelApprovalPlan.id)">
+              <mat-icon>visibility</mat-icon>
+              <span>View</span>
+            </button>
+            <button mat-menu-item (click)="routeToEdit(travelApprovalPlan.id)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
+            <button mat-menu-item *ngIf="isSuperAdmin()" (click)="deleteAction(travelApprovalPlan.id)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </td>
+        <td>{{ travelApprovalPlan.id }}</td>
+        <td>{{ travelApprovalPlan.vendorId }}</td>
+        <td>{{ travelApprovalPlan.vendorName }}</td>
+        <td>{{ travelApprovalPlan.vendorAddress }}</td>
+        <td>{{ travelApprovalPlan.vendorType }}</td>
+        <td>{{ travelApprovalPlan.createdByName }}</td>
+        <td>{{ travelApprovalPlan.createdDate | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+      </tr>
     </tbody>
   </table>
 </div>
@@ -67,4 +62,3 @@
 <mat-card appearance="outlined" *ngIf="travelApprovalPlanList.length == 0" class="mt-4">
   <mat-card-content>No Data Found</mat-card-content>
 </mat-card>
-
