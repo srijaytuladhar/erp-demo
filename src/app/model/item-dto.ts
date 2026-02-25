@@ -1,4 +1,4 @@
-export class  ItemsDto {
+export class ItemsDto {
     id: number;
     name: string;
     createdDate: string;
@@ -7,4 +7,6 @@ export class  ItemsDto {
     vendor: string;
     serialNo: string;
     unit: string;
+    category: number;
+    expiryDate: string;
 }

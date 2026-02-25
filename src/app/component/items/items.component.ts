@@ -2,49 +2,41 @@ import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/cor
 import { ItemsService } from '../../service/items.service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { ItemsDto } from '../../model/item-dto';
 import { Router } from '@angular/router';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faCoffee, faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import {MatSnackBar} from '@angular/material/snack-bar';
-import {MatCardModule} from '@angular/material/card';
-import {MatProgressBarModule} from '@angular/material/progress-bar';
-import {MatButtonModule} from '@angular/material/button';
-import {
-  MatDialog,
-
-  
-} from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatCardModule } from '@angular/material/card';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { DialogComponent } from '../utils/dialog/dialog.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatIconModule } from '@angular/material/icon';
 import { debounceTime } from 'rxjs';
 
 @Component({
   selector: 'app-items',
-  imports: [CommonModule, HttpClientModule, FontAwesomeModule,ReactiveFormsModule,FormsModule, MatCardModule, MatProgressBarModule, MatButtonModule,
-    MatFormFieldModule,
-    MatInputModule,
+  imports: [CommonModule, HttpClientModule, ReactiveFormsModule, FormsModule, MatCardModule, MatProgressBarModule, MatButtonModule,
+    MatFormFieldModule, MatInputModule, MatMenuModule, MatIconModule
   ],
   templateUrl: './items.component.html',
   styleUrl: './items.component.css',
   providers: [ItemsService]
 })
-export class ItemsComponent implements OnInit{
+export class ItemsComponent implements OnInit {
 
-  itemList:any[]=[];
+  itemList: any[] = [];
 
-  faPen = faPen;
-  faDelete = faTrash;
   // itemList: ItemsDto[] = [];
   form: FormGroup;
   filteredUserList: any[] = [];
 
-  constructor(public itemService:ItemsService,
+  constructor(public itemService: ItemsService,
     private router: Router,
     private fb: FormBuilder
-  ) { 
+  ) {
     this.form = this.fb.group({
       user: ['']
     });
@@ -64,27 +56,27 @@ export class ItemsComponent implements OnInit{
     this._snackBar.open(message, action, {
       horizontalPosition: 'right',
       verticalPosition: 'top',
-      panelClass: ['custom-snackbar']  
+      panelClass: ['custom-snackbar']
     });
   }
   ngOnInit(): void {
     this.itemService.fetchAllItems().subscribe(
-      res => { 
-          this.itemList = res;
-          this.filteredUserList = this.itemList;
+      res => {
+        this.itemList = res;
+        this.filteredUserList = this.itemList;
       }, err => {
         this.openSnackBar('Unable to fetch Items', 'Dismiss');
       }
     );
 
     this.form.get('user')?.valueChanges
-        .pipe(debounceTime(200)) // optional: avoid excessive filtering
-        .subscribe(searchText => {
-          const lowerSearch = searchText.toLowerCase();
-          this.filteredUserList = this.itemList.filter(user =>
-            user.name.toLowerCase().includes(lowerSearch)
-          );
-        });
+      .pipe(debounceTime(200)) // optional: avoid excessive filtering
+      .subscribe(searchText => {
+        const lowerSearch = searchText.toLowerCase();
+        this.filteredUserList = this.itemList.filter(user =>
+          user.name.toLowerCase().includes(lowerSearch)
+        );
+      });
   }
 
   routeToCreatePage() {
@@ -92,20 +84,20 @@ export class ItemsComponent implements OnInit{
   }
 
   // for edit the data
-  editItem(id:number){
+  editItem(id: number) {
 
-    console.log('Navigating to edit: ',id);
-    this.router.navigate(['/home/items/edit',id]);
+    console.log('Navigating to edit: ', id);
+    this.router.navigate(['/home/items/edit', id]);
   }
-  loadItems(){
+  loadItems() {
     this.itemService.fetchAllItems().subscribe(
-      (data)=>{
-        this.itemList=data;
+      (data) => {
+        this.itemList = data;
       },
-      (err)=>{
-        console.error('error fetching items:',err);
+      (err) => {
+        console.error('error fetching items:', err);
       }
     );
   }
-  
+
 }

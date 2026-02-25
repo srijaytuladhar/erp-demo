@@ -2,72 +2,59 @@
 <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
 
 <div class="mt-5">
-    <h4>Create Item Form:</h4>
+  <h4>Create Item Form:</h4>
 
-    <form [formGroup]="itemForm" (ngSubmit)="saveItem()">
+  <form [formGroup]="itemForm" (ngSubmit)="saveItem()">
 
-       <mat-form-field >
-        <mat-label>Serial No.</mat-label>
-        <input matInput
-        type="text"
-        placeholder="Enter Serial No."
-        formControlName="serialNo">
-      </mat-form-field><br>
+    <mat-form-field>
+      <mat-label>Serial No.</mat-label>
+      <input matInput type="text" placeholder="Enter Serial No." formControlName="serialNo">
+    </mat-form-field><br>
 
-      <mat-form-field >
-        <mat-label>Name</mat-label>
-        <input matInput
-        type="text"
-        placeholder="Enter name"
-        formControlName="name">
-      </mat-form-field><br>
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput type="text" placeholder="Enter name" formControlName="name">
+    </mat-form-field><br>
 
-      <mat-form-field>
-        <mat-label>Stock</mat-label>
-        <input matInput
-        type="number"
-        placeholder="Enter stocks"
-        formControlName="stock">
-      </mat-form-field><br>
+    <mat-form-field>
+      <mat-label>Stock</mat-label>
+      <input matInput type="number" placeholder="Enter stocks" formControlName="stock">
+    </mat-form-field><br>
 
-      <mat-form-field>
-        <mat-label>Unit</mat-label>
-        <input matInput
-        type="text"
-        placeholder="Enter unit i.e. Pieces, Boxes, etc."
-        formControlName="unit">
-      </mat-form-field><br>
+    <mat-form-field>
+      <mat-label>Unit</mat-label>
+      <input matInput type="text" placeholder="Enter unit i.e. Pieces, Boxes, etc." formControlName="unit">
+    </mat-form-field><br>
 
-      <mat-form-field>
-        <mat-label>Vendor Purchased From</mat-label>
-        <input matInput
-        type="text"
-        placeholder="Enter vendor purchased from"
-        formControlName="vendor">
-      </mat-form-field><br>
+    <mat-form-field>
+      <mat-label>Vendor Purchased From</mat-label>
+      <input matInput type="text" placeholder="Enter vendor purchased from" formControlName="vendor">
+    </mat-form-field><br>
 
-      <mat-form-field>
-        <mat-label>Research Site</mat-label>
-        <input matInput
-               type="text"
-               placeholder="Enter research site"
-               formControlName="research">
-      </mat-form-field><br>
+    <mat-form-field>
+      <mat-label>Research Site</mat-label>
+      <input matInput type="text" placeholder="Enter research site" formControlName="research">
+    </mat-form-field><br>
 
 
-      <mat-form-field>
-        <mat-label>Select Category</mat-label>
-        <mat-select formControlName="category">
-          <mat-option *ngFor="let cat of categories" [value]="cat.id">
-            {{ cat.categoryName }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field><br>
+    <mat-form-field>
+      <mat-label>Select Category</mat-label>
+      <mat-select formControlName="category">
+        <mat-option *ngFor="let cat of categories" [value]="cat.id">
+          {{ cat.categoryName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field><br>
 
-      <button class="btn btn-success" type="submit" [disabled]="itemForm.invalid">
-        Create
-      </button>
+    <mat-form-field *ngIf="isMedicalSupplies">
+      <mat-label>Expiry Date</mat-label>
+      <input matInput type="date" formControlName="expiryDate">
+    </mat-form-field>
+    <br *ngIf="isMedicalSupplies">
 
-    </form>
-  </div>
+    <button class="btn btn-success" type="submit" [disabled]="itemForm.invalid">
+      Create
+    </button>
 
+  </form>
+</div>
