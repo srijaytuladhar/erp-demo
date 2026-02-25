@@ -33,10 +33,12 @@ export class DocusignComponent {
   ){
   }
 
+  loginUserEmail: string = '';
   docusignList = [];
 
   ngOnInit(): void {
     this.fetchAll();
+    this.loginUserEmail = localStorage.getItem("email") || '';
   }
 
   fetchAll() {
