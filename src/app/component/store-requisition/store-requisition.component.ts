@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import {MatIconModule} from '@angular/material/icon';
-import {MatTooltipModule} from '@angular/material/tooltip';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { StoreRequisitionService } from '../../service/store-requisition.service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -22,16 +22,16 @@ import { LoadingPageComponent } from "../common/loading-page/loading-page.compon
     MatMenuModule, MatCardModule, LoadingPageComponent],
   templateUrl: './store-requisition.component.html',
   styleUrl: './store-requisition.component.css',
-  providers:[StoreRequisitionService, DialogUtilService]
+  providers: [StoreRequisitionService, DialogUtilService]
 })
 export class StoreRequisitionComponent implements OnInit {
-  storeList:StoreRequisitionDto[]=[];
+  storeList: StoreRequisitionDto[] = [];
   isLoading = true;
   constructor(
     private router: Router,
     private util: UtilService,
     private dialogUtilService: DialogUtilService,
-    public storeRequisitionServices:StoreRequisitionService
+    public storeRequisitionServices: StoreRequisitionService
   ) {
 
   }
@@ -43,8 +43,8 @@ export class StoreRequisitionComponent implements OnInit {
     this.isLoading = true;
     this.storeRequisitionServices.fetchAllStore().subscribe(
       res => {
-          this.storeList = res;
-          this.isLoading = false;
+        this.storeList = res;
+        this.isLoading = false;
       }, err => {
         this.util.toastr(err.error.message, true);
         this.isLoading = false;
@@ -79,11 +79,23 @@ export class StoreRequisitionComponent implements OnInit {
   }
 
   isAssigned(storeRequisition: any): boolean {
-    return this.isLoggedInUser() !== storeRequisition.submittedById && (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department')=== 'Finance and Ops') && storeRequisition.status === 'PENDING';
+    return this.isLoggedInUser() !== storeRequisition.submittedById
+      && (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department') === 'Finance and Ops')
+      && storeRequisition.status === 'PENDING'
+      && localStorage.getItem('officeStatus') !== 'secondary';
   }
 
   isOperations(): boolean {
-    return localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department')=== 'Finance and Ops';
+    return localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department') === 'Finance and Ops';
+  }
+
+  isAbsentAssigned(storeRequisition: StoreRequisitionDto): boolean {
+    // Show take-over button if: assigned member is Away + I'm in Ops/Finance + I'm not the submitter + I'm not away myself
+    return storeRequisition.assignedMemberOfficeStatus === 'secondary'
+      && this.isLoggedInUser() !== storeRequisition.submittedById
+      && this.isOperations()
+      && storeRequisition.status === 'PENDING'
+      && localStorage.getItem('officeStatus') !== 'secondary';
   }
   deleteAction(id: number) {
     this.dialogUtilService.openDeleteDialog(id, 'STORE_REQUISITION').subscribe(
@@ -100,7 +112,7 @@ export class StoreRequisitionComponent implements OnInit {
 
   resendAction(id: number) {
     this.router.navigate(['/home/edit-store-requisition/' + id], {
-      state: {resendMode: true}
+      state: { resendMode: true }
     });
   }
 }

@@ -12,31 +12,32 @@ import { DialogUtilService } from '../../utils/dialog-util.service';
 import { StageProgressUtil } from '../../common/stage-progress/stage-progress-util';
 import { PdfDownloadComponent } from '../../utils/pdf-utils/pdf-download/pdf-download.component';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { LogoViewComponent } from "../../common/logo/logo-view.component";
 import { AssignMemberComponent } from "../../common/assign-member/assign-member.component";
 
 @Component({
   selector: 'app-view-store-requisition',
-  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent, AssignMemberComponent],
+  imports: [AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, MatIconModule, LogoViewComponent, AssignMemberComponent],
   templateUrl: './view-store-requisition.component.html',
   styleUrl: './view-store-requisition.component.css',
-  providers:[StoreRequisitionService, DialogUtilService],
+  providers: [StoreRequisitionService, DialogUtilService],
   standalone: true
 })
 export class ViewStoreRequisitionComponent implements OnInit {
-  storeList:StoreRequisitionDto[]=[];
-  viewDto:  StoreRequisitionDto= new StoreRequisitionDto();
+  storeList: StoreRequisitionDto[] = [];
+  viewDto: StoreRequisitionDto = new StoreRequisitionDto();
   selectedItem: any;
   ticketForm: FormGroup;
   constructor(
     private router: Router,
-    public storeRequisitionServices:StoreRequisitionService,
+    public storeRequisitionServices: StoreRequisitionService,
     private util: UtilService,
-    private route:ActivatedRoute,
+    private route: ActivatedRoute,
     private dialogUtilService: DialogUtilService,
     private fb: FormBuilder
   ) {
-     this.ticketForm = this.fb.group({
+    this.ticketForm = this.fb.group({
       assignedTo: [''],
     });
   }
@@ -49,15 +50,15 @@ export class ViewStoreRequisitionComponent implements OnInit {
   }
 
   fetchAll() {
-    const idParam=this.route.snapshot.paramMap.get('id');
+    const idParam = this.route.snapshot.paramMap.get('id');
     this.storeRequisitionServices.fetchById(Number(idParam)).subscribe(
-      res =>{
+      res => {
         res.items = JSON.parse(res.item);
-        this.viewDto=res;
+        this.viewDto = res;
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
         this.ticketForm.get('assignedTo')?.setValue('');
-      }, err =>{
-        this.util.toastr(err.error.message,true);
+      }, err => {
+        this.util.toastr(err.error.message, true);
       }
     )
   }
@@ -73,7 +74,7 @@ export class ViewStoreRequisitionComponent implements OnInit {
     return StageProgressUtil.showStageDiv(index, this.progressMap);
   }
 
-  isRejected(index):boolean {
+  isRejected(index): boolean {
     return this.progressMap[index].rejected;
   }
 
@@ -82,7 +83,22 @@ export class ViewStoreRequisitionComponent implements OnInit {
   }
 
   isAssignedUser(storeRequisition: StoreRequisitionDto): boolean {
-    return this.isLoggedInUser() !== storeRequisition.submittedById && (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department')=== 'Finance and Ops') && storeRequisition.status === 'PENDING';
+    return this.isLoggedInUser() !== storeRequisition.submittedById
+      && (localStorage.getItem('department') === 'Operations'
+        || localStorage.getItem('department') === 'Finance'
+        || localStorage.getItem('department') === 'Finance and Ops')
+      && storeRequisition.status === 'PENDING'
+      && localStorage.getItem('officeStatus') !== 'secondary';
+  }
+
+  isAbsentAssigned(storeRequisition: StoreRequisitionDto): boolean {
+    return storeRequisition.assignedMemberOfficeStatus === 'secondary'
+      && this.isLoggedInUser() !== storeRequisition.submittedById
+      && (localStorage.getItem('department') === 'Operations'
+        || localStorage.getItem('department') === 'Finance'
+        || localStorage.getItem('department') === 'Finance and Ops')
+      && storeRequisition.status === 'PENDING'
+      && localStorage.getItem('officeStatus') !== 'secondary';
   }
 
   approveRejectAction(storeRequisition: StoreRequisitionDto) {

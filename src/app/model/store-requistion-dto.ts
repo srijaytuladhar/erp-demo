@@ -28,6 +28,7 @@ export class StoreRequisitionDto {
     approvedDate: string;
 
     rejectedRemarks: string;
+    assignedMemberOfficeStatus: string;
 
 }
 
