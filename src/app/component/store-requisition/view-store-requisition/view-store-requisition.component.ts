@@ -83,22 +83,32 @@ export class ViewStoreRequisitionComponent implements OnInit {
   }
 
   isAssignedUser(storeRequisition: StoreRequisitionDto): boolean {
-    return this.isLoggedInUser() !== storeRequisition.submittedById
-      && (localStorage.getItem('department') === 'Operations'
-        || localStorage.getItem('department') === 'Finance'
-        || localStorage.getItem('department') === 'Finance and Ops')
-      && storeRequisition.status === 'PENDING'
-      && localStorage.getItem('officeStatus') !== 'secondary';
+    if (this.isLoggedInUser() === storeRequisition.submittedById) return false;
+    if (storeRequisition.status !== 'PENDING') return false;
+    if (localStorage.getItem('officeStatus') === 'secondary') return false;
+
+    const myDept = localStorage.getItem('department');
+
+    if (storeRequisition.submittedByDepartment === 'Operations') {
+      return myDept === 'Finance' || myDept === 'Finance and Ops';
+    }
+
+    return myDept === 'Operations' || myDept === 'Finance' || myDept === 'Finance and Ops';
   }
 
   isAbsentAssigned(storeRequisition: StoreRequisitionDto): boolean {
-    return storeRequisition.assignedMemberOfficeStatus === 'secondary'
-      && this.isLoggedInUser() !== storeRequisition.submittedById
-      && (localStorage.getItem('department') === 'Operations'
-        || localStorage.getItem('department') === 'Finance'
-        || localStorage.getItem('department') === 'Finance and Ops')
-      && storeRequisition.status === 'PENDING'
-      && localStorage.getItem('officeStatus') !== 'secondary';
+    if (storeRequisition.assignedMemberOfficeStatus !== 'secondary') return false;
+    if (this.isLoggedInUser() === storeRequisition.submittedById) return false;
+    if (storeRequisition.status !== 'PENDING') return false;
+    if (localStorage.getItem('officeStatus') === 'secondary') return false;
+
+    const myDept = localStorage.getItem('department');
+
+    if (storeRequisition.submittedByDepartment === 'Operations') {
+      return myDept === 'Finance' || myDept === 'Finance and Ops';
+    }
+
+    return myDept === 'Operations' || myDept === 'Finance' || myDept === 'Finance and Ops';
   }
 
   approveRejectAction(storeRequisition: StoreRequisitionDto) {

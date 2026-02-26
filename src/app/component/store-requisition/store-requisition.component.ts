@@ -79,10 +79,17 @@ export class StoreRequisitionComponent implements OnInit {
   }
 
   isAssigned(storeRequisition: any): boolean {
-    return this.isLoggedInUser() !== storeRequisition.submittedById
-      && (localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department') === 'Finance and Ops')
-      && storeRequisition.status === 'PENDING'
-      && localStorage.getItem('officeStatus') !== 'secondary';
+    if (this.isLoggedInUser() === storeRequisition.submittedById) return false;
+    if (storeRequisition.status !== 'PENDING') return false;
+    if (localStorage.getItem('officeStatus') === 'secondary') return false;
+
+    const myDept = localStorage.getItem('department');
+
+    if (storeRequisition.submittedByDepartment === 'Operations') {
+      return myDept === 'Finance' || myDept === 'Finance and Ops';
+    }
+
+    return myDept === 'Operations' || myDept === 'Finance' || myDept === 'Finance and Ops';
   }
 
   isOperations(): boolean {
@@ -90,12 +97,18 @@ export class StoreRequisitionComponent implements OnInit {
   }
 
   isAbsentAssigned(storeRequisition: StoreRequisitionDto): boolean {
-    // Show take-over button if: assigned member is Away + I'm in Ops/Finance + I'm not the submitter + I'm not away myself
-    return storeRequisition.assignedMemberOfficeStatus === 'secondary'
-      && this.isLoggedInUser() !== storeRequisition.submittedById
-      && this.isOperations()
-      && storeRequisition.status === 'PENDING'
-      && localStorage.getItem('officeStatus') !== 'secondary';
+    if (storeRequisition.assignedMemberOfficeStatus !== 'secondary') return false;
+    if (this.isLoggedInUser() === storeRequisition.submittedById) return false;
+    if (storeRequisition.status !== 'PENDING') return false;
+    if (localStorage.getItem('officeStatus') === 'secondary') return false;
+
+    const myDept = localStorage.getItem('department');
+
+    if (storeRequisition.submittedByDepartment === 'Operations') {
+      return myDept === 'Finance' || myDept === 'Finance and Ops';
+    }
+
+    return myDept === 'Operations' || myDept === 'Finance' || myDept === 'Finance and Ops';
   }
   deleteAction(id: number) {
     this.dialogUtilService.openDeleteDialog(id, 'STORE_REQUISITION').subscribe(
