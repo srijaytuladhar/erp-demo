@@ -132,7 +132,8 @@ export class SignatureModalComponent{
     this.dialogRef.close({
       isApprove: this.isApprove,
       selectedSignature: this.selectedSignature,
-      remarks: !this.isApprove && this.data.isApproveReject ? this.remarksControl.value : null
+      remarks: !this.isApprove && this.data.isApproveReject ? this.remarksControl.value : null,
+      acknowledge: this.acknowledgeControl.value
     });
   }
 
