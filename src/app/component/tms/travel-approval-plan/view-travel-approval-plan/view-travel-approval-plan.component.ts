@@ -22,22 +22,22 @@ import { FeatureConstant } from '../../../../config/feature-constant';
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent, AssignMemberComponent],
   templateUrl: './view-travel-approval-plan.component.html',
   styleUrl: './view-travel-approval-plan.component.css',
-  providers:[TravelApprovalPlanService, UtilService, DialogUtilService]
+  providers: [TravelApprovalPlanService, UtilService, DialogUtilService]
 })
-export class ViewTravelApprovalPlanComponent implements OnInit{
- 
-  travelApprovalPlan:  TravelApprovalPlanDto;
+export class ViewTravelApprovalPlanComponent implements OnInit {
+
+  travelApprovalPlan: TravelApprovalPlanDto;
   ticketForm: FormGroup;
 
   constructor(
     private route: ActivatedRoute,
-    private util:UtilService, 
-    private router:Router,
+    private util: UtilService,
+    private router: Router,
     private dialogUtilService: DialogUtilService,
-    private travelApprovalPlanService:TravelApprovalPlanService,
+    private travelApprovalPlanService: TravelApprovalPlanService,
     private fb: FormBuilder
-  ){
- this.ticketForm = this.fb.group({
+  ) {
+    this.ticketForm = this.fb.group({
       assignedTo: [''],
     });
   }
@@ -61,10 +61,10 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
       FeatureConstant.TRAVEL_APPROVAL_PLAN
     ).subscribe(
       res => {
-          this.util.toastr(res.message, false);
-          this.fetchAll();
+        this.util.toastr(res.message, false);
+        this.fetchAll();
       }, err => {
-          this.util.toastr(err.error.message, true);
+        this.util.toastr(err.error.message, true);
       }
     )
   }
@@ -72,12 +72,12 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
   fetchAll(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.travelApprovalPlanService.fetchById(Number(idParam)).subscribe(
-      res =>{
-        this.travelApprovalPlan=res;
+      res => {
+        this.travelApprovalPlan = res;
         this.ticketForm.get('assignedTo')?.setValue(res.assignedTeamMember);
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
-      },err =>{
-          this.util.toastr(err.error.message, true);
+      }, err => {
+        this.util.toastr(err.error.message, true);
       }
     );
   }
@@ -90,7 +90,7 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
     return StageProgressUtil.showStageDiv(index, this.progressMap);
   }
 
-  isRejected(index):boolean {
+  isRejected(index): boolean {
     return this.progressMap[index].rejected;
   }
 
@@ -99,7 +99,7 @@ export class ViewTravelApprovalPlanComponent implements OnInit{
   }
 
   isAssignedUser(travelApprovalPlan: TravelApprovalPlanDto): boolean {
-    return this.isLoggedInUser() === travelApprovalPlan.submittedById && this.isLoggedInUser() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING';
+    return this.isLoggedInUser() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING';
   }
 
   approveRejectAction(travelApprovalPlan: TravelApprovalPlanDto) {

@@ -3,6 +3,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UsersService } from '../../../service/users.service';
+import { UsersDto } from '../../../model/users-dto';
 import { ActivatedRoute, Route, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -16,14 +17,14 @@ import { UtilService } from '../../../service/util.service';
 
 @Component({
   selector: 'app-edit-user',
-  imports: [CommonModule, FormsModule,  MatNativeDateModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatNativeDateModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './edit-user.component.html',
   styleUrl: './edit-user.component.css',
-  providers:[UsersService,UtilService]
+  providers: [UsersService, UtilService]
 })
-export class EditUserComponent implements OnInit{
+export class EditUserComponent implements OnInit {
 
-  editForm!:FormGroup
+  editForm!: FormGroup
   Id!: number;
   roles: any[] = [
     { id: 'USER', value: 'User' },
@@ -42,77 +43,84 @@ export class EditUserComponent implements OnInit{
   ];
 
   location: any[] = [];
+  allUsers: UsersDto[] = [];
 
-constructor(
-  private fb:FormBuilder,
-  private userService:UsersService,
-  private route:ActivatedRoute,
-  private router:Router,
-  private util:UtilService
-){}
+  constructor(
+    private fb: FormBuilder,
+    private userService: UsersService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private util: UtilService
+  ) { }
 
   ngOnInit(): void {
-    this.editForm=this.fb.group(
+    this.editForm = this.fb.group(
       {
-        userid:[null],
-        username:['',Validators.required],
-        password:['',Validators.required],
-        created_date:['',Validators.required],
-        created_by:['',Validators.required],
-        date_joined:['',Validators.required],
-        position:['',Validators.required],
-        email:['',Validators.required],
+        userid: [null],
+        username: ['', Validators.required],
+        password: ['', Validators.required],
+        created_date: ['', Validators.required],
+        created_by: ['', Validators.required],
+        date_joined: ['', Validators.required],
+        position: ['', Validators.required],
+        email: ['', Validators.required],
         department: ['', Validators.required],
         role: ['', Validators.required],
         location: ['', Validators.required],
+        lineManager: [''],
       });
 
-      this.route.paramMap.subscribe(params=>{
-        const id=params.get('id');
-        if(id){
-          this.Id=+id;
-          this.loadUserData(this.Id);
-        }
-      });
+    this.route.paramMap.subscribe(params => {
+      const id = params.get('id');
+      if (id) {
+        this.Id = +id;
+        this.loadUserData(this.Id);
+      }
+    });
 
-      this.userService.fetchDropdown().subscribe(
-        res => { 
-          this.location = res;
-        }
-      )
+    this.userService.fetchDropdown().subscribe(
+      res => {
+        this.location = res;
+      }
+    )
+    this.userService.fetchAllUsers().subscribe(
+      res => {
+        this.allUsers = res;
+      }
+    )
   }
 
-  loadUserData(id:number){
+  loadUserData(id: number) {
     this.userService.getUserById(id).subscribe(
-      (data)=>{
+      (data) => {
         this.editForm.patchValue(data);
       },
-      (err)=>{
+      (err) => {
         alert('Error fetcing uses details')
       });
-    }
+  }
 
 
-    onUpdate(){
-      if(this.editForm.valid){
-        this.userService.updateUser(this.editForm.value).subscribe((res:any)=>{
-          this.util.toastr(res.message || 'User updated successfully', false);
-          this.router.navigate(['/home/user']);
-        },
-        (err)=>{
+  onUpdate() {
+    if (this.editForm.valid) {
+      this.userService.updateUser(this.editForm.value).subscribe((res: any) => {
+        this.util.toastr(res.message || 'User updated successfully', false);
+        this.router.navigate(['/home/user']);
+      },
+        (err) => {
           this.util.toastr(err.error?.message || 'Update failed', true);
         }
-        );
-        }
+      );
+    }
 
-      else{
-        this.util.toastr('Please fill in required fields', true);
-
-      }
+    else {
+      this.util.toastr('Please fill in required fields', true);
 
     }
 
-  goBack(){
+  }
+
+  goBack() {
     this.router.navigate(['/home/user']);
   }
 

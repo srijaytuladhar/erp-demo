@@ -125,10 +125,50 @@ export class HomeComponent implements OnInit, OnDestroy {
       res => {
         this.badge = res;
         localStorage.setItem('badge', JSON.stringify(this.badge));
+        // Auto travel status: if backend sends officeStatus override, apply it
+        if (res.officeStatus) {
+          this.status = res.officeStatus;
+          localStorage.setItem('officeStatus', res.officeStatus);
+        }
       }, err => {
 
       }
     )
+  }
+
+  get totalBadge(): number {
+    return (this.badge.storeRequisition || 0)
+      + (this.badge.purchaseRequest || 0)
+      + (this.badge.purchaseOrder || 0)
+      + (this.badge.travelApprovalPlan || 0)
+      + (this.badge.programProcurement || 0)
+      + (this.badge.eventReport || 0)
+      + (this.badge.localTransportFare || 0)
+      + (this.badge.travelExpense || 0)
+      + (this.badge.ticketManagement || 0)
+      + (this.badge.docusignAssigned || 0)
+      + (this.badge.paymentApproved || 0)
+      + (this.badge.fixedAsset || 0)
+      + (this.badge.assetHandover || 0);
+  }
+
+  get imsBadge(): number {
+    return (this.badge.storeRequisition || 0)
+      + (this.badge.purchaseRequest || 0)
+      + (this.badge.purchaseOrder || 0);
+  }
+
+  get tmsBadge(): number {
+    return (this.badge.travelApprovalPlan || 0)
+      + (this.badge.programProcurement || 0)
+      + (this.badge.eventReport || 0)
+      + (this.badge.localTransportFare || 0)
+      + (this.badge.travelExpense || 0);
+  }
+
+  get pcBadge(): number {
+    return (this.badge.fixedAsset || 0)
+      + (this.badge.assetHandover || 0);
   }
 
   logout(): void {

@@ -1,45 +1,45 @@
 export class TravelApprovalPlanDto {
-    id: number;
-    researchSite: string;
-    modeOfTransport: string;
-    typesOfTravel: string;
-    accommodation: boolean;
-    workPlan: string;
-    purpose: string;
-    inBudget: boolean;
-    shared: boolean;
-    selectedMember: string;
-    remarks: string;
-    numberOfNightOrDay:number;
-    resendMode: boolean;
+  id: number;
+  researchSite: string;
+  modeOfTransport: string;
+  typesOfTravel: string;
+  accommodation: boolean;
+  workPlan: string;
+  purpose: string;
+  inBudget: boolean;
+  shared: boolean;
+  selectedMember: string;
+  remarks: string;
+  numberOfNightOrDay: number;
+  resendMode: boolean;
 
-    //added
-    travel: TravelDto[];
-    lodgin: LodginDto[];
-    vehicleSection: VehicleDto[];
+  //added
+  travel: TravelDto[];
+  lodgin: LodginDto[];
+  vehicleSection: VehicleDto[];
 
 
-    assignedTeamMember: number;
-    assignedTeamMemberName: string;
-    selectedMemberNames:string[];
-    selectedSignature: string;
+  assignedTeamMember: number;
+  assignedTeamMemberName: string;
+  selectedMemberNames: string[];
+  selectedSignature: string;
 
-    // user details
-    submittedById: number;
-    submittedBy: string;
-    submittedBySignature: string;
-    submittedDate: string;
+  // user details
+  submittedById: number;
+  submittedBy: string;
+  submittedBySignature: string;
+  submittedDate: string;
 
-    approvedBy: string;
-    approvedBySignature: string;
-    approvedDate: string;
+  approvedBy: string;
+  approvedBySignature: string;
+  approvedDate: string;
 
-    stage: string;
-    status: string;
-    rejectedRemarks: string;
+  stage: string;
+  status: string;
+  rejectedRemarks: string;
 }
 
-export interface TravelDto{
+export interface TravelDto {
   projectName: string;
   budget: number;
   travelStartDate: Date;
@@ -49,7 +49,7 @@ export interface TravelDto{
   preferredTime: string;
 }
 
-export interface LodginDto{
+export interface LodginDto {
   projectName: string;
   preferredHotel: string;
   budget: number;
@@ -61,13 +61,15 @@ export interface LodginDto{
   checkOutDate: string;
   location: string;
   noOfNights: string;
+  details: string;
 }
 
-export interface VehicleDto{
+export interface VehicleDto {
   projectName: string;
   budget: number;
   vehicleStartDate: Date;
   vehicleEndDate: Date;
   fromLocation: string;
   toLocation: string;
+  details: string;
 }

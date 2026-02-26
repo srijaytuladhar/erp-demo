@@ -50,7 +50,7 @@
         </div>
 
         <!-- PENDING: Show to sender (handoverBy) that it's waiting for acknowledgement -->
-        <div class="col-md-6" *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverBy === loggedInUser">
+        <div class="col-md-6" *ngIf="travelExpense.status === 'PENDING' && travelExpense.handoverBy === loggedInUser && travelExpense.handoverTo !== loggedInUser">
           <h5>Received By</h5>
           <span><strong>PENDING (Sent for Acknowledgement)</strong></span>
           <p><strong>Assigned To:</strong> {{travelExpense.handoverTo}}</p>

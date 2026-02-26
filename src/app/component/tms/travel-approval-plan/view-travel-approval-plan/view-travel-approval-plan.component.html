@@ -1,111 +1,112 @@
 <h2>View Travel Approval Plan</h2>
 
 <button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
-  <form [formGroup]="ticketForm" style="display: flex; align-items: center; gap: 12px;" *ngIf="travelApprovalPlan.status === 'PENDING'">
-    <div style="width: 250px;">
-      <app-assign-member
-        controlName="assignedTo"
-        label="Assign member"
-        [multiple]="false">
-      </app-assign-member>
-    </div>
+<form [formGroup]="ticketForm" style="display: flex; align-items: center; gap: 12px;"
+  *ngIf="travelApprovalPlan.status === 'PENDING'">
+  <div style="width: 250px;">
+    <app-assign-member controlName="assignedTo" label="Assign member" [multiple]="false">
+    </app-assign-member>
+  </div>
 
-    <div style="margin-top: -20px">
-      <button type="button" class="btn btn-primary" (click)="change()" [disabled]="isSame()">
-        Update Assignee
-      </button>
-    </div>
-  </form>
+  <div style="margin-top: -20px">
+    <button type="button" class="btn btn-primary" (click)="change()" [disabled]="isSame()">
+      Update Assignee
+    </button>
+  </div>
+</form>
 <div *ngIf="travelApprovalPlan" class="mb-5 border view" id="download">
-    <img src="">
-    <h3 class="">
-      <!-- <app-logo></app-logo> -->
-      <app-logo-view></app-logo-view>
-    </h3>
-    <h4 class="mb-5 text-center text"><u>TRAVEL APPROVAL PLAN DETAILS</u></h4>
-   
-    <div class="">
-      <div class="table-responsive">
-      <table class="container table table-bordered"  style="border: 2px solid; width:100%">
+  <img src="">
+  <h3 class="">
+    <!-- <app-logo></app-logo> -->
+    <app-logo-view></app-logo-view>
+  </h3>
+  <h4 class="mb-5 text-center text"><u>TRAVEL APPROVAL PLAN DETAILS</u></h4>
+
+  <div class="">
+    <div class="table-responsive">
+      <table class="container table table-bordered" style="border: 2px solid; width:100%">
+        <tr>{{travelApprovalPlan.submittedBy}}</tr>
         <thead>
-        <tr>
-          <th>Research Site</th>
-          <th>Mode of Transport</th>
-          <th>Types of Travel</th>
-          <th>Work Plan</th>
-          <th>Additional Note</th>
-          <th>Remarks</th>
-        </tr>
+          <tr>
+            <th>Research Site</th>
+            <th>Mode of Transport</th>
+            <th>Types of Travel</th>
+            <th>Work Plan</th>
+            <th>Additional Note</th>
+            <th>Remarks</th>
+          </tr>
         </thead>
         <tbody class="table-group-divider">
-        <tr>
-          <td>{{ travelApprovalPlan.researchSite }}</td>
-          <td>{{ travelApprovalPlan.modeOfTransport }}</td>
-          <td>{{ travelApprovalPlan.typesOfTravel }}</td>
-          <td>{{ travelApprovalPlan.workPlan }}</td>
-          <td style="word-break: break-all; white-space: normal;">{{ travelApprovalPlan.purpose }}</td>
-          <td>{{ travelApprovalPlan.remarks }}</td>
-        </tr>
+          <tr>
+            <td>{{ travelApprovalPlan.researchSite }}</td>
+            <td>{{ travelApprovalPlan.modeOfTransport }}</td>
+            <td>{{ travelApprovalPlan.typesOfTravel }}</td>
+            <td>{{ travelApprovalPlan.workPlan }}</td>
+            <td style="word-break: break-all; white-space: normal;">{{ travelApprovalPlan.purpose }}</td>
+            <td>{{ travelApprovalPlan.remarks }}</td>
+          </tr>
         </tbody>
       </table>
     </div>
-      <div class="row">
-        <div class="col-md-6">
-          <!-- <p>Research Site: <b>{{travelApprovalPlan.researchSite}}</b></p>
+    <div class="row">
+      <div class="col-md-6">
+        <!-- <p>Research Site: <b>{{travelApprovalPlan.researchSite}}</b></p>
           <p class="mt-2">Mode Of Transport: <b>{{travelApprovalPlan.modeOfTransport}}</b></p>
           <p class="mt-2">Types of travel: <b>{{travelApprovalPlan.typesOfTravel}}</b></p>
           <p class="mt-2">Work Plan: <b>{{travelApprovalPlan.workPlan ? travelApprovalPlan.workPlan : 'N/A'}}</b></p>
           <p class="mt-2">Purpose: <b>{{travelApprovalPlan.purpose}}</b></p>
           <p class="mt-2">Remarks: <b>{{travelApprovalPlan.remarks ? travelApprovalPlan.remarks : 'N/A'}}</b></p> -->
-<!--          <p class="mt-2">Travel Date: <b>{{travelApprovalPlan.travelStartDate}} - {{travelApprovalPlan.travelEndDate}}</b></p>-->
-          <p class="mt-2">Is this in your project/workplan budget?: <b>{{ travelApprovalPlan.inBudget ? 'Yes' : 'No' }}</b></p>
-          <p class="mt-2">Sharing the vehicle with other team members: <b>{{travelApprovalPlan.shared ? 'Yes' : 'No'}}</b></p>
-          <div *ngIf="travelApprovalPlan.shared">
-              <p class="my-2">Other Member Names:</p>
-              <ul>
-                <li *ngFor="let member of travelApprovalPlan.selectedMemberNames">
-                  <b>{{ member }}</b>
-                </li>
-              </ul>
-          </div>
+        <!--          <p class="mt-2">Travel Date: <b>{{travelApprovalPlan.travelStartDate}} - {{travelApprovalPlan.travelEndDate}}</b></p>-->
+        <p class="mt-2">Is this in your project/workplan budget?: <b>{{ travelApprovalPlan.inBudget ? 'Yes' : 'No'
+            }}</b></p>
+        <p class="mt-2">Sharing the vehicle with other team members: <b>{{travelApprovalPlan.shared ? 'Yes' : 'No'}}</b>
+        </p>
+        <div *ngIf="travelApprovalPlan.shared">
+          <p class="my-2">Other Member Names:</p>
+          <ul>
+            <li *ngFor="let member of travelApprovalPlan.selectedMemberNames">
+              <b>{{ member }}</b>
+            </li>
+          </ul>
         </div>
-<!--        <div class="col-md-6">-->
-<!--          <h5>Lodging Request</h5>-->
-<!--          <p class="mt-2">Dates: <b>{{travelApprovalPlan.lodgingStartDate}} - {{travelApprovalPlan.lodgingEndDate}}</b></p>-->
-<!--          <p class="mt-2">Number of Nights/Days: <b>{{travelApprovalPlan.numberOfNightOrDay}}</b></p>-->
-<!--          <h5>Vehicle Request In Field</h5>-->
-<!--          <p class="mt-2">Vehicle: <b>{{travelApprovalPlan.vehicle}}</b></p> -->
-<!--          <p class="mt-2">Dates: <b>{{travelApprovalPlan.vehicleStartDate}} - {{travelApprovalPlan.vehicleEndDate}}</b></p> -->
-<!--          <p class="mt-2">Location: <b>{{travelApprovalPlan.fromLocation}} - {{travelApprovalPlan.toLocation}}</b></p> -->
-<!--        </div>-->
       </div>
-
+      <!--        <div class="col-md-6">-->
+      <!--          <h5>Lodging Request</h5>-->
+      <!--          <p class="mt-2">Dates: <b>{{travelApprovalPlan.lodgingStartDate}} - {{travelApprovalPlan.lodgingEndDate}}</b></p>-->
+      <!--          <p class="mt-2">Number of Nights/Days: <b>{{travelApprovalPlan.numberOfNightOrDay}}</b></p>-->
+      <!--          <h5>Vehicle Request In Field</h5>-->
+      <!--          <p class="mt-2">Vehicle: <b>{{travelApprovalPlan.vehicle}}</b></p> -->
+      <!--          <p class="mt-2">Dates: <b>{{travelApprovalPlan.vehicleStartDate}} - {{travelApprovalPlan.vehicleEndDate}}</b></p> -->
+      <!--          <p class="mt-2">Location: <b>{{travelApprovalPlan.fromLocation}} - {{travelApprovalPlan.toLocation}}</b></p> -->
+      <!--        </div>-->
     </div>
+
+  </div>
   <div class="mt-4" *ngIf="travelApprovalPlan.travel.length > 0">
     <h3>Travel Details</h3>
     <div class="table-responsive">
-      <table class="container table table-bordered"  style="border: 2px solid; width:100%">
+      <table class="container table table-bordered" style="border: 2px solid; width:100%">
         <thead>
-        <tr>
-          <th>Project Name</th>
-          <th>Budget</th>
-          <th>Start Date</th>
-          <th>End Date</th>
-          <th>From Location</th>
-          <th>To Location</th>
-          <th>Preferred Time</th>
-        </tr>
+          <tr>
+            <th>Project Name</th>
+            <th>Budget</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>From Location</th>
+            <th>To Location</th>
+            <th>Preferred Time</th>
+          </tr>
         </thead>
         <tbody class="table-group-divider">
-        <tr *ngFor="let perTravcl of travelApprovalPlan.travel">
-          <td>{{ perTravcl.projectName }}</td>
-          <td>{{ perTravcl.budget }}</td>
-          <td>{{ perTravcl.travelStartDate }}</td>
-          <td>{{ perTravcl.travelEndDate }}</td>
-          <td>{{ perTravcl.fromLocation }}</td>
-          <td>{{ perTravcl.toLocation }}</td>
-          <td>{{ perTravcl.preferredTime }}</td>
-        </tr>
+          <tr *ngFor="let perTravcl of travelApprovalPlan.travel">
+            <td>{{ perTravcl.projectName }}</td>
+            <td>{{ perTravcl.budget }}</td>
+            <td>{{ perTravcl.travelStartDate }}</td>
+            <td>{{ perTravcl.travelEndDate }}</td>
+            <td>{{ perTravcl.fromLocation }}</td>
+            <td>{{ perTravcl.toLocation }}</td>
+            <td>{{ perTravcl.preferredTime }}</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -113,36 +114,38 @@
   <div class="mt-4" *ngIf="travelApprovalPlan.lodgin.length > 0">
     <h3>Lodging</h3>
     <div class="table-responsive">
-      <table class="container table table-bordered"  style="border: 2px solid; width:100%">
+      <table class="container table table-bordered" style="border: 2px solid; width:100%">
         <thead>
-        <tr>
-          <th>Project Name</th>
-          <th>Preferred Hotel</th>
-          <th>Budget</th>
-          <th>Check In Date</th>
-          <th>Check Out Date</th>
-          <th>Location</th>
-          <th>No. of Nights</th>
-          <!-- <th>Start Date</th>
+          <tr>
+            <th>Project Name</th>
+            <th>Preferred Hotel</th>
+            <th>Budget</th>
+            <th>Check In Date</th>
+            <th>Check Out Date</th>
+            <th>Location</th>
+            <th>No. of Nights</th>
+            <th>Details</th>
+            <!-- <th>Start Date</th>
           <th>End Date</th>
           <th>From Location</th>
           <th>To Location</th> -->
-        </tr>
+          </tr>
         </thead>
         <tbody class="table-group-divider">
-        <tr *ngFor="let perLodgein of travelApprovalPlan.lodgin">
-          <td>{{ perLodgein.projectName }}</td>
-          <td>{{ perLodgein.preferredHotel }}</td>
-          <td>{{ perLodgein.budget }}</td>
-          <td>{{ perLodgein.checkInDate }}</td>
-          <td>{{ perLodgein.checkOutDate }}</td>
-          <td>{{ perLodgein.location }}</td>
-          <td>{{ perLodgein.noOfNights }}</td>
-          <!-- <td>{{ perLodgein.lodginStartDate }}</td>
+          <tr *ngFor="let perLodgein of travelApprovalPlan.lodgin">
+            <td>{{ perLodgein.projectName }}</td>
+            <td>{{ perLodgein.preferredHotel }}</td>
+            <td>{{ perLodgein.budget }}</td>
+            <td>{{ perLodgein.checkInDate }}</td>
+            <td>{{ perLodgein.checkOutDate }}</td>
+            <td>{{ perLodgein.location }}</td>
+            <td>{{ perLodgein.noOfNights }}</td>
+            <td>{{ perLodgein.details }}</td>
+            <!-- <td>{{ perLodgein.lodginStartDate }}</td>
           <td>{{ perLodgein.lodginEndDate }}</td>
           <td>{{ perLodgein.fromLocation }}</td>
           <td>{{ perLodgein.toLocation }}</td> -->
-        </tr>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -150,58 +153,63 @@
   <div class="mt-4" *ngIf="travelApprovalPlan.vehicleSection.length > 0">
     <h3>Vehicle</h3>
     <div class="table-responsive">
-      <table class="container table table-bordered"  style="border: 2px solid; width:100%">
+      <table class="container table table-bordered" style="border: 2px solid; width:100%">
         <thead>
-        <tr>
-          <th>Project Name</th>
-          <th>Budget</th>
-          <th>Start Date</th>
-          <th>End Date</th>
-          <th>From Location</th>
-          <th>To Location</th>
-        </tr>
+          <tr>
+            <th>Project Name</th>
+            <th>Budget</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>From Location</th>
+            <th>To Location</th>
+            <th>Details</th>
+          </tr>
         </thead>
         <tbody class="table-group-divider">
-        <tr *ngFor="let perVehicle of travelApprovalPlan.vehicleSection">
-          <td>{{ perVehicle.projectName }}</td>
-          <td>{{ perVehicle.budget }}</td>
-          <td>{{ perVehicle.vehicleStartDate }}</td>
-          <td>{{ perVehicle.vehicleEndDate }}</td>
-          <td>{{ perVehicle.fromLocation }}</td>
-          <td>{{ perVehicle.toLocation }}</td>
-        </tr>
+          <tr *ngFor="let perVehicle of travelApprovalPlan.vehicleSection">
+            <td>{{ perVehicle.projectName }}</td>
+            <td>{{ perVehicle.budget }}</td>
+            <td>{{ perVehicle.vehicleStartDate }}</td>
+            <td>{{ perVehicle.vehicleEndDate }}</td>
+            <td>{{ perVehicle.fromLocation }}</td>
+            <td>{{ perVehicle.toLocation }}</td>
+            <td>{{ perVehicle.details }}</td>
+          </tr>
         </tbody>
       </table>
     </div>
   </div>
-    <div class="container mt-5">
-      <div class="row">
-        <div class="col-md-6">
-          <h5>Submitted By:</h5>
-          <p><strong>Name:</strong> {{travelApprovalPlan.submittedBy}}</p>
-          <p><strong>Signature:</strong>
-            <img [src]="'data:image/png;base64,' + travelApprovalPlan.submittedBySignature" class="user-signature" /><br />
-          </p>
-          <p><strong>Date:</strong> {{travelApprovalPlan.submittedDate}}</p>
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6">
+        <h5>Submitted By:</h5>
+        <p><strong>Name:</strong> {{travelApprovalPlan.submittedBy}}</p>
+        <p><strong>Signature:</strong>
+          <img [src]="'data:image/png;base64,' + travelApprovalPlan.submittedBySignature"
+            class="user-signature" /><br />
+        </p>
+        <p><strong>Date:</strong> {{travelApprovalPlan.submittedDate}}</p>
+      </div>
+      <div class="col-md-6">
+        <div *ngIf="!isRejected(3)">
+          <h5>Approved By:</h5>
+          <div *ngIf="travelApprovalPlan.approvedBy !== 'N/A'; else checkAssigned">
+            <p><strong>Name:</strong> {{travelApprovalPlan.approvedBy}}</p>
+            <p><strong>Signature:</strong>
+              <img [src]="'data:image/png;base64,' + travelApprovalPlan.approvedBySignature"
+                class="user-signature" /><br />
+            </p>
+            <p><strong>Date:</strong> {{travelApprovalPlan.approvedDate}}</p>
+          </div>
         </div>
-        <div class="col-md-6">
-          <div *ngIf="!isRejected(3)">
-            <h5>Approved By:</h5>
-            <div *ngIf="travelApprovalPlan.approvedBy !== 'N/A'; else checkAssigned">
-              <p><strong>Name:</strong> {{travelApprovalPlan.approvedBy}}</p>
-              <p><strong>Signature:</strong>
-                <img [src]="'data:image/png;base64,' + travelApprovalPlan.approvedBySignature" class="user-signature" /><br />
-              </p>
-              <p><strong>Date:</strong>  {{travelApprovalPlan.approvedDate}}</p>
-            </div>
-          </div>
-          <div *ngIf="isRejected(3)">
-            <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelApprovalPlan.approvedBy}}</strong>
-            <p><strong>Remarks: </strong>{{travelApprovalPlan.rejectedRemarks}}</p>
-          </div>
+        <div *ngIf="isRejected(3)">
+          <ng-container
+            *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelApprovalPlan.approvedBy}}</strong>
+          <p><strong>Remarks: </strong>{{travelApprovalPlan.rejectedRemarks}}</p>
         </div>
       </div>
     </div>
+  </div>
 </div>
 
 
@@ -222,5 +230,5 @@
 </ng-template>
 
 <ng-template #rejectedApproval>
-    <span><strong class="text-danger">REJECTED BY: </strong></span>
+  <span><strong class="text-danger">REJECTED BY: </strong></span>
 </ng-template>

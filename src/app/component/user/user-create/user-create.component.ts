@@ -61,6 +61,7 @@ export class UserCreateComponent implements OnInit {
   ];
 
   location: any[] = [];
+  allUsers: UsersDto[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -78,6 +79,7 @@ export class UserCreateComponent implements OnInit {
       department: ['', Validators.required],
       role: ['', Validators.required],
       location: ['', Validators.required],
+      lineManager: [''],
     });
   }
 
@@ -94,6 +96,11 @@ export class UserCreateComponent implements OnInit {
     this.userServices.fetchDropdown().subscribe(
       res => {
         this.location = res;
+      }
+    )
+    this.userServices.fetchAllUsers().subscribe(
+      res => {
+        this.allUsers = res;
       }
     )
     //   this.userServices.getRoles().subscribe({

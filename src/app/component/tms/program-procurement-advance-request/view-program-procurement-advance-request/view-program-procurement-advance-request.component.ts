@@ -21,23 +21,23 @@ import { AssignMemberComponent } from "../../../common/assign-member/assign-memb
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent, AssignMemberComponent],
   templateUrl: './view-program-procurement-advance-request.component.html',
   styleUrl: './view-program-procurement-advance-request.component.css',
-  providers:[ProgramProcurementAdvanceRequestService, UtilService, DialogUtilService]
+  providers: [ProgramProcurementAdvanceRequestService, UtilService, DialogUtilService]
 })
-export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
+export class ViewProgramProcurementAdvanceRequestComponent implements OnInit {
   grandTotal: number = 0;
-  programProcurementAdvanceRequest:  ProgramProcurementAdvanceRequestDto;
+  programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto;
   assigneeForm: FormGroup;
 
   constructor(
     private route: ActivatedRoute,
-    private util: UtilService, 
+    private util: UtilService,
     private router: Router,
     private dialogUtilService: DialogUtilService,
     private programProcurementAdvanceRequestService: ProgramProcurementAdvanceRequestService,
     private amountUtil: AmountUtilService,
     private fb: FormBuilder
-  ){
- this.assigneeForm = this.fb.group({
+  ) {
+    this.assigneeForm = this.fb.group({
       assignedTo: [''],
     });
   }
@@ -49,33 +49,33 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
   }
 
   isSame(): boolean {
-      return this.assigneeForm.get('assignedTo').value === this.programProcurementAdvanceRequest.assignedTeamMember;
-    }
-    change() {  
-      this.util.updateAssignee(
-        this.route.snapshot.paramMap.get('id'),
-        this.assigneeForm.get('assignedTo').value,
-        FeatureConstant.PROGRAM_PROCUREMENT
-      ).subscribe(
-        res => {
-            this.util.toastr(res.message, false);
-            this.fetchAll();
-        }, err => {
-            this.util.toastr(err.error.message, true);
-        }
-      )
-    }
+    return this.assigneeForm.get('assignedTo').value === this.programProcurementAdvanceRequest.assignedTeamMember;
+  }
+  change() {
+    this.util.updateAssignee(
+      this.route.snapshot.paramMap.get('id'),
+      this.assigneeForm.get('assignedTo').value,
+      FeatureConstant.PROGRAM_PROCUREMENT
+    ).subscribe(
+      res => {
+        this.util.toastr(res.message, false);
+        this.fetchAll();
+      }, err => {
+        this.util.toastr(err.error.message, true);
+      }
+    )
+  }
 
   fetchAll() {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.programProcurementAdvanceRequestService.fetchById(Number(idParam)).subscribe(
-      res =>{ 
+      res => {
         this.assigneeForm.get('assignedTo')?.setValue(res.assignedTeamMember);
         this.grandTotal = res.expenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
-        this.programProcurementAdvanceRequest=res;
+        this.programProcurementAdvanceRequest = res;
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
-      },err =>{
-          this.util.toastr(err.error.message, true);
+      }, err => {
+        this.util.toastr(err.error.message, true);
       }
     );
   }
@@ -84,7 +84,7 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
     return StageProgressUtil.showStageDiv(index, this.progressMap);
   }
 
-  isRejected(index):boolean {
+  isRejected(index): boolean {
     return this.progressMap[index].rejected;
   }
 
@@ -97,20 +97,20 @@ export class ViewProgramProcurementAdvanceRequestComponent implements OnInit{
   }
 
   isLoggedInUser(): number {
-      return Number(localStorage.getItem("userId"));
-    }
-  
-    isAssignedUser(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto): boolean {
-      return this.isLoggedInUser() === programProcurementAdvanceRequest.submittedById && this.isLoggedInUser() === programProcurementAdvanceRequest.assignedTeamMember && programProcurementAdvanceRequest.status === 'PENDING';
-    }
-  
-    approveRejectAction(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
-      this.dialogUtilService.accept(programProcurementAdvanceRequest, 'PROGRAM_PROCUREMENT').subscribe(
-        result => {
-          if (result) {
-            this.fetchAll();
-          }
+    return Number(localStorage.getItem("userId"));
+  }
+
+  isAssignedUser(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto): boolean {
+    return this.isLoggedInUser() === programProcurementAdvanceRequest.assignedTeamMember && programProcurementAdvanceRequest.status === 'PENDING';
+  }
+
+  approveRejectAction(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
+    this.dialogUtilService.accept(programProcurementAdvanceRequest, 'PROGRAM_PROCUREMENT').subscribe(
+      result => {
+        if (result) {
+          this.fetchAll();
         }
-      );
-    }
+      }
+    );
+  }
 }

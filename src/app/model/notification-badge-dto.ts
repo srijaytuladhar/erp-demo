@@ -25,4 +25,7 @@ export class NotificationBadgeDto {
     fixedAsset: number;
     assetHandover: number;
 
+    // auto travel status override
+    officeStatus: string;
+
 }
