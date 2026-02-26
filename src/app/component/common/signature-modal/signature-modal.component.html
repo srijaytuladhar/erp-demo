@@ -1,6 +1,7 @@
 <div *ngIf="!isBtnClicked && data.isApproveReject && isProfileValid" class="dialog">
   <section *ngIf="isProfileValid">
-    <h6><b>Please proceed forward by approving or rejecting the requested form.</b></h6><br>
+    <h6><b>Please proceed forward by {{ data.requireAcknowledgement ? 'receiving or declining' : 'approving or
+        rejecting' }} the requested form.</b></h6><br>
 
     <mat-checkbox *ngIf="data.requireAcknowledgement" [formControl]="acknowledgeControl" class="acknowledge-checkbox">
       <div class="acknowledge-text">
@@ -15,8 +16,12 @@
     </mat-checkbox>
 
     <button class="btn btn-success" [disabled]="data.requireAcknowledgement && !acknowledgeControl.value"
-      (click)="toggleApprove(true)">Approve</button>&nbsp;
-    <button class="btn btn-danger ml-4" (click)="toggleApprove(false)">Reject</button>
+      (click)="toggleApprove(true)">
+      {{ data.requireAcknowledgement ? 'Receive' : 'Approve' }}
+    </button>&nbsp;
+    <button class="btn btn-danger ml-4" (click)="toggleApprove(false)">
+      {{ data.requireAcknowledgement ? 'Decline' : 'Reject' }}
+    </button>
   </section>
 </div>
 
