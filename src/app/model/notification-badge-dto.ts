@@ -23,5 +23,6 @@ export class NotificationBadgeDto {
 
     // P&C management
     fixedAsset: number;
+    assetHandover: number;
 
 }

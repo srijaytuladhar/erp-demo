@@ -69,7 +69,7 @@
             <a mat-list-item (click)="route('/home/vendor-profile')"><label class="label-badge">Vendor
                 Profile</label></a>
             <a mat-list-item (click)="route('/home/asset-handover')"><label class="label-badge">Asset Handover
-                Form</label></a>
+                Form <span class="circle-badge" *ngIf="badge.assetHandover">{{badge.assetHandover}}</span></label></a>
             <a mat-list-item (click)="route('/home/fixed-asset')"><label class="label-badge">Fixed Asset
                 Register <span class="circle-badge" *ngIf="badge.fixedAsset">{{badge.fixedAsset}}</span></label></a>
             <a mat-list-item (click)="route('/home/depreciation-scheduling')"><label class="label-badge">Depreciation
