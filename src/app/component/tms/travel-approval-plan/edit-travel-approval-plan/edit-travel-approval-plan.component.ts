@@ -17,7 +17,7 @@ import { DialogUtilService } from '../../../utils/dialog-util.service';
 import { ProjectService } from '../../../../service/project.service';
 import { ProjectDto } from '../../../../model/project-dto';
 import { AssignMemberComponent } from '../../../common/assign-member/assign-member.component';
-import {UsersService} from '../../../../service/users.service';
+import { UsersService } from '../../../../service/users.service';
 
 @Component({
   selector: 'app-edit-travel-approval-plan',
@@ -65,7 +65,7 @@ export class EditTravelApprovalPlanComponent implements OnInit {
     private dialogUtilService: DialogUtilService,
     private projectService: ProjectService,
     private usersService: UsersService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.resendMode = history.state.resendMode ?? false;
@@ -143,7 +143,8 @@ export class EditTravelApprovalPlanComponent implements OnInit {
       checkInDate: [item?.checkInDate ? new Date(item.checkInDate) : null, Validators.required],
       checkOutDate: [item?.checkOutDate ? new Date(item.checkOutDate) : null, Validators.required],
       location: [item?.location || '', Validators.required],
-      noOfNights: [item?.noOfNights || '', Validators.required]
+      noOfNights: [item?.noOfNights || '', Validators.required],
+      details: [item?.details || '']
     });
   }
 
@@ -154,7 +155,8 @@ export class EditTravelApprovalPlanComponent implements OnInit {
       vehicleStartDate: [item?.vehicleStartDate ? new Date(item.vehicleStartDate) : null, Validators.required],
       vehicleEndDate: [item?.vehicleEndDate ? new Date(item.vehicleEndDate) : null, Validators.required],
       fromLocation: [item?.fromLocation || '', Validators.required],
-      toLocation: [item?.toLocation || '', Validators.required]
+      toLocation: [item?.toLocation || '', Validators.required],
+      details: [item?.details || '']
     });
   }
 

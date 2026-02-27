@@ -23,8 +23,8 @@ import { AssignMemberComponent } from "../../../common/assign-member/assign-memb
   styleUrl: './view-local-transport-fare-claim.component.css',
   providers: [LocalTransportFareClaimService, UtilService, DialogUtilService]
 })
-export class ViewLocalTransportFareClaimComponent implements OnInit{
-  localTransportFareClaim:  LocalTransportFareClaimDto;
+export class ViewLocalTransportFareClaimComponent implements OnInit {
+  localTransportFareClaim: LocalTransportFareClaimDto;
   amountInWords: string = '';
   assigneeForm: FormGroup;
 
@@ -37,9 +37,9 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
     private amountUtil: AmountUtilService,
     private fb: FormBuilder
 
-  ){
+  ) {
 
- this.assigneeForm = this.fb.group({
+    this.assigneeForm = this.fb.group({
       assignedTo: [''],
     });
   }
@@ -50,33 +50,33 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
     this.fetchAll();
   }
 
- isSame(): boolean {
-      return this.assigneeForm.get('assignedTo').value === this.localTransportFareClaim.assignedTeamMember;
-    }
-    change() {
-      this.util.updateAssignee(
-        this.route.snapshot.paramMap.get('id'),
-        this.assigneeForm.get('assignedTo').value,
-        FeatureConstant.LOCAL_TRANSPORT
-      ).subscribe(
-        res => {
-            this.util.toastr(res.message, false);
-            this.fetchAll();
-        }, err => {
-            this.util.toastr(err.error.message, true);
-        }
-      )
-    }
+  isSame(): boolean {
+    return this.assigneeForm.get('assignedTo').value === this.localTransportFareClaim.assignedTeamMember;
+  }
+  change() {
+    this.util.updateAssignee(
+      this.route.snapshot.paramMap.get('id'),
+      this.assigneeForm.get('assignedTo').value,
+      FeatureConstant.LOCAL_TRANSPORT
+    ).subscribe(
+      res => {
+        this.util.toastr(res.message, false);
+        this.fetchAll();
+      }, err => {
+        this.util.toastr(err.error.message, true);
+      }
+    )
+  }
   fetchAll() {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.localTransportFareClaimService.fetchById(Number(idParam)).subscribe(
-      res =>{
+      res => {
         this.assigneeForm.get('assignedTo')?.setValue(res.assignedTeamMember);
-        this.localTransportFareClaim=res;
+        this.localTransportFareClaim = res;
         this.localTransportFareClaim.totalAmountInWords = this.amountUtil.amountInWords(Number(this.perTransportGrandTotal), false);
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
-      },err =>{
-          this.util.toastr(err.error.message, true);
+      }, err => {
+        this.util.toastr(err.error.message, true);
       }
     );
   }
@@ -89,16 +89,16 @@ export class ViewLocalTransportFareClaimComponent implements OnInit{
     return StageProgressUtil.showStageDiv(index, this.progressMap);
   }
 
-  isRejected(index):boolean {
+  isRejected(index): boolean {
     return this.progressMap[index].rejected;
   }
 
   isLoggedInUser(): number {
-      return Number(localStorage.getItem("userId"));
+    return Number(localStorage.getItem("userId"));
   }
 
   isAssignedUser(localTransportFareClaim: LocalTransportFareClaimDto): boolean {
-    return this.isLoggedInUser() === localTransportFareClaim.submittedById && this.isLoggedInUser() === localTransportFareClaim.assignedTeamMember && localTransportFareClaim.status === 'PENDING';
+    return this.isLoggedInUser() === localTransportFareClaim.assignedTeamMember && localTransportFareClaim.status === 'PENDING';
   }
 
   get perTransportGrandTotal(): number {

@@ -21,7 +21,7 @@ export class DialogUtilService {
     private fb: FormBuilder,
     private util: UtilService,
     private _http: HttpClient,
-  ) {}
+  ) { }
 
 
   accept(detail: any, featureName: string, options?: { requireAcknowledgement?: boolean }): Observable<boolean> {
@@ -33,49 +33,53 @@ export class DialogUtilService {
       department = detail.department;
     }
     return new Observable<boolean>((observer) => {
-    this.openSignatureDialogWithDepartment(assignMemberForm,'assignedTeamMember', false, detail.stage, true, null, department, options).subscribe(res => {
-      if (!res.isApprove) {
-        const payload = {
-          ...assignMemberForm.value,
-          remarks: res.remarks,
-          stage: detail.stage,
-          action: 'REJECT',
-          id: detail.id
-        };
-        this.acceptReject(payload, featureName).subscribe(
-          res=> {
-            this.util.toastr(res.message ? res.message : 'Rejected successfully', false);
-            observer.next(true); // return false for reject
-            observer.complete();
-          }, err=> {
-            this.util.toastr(err.error.message, true);
-            observer.error(err);
+      this.openSignatureDialogWithDepartment(assignMemberForm, 'assignedTeamMember', false, detail.stage, true, null, department, options).subscribe(res => {
+        if (!res.isApprove) {
+          const payload = {
+            ...assignMemberForm.value,
+            remarks: res.remarks,
+            stage: detail.stage,
+            action: 'REJECT',
+            id: detail.id
+          };
+          this.acceptReject(payload, featureName).subscribe(
+            res => {
+              this.util.toastr(res.message ? res.message : 'Rejected successfully', false);
+              observer.next(true); // return false for reject
+              observer.complete();
+            }, err => {
+              this.util.toastr(err.error.message, true);
+              observer.error(err);
+            }
+          )
+        }
+        if (res.isApprove && res.selectedSignature) {
+          const payload: any = {
+            ...assignMemberForm.value,
+            stage: detail.stage,
+            action: 'APPROVE',
+            id: detail.id
+          };
+          // Include acknowledgement declaration when required
+          if (options?.requireAcknowledgement && res.acknowledge) {
+            payload.declaration = 'I hereby acknowledge that I have received the above-mentioned assets. I understand that this asset belongs to Sambhav (Possible) and will be used for official purposes only.';
           }
-        )
-      }
-      if (res.isApprove && res.selectedSignature) {
-        const payload = {
-          ...assignMemberForm.value,
-          stage: detail.stage,
-          action: 'APPROVE',
-          id: detail.id
-        };
-        this.acceptReject(payload, featureName).subscribe(
-          res=> {
-            this.util.toastr(res.message ? res.message : 'Approved successfully', false);
-            observer.next(true); // return false for reject
-            observer.complete();
-          }, err=> {
-            this.util.toastr(err.error.message, true);
-            observer.error(err);
-          }
-        )
-      }
+          this.acceptReject(payload, featureName).subscribe(
+            res => {
+              this.util.toastr(res.message ? res.message : 'Approved successfully', false);
+              observer.next(true); // return false for reject
+              observer.complete();
+            }, err => {
+              this.util.toastr(err.error.message, true);
+              observer.error(err);
+            }
+          )
+        }
+      });
     });
-  });
   }
 
-   openSignatureDialogWithDepartment(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean, hideAssignStep: boolean = false, department: string[],  options?: { requireAcknowledgement?: boolean }): Observable<any> {
+  openSignatureDialogWithDepartment(formGroup: FormGroup, controlName: string, multiple: boolean, stage: string, isApproveReject: boolean, hideAssignStep: boolean = false, department: string[], options?: { requireAcknowledgement?: boolean }): Observable<any> {
     const dialogRef = this.dialog.open(SignatureModalComponent, {
       width: '500px',
       scrollStrategy: this.overlay.scrollStrategies.noop(),
@@ -113,41 +117,41 @@ export class DialogUtilService {
 
   openDeleteDialog(id: number, featureName: string): Observable<boolean> {
     return new Observable<boolean>((observer) => {
-    const dialogRef = this.dialog.open(DialogComponent, {
-      data: {
-        title: 'Confirm',
-        message: 'Do you want to delete this request?'
-      }
-    });
+      const dialogRef = this.dialog.open(DialogComponent, {
+        data: {
+          title: 'Confirm',
+          message: 'Do you want to delete this request?'
+        }
+      });
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === true) {
-        const payload = {
-          action: 'DELETE',
-          id: id
-        };
-        this.acceptReject(payload, featureName).subscribe(
-          res => {
-            this.util.toastr("Request deleted successfully", false);
-            observer.next(true);
-            observer.complete();
-          },
-          err => {
-            this.util.toastr("Error", true);
-            observer.error(err);
-          }
-      );
-      }
-    });
-  })
+      dialogRef.afterClosed().subscribe(result => {
+        if (result === true) {
+          const payload = {
+            action: 'DELETE',
+            id: id
+          };
+          this.acceptReject(payload, featureName).subscribe(
+            res => {
+              this.util.toastr("Request deleted successfully", false);
+              observer.next(true);
+              observer.complete();
+            },
+            err => {
+              this.util.toastr("Error", true);
+              observer.error(err);
+            }
+          );
+        }
+      });
+    })
   }
 
-  acceptReject(payload: any, feature: string){
+  acceptReject(payload: any, feature: string) {
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + localStorage.getItem('token'),
       'Feature': feature
     });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'action/initiate', payload, {headers: headers});
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'action/initiate', payload, { headers: headers });
   }
 }

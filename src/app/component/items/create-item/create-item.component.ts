@@ -6,52 +6,59 @@ import { ItemsDto } from '../../../model/item-dto';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { UtilService } from '../../../service/util.service';
-import {MatSelectModule} from '@angular/material/select';
-import {MatInputModule} from '@angular/material/input';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatButtonModule} from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
 import { CategoryDto } from '../../../model/category-dto';
 import { CategoryService } from '../../../service/category.service';
 
 @Component({
   selector: 'app-create-item',
-  imports: [CommonModule,FormsModule,HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule,MatButtonModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   templateUrl: './create-item.component.html',
   styleUrl: './create-item.component.css',
-  providers:[ItemsService, UtilService,CategoryService]
+  providers: [ItemsService, UtilService, CategoryService]
 
 })
 export class CreateItemComponent {
 
-  itemForm:FormGroup;
-  categories:CategoryDto[]=[];
+  itemForm: FormGroup;
+  categories: CategoryDto[] = [];
 
   constructor(
-      private fb: FormBuilder,
-      private router:Router,
-      private itemsServices:ItemsService,
-      private util: UtilService,
-      private categoryService:CategoryService
-    )
-      {
-      this.itemForm = this.fb.group({
+    private fb: FormBuilder,
+    private router: Router,
+    private itemsServices: ItemsService,
+    private util: UtilService,
+    private categoryService: CategoryService
+  ) {
+    this.itemForm = this.fb.group({
       serialNo: ['', null],
       vendor: ['', Validators.required],
       research: ['', Validators.required],
       category: ['', Validators.required],
       name: ['', Validators.required],
       stock: ['', [Validators.required, Validators.min(1)]],
-      unit: ['', [Validators.required]]
-      });
+      unit: ['', [Validators.required]],
+      expiryDate: ['']
+    });
     this.loadCategories();
   }
 
-  loadCategories(){
+  get isMedicalSupplies(): boolean {
+    const selectedCategoryId = this.itemForm.get('category')?.value;
+    if (!selectedCategoryId || !this.categories.length) return false;
+    const cat = this.categories.find(c => c.id === selectedCategoryId);
+    return cat?.categoryName?.toLowerCase() === 'medical supplies';
+  }
+
+  loadCategories() {
     this.categoryService.fetchAllActiveCategory().subscribe({
-      next:(data)=>{
-        this.categories=data;
+      next: (data) => {
+        this.categories = data;
       },
-      error:(err)=>{
+      error: (err) => {
         console.error('Error fetching categories', err);
       }
     });
@@ -61,20 +68,20 @@ export class CreateItemComponent {
     this.router.navigate(['/home/items']);
   }
 
-  saveItem(){
-    if(this.itemForm.valid){
-      const newItem:ItemsDto=this.itemForm.value;
+  saveItem() {
+    if (this.itemForm.valid) {
+      const newItem: ItemsDto = this.itemForm.value;
       this.itemsServices.createItem(newItem).subscribe(
-        res=> {
+        res => {
           this.util.toastr(res.message, false);
           this.itemForm.reset();
           this.goBack();
-        }, err=> {
+        }, err => {
           this.util.toastr(err.error.message, true);
         }
       )
     }
-    else{
+    else {
       this.util.toastr('Please fill out all fields', true);
     }
   }

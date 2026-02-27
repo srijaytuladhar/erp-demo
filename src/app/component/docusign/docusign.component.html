@@ -17,6 +17,7 @@
         <th scope="col">Sent To</th>
         <th scope="col">Status</th>
         <th scope="col">Created Date</th>
+        <th scope="col">Created By</th>
       </tr>
     </thead>
     <tbody class="table-group-divider">
@@ -46,6 +47,7 @@
         <td>{{docusign.email}}</td>
         <td><span class="badge {{docusign.status === 'COMPLETED' ? 'bg-success' : docusign.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{docusign.status}}</span></td>
         <td>{{docusign.createdDate}}</td>
+        <td>{{loginUserEmail}}</td>
       </tr>
     </ng-container>
     </tbody>

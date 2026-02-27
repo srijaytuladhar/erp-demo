@@ -1,5 +1,5 @@
 .outofstock {
-    padding: 5px; 
+    padding: 5px;
     font-size: 12px;
     font-weight: bold;
 }
@@ -8,3 +8,7 @@
     background-color: #4caf50; /* Green background */
     color: red; /* White text color */
   }
+
+.mat-mdc-icon-button {
+  padding: 0 !important;
+}

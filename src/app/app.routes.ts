@@ -41,6 +41,7 @@ import { AdminProjectComponent } from './component/admin/admin-project/admin-pro
 import { AdminCategoryComponent } from './component/admin/admin-category/admin-category.component';
 import { CreateProjectComponent } from './component/admin/admin-project/create-project/create-project.component';
 import { CreateCategoryComponent } from './component/admin/admin-category/create-category/create-category.component';
+import { EditCategoryComponent } from './component/admin/admin-category/edit-category/edit-category.component';
 import { TicketManagementComponent } from './component/ticket-management/ticket-management.component';
 import { ViewTicketsComponent } from './component/ticket-management/view-tickets/view-tickets.component';
 import { DocusignComponent } from './component/docusign/docusign.component';
@@ -78,6 +79,9 @@ import {
 import {
   ViewFixedAssetRegisterFormComponent
 } from './component/tranche-ii/fixed-asset-register/view-fixed-asset-register-form/view-fixed-asset-register-form.component';
+import {
+  EditFixedAssetRegisterFormComponent
+} from './component/tranche-ii/fixed-asset-register/edit-fixed-asset-register-form/edit-fixed-asset-register-form.component';
 import { EditStoreRequisitionComponent } from './component/store-requisition/edit-store-requisition/edit-store-requisition.component';
 import {
   EditVendorProfileFormComponent
@@ -124,6 +128,7 @@ export const routes: Routes = [
       { path: 'projects', component: AdminProjectComponent },
       { path: 'projects/create', component: CreateProjectComponent },
       { path: 'categories/create', component: CreateCategoryComponent },
+      { path: 'categories/edit/:id', component: EditCategoryComponent },
       { path: 'categories', component: AdminCategoryComponent },
 
       // for IMS
@@ -205,6 +210,7 @@ export const routes: Routes = [
       { path: 'fixed-asset', component: FixedAssetRegisterComponent },
       { path: 'fixed-asset/create', component: CreateFixedAssetRegisterFormComponent },
       { path: 'fixed-asset/view/:id', component: ViewFixedAssetRegisterFormComponent },
+      { path: 'fixed-asset/edit/:id', component: EditFixedAssetRegisterFormComponent },
 
       { path: 'depreciation-scheduling', component: DepreciationSchedulingComponent },
       { path: 'depreciation-scheduling/create', component: CreateDepreciationSchedulingComponent },

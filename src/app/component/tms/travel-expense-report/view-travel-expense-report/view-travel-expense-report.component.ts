@@ -20,23 +20,23 @@ import { AssignMemberComponent } from "../../../common/assign-member/assign-memb
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, FontAwesomeModule, PdfDownloadComponent, MatButtonModule, LogoViewComponent, AssignMemberComponent],
   templateUrl: './view-travel-expense-report.component.html',
   styleUrl: './view-travel-expense-report.component.css',
-   providers:[TravelExpenseReportService, UtilService, DialogUtilService]
+  providers: [TravelExpenseReportService, UtilService, DialogUtilService]
 })
 export class ViewTravelExpenseReportComponent {
   travelExpense: TravelExpenseDto;
-    assigneeForm: FormGroup;
+  assigneeForm: FormGroup;
 
   constructor(
     private route: ActivatedRoute,
-    private util:UtilService, 
-    private router:Router,
+    private util: UtilService,
+    private router: Router,
     private dialogUtilService: DialogUtilService,
-    private travelExpenseReportService:TravelExpenseReportService,
+    private travelExpenseReportService: TravelExpenseReportService,
     private fb: FormBuilder
 
-  ){
+  ) {
 
- this.assigneeForm = this.fb.group({
+    this.assigneeForm = this.fb.group({
       assignedTo: [''],
     });
   }
@@ -48,31 +48,31 @@ export class ViewTravelExpenseReportComponent {
   }
 
   isSame(): boolean {
-        return this.assigneeForm.get('assignedTo').value === this.travelExpense.assignedTeamMember;
+    return this.assigneeForm.get('assignedTo').value === this.travelExpense.assignedTeamMember;
+  }
+  change() {
+    this.util.updateAssignee(
+      this.route.snapshot.paramMap.get('id'),
+      this.assigneeForm.get('assignedTo').value,
+      FeatureConstant.TRAVEL_EXPENSE
+    ).subscribe(
+      res => {
+        this.util.toastr(res.message, false);
+        this.fetchAll();
+      }, err => {
+        this.util.toastr(err.error.message, true);
       }
-      change() {  
-        this.util.updateAssignee(
-          this.route.snapshot.paramMap.get('id'),
-          this.assigneeForm.get('assignedTo').value,
-          FeatureConstant.TRAVEL_EXPENSE
-        ).subscribe(
-          res => {
-              this.util.toastr(res.message, false);
-              this.fetchAll();
-          }, err => {
-              this.util.toastr(err.error.message, true);
-          }
-        )
-      }
+    )
+  }
   fetchAll() {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.travelExpenseReportService.fetchById(Number(idParam)).subscribe(
-      res =>{
+      res => {
         this.assigneeForm.get('assignedTo')?.setValue(res.assignedTeamMember);
-        this.travelExpense=res;
+        this.travelExpense = res;
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
-      },err =>{
-          this.util.toastr(err.error.message, true);
+      }, err => {
+        this.util.toastr(err.error.message, true);
       }
     );
   }
@@ -85,7 +85,7 @@ export class ViewTravelExpenseReportComponent {
     return StageProgressUtil.showStageDiv(index, this.progressMap);
   }
 
-  isRejected(index):boolean {
+  isRejected(index): boolean {
     return this.progressMap[index].rejected;
   }
 
@@ -94,7 +94,7 @@ export class ViewTravelExpenseReportComponent {
   }
 
   isAssignedUser(travelExpense: TravelExpenseDto): boolean {
-    return this.isLoggedInUser() === travelExpense.submittedById && this.isLoggedInUser() === travelExpense.assignedTeamMember && travelExpense.status === 'PENDING';
+    return this.isLoggedInUser() === travelExpense.assignedTeamMember && travelExpense.status === 'PENDING';
   }
 
   approveRejectAction(travelExpense: TravelExpenseDto) {
@@ -133,7 +133,7 @@ export class ViewTravelExpenseReportComponent {
   }
 
   get travelExpenseGrandtotal(): number {
-    return this.accommodationGrandTotal + this.perDiemTotal + this.transportationTotal + this.otherExpenseTotal; 
+    return this.accommodationGrandTotal + this.perDiemTotal + this.transportationTotal + this.otherExpenseTotal;
   }
 
   get surplusDeficit(): number {

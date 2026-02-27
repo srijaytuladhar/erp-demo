@@ -64,6 +64,15 @@
     </mat-form-field><br>
 
     <mat-form-field>
+      <mat-label>Line Manager</mat-label>
+      <mat-select formControlName="lineManager">
+        <mat-option *ngFor="let user of allUsers" [value]="user.fullName">
+          {{ user.fullName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field><br>
+
+    <mat-form-field>
       <mat-label>Roles</mat-label>
       <mat-select formControlName="role">
         <mat-option *ngFor="let role of roles" [value]="role.id">

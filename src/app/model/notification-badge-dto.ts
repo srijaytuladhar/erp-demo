@@ -21,5 +21,11 @@ export class NotificationBadgeDto {
     // payment automation
     paymentApproved: number;
 
+    // P&C management
+    fixedAsset: number;
+    assetHandover: number;
+
+    // auto travel status override
+    officeStatus: string;
 
 }

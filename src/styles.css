@@ -1,24 +1,46 @@
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
 * {
   overflow-wrap: break-word;
 }
 
 .view {
-    width: 210mm;
-    /* min-height: 1754px; */
-    /* padding: 5em 1.5em 0 7em; */
-    font-size: 0.75em;
-    padding-left: 15mm
+  width: 210mm;
+  /* min-height: 1754px; */
+  /* padding: 5em 1.5em 0 7em; */
+  font-size: 0.75em;
+  padding-left: 15mm
 }
 
 .rhs {
   text-align: right;
 }
 
+
 .wrap-text {
-  word-break: break-all; 
+  word-break: break-all;
   white-space: normal;
+}
+
+/* PDF Page Break Rules */
+tr {
+  page-break-inside: avoid;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tfoot {
+  display: table-footer-group;
 }

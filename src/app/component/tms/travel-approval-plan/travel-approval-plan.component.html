@@ -5,84 +5,98 @@
 <h4 class="mt-4">List of Travel Approval Requests</h4>
 
 <div *ngIf="travelApprovalPlanList.length > 0">
-    <table class="table">
-      <thead>
-        <tr>
-          <th scope="col">Action</th>
-          <th scope="col">ID</th>
-          <th scope="col">Stage</th>
-          <th scope="col">Status</th>
-          <th scope="col">Research Site</th>
-          <th scope="col">Mode of transport</th>
-          <th scope="col">Type of Travel</th>
-<!--          <th scope="col">Travel Start Date</th>-->
-<!--          <th scope="col">Travel End Date</th>-->
-<!--          <th scope="col">Lodging Start Date</th>-->
-<!--          <th scope="col">Lodging End Date</th>-->
-          <!-- <th scope="col">Vehicle Start Date</th> -->
-          <!-- <th scope="col">Vehicle End Date</th> -->
-<!--          <th scope="col">From Location</th>-->
-<!--          <th scope="col">To Location</th>-->
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
-        <tr *ngFor="let travelApprovalPlan of travelApprovalPlanList" (click)="routeToView(travelApprovalPlan.id)">
-          <td (click)="$event.stopPropagation()">
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(travelApprovalPlan)">
-              <mat-icon>more_vert</mat-icon>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Action</th>
+        <th scope="col">ID</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Status</th>
+        <th scope="col">Research Site</th>
+        <th scope="col">Mode of transport</th>
+        <th scope="col">Projects</th>
+        <th scope="col">Requester</th>
+        <!--          <th scope="col">Travel Start Date</th>-->
+        <!--          <th scope="col">Travel End Date</th>-->
+        <!--          <th scope="col">Lodging Start Date</th>-->
+        <!--          <th scope="col">Lodging End Date</th>-->
+        <!-- <th scope="col">Vehicle Start Date</th> -->
+        <!-- <th scope="col">Vehicle End Date</th> -->
+        <!--          <th scope="col">From Location</th>-->
+        <!--          <th scope="col">To Location</th>-->
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+      <tr *ngFor="let travelApprovalPlan of travelApprovalPlanList" (click)="routeToView(travelApprovalPlan.id)">
+        <td (click)="$event.stopPropagation()">
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+            matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(travelApprovalPlan)">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+            *ngIf="!isAssigned(travelApprovalPlan)">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="routeToView(travelApprovalPlan.id)">
+              <mat-icon>visibility</mat-icon>
+              <span>View</span>
             </button>
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(travelApprovalPlan)">
-              <mat-icon>more_vert</mat-icon>
+            <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(travelApprovalPlan)"
+              *ngIf="isLoggedInUser() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING'">
+              <mat-icon>check_circle</mat-icon>
+              <span>Approve / Reject</span>
             </button>
-            <mat-menu #menu="matMenu">
-              <button mat-menu-item (click)="routeToView(travelApprovalPlan.id)">
-                <mat-icon>visibility</mat-icon>
-                <span>View</span>
-              </button>
-              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(travelApprovalPlan)" *ngIf="isLoggedInUser() === travelApprovalPlan.assignedTeamMember && travelApprovalPlan.status === 'PENDING'">
-                <mat-icon>check_circle</mat-icon>
-                <span>Approve / Reject</span>
-              </button>
-              <button mat-menu-item (click)="routeToEdit(travelApprovalPlan.id)" *ngIf="isAbleToEdit(travelApprovalPlan)">
-                <mat-icon>edit</mat-icon>
-                <span>Edit</span>
-              </button>
-              <button mat-menu-item (click)="openExtendPopup(travelApprovalPlan)" *ngIf="isAbleToExtend(travelApprovalPlan)">
-                <mat-icon>open_in_new</mat-icon>
-                <span>Extend</span>
-              </button>
+            <button mat-menu-item (click)="routeToEdit(travelApprovalPlan.id)" *ngIf="isAbleToEdit(travelApprovalPlan)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
+            <button mat-menu-item (click)="openExtendPopup(travelApprovalPlan)"
+              *ngIf="isAbleToExtend(travelApprovalPlan)">
+              <mat-icon>open_in_new</mat-icon>
+              <span>Extend</span>
+            </button>
 
-              <button mat-menu-item *ngIf="rejectStatus(travelApprovalPlan)" (click)="resendAction(travelApprovalPlan.id)">
-                <mat-icon class="rotate">autorenew</mat-icon>
-                <span>Resend</span>
-              </button>
-              <button mat-menu-item *ngIf="isLoggedInUser() === travelApprovalPlan.submittedById" (click)="deleteAction(travelApprovalPlan.id)">
-                <mat-icon>delete</mat-icon>
-                <span>Delete</span>
-              </button>
-            </mat-menu>
-          </td>
-          <td>{{travelApprovalPlan.id}}</td>
-          <td><label class="badge bg-light text-dark">{{travelApprovalPlan.stage}}</label></td>
-          <td><span class="badge {{travelApprovalPlan.status === 'APPROVED' ? 'bg-success' : travelApprovalPlan.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{travelApprovalPlan.status}}</span></td>
-          <td>{{travelApprovalPlan.researchSite}}</td>
-          <td>{{travelApprovalPlan.modeOfTransport}}</td>
-          <td>{{travelApprovalPlan.typesOfTravel}}</td>
-<!--          <td>{{travelApprovalPlan.travelStartDate | date: 'yyyy-MM-dd'}}</td>-->
-<!--          <td>{{travelApprovalPlan.travelEndDate | date: 'yyyy-MM-dd'}}</td>-->
-<!--          <td>{{travelApprovalPlan.lodgingStartDate | date: 'yyyy-MM-dd'}}</td>-->
-<!--          <td>{{travelApprovalPlan.lodgingEndDate | date: 'yyyy-MM-dd'}}</td>-->
-          <!-- <td>{{travelApprovalPlan.vehicleStartDate | date: 'yyyy-MM-dd'}}</td> -->
-          <!-- <td>{{travelApprovalPlan.vehicleEndDate | date: 'yyyy-MM-dd'}}</td> -->
-<!--          <td>{{travelApprovalPlan.fromLocation}}</td>-->
-<!--          <td>{{travelApprovalPlan.toLocation}}</td>-->
-        </tr>
-      </tbody>
-    </table>
+            <button mat-menu-item *ngIf="rejectStatus(travelApprovalPlan)"
+              (click)="resendAction(travelApprovalPlan.id)">
+              <mat-icon class="rotate">autorenew</mat-icon>
+              <span>Resend</span>
+            </button>
+            <button mat-menu-item *ngIf="isLoggedInUser() === travelApprovalPlan.submittedById"
+              (click)="deleteAction(travelApprovalPlan.id)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </td>
+        <td>{{travelApprovalPlan.id}}</td>
+        <td><label class="badge bg-light text-dark">{{travelApprovalPlan.stage}}</label></td>
+        <td><span
+            class="badge {{travelApprovalPlan.status === 'APPROVED' ? 'bg-success' : travelApprovalPlan.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{travelApprovalPlan.status}}</span>
+        </td>
+        <td>{{travelApprovalPlan.researchSite}}</td>
+        <td>{{travelApprovalPlan.modeOfTransport}}</td>
+        <td>
+          <span *ngFor="let t of travelApprovalPlan.travel; let last = last">
+            {{ t.projectName }}<span *ngIf="!last">, </span>
+          </span>
+        </td>
+        <td>{{travelApprovalPlan.submittedBy}}</td>
+        <!--          <td>{{travelApprovalPlan.travelStartDate | date: 'yyyy-MM-dd'}}</td>-->
+        <!--          <td>{{travelApprovalPlan.travelEndDate | date: 'yyyy-MM-dd'}}</td>-->
+        <!--          <td>{{travelApprovalPlan.lodgingStartDate | date: 'yyyy-MM-dd'}}</td>-->
+        <!--          <td>{{travelApprovalPlan.lodgingEndDate | date: 'yyyy-MM-dd'}}</td>-->
+        <!-- <td>{{travelApprovalPlan.vehicleStartDate | date: 'yyyy-MM-dd'}}</td> -->
+        <!-- <td>{{travelApprovalPlan.vehicleEndDate | date: 'yyyy-MM-dd'}}</td> -->
+        <!--          <td>{{travelApprovalPlan.fromLocation}}</td>-->
+        <!--          <td>{{travelApprovalPlan.toLocation}}</td>-->
+      </tr>
+    </tbody>
+  </table>
 </div>
 
 <mat-card appearance="outlined" *ngIf="travelApprovalPlanList.length == 0" class="mt-4">
-    <mat-card-content>No Data Found</mat-card-content>
+  <mat-card-content>No Data Found</mat-card-content>
 </mat-card>
 <div class="overlay" *ngIf="isExtendPopupOpen" (click)="closeExtendPopup($event)">
   <div class="popup" (click)="$event.stopPropagation()">
@@ -90,7 +104,8 @@
     <p>Please provide a reason for the extension:</p>
     <textarea [(ngModel)]="extendReason" rows="4" cols="50" placeholder="Enter reason..." required></textarea>
     <div style="margin-top: 16px; gap: 1rem; display: flex; justify-content: center">
-      <button class="btn btn-success" [disabled]="!extendReason || extendReason.trim() === ''" (click)="confirmExtend()">Yes</button>
+      <button class="btn btn-success" [disabled]="!extendReason || extendReason.trim() === ''"
+        (click)="confirmExtend()">Yes</button>
       <button class="btn btn-secondary" (click)="closeExtendPopup()">Cancel</button>
     </div>
   </div>

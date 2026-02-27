@@ -22,22 +22,22 @@ import { AssignMemberComponent } from "../../../common/assign-member/assign-memb
   styleUrl: './view-event-report.component.css',
   providers: [EventReportService, UtilService, DialogUtilService]
 })
-export class ViewEventReportComponent implements OnInit{
+export class ViewEventReportComponent implements OnInit {
 
-  eventReport:  EventReportDto;
+  eventReport: EventReportDto;
   assigneeForm: FormGroup;
 
   constructor(
     private route: ActivatedRoute,
-    private util: UtilService, 
+    private util: UtilService,
     private router: Router,
     private dialogUtilService: DialogUtilService,
     private eventReportService: EventReportService,
     private fb: FormBuilder
 
-  ){
+  ) {
 
- this.assigneeForm = this.fb.group({
+    this.assigneeForm = this.fb.group({
       assignedTo: [''],
     });
   }
@@ -50,31 +50,31 @@ export class ViewEventReportComponent implements OnInit{
 
 
   isSame(): boolean {
-      return this.assigneeForm.get('assignedTo').value === this.eventReport.assignedTeamMember;
-    }
-    change() {  
-      this.util.updateAssignee(
-        this.route.snapshot.paramMap.get('id'),
-        this.assigneeForm.get('assignedTo').value,
-        FeatureConstant.EVENT_REPORT
-      ).subscribe(
-        res => {
-            this.util.toastr(res.message, false);
-            this.fetchAll();
-        }, err => {
-            this.util.toastr(err.error.message, true);
-        }
-      )
-    }
+    return this.assigneeForm.get('assignedTo').value === this.eventReport.assignedTeamMember;
+  }
+  change() {
+    this.util.updateAssignee(
+      this.route.snapshot.paramMap.get('id'),
+      this.assigneeForm.get('assignedTo').value,
+      FeatureConstant.EVENT_REPORT
+    ).subscribe(
+      res => {
+        this.util.toastr(res.message, false);
+        this.fetchAll();
+      }, err => {
+        this.util.toastr(err.error.message, true);
+      }
+    )
+  }
   fetchAll() {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.eventReportService.fetchById(Number(idParam)).subscribe(
-      res =>{
-        this.eventReport=res;   
+      res => {
+        this.eventReport = res;
         this.assigneeForm.get('assignedTo')?.setValue(res.assignedTeamMember);
         this.progressMap = StageProgressUtil.progessUpdate(res.stage, res.status, this.progressMap);
-      },err =>{
-          this.util.toastr(err.error.message, true);
+      }, err => {
+        this.util.toastr(err.error.message, true);
       }
     );
   }
@@ -82,12 +82,12 @@ export class ViewEventReportComponent implements OnInit{
   goBack() {
     this.router.navigate(['/home/event-report']);
   }
-  
+
   showStageDiv(index): boolean {
     return StageProgressUtil.showStageDiv(index, this.progressMap);
   }
 
-  isRejected(index):boolean {
+  isRejected(index): boolean {
     return this.progressMap[index].rejected;
   }
 
@@ -96,7 +96,7 @@ export class ViewEventReportComponent implements OnInit{
   }
 
   isAssignedUser(eventReport: EventReportDto): boolean {
-    return this.isLoggedInUser() === eventReport.submittedById && this.isLoggedInUser() === eventReport.assignedTeamMember && eventReport.status === 'PENDING';
+    return this.isLoggedInUser() === eventReport.assignedTeamMember && eventReport.status === 'PENDING';
   }
 
   approveRejectAction(eventReport: EventReportDto) {

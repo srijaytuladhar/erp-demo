@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import { Component, Input } from '@angular/core';
 import {
   AbstractControl,
   FormArray,
@@ -29,20 +29,20 @@ import { MatDialog } from '@angular/material/dialog';
 import { Overlay } from '@angular/cdk/overlay';
 import { UserProfileService } from '../../../../service/user-profile.service';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
-import {MatCheckbox} from '@angular/material/checkbox';
-import {ProjectsComponent} from '../../../common/projects/projects.component';
-import {MatIcon, MatIconModule} from '@angular/material/icon';
-import {ProjectDto} from '../../../../model/project-dto';
-import {ProjectService} from '../../../../service/project.service';
+import { MatCheckbox } from '@angular/material/checkbox';
+import { ProjectsComponent } from '../../../common/projects/projects.component';
+import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { ProjectDto } from '../../../../model/project-dto';
+import { ProjectService } from '../../../../service/project.service';
 import { Subscription } from 'rxjs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-request-travel-approval-plan',
-  imports: [MatIconModule, MatTooltipModule, AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule,  MatIcon],
+  imports: [MatIconModule, MatTooltipModule, AssignMemberComponent, CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIcon],
   templateUrl: './request-travel-approval-plan.component.html',
   styleUrl: './request-travel-approval-plan.component.css',
-  providers:[provideNativeDateAdapter(), ProjectService, TravelApprovalPlanService, UtilService, UserProfileService, DialogUtilService]
+  providers: [provideNativeDateAdapter(), ProjectService, TravelApprovalPlanService, UtilService, UserProfileService, DialogUtilService]
 })
 export class RequestTravelApprovalPlanComponent {
   travelApprovalPlanForm: FormGroup;
@@ -50,18 +50,18 @@ export class RequestTravelApprovalPlanComponent {
 
   private formChangesSubscription!: Subscription;
   private readonly STORAGE_KEY = 'travelApprovalPlanDraft';
-  
+
   @Input() multiple: boolean = false;
   constructor(
     private fb: FormBuilder,
     private util: UtilService,
-    private router:Router,
+    private router: Router,
     private dialog: MatDialog,
     private overlay: Overlay,
     private dialogUtilService: DialogUtilService,
-    private travelApprovalPlanService:TravelApprovalPlanService,
+    private travelApprovalPlanService: TravelApprovalPlanService,
     private projectService: ProjectService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.travelApprovalPlanForm = this.fb.group({
@@ -74,7 +74,7 @@ export class RequestTravelApprovalPlanComponent {
       inBudget: [null, Validators.required],
       shared: [null, Validators.required],
       selectedMember: [null],
-      sharedVehicleMembers:[null],
+      sharedVehicleMembers: [null],
       // travelStartDate:[null, Validators.required],
       // travelEndDate:[null, Validators.required],
       // lodgingStartDate:[null, Validators.required],
@@ -88,7 +88,7 @@ export class RequestTravelApprovalPlanComponent {
       travel: this.fb.array([]),
       lodgin: this.fb.array([]),
       vehicleSection: this.fb.array([]),
-      assignedTeamMember:[null],
+      assignedTeamMember: [null],
       remarks: ['', null]
     }, { validators: this.dateRangeValidator });
 
@@ -100,36 +100,36 @@ export class RequestTravelApprovalPlanComponent {
       }
     );
 
-     const savedDraft = localStorage.getItem(this.STORAGE_KEY);
-  if (savedDraft) {
-    try {
-      const draft = JSON.parse(savedDraft);
+    const savedDraft = localStorage.getItem(this.STORAGE_KEY);
+    if (savedDraft) {
+      try {
+        const draft = JSON.parse(savedDraft);
 
-      // Recreate FormArray items before patching
-      if (draft.travel?.length) {
-        draft.travel.forEach(() => this.addTravel());
-      }
-      if (draft.lodgin?.length) {
-        draft.lodgin.forEach(() => this.addLodgin());
-      }
-      if (draft.vehicleSection?.length) {
-        draft.vehicleSection.forEach(() => this.addVehicleSection());
-      }
+        // Recreate FormArray items before patching
+        if (draft.travel?.length) {
+          draft.travel.forEach(() => this.addTravel());
+        }
+        if (draft.lodgin?.length) {
+          draft.lodgin.forEach(() => this.addLodgin());
+        }
+        if (draft.vehicleSection?.length) {
+          draft.vehicleSection.forEach(() => this.addVehicleSection());
+        }
 
-      // Now patch
-      this.travelApprovalPlanForm.patchValue(draft);
-      if (this.checkIfFormHasData()) {
-        this.util.toastr('Draft loaded for Travel Approval Plan!', false);
+        // Now patch
+        this.travelApprovalPlanForm.patchValue(draft);
+        if (this.checkIfFormHasData()) {
+          this.util.toastr('Draft loaded for Travel Approval Plan!', false);
+        }
+      } catch (e) {
+        console.warn('Invalid draft data:', e);
       }
-    } catch (e) {
-      console.warn('Invalid draft data:', e);
     }
-  }
 
-  // Watch form changes and save
-  this.formChangesSubscription = this.travelApprovalPlanForm.valueChanges.subscribe(value => {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(value));
-  });
+    // Watch form changes and save
+    this.formChangesSubscription = this.travelApprovalPlanForm.valueChanges.subscribe(value => {
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(value));
+    });
   }
 
   get lodgin() { return this.travelApprovalPlanForm.get('lodgin') as FormArray; }
@@ -253,15 +253,15 @@ export class RequestTravelApprovalPlanComponent {
 
   saveRequestTravelForm(): void {
     if (this.travelApprovalPlanForm.valid) {
-      this.dialogUtilService.openSignatureDialog( this.travelApprovalPlanForm,'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
+      this.dialogUtilService.openSignatureDialog(this.travelApprovalPlanForm, 'assignedTeamMember', false, null, false).subscribe(selectedSignature => {
         if (selectedSignature) {
-          const newItem:TravelApprovalPlanDto = this.travelApprovalPlanForm.value;
+          const newItem: TravelApprovalPlanDto = this.travelApprovalPlanForm.value;
           this.travelApprovalPlanService.createTravelPlan(newItem).subscribe(
-            res=> {
+            res => {
               this.util.toastr(res.message, false);
               this.travelApprovalPlanForm.reset();
               this.goBack();
-            }, err=> {
+            }, err => {
               this.util.toastr(err.error.message, true);
             }
           )
@@ -316,7 +316,7 @@ export class RequestTravelApprovalPlanComponent {
   addTravel() {
     this.travel.push(this.fb.group({
       projectName: ['', Validators.required],
-      budget:['', null],
+      budget: ['', null],
       travelStartDate: [null, Validators.required],
       travelEndDate: [null, Validators.required],
       fromLocation: ['', Validators.required],
@@ -334,7 +334,7 @@ export class RequestTravelApprovalPlanComponent {
     this.lodgin.push(this.fb.group({
       projectName: ['', Validators.required],
       preferredHotel: ['', null],
-      budget:['', null],
+      budget: ['', null],
       // lodginStartDate: [null, Validators.required],
       // lodginEndDate: [null, Validators.required],
       // fromLocation: ['', Validators.required],
@@ -343,6 +343,7 @@ export class RequestTravelApprovalPlanComponent {
       checkOutDate: ['', Validators.required],
       location: ['', Validators.required],
       noOfNights: ['', Validators.required],
+      details: [''],
     }));
   }
 
@@ -353,11 +354,12 @@ export class RequestTravelApprovalPlanComponent {
   addVehicleSection() {
     this.vehicleSection.push(this.fb.group({
       projectName: ['', Validators.required],
-      budget:['', null],
+      budget: ['', null],
       vehicleStartDate: [null, Validators.required],
       vehicleEndDate: [null, Validators.required],
       fromLocation: ['', Validators.required],
-      toLocation: ['', Validators.required]
+      toLocation: ['', Validators.required],
+      details: [''],
     }));
   }
 

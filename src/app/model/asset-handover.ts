@@ -5,6 +5,7 @@ export interface AssetHandoverDto {
   department: string;
   itemDetails: ItemsDetailDto[];
   handoverTo?: number;
+  fixedAssetId?: number;
 }
 
 export interface ItemsDetailDto {

@@ -74,9 +74,17 @@
 <app-pdf-download></app-pdf-download>
 
 <ng-template #checkAssigned>
-  <ng-container *ngIf="isAssignedUser(viewDto) && isNotLoggedInUser(viewDto); else pendingApproval">
+  <ng-container *ngIf="isAssignedUser(viewDto) && isNotLoggedInUser(viewDto); else checkAbsent">
     <button mat-flat-button (click)="approveRejectAction(viewDto)">
       Approve / Reject
+    </button>
+  </ng-container>
+</ng-template>
+
+<ng-template #checkAbsent>
+  <ng-container *ngIf="isAbsentAssigned(viewDto) && isNotLoggedInUser(viewDto); else pendingApproval">
+    <button mat-flat-button color="accent" (click)="approveRejectAction(viewDto)">
+      <mat-icon>swap_horiz</mat-icon> Take Over (Assignee Absent)
     </button>
   </ng-container>
 </ng-template>

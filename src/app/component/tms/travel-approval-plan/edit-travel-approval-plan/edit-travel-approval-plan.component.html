@@ -61,10 +61,7 @@
     </div>
 
     <div *ngIf="travelApprovalPlanForm.controls['shared'].value" class="shared-member mt-2">
-      <app-assign-member
-        controlName="selectedMemberNames"
-        label="Shared members"
-        [multiple]="true">
+      <app-assign-member controlName="selectedMemberNames" label="Shared members" [multiple]="true">
       </app-assign-member>
     </div>
 
@@ -115,12 +112,14 @@
 
           <hr *ngIf="i !== travel.controls.length - 1" />
         </div>
-        <button mat-stroked-button color="primary" type="button" (click)="addTravel()">+ Add Travel Details</button> <br>
+        <button mat-stroked-button color="primary" type="button" (click)="addTravel()">+ Add Travel Details</button>
+        <br>
       </div>
     </div>
 
     <div class="section">
-      <br><h3>Lodging</h3>
+      <br>
+      <h3>Lodging</h3>
       <div formArrayName="lodgin">
         <div *ngFor="let acc of lodgin.controls; let i = index" [formGroupName]="i" class="entry-row">
           <mat-form-field>
@@ -147,7 +146,8 @@
           </mat-form-field><br>
           <mat-form-field>
             <mat-label>Check Out Date</mat-label>
-            <input matInput [matDatepicker]="pickerout" formControlName="checkOutDate" placeholder="Choose check out date">
+            <input matInput [matDatepicker]="pickerout" formControlName="checkOutDate"
+              placeholder="Choose check out date">
             <mat-datepicker-toggle matSuffix [for]="pickerout"></mat-datepicker-toggle>
             <mat-datepicker #pickerout></mat-datepicker>
           </mat-form-field><br>
@@ -158,6 +158,10 @@
           <mat-form-field>
             <mat-label>No. of Nights</mat-label>
             <input matInput type="number" placeholder="Enter No. of Nights" formControlName="noOfNights">
+          </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Details</mat-label>
+            <textarea matInput placeholder="Enter details" formControlName="details"></textarea>
           </mat-form-field><br>
           <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeLodgin(i)">
             <mat-icon>delete</mat-icon>
@@ -171,7 +175,8 @@
     </div>
 
     <div class="section">
-      <br>  <h3>Vehicle</h3>
+      <br>
+      <h3>Vehicle</h3>
       <div formArrayName="vehicleSection">
         <div *ngFor="let acc of vehicleSection.controls; let i = index" [formGroupName]="i" class="entry-row">
           <mat-form-field>
@@ -204,6 +209,10 @@
             <mat-label>To Location</mat-label>
             <input matInput type="text" placeholder="Enter to location" formControlName="toLocation">
           </mat-form-field><br>
+          <mat-form-field>
+            <mat-label>Details</mat-label>
+            <textarea matInput placeholder="Enter details" formControlName="details"></textarea>
+          </mat-form-field><br>
 
           <button mat-stroked-button class="custom-red-button mb-3" type="button" (click)="removeVehicleSection(i)">
             <mat-icon>delete</mat-icon>
@@ -212,7 +221,8 @@
 
           <hr *ngIf="i !== vehicleSection.controls.length - 1" />
         </div>
-        <button mat-stroked-button color="primary" type="button" (click)="addVehicleSection()">+ Add Vehicle</button> <br>
+        <button mat-stroked-button color="primary" type="button" (click)="addVehicleSection()">+ Add Vehicle</button>
+        <br>
       </div>
     </div>
 
@@ -223,7 +233,7 @@
     </mat-form-field><br>
 
     <br><button class="btn btn-success" type="submit" [disabled]="travelApprovalPlanForm.invalid">
-    {{resendMode ? 'Resend' : 'Update'}}
-  </button>
+      {{resendMode ? 'Resend' : 'Update'}}
+    </button>
   </form>
 </div>

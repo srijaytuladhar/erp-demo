@@ -4,7 +4,7 @@
 
 <div class="d-flex align-items-center gap-3 mb-2 mt-4">
   <form [formGroup]="form">
-   <mat-form-field  style="width: 500px;">
+    <mat-form-field style="width: 500px;">
       <mat-label>Item Name</mat-label>
       <input matInput type="text" placeholder="Enter Item Name" formControlName="user">
     </mat-form-field><br>
@@ -29,10 +29,15 @@
     <tbody class="table-group-divider">
       <tr *ngFor="let item of filteredUserList">
         <td>
-          <button class="btn btn-secondary" (click)="editItem(item.id)"><fa-icon [icon]="faPen"></fa-icon></button>
-          <!-- <button class="btn btn-primary" [routerLink]="['/home/items/edit', item.id]">Edit</button> -->
-
-          <!-- <button class="btn btn-danger" (click)="openDialog('0ms', '0ms')"><fa-icon [icon]="faDelete"></fa-icon></button> -->
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Item actions">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="editItem(item.id)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
+          </mat-menu>
         </td>
         <td>{{item.id}}</td>
         <td>{{item.serialNo ? item.serialNo : 'N/A'}}</td>

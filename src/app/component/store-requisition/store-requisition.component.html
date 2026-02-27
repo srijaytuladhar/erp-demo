@@ -10,60 +10,65 @@
 
   <table class="table" *ngIf="storeList.length > 0">
     <thead>
-    <tr>
-      <th scope="col">Action</th>
-      <th scope="col">ID</th>
-      <th scope="col">Stage</th>
-      <th scope="col">Status</th>
-      <th scope="col">Project to be Used</th>
-      <th scope="col">Purpose</th>
-    </tr>
+      <tr>
+        <th scope="col">Action</th>
+        <th scope="col">ID</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Status</th>
+        <th scope="col">Project to be Used</th>
+        <th scope="col">Purpose</th>
+      </tr>
     </thead>
     <tbody class="table-group-divider">
-    <tr *ngFor="let s of storeList" (click)="routeToView(s.id)">
-      <td (click)="$event.stopPropagation()">
-        <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
-                matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(s)">
-          <mat-icon>more_vert</mat-icon>
-        </button>
-        <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
-                *ngIf="!isAssigned(s)">
-          <mat-icon>more_vert</mat-icon>
-        </button>
-        <mat-menu #menu="matMenu">
-          <button mat-menu-item (click)="routeToView(s.id)">
-            <mat-icon>visibility</mat-icon>
-            <span>View</span>
+      <tr *ngFor="let s of storeList" (click)="routeToView(s.id)">
+        <td (click)="$event.stopPropagation()">
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+            matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(s)">
+            <mat-icon>more_vert</mat-icon>
           </button>
-          <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(s)"
-                  *ngIf="isAssigned(s)">
-            <mat-icon>check_circle</mat-icon>
-            <span>Approve / Reject</span>
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+            *ngIf="!isAssigned(s)">
+            <mat-icon>more_vert</mat-icon>
           </button>
-          <button mat-menu-item *ngIf="isLoggedInUser() === s.submittedById" (click)="deleteAction(s.id)">
-            <mat-icon>delete</mat-icon>
-            <span>Delete</span>
-          </button>
-          <button mat-menu-item *ngIf="isLoggedInUser() === s.submittedById && s.status === 'PENDING'"
-                  (click)="editAction(s.id)">
-            <mat-icon>edit</mat-icon>
-            <span>Edit</span>
-          </button>
-          <button mat-menu-item *ngIf="isLoggedInUser() === s.submittedById && s.status === 'REJECTED'"
-                  (click)="resendAction(s.id)">
-            <mat-icon>autorenew</mat-icon>
-            <span>Resend</span>
-          </button>
-        </mat-menu>
-      </td>
-      <td>{{ s.id }}</td>
-      <td><label class="badge bg-light text-dark">{{ s.stage }}</label></td>
-      <td><span
-        class="badge {{s.status === 'APPROVED' ? 'bg-success' : s.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{ s.status }}</span>
-      </td>
-      <td>{{ s.usedProject }}</td>
-      <td class="hover">{{ trimTo15(s.purpose) }}</td>
-    </tr>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="routeToView(s.id)">
+              <mat-icon>visibility</mat-icon>
+              <span>View</span>
+            </button>
+            <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(s)"
+              *ngIf="isAssigned(s)">
+              <mat-icon>check_circle</mat-icon>
+              <span>Approve / Reject</span>
+            </button>
+            <button mat-menu-item (click)="approveRejectAction(s)" *ngIf="isAbsentAssigned(s) && !isAssigned(s)">
+              <mat-icon>swap_horiz</mat-icon>
+              <span>Take Over (Assignee Absent)</span>
+            </button>
+            <button mat-menu-item *ngIf="isLoggedInUser() === s.submittedById" (click)="deleteAction(s.id)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+            <button mat-menu-item *ngIf="isLoggedInUser() === s.submittedById && s.status === 'PENDING'"
+              (click)="editAction(s.id)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
+            <button mat-menu-item *ngIf="isLoggedInUser() === s.submittedById && s.status === 'REJECTED'"
+              (click)="resendAction(s.id)">
+              <mat-icon>autorenew</mat-icon>
+              <span>Resend</span>
+            </button>
+          </mat-menu>
+        </td>
+        <td>{{ s.id }}</td>
+        <td><label class="badge bg-light text-dark">{{ s.stage }}</label></td>
+        <td><span
+            class="badge {{s.status === 'APPROVED' ? 'bg-success' : s.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{
+            s.status }}</span>
+        </td>
+        <td>{{ s.usedProject }}</td>
+        <td class="hover">{{ trimTo15(s.purpose) }}</td>
+      </tr>
     </tbody>
   </table>
   <mat-card appearance="outlined" *ngIf="storeList.length == 0" class="mt-4">
