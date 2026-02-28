@@ -15,14 +15,14 @@ import { MatCardModule } from '@angular/material/card';
   providers: [AuthService, UtilService],
 })
 export class LoginComponent {
-  
+
   showPassword: boolean = false;
 
   constructor(
     private router: Router,
     private authService: AuthService,
     private util: UtilService
-  ) {}
+  ) { }
 
   login(username: string, password: string) {
     this.authService.login(username, password).subscribe(
@@ -40,11 +40,12 @@ export class LoginComponent {
           this.router.navigate([localStorage.getItem('currentUrl')]);
         } else {
           this.router.navigate(['/home/dashboard']);
-        } 
+        }
       },
       (error) => {
-        this.openSnackBar('Invalid Username or Password', 'Close');
-        console.log(error);
+        const msg = error?.error?.message || error?.message || 'Invalid Username or Password';
+        this.openSnackBar(`Error: ${msg}`, 'Close');
+        console.error('===== CAPACITOR LOGIN ERROR =====', JSON.stringify(error, null, 2));
       }
     );
   }
@@ -64,7 +65,7 @@ export class LoginComponent {
   openDialog() {
     const dialogRef = this.dialog.open(DialogContentExampleDialog);
 
-    dialogRef.afterClosed().subscribe((result) => {});
+    dialogRef.afterClosed().subscribe((result) => { });
   }
 }
 
@@ -118,11 +119,11 @@ export class DialogContentExampleDialog {
   });
   isEditable = false;
 
-  constructor(private util: UtilService, private authService: AuthService) {}
+  constructor(private util: UtilService, private authService: AuthService) { }
 
   forgetPassword() {
     this.authService.forgetPassword(this.firstFormGroup.get('firstCtrl')?.value).subscribe(
-      res => { 
+      res => {
         // this.util.toastr(res.message, false);
       },
       err => {
@@ -148,9 +149,9 @@ export class DialogContentExampleDialog {
 
   isOtp = false;
   showErrMessage = false;
-  verifyOtp (stepper: MatStepper) {
+  verifyOtp(stepper: MatStepper) {
     this.authService.verifyOtp(this.firstFormGroup.get('firstCtrl')?.value, this.fullOtp()).subscribe(
-      res => { 
+      res => {
         this.showErrMessage = false;
         this.isOtp = true;
         stepper.next();
