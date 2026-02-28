@@ -1,17 +1,61 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #ED2E84;
+  --primary-soft: rgba(237, 46, 132, 0.08);
+  --primary-dark: #d61c6b;
+  --surface: #ffffff;
+  --background: #fcfcfd;
+  --text-main: #1a1a1a;
+  --text-soft: #667085;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(16, 24, 40, 0.1), 0 2px 4px -1px rgba(16, 24, 40, 0.06);
+}
 
 html,
 body {
   height: 100%;
+  background-color: var(--background);
+}
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Force pure white globally for side navigation */
+mat-sidenav,
+mat-sidenav *,
+mat-sidenav mat-icon,
+mat-sidenav .mat-icon,
+mat-sidenav span,
+mat-sidenav .mdc-list-item__primary-text,
+mat-sidenav .mat-expansion-panel-header-title {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  opacity: 1 !important;
+  --mdc-list-item-label-text-color: #ffffff !important;
+  --mdc-list-item-supporting-text-color: #ffffff !important;
+  --mdc-list-item-leading-icon-color: #ffffff !important;
+  --mdc-list-item-trailing-icon-color: #ffffff !important;
+}
+
+mat-icon,
+.material-icons {
+  font-family: 'Material Icons' !important;
 }
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--background);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
   overflow-wrap: break-word;
+  box-sizing: border-box;
 }
 
 .view {
@@ -20,6 +64,60 @@ body {
   /* padding: 5em 1.5em 0 7em; */
   font-size: 0.75em;
   padding-left: 15mm
+}
+
+/* Modern Card & Table styles */
+.mat-nav-list a.active-link {
+  background: #ffffff !important;
+  color: var(--primary) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 1 !important;
+}
+
+.mat-nav-list a.active-link mat-icon,
+.mat-nav-list a.active-link span {
+  color: var(--primary) !important;
+}
+
+.mat-mdc-card {
+  border: none !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  background: var(--surface) !important;
+}
+
+.mat-mdc-table {
+  background: transparent !important;
+}
+
+.mat-mdc-header-row {
+  background: var(--primary-soft) !important;
+}
+
+.mat-mdc-header-cell {
+  color: var(--text-soft) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+@media (max-width: 599.98px) {
+  .logo {
+    height: 32px;
+    /* Smaller logo on mobile to fit nicely */
+  }
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
 }
 
 .rhs {

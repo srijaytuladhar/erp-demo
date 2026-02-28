@@ -2,17 +2,34 @@
 
   <mat-sidenav #drawer class="sidenav" [mode]="isHandset ? 'over' : 'side'" [opened]="!isHandset && !isTempDocusign()">
     <div *ngIf="!isTempDocusign()">
-      <mat-toolbar color="primary" class="menu"><b class="text-white">Possible ERP</b></mat-toolbar>
+      <div class="menu"><b class="text-white px-4" style="font-size: 1.2rem; letter-spacing: 0.5px;">Possible ERP</b>
+      </div>
       <mat-nav-list>
-        <a mat-list-item (click)="route('/home/dashboard')" class="bg"><label class="item ">Dashboard</label></a>
-        <a mat-list-item (click)="route('/home/ticket-management')"><label class="item label-badge">Tickets <span
-              class="circle-badge" *ngIf="badge.ticketManagement">{{badge.ticketManagement}}</span></label></a>
-        <a mat-list-item (click)="route('/home/docusign')"><label class="item label-badge">Digital Signature <span
-              class="circle-badge" *ngIf="badge.docusignAssigned">{{badge.docusignAssigned}}</span></label></a>
-        <a mat-list-item (click)="route('/home/discord')" hidden><label class="item">Discord</label></a>
-        <a mat-list-item (click)="route('/home/cheque-generator')" *ngIf="isFinance()"><label class="item">Cheque
-            Writer</label></a>
-        <a mat-list-item (click)="route('/home/payment-automation')"><label class="item">Payment Automation</label></a>
+        <a mat-list-item routerLink="/home/dashboard" routerLinkActive="active-link" class="nav-link">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </a>
+        <a mat-list-item routerLink="/home/ticket-management" routerLinkActive="active-link" class="nav-link">
+          <mat-icon matListItemIcon>confirmation_number</mat-icon>
+          <span matListItemTitle class="label-badge">Tickets
+            <span class="circle-badge" *ngIf="badge.ticketManagement">{{badge.ticketManagement}}</span>
+          </span>
+        </a>
+        <a mat-list-item routerLink="/home/docusign" routerLinkActive="active-link" class="nav-link">
+          <mat-icon matListItemIcon>draw</mat-icon>
+          <span matListItemTitle class="label-badge">Digital Signature
+            <span class="circle-badge" *ngIf="badge.docusignAssigned">{{badge.docusignAssigned}}</span>
+          </span>
+        </a>
+        <a mat-list-item routerLink="/home/cheque-generator" routerLinkActive="active-link" *ngIf="isFinance()"
+          class="nav-link">
+          <mat-icon matListItemIcon>account_balance_wallet</mat-icon>
+          <span matListItemTitle>Cheque Writer</span>
+        </a>
+        <a mat-list-item routerLink="/home/payment-automation" routerLinkActive="active-link" class="nav-link">
+          <mat-icon matListItemIcon>auto_awesome</mat-icon>
+          <span matListItemTitle>Payment Automation</span>
+        </a>
         <mat-accordion>
           <mat-expansion-panel *ngIf="isSuperAdmin() || isPandC() || isOperationDepartment()">
             <mat-expansion-panel-header>
@@ -106,14 +123,14 @@
 
       <!-- Container for logo and welcome -->
       <div class="user-section">
-        <img [src]="'data:image/png;base64,' + logo" class="logo" style="height: 100px;" />
+        <img [src]="'data:image/png;base64,' + logo" class="logo" />
         <span class="welcome">
           <!-- Notification bell icon with total badge -->
           <span class="notification-bell" [matMenuTriggerFor]="notifMenu" matTooltip="Pending notifications">
             <mat-icon>notifications</mat-icon>
             <span class="notification-count" *ngIf="totalBadge">{{ totalBadge }}</span>
           </span>
-          Welcome,
+          <span class="welcome-text" *ngIf="!isHandset">Welcome,</span>
           <div [matMenuTriggerFor]="menu2"
             class="hover rounded-circle bg-{{status}} d-flex justify-content-center align-items-center"
             style="width:20px; height:20px; color:white;">
@@ -127,6 +144,35 @@
     <div class="content">
       <router-outlet></router-outlet>
     </div>
+
+    <!-- Mobile Bottom Navigation - Floating Glass -->
+    <nav class="mobile-bottom-nav" *ngIf="isHandset">
+      <a (click)="route('/home/dashboard')" class="nav-item">
+        <div class="icon-wrapper">
+          <mat-icon>dashboard</mat-icon>
+        </div>
+        <span>Home</span>
+      </a>
+      <a (click)="route('/home/ticket-management')" class="nav-item">
+        <div class="icon-wrapper">
+          <mat-icon>confirmation_number</mat-icon>
+        </div>
+        <span>Tickets</span>
+      </a>
+      <a [matMenuTriggerFor]="notifMenu" class="nav-item">
+        <div class="icon-wrapper">
+          <mat-icon>notifications</mat-icon>
+          <span class="nav-badge" *ngIf="totalBadge">{{ totalBadge }}</span>
+        </div>
+        <span>Alerts</span>
+      </a>
+      <a (click)="profile()" class="nav-item">
+        <div class="icon-wrapper">
+          <mat-icon>person</mat-icon>
+        </div>
+        <span>Profile</span>
+      </a>
+    </nav>
   </mat-sidenav-content>
 </mat-sidenav-container>
 <mat-menu #menu2="matMenu">
