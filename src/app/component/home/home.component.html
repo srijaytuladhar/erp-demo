@@ -35,13 +35,13 @@
             <mat-expansion-panel-header>
               <mat-panel-title>Admin Panel</mat-panel-title>
             </mat-expansion-panel-header>
-            <a mat-list-item *ngIf="isSuperAdmin() || isPandC()" (click)="route('/home/user')"><label
+            <a mat-list-item *ngIf="isSuperAdmin() || isPandC()" routerLink="/home/user"><label
                 class="item">Users</label></a>
             <a mat-list-item *ngIf="isSuperAdmin() || isOperationDepartment()"
-              (click)="route('/home/categories')"><label class="item">Categories</label></a>
-            <a mat-list-item *ngIf="isSuperAdmin() || isOperationDepartment()" (click)="route('/home/projects')"><label
+              routerLink="/home/categories"><label class="item">Categories</label></a>
+            <a mat-list-item *ngIf="isSuperAdmin() || isOperationDepartment()" routerLink="/home/projects"><label
                 class="item">Projects</label></a>
-            <a mat-list-item *ngIf="isSuperAdmin() || isOperationDepartment()" (click)="route('/home/items')"><label
+            <a mat-list-item *ngIf="isSuperAdmin() || isOperationDepartment()" routerLink="/home/items"><label
                 class="item">Items</label></a>
           </mat-expansion-panel>
 
@@ -51,14 +51,14 @@
                 <span class="section-badge" *ngIf="imsBadge">{{ imsBadge }}</span>
               </mat-panel-title>
             </mat-expansion-panel-header>
-            <a mat-list-item (click)="route('/home/store-requisition')"><label class="label-badge">Store Requisition
+            <a mat-list-item routerLink="/home/store-requisition"><label class="label-badge">Store Requisition
                 <span class="circle-badge" *ngIf="badge.storeRequisition">{{badge.storeRequisition}}</span></label></a>
-            <a mat-list-item (click)="route('/home/pr-form')"><label class="label-badge">Purchase Request <span
+            <a mat-list-item routerLink="/home/pr-form"><label class="label-badge">Purchase Request <span
                   class="circle-badge" *ngIf="badge.purchaseRequest">{{badge.purchaseRequest}}</span></label></a>
-            <a mat-list-item *ngIf="isOperationDepartment()" (click)="route('/home/po-form')"><label
+            <a mat-list-item *ngIf="isOperationDepartment()" routerLink="/home/po-form"><label
                 class="label-badge">Purchase Order <span class="circle-badge"
                   *ngIf="badge.purchaseOrder">{{badge.purchaseOrder}}</span></label></a>
-            <a mat-list-item *ngIf="isOperationDepartment()" (click)="route('/home/grn-form')"><label
+            <a mat-list-item *ngIf="isOperationDepartment()" routerLink="/home/grn-form"><label
                 class="label-badge">Good Receipts Note</label></a>
           </mat-expansion-panel>
 
@@ -68,18 +68,18 @@
                 <span class="section-badge" *ngIf="tmsBadge">{{ tmsBadge }}</span>
               </mat-panel-title>
             </mat-expansion-panel-header>
-            <a mat-list-item (click)="route('/home/travel-approval-plan')"><label class="label-badge">Travel Approval
+            <a mat-list-item routerLink="/home/travel-approval-plan"><label class="label-badge">Travel Approval
                 Plan <span class="circle-badge"
                   *ngIf="badge.travelApprovalPlan">{{badge.travelApprovalPlan}}</span></label></a>
-            <a mat-list-item (click)="route('/home/program-procurement-advance-request')"><label
+            <a mat-list-item routerLink="/home/program-procurement-advance-request"><label
                 class="label-badge">Program / Procurement <span class="circle-badge"
                   *ngIf="badge.programProcurement">{{badge.programProcurement}}</span></label></a>
-            <a mat-list-item (click)="route('/home/event-report')"><label class="label-badge">Event Report <span
+            <a mat-list-item routerLink="/home/event-report"><label class="label-badge">Event Report <span
                   class="circle-badge" *ngIf="badge.eventReport">{{badge.eventReport}}</span></label></a>
-            <a mat-list-item (click)="route('/home/local-transport-fare-claim')"><label class="label-badge">Local
+            <a mat-list-item routerLink="/home/local-transport-fare-claim"><label class="label-badge">Local
                 Transportation Fare <span class="circle-badge"
                   *ngIf="badge.localTransportFare">{{badge.localTransportFare}}</span></label></a>
-            <a mat-list-item (click)="route('/home/travel-expense')"><label class="label-badge">Travel Expense <span
+            <a mat-list-item routerLink="/home/travel-expense"><label class="label-badge">Travel Expense <span
                   class="circle-badge" *ngIf="badge.travelExpense">{{badge.travelExpense}}</span></label></a>
           </mat-expansion-panel>
 
@@ -89,13 +89,13 @@
                 <span class="section-badge" *ngIf="pcBadge">{{ pcBadge }}</span>
               </mat-panel-title>
             </mat-expansion-panel-header>
-            <a mat-list-item (click)="route('/home/vendor-profile')"><label class="label-badge">Vendor
+            <a mat-list-item routerLink="/home/vendor-profile"><label class="label-badge">Vendor
                 Profile</label></a>
-            <a mat-list-item (click)="route('/home/asset-handover')"><label class="label-badge">Asset Handover
+            <a mat-list-item routerLink="/home/asset-handover"><label class="label-badge">Asset Handover
                 Form <span class="circle-badge" *ngIf="badge.assetHandover">{{badge.assetHandover}}</span></label></a>
-            <a mat-list-item (click)="route('/home/fixed-asset')"><label class="label-badge">Fixed Asset
+            <a mat-list-item routerLink="/home/fixed-asset"><label class="label-badge">Fixed Asset
                 Register <span class="circle-badge" *ngIf="badge.fixedAsset">{{badge.fixedAsset}}</span></label></a>
-            <a mat-list-item (click)="route('/home/depreciation-scheduling')"><label class="label-badge">Depreciation
+            <a mat-list-item routerLink="/home/depreciation-scheduling"><label class="label-badge">Depreciation
                 Scheduling</label></a>
           </mat-expansion-panel>
 
@@ -103,7 +103,7 @@
           <mat-expansion-panel-header>
             <mat-panel-title>Utilities</mat-panel-title>
           </mat-expansion-panel-header>
-          <a mat-list-item (click)="route('/home/cheque-generator')"><label>Cheque Generator</label></a>
+          <a mat-list-item routerLink="/home/cheque-generator"><label>Cheque Generator</label></a>
         </mat-expansion-panel> -->
 
           <!-- <div class="logout-div">
@@ -147,13 +147,13 @@
 
     <!-- Mobile Bottom Navigation - Floating Glass -->
     <nav class="mobile-bottom-nav" *ngIf="isHandset">
-      <a (click)="route('/home/dashboard')" class="nav-item">
+      <a routerLink="/home/dashboard" class="nav-item">
         <div class="icon-wrapper">
           <mat-icon>dashboard</mat-icon>
         </div>
         <span>Home</span>
       </a>
-      <a (click)="route('/home/ticket-management')" class="nav-item">
+      <a routerLink="/home/ticket-management" class="nav-item">
         <div class="icon-wrapper">
           <mat-icon>confirmation_number</mat-icon>
         </div>
@@ -219,52 +219,52 @@
 
 <mat-menu #notifMenu="matMenu">
   <div class="notif-header">Pending Notifications</div>
-  <button mat-menu-item *ngIf="badge.storeRequisition" (click)="route('/home/store-requisition')">
+  <button mat-menu-item *ngIf="badge.storeRequisition" routerLink="/home/store-requisition">
     <mat-icon>inventory_2</mat-icon>
     <span>Store Requisition</span>
     <span class="notif-count">{{badge.storeRequisition}}</span>
   </button>
-  <button mat-menu-item *ngIf="badge.purchaseRequest" (click)="route('/home/pr-form')">
+  <button mat-menu-item *ngIf="badge.purchaseRequest" routerLink="/home/pr-form">
     <mat-icon>request_quote</mat-icon>
     <span>Purchase Request</span>
     <span class="notif-count">{{badge.purchaseRequest}}</span>
   </button>
-  <button mat-menu-item *ngIf="badge.purchaseOrder" (click)="route('/home/po-form')">
+  <button mat-menu-item *ngIf="badge.purchaseOrder" routerLink="/home/po-form">
     <mat-icon>shopping_cart</mat-icon>
     <span>Purchase Order</span>
     <span class="notif-count">{{badge.purchaseOrder}}</span>
   </button>
-  <button mat-menu-item *ngIf="badge.travelApprovalPlan" (click)="route('/home/travel-approval-plan')">
+  <button mat-menu-item *ngIf="badge.travelApprovalPlan" routerLink="/home/travel-approval-plan">
     <mat-icon>flight</mat-icon>
     <span>Travel Approval Plan</span>
     <span class="notif-count">{{badge.travelApprovalPlan}}</span>
   </button>
-  <button mat-menu-item *ngIf="badge.programProcurement" (click)="route('/home/program-procurement-advance-request')">
+  <button mat-menu-item *ngIf="badge.programProcurement" routerLink="/home/program-procurement-advance-request">
     <mat-icon>account_balance</mat-icon>
     <span>Program / Procurement</span>
     <span class="notif-count">{{badge.programProcurement}}</span>
   </button>
-  <button mat-menu-item *ngIf="badge.eventReport" (click)="route('/home/event-report')">
+  <button mat-menu-item *ngIf="badge.eventReport" routerLink="/home/event-report">
     <mat-icon>event</mat-icon>
     <span>Event Report</span>
     <span class="notif-count">{{badge.eventReport}}</span>
   </button>
-  <button mat-menu-item *ngIf="badge.localTransportFare" (click)="route('/home/local-transport-fare-claim')">
+  <button mat-menu-item *ngIf="badge.localTransportFare" routerLink="/home/local-transport-fare-claim">
     <mat-icon>directions_car</mat-icon>
     <span>Local Transport Fare</span>
     <span class="notif-count">{{badge.localTransportFare}}</span>
   </button>
-  <button mat-menu-item *ngIf="badge.travelExpense" (click)="route('/home/travel-expense')">
+  <button mat-menu-item *ngIf="badge.travelExpense" routerLink="/home/travel-expense">
     <mat-icon>receipt_long</mat-icon>
     <span>Travel Expense</span>
     <span class="notif-count">{{badge.travelExpense}}</span>
   </button>
-  <button mat-menu-item *ngIf="badge.fixedAsset" (click)="route('/home/fixed-asset')">
+  <button mat-menu-item *ngIf="badge.fixedAsset" routerLink="/home/fixed-asset">
     <mat-icon>business</mat-icon>
     <span>Fixed Asset</span>
     <span class="notif-count">{{badge.fixedAsset}}</span>
   </button>
-  <button mat-menu-item *ngIf="badge.assetHandover" (click)="route('/home/asset-handover')">
+  <button mat-menu-item *ngIf="badge.assetHandover" routerLink="/home/asset-handover">
     <mat-icon>swap_horiz</mat-icon>
     <span>Asset Handover</span>
     <span class="notif-count">{{badge.assetHandover}}</span>

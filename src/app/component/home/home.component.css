@@ -62,6 +62,25 @@ mat-sidenav {
   --mdc-list-item-supporting-text-color: #ffffff !important;
   --mdc-list-item-trailing-icon-color: #ffffff !important;
   --mdc-list-item-leading-icon-color: #ffffff !important;
+  /* Disable persistent highlights/marks after clicking */
+  --mdc-list-item-hover-state-layer-opacity: 0 !important;
+  --mdc-list-item-focus-state-layer-opacity: 0 !important;
+  --mdc-list-item-pressed-state-layer-opacity: 0 !important;
+}
+
+::ng-deep .mat-nav-list a.nav-link {
+  --mdc-list-item-hover-state-layer-opacity: 0 !important;
+  --mdc-list-item-focus-state-layer-opacity: 0 !important;
+  --mdc-list-item-pressed-state-layer-opacity: 0 !important;
+}
+
+::ng-deep mat-sidenav .mat-ripple-element {
+  display: none !important;
+}
+
+/* Remove default focus indicator circle/box */
+::ng-deep .mat-mdc-list-item-focus-indicator::before {
+  display: none !important;
 }
 
 ::ng-deep mat-sidenav *,
