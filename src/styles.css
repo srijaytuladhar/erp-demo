@@ -111,6 +111,7 @@ body {
 @media (max-width: 599.98px) {
   .logo {
     height: 32px;
+    width: auto;
     /* Smaller logo on mobile to fit nicely */
   }
 }

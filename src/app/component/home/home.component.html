@@ -37,8 +37,8 @@
             </mat-expansion-panel-header>
             <a mat-list-item *ngIf="isSuperAdmin() || isPandC()" routerLink="/home/user"><label
                 class="item">Users</label></a>
-            <a mat-list-item *ngIf="isSuperAdmin() || isOperationDepartment()"
-              routerLink="/home/categories"><label class="item">Categories</label></a>
+            <a mat-list-item *ngIf="isSuperAdmin() || isOperationDepartment()" routerLink="/home/categories"><label
+                class="item">Categories</label></a>
             <a mat-list-item *ngIf="isSuperAdmin() || isOperationDepartment()" routerLink="/home/projects"><label
                 class="item">Projects</label></a>
             <a mat-list-item *ngIf="isSuperAdmin() || isOperationDepartment()" routerLink="/home/items"><label
@@ -58,8 +58,8 @@
             <a mat-list-item *ngIf="isOperationDepartment()" routerLink="/home/po-form"><label
                 class="label-badge">Purchase Order <span class="circle-badge"
                   *ngIf="badge.purchaseOrder">{{badge.purchaseOrder}}</span></label></a>
-            <a mat-list-item *ngIf="isOperationDepartment()" routerLink="/home/grn-form"><label
-                class="label-badge">Good Receipts Note</label></a>
+            <a mat-list-item *ngIf="isOperationDepartment()" routerLink="/home/grn-form"><label class="label-badge">Good
+                Receipts Note</label></a>
           </mat-expansion-panel>
 
           <mat-expansion-panel>
@@ -71,8 +71,8 @@
             <a mat-list-item routerLink="/home/travel-approval-plan"><label class="label-badge">Travel Approval
                 Plan <span class="circle-badge"
                   *ngIf="badge.travelApprovalPlan">{{badge.travelApprovalPlan}}</span></label></a>
-            <a mat-list-item routerLink="/home/program-procurement-advance-request"><label
-                class="label-badge">Program / Procurement <span class="circle-badge"
+            <a mat-list-item routerLink="/home/program-procurement-advance-request"><label class="label-badge">Program /
+                Procurement <span class="circle-badge"
                   *ngIf="badge.programProcurement">{{badge.programProcurement}}</span></label></a>
             <a mat-list-item routerLink="/home/event-report"><label class="label-badge">Event Report <span
                   class="circle-badge" *ngIf="badge.eventReport">{{badge.eventReport}}</span></label></a>
@@ -115,15 +115,18 @@
   </mat-sidenav>
 
   <mat-sidenav-content>
-    <mat-toolbar color="primary">
-      <button mat-icon-button (click)="drawer.toggle()" *ngIf="!isTempDocusign()">
-        <mat-icon>menu</mat-icon>
-      </button>
+    <mat-toolbar class="main-toolbar">
+      <div class="toolbar-left">
+        <button mat-icon-button (click)="drawer.toggle()" *ngIf="!isTempDocusign()" class="menu-btn">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <img [src]="'data:image/png;base64,' + logo" class="header-logo" />
+      </div>
+
       <span class="flex-spacer"></span>
 
-      <!-- Container for logo and welcome -->
+      <!-- Container for user and welcome -->
       <div class="user-section">
-        <img [src]="'data:image/png;base64,' + logo" class="logo" />
         <span class="welcome">
           <!-- Notification bell icon with total badge -->
           <span class="notification-bell" [matMenuTriggerFor]="notifMenu" matTooltip="Pending notifications">
@@ -131,9 +134,7 @@
             <span class="notification-count" *ngIf="totalBadge">{{ totalBadge }}</span>
           </span>
           <span class="welcome-text" *ngIf="!isHandset">Welcome,</span>
-          <div [matMenuTriggerFor]="menu2"
-            class="hover rounded-circle bg-{{status}} d-flex justify-content-center align-items-center"
-            style="width:20px; height:20px; color:white;">
+          <div [matMenuTriggerFor]="menu2" class="hover rounded-circle bg-{{status}} status-indicator">
           </div>
           <b [matMenuTriggerFor]="menu" class="profile">{{ getUserName() }}</b>
           <img [matMenuTriggerFor]="menu" [src]="'data:image/png;base64,' + profileImageBase64" class="user-profile">
