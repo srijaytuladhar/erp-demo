@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, OnDestroy, viewChild } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -23,7 +23,7 @@ import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterOutlet, HttpClientModule, MatTooltipModule, MatListModule, MatSidenavModule, MatToolbarModule, MatBadgeModule, MatSidenavModule, MatButtonModule, MatExpansionModule, MatFormFieldModule, MatIconModule, MatMenuModule, MatInputModule],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, HttpClientModule, MatTooltipModule, MatListModule, MatSidenavModule, MatToolbarModule, MatBadgeModule, MatSidenavModule, MatButtonModule, MatExpansionModule, MatFormFieldModule, MatIconModule, MatMenuModule, MatInputModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
   providers: [DashboardService]

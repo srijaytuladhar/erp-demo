@@ -1,3 +1,5 @@
 .logo {
     width: 220px;
+    height: auto;
+    max-width: 100%;
 }

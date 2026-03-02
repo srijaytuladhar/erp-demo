@@ -5,6 +5,7 @@
 <h4 class="mt-4">List of Local Transportation Fare Claims</h4>
 
 <div *ngIf="localTransportFareClaimList.length > 0">
+  <div class="table-responsive">
     <table class="table">
       <thead>
         <tr>
@@ -15,21 +16,24 @@
           <th scope="col">Name</th>
           <th scope="col">Vehicle No</th>
           <th scope="col">Purpose of visit</th>
-<!--          <th scope="col">Date</th>-->
+          <!--          <th scope="col">Date</th>-->
           <th scope="col">Project Name</th>
           <th scope="col">Personal Vehicle</th>
-<!--          <th scope="col">From Location</th>-->
-<!--          <th scope="col">To Location</th>-->
-<!-- <th scope="col">Total Amount</th> -->
+          <!--          <th scope="col">From Location</th>-->
+          <!--          <th scope="col">To Location</th>-->
+          <!-- <th scope="col">Total Amount</th> -->
         </tr>
       </thead>
       <tbody class="table-group-divider">
-        <tr *ngFor="let localTransportFareClaim of localTransportFareClaimList" (click)="routeToView(localTransportFareClaim.id)">
+        <tr *ngFor="let localTransportFareClaim of localTransportFareClaimList"
+          (click)="routeToView(localTransportFareClaim.id)">
           <td (click)="$event.stopPropagation()">
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(localTransportFareClaim)">
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+              matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(localTransportFareClaim)">
               <mat-icon>more_vert</mat-icon>
             </button>
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(localTransportFareClaim)">
+            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+              *ngIf="!isAssigned(localTransportFareClaim)">
               <mat-icon>more_vert</mat-icon>
             </button>
             <mat-menu #menu="matMenu">
@@ -37,20 +41,24 @@
                 <mat-icon>visibility</mat-icon>
                 <span>View</span>
               </button>
-              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(localTransportFareClaim)" *ngIf="isAssigned(localTransportFareClaim)">
+              <button mat-menu-item matBadge="." matBadgeSize="small"
+                (click)="approveRejectAction(localTransportFareClaim)" *ngIf="isAssigned(localTransportFareClaim)">
                 <mat-icon>check_circle</mat-icon>
                 <span>Approve / Reject</span>
               </button>
-              <button mat-menu-item (click)="routeToEdit(localTransportFareClaim.id)" *ngIf="isAbleToEdit(localTransportFareClaim)">
+              <button mat-menu-item (click)="routeToEdit(localTransportFareClaim.id)"
+                *ngIf="isAbleToEdit(localTransportFareClaim)">
                 <mat-icon>edit</mat-icon>
                 <span>Edit</span>
               </button>
 
-              <button mat-menu-item *ngIf="rejectStatus(localTransportFareClaim)" (click)="resendAction(localTransportFareClaim.id)">
+              <button mat-menu-item *ngIf="rejectStatus(localTransportFareClaim)"
+                (click)="resendAction(localTransportFareClaim.id)">
                 <mat-icon class="rotate">autorenew</mat-icon>
                 <span>Resend</span>
               </button>
-              <button mat-menu-item *ngIf="isLoggedInUser() === localTransportFareClaim.submittedById" (click)="deleteAction(localTransportFareClaim.id)">
+              <button mat-menu-item *ngIf="isLoggedInUser() === localTransportFareClaim.submittedById"
+                (click)="deleteAction(localTransportFareClaim.id)">
                 <mat-icon>delete</mat-icon>
                 <span>Delete</span>
               </button>
@@ -58,26 +66,29 @@
           </td>
           <td>{{localTransportFareClaim.id}}</td>
           <td><label class="badge bg-light text-dark">{{localTransportFareClaim.stage}}</label></td>
-          <td><span class="badge {{localTransportFareClaim.status === 'APPROVED' ? 'bg-success' : localTransportFareClaim.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{localTransportFareClaim.status}}</span></td>
+          <td><span
+              class="badge {{localTransportFareClaim.status === 'APPROVED' ? 'bg-success' : localTransportFareClaim.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{localTransportFareClaim.status}}</span>
+          </td>
           <td>{{localTransportFareClaim.name}}</td>
           <td>{{localTransportFareClaim.vehicleNo}}</td>
           <td>{{localTransportFareClaim.purposeOfVisit}}</td>
-<!--          <td>{{localTransportFareClaim.perTransfers?.date | date: 'yyyy-MM-dd'}}</td>-->
+          <!--          <td>{{localTransportFareClaim.perTransfers?.date | date: 'yyyy-MM-dd'}}</td>-->
           <td>{{localTransportFareClaim.projectName}}</td>
           <td>
-          <span class="badge"
-                [ngClass]="{'bg-primary': localTransportFareClaim.personalVehicle, 'bg-secondary': !localTransportFareClaim.personalVehicle}">
-            {{localTransportFareClaim.personalVehicle ? 'Yes' : 'No'}}
-          </span>
+            <span class="badge"
+              [ngClass]="{'bg-primary': localTransportFareClaim.personalVehicle, 'bg-secondary': !localTransportFareClaim.personalVehicle}">
+              {{localTransportFareClaim.personalVehicle ? 'Yes' : 'No'}}
+            </span>
           </td>
-<!--          <td>{{localTransportFareClaim.fromLocation}}</td>-->
-<!--          <td>{{localTransportFareClaim.toLocation}}</td>-->
-<!-- <td>{{localTransportFareClaim.totalAmount}}</td> -->
+          <!--          <td>{{localTransportFareClaim.fromLocation}}</td>-->
+          <!--          <td>{{localTransportFareClaim.toLocation}}</td>-->
+          <!-- <td>{{localTransportFareClaim.totalAmount}}</td> -->
         </tr>
       </tbody>
     </table>
+  </div>
 </div>
 
 <mat-card appearance="outlined" *ngIf="localTransportFareClaimList.length == 0" class="mt-4">
-    <mat-card-content>No Data Found</mat-card-content>
+  <mat-card-content>No Data Found</mat-card-content>
 </mat-card>
