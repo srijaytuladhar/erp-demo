@@ -13,8 +13,12 @@ export class LocalTransportFareClaimService {
 
   constructor(private _http: HttpClient) { }
 
-  fetchAllLocalTransportFareClaim() {
-    return this._http.get<LocalTransportFareClaimDto[]>(PathConstant.API_ENDPOINT + 'local-transport-fare-claim');
+  fetchAllLocalTransportFareClaim(status?: string) {
+    let url = PathConstant.API_ENDPOINT + 'local-transport-fare-claim';
+    if (status) {
+      url += `?status=${status}`;
+    }
+    return this._http.get<LocalTransportFareClaimDto[]>(url);
   }
 
 

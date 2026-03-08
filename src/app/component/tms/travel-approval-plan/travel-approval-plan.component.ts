@@ -12,19 +12,20 @@ import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { MatIconModule } from '@angular/material/icon';
 import { DialogUtilService } from '../../utils/dialog-util.service';
 import { MatMenuModule } from '@angular/material/menu';
-import {MatBadgeModule} from '@angular/material/badge';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { DialogComponent } from '../../utils/dialog/dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import {FormsModule} from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-travel-approval-plan',
-  imports: [MatButtonModule, MatMenuModule, MatIconModule, CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule, FormsModule],
+  imports: [MatButtonModule, MatMenuModule, MatIconModule, CommonModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule, FormsModule, MatPaginatorModule],
   templateUrl: './travel-approval-plan.component.html',
   styleUrl: './travel-approval-plan.component.css',
-  providers:[TravelApprovalPlanService, DialogUtilService]
+  providers: [TravelApprovalPlanService, DialogUtilService]
 })
-export class TravelApprovalPlanComponent implements OnInit{
+export class TravelApprovalPlanComponent implements OnInit {
 
   travelApprovalPlanList: TravelApprovalPlanDto[] = [];
   faPen = faPen;
@@ -33,11 +34,25 @@ export class TravelApprovalPlanComponent implements OnInit{
   extendReason: string = '';
   extendTravelPlanId: number | null = null;
 
+  pageSize = 10;
+  pageIndex = 0;
+  pageSizeOptions = [5, 10, 25, 100];
+
+  get paginatedList(): TravelApprovalPlanDto[] {
+    const startIndex = this.pageIndex * this.pageSize;
+    return this.travelApprovalPlanList.slice(startIndex, startIndex + this.pageSize);
+  }
+
+  onPageChange(event: PageEvent) {
+    this.pageSize = event.pageSize;
+    this.pageIndex = event.pageIndex;
+  }
+
   constructor(
     private router: Router,
     private util: UtilService,
     private dialogUtilService: DialogUtilService,
-    private travelApprovalPlanService:TravelApprovalPlanService
+    private travelApprovalPlanService: TravelApprovalPlanService
   ) {
 
   }
@@ -49,7 +64,7 @@ export class TravelApprovalPlanComponent implements OnInit{
   public fetchAll() {
     this.travelApprovalPlanService.fetchAllTravelApprovalPlan().subscribe(
       res => {
-          this.travelApprovalPlanList = res;
+        this.travelApprovalPlanList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
       }

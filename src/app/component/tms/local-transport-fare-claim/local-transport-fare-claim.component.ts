@@ -1,18 +1,18 @@
-import {Component, OnInit} from '@angular/core';
-import {LocalTransportFareClaimDto} from '../../../model/local-transport-fare-claim-dto';
-import {faPen, faTrash} from '@fortawesome/free-solid-svg-icons';
-import {LocalTransportFareClaimService} from '../../../service/local-transport-fare-claim.service';
-import {Router} from '@angular/router';
-import {UtilService} from '../../../service/util.service';
-import {CommonModule} from '@angular/common';
-import {HttpClientModule} from '@angular/common/http';
-import {MatButtonModule} from '@angular/material/button';
-import {MatCardModule} from '@angular/material/card';
-import {MatIconModule} from '@angular/material/icon';
-import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
-import {DialogUtilService} from '../../utils/dialog-util.service';
-import {MatMenuModule} from '@angular/material/menu';
-import {MatBadgeModule} from '@angular/material/badge';
+import { Component, OnInit } from '@angular/core';
+import { LocalTransportFareClaimDto } from '../../../model/local-transport-fare-claim-dto';
+import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { LocalTransportFareClaimService } from '../../../service/local-transport-fare-claim.service';
+import { Router } from '@angular/router';
+import { UtilService } from '../../../service/util.service';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
 
 @Component({
   selector: 'app-local-transport-fare-claim',
@@ -23,6 +23,8 @@ import {MatBadgeModule} from '@angular/material/badge';
 })
 export class LocalTransportFareClaimComponent implements OnInit {
   localTransportFareClaimList: LocalTransportFareClaimDto[] = [];
+  allLocalTransportFareClaimList: LocalTransportFareClaimDto[] = [];
+  selectedStatus: string = 'PENDING';
 
   faPen = faPen;
   faDelete = faTrash;
@@ -41,13 +43,18 @@ export class LocalTransportFareClaimComponent implements OnInit {
   }
 
   fetchAll() {
-    this.localTransportFareClaimService.fetchAllLocalTransportFareClaim().subscribe(
+    this.localTransportFareClaimService.fetchAllLocalTransportFareClaim(this.selectedStatus).subscribe(
       res => {
         this.localTransportFareClaimList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
       }
     );
+  }
+
+  filterByStatus(status: string) {
+    this.selectedStatus = status;
+    this.fetchAll();
   }
 
   makeRequest() {
