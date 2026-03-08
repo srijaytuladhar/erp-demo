@@ -129,7 +129,8 @@
       <div class="user-section">
         <span class="welcome">
           <!-- Notification bell icon with total badge -->
-          <span class="notification-bell" [matMenuTriggerFor]="notifMenu" matTooltip="Pending notifications">
+          <span class="notification-bell" [matMenuTriggerFor]="notifMenu" matTooltip="Pending notifications"
+            [class.bell-shake]="totalBadge">
             <mat-icon>notifications</mat-icon>
             <span class="notification-count" *ngIf="totalBadge"></span>
           </span>
