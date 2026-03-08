@@ -13,8 +13,12 @@ export class TravelApprovalPlanService {
 
   constructor(private _http: HttpClient) { }
 
-  fetchAllTravelApprovalPlan() {
-    return this._http.get<TravelApprovalPlanDto[]>(PathConstant.API_ENDPOINT + 'travel-approval-plan');
+  fetchAllTravelApprovalPlan(status?: string) {
+    let url = PathConstant.API_ENDPOINT + 'travel-approval-plan';
+    if (status) {
+      url += `?status=${status}`;
+    }
+    return this._http.get<TravelApprovalPlanDto[]>(url);
   }
 
 

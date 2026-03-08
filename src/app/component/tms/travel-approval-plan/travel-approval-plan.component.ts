@@ -48,6 +48,8 @@ export class TravelApprovalPlanComponent implements OnInit {
     this.pageIndex = event.pageIndex;
   }
 
+  selectedStatus: string = 'PENDING';
+
   constructor(
     private router: Router,
     private util: UtilService,
@@ -62,13 +64,19 @@ export class TravelApprovalPlanComponent implements OnInit {
   }
 
   public fetchAll() {
-    this.travelApprovalPlanService.fetchAllTravelApprovalPlan().subscribe(
+    this.travelApprovalPlanService.fetchAllTravelApprovalPlan(this.selectedStatus).subscribe(
       res => {
         this.travelApprovalPlanList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
       }
     );
+  }
+
+  filterByStatus(status: string) {
+    this.selectedStatus = status;
+    this.pageIndex = 0;
+    this.fetchAll();
   }
 
   isAssigned(travelApprovalPlan: any): boolean {

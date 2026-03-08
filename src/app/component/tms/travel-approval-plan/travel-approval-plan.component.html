@@ -2,7 +2,23 @@
 
 <button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
 
-<h4 class="mt-4">List of Travel Approval Requests</h4>
+<div class="d-flex flex-wrap justify-content-between align-items-center mt-4">
+  <h4 class="mb-2 mb-md-0">List of Travel Approval Requests</h4>
+  <div class="d-flex flex-wrap gap-2" role="group" aria-label="Status Toggle">
+    <button type="button" class="btn btn-outline-secondary" [class.active]="selectedStatus === 'PENDING'"
+      (click)="filterByStatus('PENDING')">
+      Pending
+    </button>
+    <button type="button" class="btn btn-outline-success" [class.active]="selectedStatus === 'APPROVED'"
+      (click)="filterByStatus('APPROVED')">
+      Approved
+    </button>
+    <button type="button" class="btn btn-outline-danger" [class.active]="selectedStatus === 'REJECTED'"
+      (click)="filterByStatus('REJECTED')">
+      Rejected
+    </button>
+  </div>
+</div>
 
 <div *ngIf="travelApprovalPlanList.length > 0">
   <table class="table">
