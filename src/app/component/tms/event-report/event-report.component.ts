@@ -21,11 +21,13 @@ import { MatBadgeModule } from '@angular/material/badge';
   styleUrl: './event-report.component.css',
   providers: [EventReportService, DialogUtilService]
 })
-export class EventReportComponent implements OnInit{
+export class EventReportComponent implements OnInit {
   eventReportList: EventReportDto[] = [];
 
   faPen = faPen;
   faDelete = faTrash;
+
+  selectedStatus: string = 'PENDING';
 
   constructor(
     private router: Router,
@@ -45,13 +47,18 @@ export class EventReportComponent implements OnInit{
   }
 
   fetchAll() {
-    this.eventReportService.fetchAllEventReport().subscribe(
+    this.eventReportService.fetchAllEventReport(this.selectedStatus).subscribe(
       res => {
-          this.eventReportList = res;
+        this.eventReportList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
       }
     );
+  }
+
+  filterByStatus(status: string) {
+    this.selectedStatus = status;
+    this.fetchAll();
   }
 
   isAbleToEdit(eventReport: EventReportDto): boolean {

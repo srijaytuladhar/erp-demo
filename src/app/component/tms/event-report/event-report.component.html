@@ -2,76 +2,98 @@
 
 <button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
 
-<h4 class="mt-4">List of Event Reports</h4>
+<div class="d-flex flex-wrap justify-content-between align-items-center mt-4">
+  <h4 class="mb-2 mb-md-0">List of Event Reports</h4>
+  <div class="btn-group" role="group" aria-label="Status Toggle">
+    <button type="button" class="btn btn-outline-secondary" [class.active]="selectedStatus === 'PENDING'"
+      (click)="filterByStatus('PENDING')">
+      Pending
+    </button>
+    <button type="button" class="btn btn-outline-success" [class.active]="selectedStatus === 'APPROVED'"
+      (click)="filterByStatus('APPROVED')">
+      Approved
+    </button>
+    <button type="button" class="btn btn-outline-danger" [class.active]="selectedStatus === 'REJECTED'"
+      (click)="filterByStatus('REJECTED')">
+      Rejected
+    </button>
+  </div>
+</div>
 
 <div *ngIf="eventReportList.length > 0">
-    <table class="table">
-      <thead>
-        <tr>
-          <th scope="col">Action</th>
-          <th scope="col">ID</th>
-          <th scope="col">Stage</th>
-          <th scope="col">Status</th>
-          <th scope="col">Project Name</th>
-          <th scope="col">Event Title</th>
-          <!-- <th scope="col">COA/ Alt-COA</th> -->
-          <!-- <th scope="col">Date of the event</th> -->
-          <th scope="col">Start Date</th>
-          <th scope="col">End Date</th>
-          <th scope="col">Location</th>
-          <th scope="col">Objective</th>
-          <th scope="col">Main Results</th>
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
-        <tr *ngFor="let eventReport of eventReportList" (click)="routeToView(eventReport.id)">
-          <td (click)="$event.stopPropagation()">
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(eventReport)">
-              <mat-icon>more_vert</mat-icon>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Action</th>
+        <th scope="col">ID</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Status</th>
+        <th scope="col">Project Name</th>
+        <th scope="col">Event Title</th>
+        <!-- <th scope="col">COA/ Alt-COA</th> -->
+        <!-- <th scope="col">Date of the event</th> -->
+        <th scope="col">Start Date</th>
+        <th scope="col">End Date</th>
+        <th scope="col">Location</th>
+        <th scope="col">Objective</th>
+        <th scope="col">Main Results</th>
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+      <tr *ngFor="let eventReport of eventReportList" (click)="routeToView(eventReport.id)">
+        <td (click)="$event.stopPropagation()">
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+            matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(eventReport)">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+            *ngIf="!isAssigned(eventReport)">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="routeToView(eventReport.id)">
+              <mat-icon>visibility</mat-icon>
+              <span>View</span>
             </button>
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(eventReport)">
-              <mat-icon>more_vert</mat-icon>
+            <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(eventReport)"
+              *ngIf="isAssigned(eventReport)">
+              <mat-icon>check_circle</mat-icon>
+              <span>Approve / Reject</span>
             </button>
-            <mat-menu #menu="matMenu">
-              <button mat-menu-item (click)="routeToView(eventReport.id)">
-                <mat-icon>visibility</mat-icon>
-                <span>View</span>
-              </button>
-              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(eventReport)" *ngIf="isAssigned(eventReport)">
-                <mat-icon>check_circle</mat-icon>
-                <span>Approve / Reject</span>
-              </button>
-              <button mat-menu-item (click)="routeToEdit(eventReport.id)" *ngIf="isAbleToEdit(eventReport)">
-                <mat-icon>edit</mat-icon>
-                <span>Edit</span>
-              </button>
+            <button mat-menu-item (click)="routeToEdit(eventReport.id)" *ngIf="isAbleToEdit(eventReport)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
 
-              <button mat-menu-item *ngIf="rejectStatus(eventReport)" (click)="resendAction(eventReport.id)">
-                <mat-icon class="rotate">autorenew</mat-icon>
-                <span>Resend</span>
-              </button>
-              <button mat-menu-item *ngIf="isLoggedInUser() === eventReport.submittedById" (click)="deleteAction(eventReport.id)">
-                <mat-icon>delete</mat-icon>
-                <span>Delete</span>
-              </button>
-            </mat-menu>
-          </td>
-          <td>{{eventReport.id}}</td>
-          <td><label class="badge bg-light text-dark">{{eventReport.stage}}</label></td>
-          <td><span class="badge {{eventReport.status === 'APPROVED' ? 'bg-success' : eventReport.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{eventReport.status}}</span></td>
-          <td>{{eventReport.projectName}}</td>
-          <td>{{eventReport.eventTitle}}</td>
-          <!-- <td>{{eventReport.coa}}</td> -->
-          <td>{{eventReport.startDate | date: 'yyyy-MM-dd'}}</td>
-          <td>{{eventReport.endDate | date: 'yyyy-MM-dd'}}</td>
-          <td>{{eventReport.location}}</td>
-          <td>{{trimTo15(eventReport.objective)}}</td>
-          <td>{{trimTo15(eventReport.mainResult)}}</td>
-        </tr>
-      </tbody>
-    </table>
+            <button mat-menu-item *ngIf="rejectStatus(eventReport)" (click)="resendAction(eventReport.id)">
+              <mat-icon class="rotate">autorenew</mat-icon>
+              <span>Resend</span>
+            </button>
+            <button mat-menu-item *ngIf="isLoggedInUser() === eventReport.submittedById"
+              (click)="deleteAction(eventReport.id)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </td>
+        <td>{{eventReport.id}}</td>
+        <td><label class="badge bg-light text-dark">{{eventReport.stage}}</label></td>
+        <td><span
+            class="badge {{eventReport.status === 'APPROVED' ? 'bg-success' : eventReport.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{eventReport.status}}</span>
+        </td>
+        <td>{{eventReport.projectName}}</td>
+        <td>{{eventReport.eventTitle}}</td>
+        <!-- <td>{{eventReport.coa}}</td> -->
+        <td>{{eventReport.startDate | date: 'yyyy-MM-dd'}}</td>
+        <td>{{eventReport.endDate | date: 'yyyy-MM-dd'}}</td>
+        <td>{{eventReport.location}}</td>
+        <td>{{trimTo15(eventReport.objective)}}</td>
+        <td>{{trimTo15(eventReport.mainResult)}}</td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 
 <mat-card appearance="outlined" *ngIf="eventReportList.length == 0" class="mt-4">
-    <mat-card-content>No Data Found</mat-card-content>
+  <mat-card-content>No Data Found</mat-card-content>
 </mat-card>

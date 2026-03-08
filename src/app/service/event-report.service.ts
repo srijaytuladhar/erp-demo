@@ -13,17 +13,21 @@ export class EventReportService {
 
   constructor(private _http: HttpClient) { }
 
-  fetchAllEventReport() {
-    return this._http.get<EventReportDto[]>(PathConstant.API_ENDPOINT + 'event-report');
+  fetchAllEventReport(status?: string) {
+    let url = PathConstant.API_ENDPOINT + 'event-report';
+    if (status) {
+      url += `?status=${status}`;
+    }
+    return this._http.get<EventReportDto[]>(url);
   }
 
- 
-  createEventReport(travelApprovalPlan: EventReportDto){
+
+  createEventReport(travelApprovalPlan: EventReportDto) {
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'event-report/create',travelApprovalPlan, {headers: headers});
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'event-report/create', travelApprovalPlan, { headers: headers });
   }
 
   fetchById(id: number): Observable<EventReportDto> {

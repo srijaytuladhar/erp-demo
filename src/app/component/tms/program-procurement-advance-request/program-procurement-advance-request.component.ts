@@ -19,19 +19,19 @@ import { MatBadgeModule } from '@angular/material/badge';
   imports: [CommonModule, MatMenuModule, HttpClientModule, FontAwesomeModule, MatCardModule, MatButtonModule, MatIconModule, MatBadgeModule],
   templateUrl: './program-procurement-advance-request.component.html',
   styleUrl: './program-procurement-advance-request.component.css',
-  providers:[ProgramProcurementAdvanceRequestService, DialogUtilService]
+  providers: [ProgramProcurementAdvanceRequestService, DialogUtilService]
 })
 export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   programProcurementAdvanceRequestList: ProgramProcurementAdvanceRequestDto[] = [];
 
   faPen = faPen;
-  faDelete = faTrash;
+  selectedStatus: string = 'PENDING';
 
   constructor(
     private router: Router,
     private util: UtilService,
     private dialogUtilService: DialogUtilService,
-    private programProcurementAdvanceRequestService:ProgramProcurementAdvanceRequestService
+    private programProcurementAdvanceRequestService: ProgramProcurementAdvanceRequestService
   ) {
 
   }
@@ -41,13 +41,18 @@ export class ProgramProcurementAdvanceRequestComponent implements OnInit {
   }
 
   fetchAll() {
-    this.programProcurementAdvanceRequestService.fetchAllProgramProcurementAdvanceRequest().subscribe(
+    this.programProcurementAdvanceRequestService.fetchAllProgramProcurementAdvanceRequest(this.selectedStatus).subscribe(
       res => {
-          this.programProcurementAdvanceRequestList = res;
+        this.programProcurementAdvanceRequestList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
       }
     );
+  }
+
+  filterByStatus(status: string) {
+    this.selectedStatus = status;
+    this.fetchAll();
   }
 
   makeRequest() {

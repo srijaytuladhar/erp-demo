@@ -1,18 +1,18 @@
-import {Component, OnInit} from '@angular/core';
-import {TravelExpenseDto} from '../../../model/travel-expense-report-dto';
-import {TravelExpenseReportService} from '../../../service/travel-expense-report.service';
-import {Router} from '@angular/router';
-import {faPen, faTrash} from '@fortawesome/free-solid-svg-icons';
-import {UtilService} from '../../../service/util.service';
-import {CommonModule} from '@angular/common';
-import {HttpClientModule} from '@angular/common/http';
-import {MatButtonModule} from '@angular/material/button';
-import {MatCardModule} from '@angular/material/card';
-import {MatIconModule} from '@angular/material/icon';
-import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
-import {DialogUtilService} from '../../utils/dialog-util.service';
-import {MatMenuModule} from '@angular/material/menu';
-import {MatBadgeModule} from '@angular/material/badge';
+import { Component, OnInit } from '@angular/core';
+import { TravelExpenseDto } from '../../../model/travel-expense-report-dto';
+import { TravelExpenseReportService } from '../../../service/travel-expense-report.service';
+import { Router } from '@angular/router';
+import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { UtilService } from '../../../service/util.service';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { DialogUtilService } from '../../utils/dialog-util.service';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
 
 @Component({
   selector: 'app-travel-expense-report',
@@ -25,7 +25,7 @@ export class TravelExpenseReportComponent implements OnInit {
   travelExpenseReportList: TravelExpenseDto[] = [];
 
   faPen = faPen;
-  faDelete = faTrash;
+  selectedStatus: string = 'PENDING';
 
   constructor(
     private router: Router,
@@ -41,13 +41,18 @@ export class TravelExpenseReportComponent implements OnInit {
   }
 
   fetchAll() {
-    this.travelExpenseService.fetchAllTravelExpense().subscribe(
+    this.travelExpenseService.fetchAllTravelExpense(this.selectedStatus).subscribe(
       res => {
         this.travelExpenseReportList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
       }
     );
+  }
+
+  filterByStatus(status: string) {
+    this.selectedStatus = status;
+    this.fetchAll();
   }
 
   makeRequest() {

@@ -131,7 +131,7 @@
           <!-- Notification bell icon with total badge -->
           <span class="notification-bell" [matMenuTriggerFor]="notifMenu" matTooltip="Pending notifications">
             <mat-icon>notifications</mat-icon>
-            <span class="notification-count" *ngIf="totalBadge">{{ totalBadge }}</span>
+            <span class="notification-count" *ngIf="totalBadge"></span>
           </span>
           <span class="welcome-text" *ngIf="!isHandset">Welcome,</span>
           <div [matMenuTriggerFor]="menu2" class="hover rounded-circle bg-{{status}} status-indicator">

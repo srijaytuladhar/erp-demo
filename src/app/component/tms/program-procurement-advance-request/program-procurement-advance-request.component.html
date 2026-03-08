@@ -2,75 +2,101 @@
 
 <button (click)="makeRequest()" class="btn btn-success mt-4">Make Request</button>
 
-<h4 class="mt-4">List of Program / Procurement Advance Request</h4>
+<div class="d-flex flex-wrap justify-content-between align-items-center mt-4">
+  <h4 class="mb-2 mb-md-0">List of Program / Procurement Advance Request</h4>
+  <div class="btn-group" role="group" aria-label="Status Toggle">
+    <button type="button" class="btn btn-outline-secondary" [class.active]="selectedStatus === 'PENDING'"
+      (click)="filterByStatus('PENDING')">
+      Pending
+    </button>
+    <button type="button" class="btn btn-outline-success" [class.active]="selectedStatus === 'APPROVED'"
+      (click)="filterByStatus('APPROVED')">
+      Approved
+    </button>
+    <button type="button" class="btn btn-outline-danger" [class.active]="selectedStatus === 'REJECTED'"
+      (click)="filterByStatus('REJECTED')">
+      Rejected
+    </button>
+  </div>
+</div>
 
 <div *ngIf="programProcurementAdvanceRequestList.length > 0">
-    <table class="table">
-      <thead>
-        <tr>
-          <th scope="col">Action</th>
-          <th scope="col">ID</th>
-          <th scope="col">Stage</th>
-          <th scope="col">Status</th>
-          <th scope="col">Name</th>
-          <th scope="col">Project Name</th>
-          <th scope="col">Purpose</th>
-          <!-- <th scope="col">REQUIRED AMOUNT (In words)</th> -->
-          <th scope="col">Bank Name</th>
-          <th scope="col">Bank Branch</th>
-          <th scope="col">Account Number</th>
-          <th scope="col">Account Name</th>
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
-        <tr *ngFor="let programProcurementAdvanceRequest of programProcurementAdvanceRequestList" (click)="routeToView(programProcurementAdvanceRequest.id)">
-          <td (click)="$event.stopPropagation()">
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"  matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(programProcurementAdvanceRequest)">
-              <mat-icon>more_vert</mat-icon>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Action</th>
+        <th scope="col">ID</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Status</th>
+        <th scope="col">Name</th>
+        <th scope="col">Project Name</th>
+        <th scope="col">Purpose</th>
+        <!-- <th scope="col">REQUIRED AMOUNT (In words)</th> -->
+        <th scope="col">Bank Name</th>
+        <th scope="col">Bank Branch</th>
+        <th scope="col">Account Number</th>
+        <th scope="col">Account Name</th>
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+      <tr *ngFor="let programProcurementAdvanceRequest of programProcurementAdvanceRequestList"
+        (click)="routeToView(programProcurementAdvanceRequest.id)">
+        <td (click)="$event.stopPropagation()">
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+            matBadge="1" matBadgeSize="medium" *ngIf="isAssigned(programProcurementAdvanceRequest)">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu"
+            *ngIf="!isAssigned(programProcurementAdvanceRequest)">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="routeToView(programProcurementAdvanceRequest.id)">
+              <mat-icon>visibility</mat-icon>
+              <span>View</span>
             </button>
-            <button class="vert" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" *ngIf="!isAssigned(programProcurementAdvanceRequest)">
-              <mat-icon>more_vert</mat-icon>
+            <button mat-menu-item matBadge="." matBadgeSize="small"
+              (click)="approveRejectAction(programProcurementAdvanceRequest)"
+              *ngIf="isAssigned(programProcurementAdvanceRequest)">
+              <mat-icon>check_circle</mat-icon>
+              <span>Approve / Reject</span>
             </button>
-            <mat-menu #menu="matMenu">
-              <button mat-menu-item (click)="routeToView(programProcurementAdvanceRequest.id)">
-                <mat-icon>visibility</mat-icon>
-                <span>View</span>
-              </button>
-              <button mat-menu-item matBadge="." matBadgeSize="small" (click)="approveRejectAction(programProcurementAdvanceRequest)" *ngIf="isAssigned(programProcurementAdvanceRequest)">
-                <mat-icon>check_circle</mat-icon>
-                <span>Approve / Reject</span>
-              </button>
-              <button mat-menu-item (click)="routeToEdit(programProcurementAdvanceRequest.id)" *ngIf="isAbleToEdit(programProcurementAdvanceRequest)">
-                <mat-icon>edit</mat-icon>
-                <span>Edit</span>
-              </button>
+            <button mat-menu-item (click)="routeToEdit(programProcurementAdvanceRequest.id)"
+              *ngIf="isAbleToEdit(programProcurementAdvanceRequest)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
 
-              <button mat-menu-item *ngIf="rejectStatus(programProcurementAdvanceRequest)" (click)="resendAction(programProcurementAdvanceRequest.id)">
-                <mat-icon class="rotate">autorenew</mat-icon>
-                <span>Resend</span>
-              </button>
-              <button mat-menu-item *ngIf="isLoggedInUser() === programProcurementAdvanceRequest.submittedById" (click)="deleteAction(programProcurementAdvanceRequest.id)">
-                <mat-icon>delete</mat-icon>
-                <span>Delete</span>
-              </button>
-            </mat-menu>
-          </td>
-          <td>{{programProcurementAdvanceRequest.id}}</td>
-          <td><label class="badge bg-light text-dark">{{programProcurementAdvanceRequest.stage}}</label></td>
-          <td><span class="badge {{programProcurementAdvanceRequest.status === 'APPROVED' ? 'bg-success' : programProcurementAdvanceRequest.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{programProcurementAdvanceRequest.status}}</span></td>
-          <td>{{programProcurementAdvanceRequest.name}}</td>
-          <td>{{programProcurementAdvanceRequest.projectName}}</td>
-          <td>{{programProcurementAdvanceRequest.purpose}}</td>
-          <!-- <td>{{programProcurementAdvanceRequest.requiredAmountInWords}}</td> -->
-          <td>{{programProcurementAdvanceRequest.bankName}}</td>
-          <td>{{programProcurementAdvanceRequest.bankBranch}}</td>
-          <td>{{programProcurementAdvanceRequest.accountName}}</td>
-          <td>{{programProcurementAdvanceRequest.accountNumber}}</td>
-        </tr>
-      </tbody>
-    </table>
+            <button mat-menu-item *ngIf="rejectStatus(programProcurementAdvanceRequest)"
+              (click)="resendAction(programProcurementAdvanceRequest.id)">
+              <mat-icon class="rotate">autorenew</mat-icon>
+              <span>Resend</span>
+            </button>
+            <button mat-menu-item *ngIf="isLoggedInUser() === programProcurementAdvanceRequest.submittedById"
+              (click)="deleteAction(programProcurementAdvanceRequest.id)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </td>
+        <td>{{programProcurementAdvanceRequest.id}}</td>
+        <td><label class="badge bg-light text-dark">{{programProcurementAdvanceRequest.stage}}</label></td>
+        <td><span
+            class="badge {{programProcurementAdvanceRequest.status === 'APPROVED' ? 'bg-success' : programProcurementAdvanceRequest.status === 'REJECTED' ? 'bg-danger' : 'bg-secondary'}}">{{programProcurementAdvanceRequest.status}}</span>
+        </td>
+        <td>{{programProcurementAdvanceRequest.name}}</td>
+        <td>{{programProcurementAdvanceRequest.projectName}}</td>
+        <td>{{programProcurementAdvanceRequest.purpose}}</td>
+        <!-- <td>{{programProcurementAdvanceRequest.requiredAmountInWords}}</td> -->
+        <td>{{programProcurementAdvanceRequest.bankName}}</td>
+        <td>{{programProcurementAdvanceRequest.bankBranch}}</td>
+        <td>{{programProcurementAdvanceRequest.accountName}}</td>
+        <td>{{programProcurementAdvanceRequest.accountNumber}}</td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 
 <mat-card appearance="outlined" *ngIf="programProcurementAdvanceRequestList.length == 0" class="mt-4">
-    <mat-card-content>No Data Found</mat-card-content>
+  <mat-card-content>No Data Found</mat-card-content>
 </mat-card>

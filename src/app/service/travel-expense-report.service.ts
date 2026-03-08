@@ -13,28 +13,32 @@ export class TravelExpenseReportService {
 
   constructor(private _http: HttpClient) { }
 
-  fetchAllTravelExpense() {
-    return this._http.get<TravelExpenseDto[]>(PathConstant.API_ENDPOINT + 'travel-expense');
+  fetchAllTravelExpense(status?: string) {
+    let url = PathConstant.API_ENDPOINT + 'travel-expense';
+    if (status) {
+      url += `?status=${status}`;
+    }
+    return this._http.get<TravelExpenseDto[]>(url);
   }
 
 
-  createTravelExpense(travelExpense: TravelExpenseDto){
+  createTravelExpense(travelExpense: TravelExpenseDto) {
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-expense/create',travelExpense, {headers: headers});
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-expense/create', travelExpense, { headers: headers });
   }
 
   fetchById(id: number): Observable<TravelExpenseDto> {
     return this._http.get<TravelExpenseDto>(PathConstant.API_ENDPOINT + `travel-expense/${id}`);
   }
 
-  updateTravelExpense(travelExpense: TravelExpenseDto){
+  updateTravelExpense(travelExpense: TravelExpenseDto) {
     let headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + localStorage.getItem('token')
     });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-expense/edit',travelExpense, {headers: headers});
+    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-expense/edit', travelExpense, { headers: headers });
   }
 }
