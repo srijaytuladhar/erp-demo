@@ -40,6 +40,7 @@ export class CreateItemComponent implements OnInit{
       serialNo: ['', null],
       vendor: ['', Validators.required],
       research: ['', Validators.required],
+      location: ['', Validators.required],
       category: ['', Validators.required],
       name: ['', Validators.required],
       stock: ['', [Validators.required, Validators.min(1)]],

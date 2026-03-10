@@ -31,8 +31,14 @@
       <input matInput type="text" placeholder="Enter vendor purchased from" formControlName="vendor">
     </mat-form-field><br>
 
+
     <mat-form-field>
       <mat-label>Research Site</mat-label>
+      <input matInput type="text" placeholder="Enter research site" formControlName="research">
+    </mat-form-field><br>
+
+    <mat-form-field>
+      <mat-label>Location</mat-label>
       <mat-select formControlName="location">
         <mat-option *ngFor="let role of location" [value]="role">
           {{ role }}
