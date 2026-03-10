@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ItemsService } from '../../../service/items.service';
@@ -12,26 +12,29 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 import { CategoryDto } from '../../../model/category-dto';
 import { CategoryService } from '../../../service/category.service';
+import {UsersService} from '../../../service/users.service';
 
 @Component({
   selector: 'app-create-item',
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   templateUrl: './create-item.component.html',
   styleUrl: './create-item.component.css',
-  providers: [ItemsService, UtilService, CategoryService]
+  providers: [ItemsService, UtilService, CategoryService, UsersService]
 
 })
-export class CreateItemComponent {
+export class CreateItemComponent implements OnInit{
 
   itemForm: FormGroup;
   categories: CategoryDto[] = [];
+  location: any[] = [];
 
   constructor(
     private fb: FormBuilder,
     private router: Router,
     private itemsServices: ItemsService,
     private util: UtilService,
-    private categoryService: CategoryService
+    private categoryService: CategoryService,
+    private userServices: UsersService,
   ) {
     this.itemForm = this.fb.group({
       serialNo: ['', null],
@@ -84,6 +87,14 @@ export class CreateItemComponent {
     else {
       this.util.toastr('Please fill out all fields', true);
     }
+  }
+
+  ngOnInit(): void {
+    this.userServices.fetchDropdown().subscribe(
+      res => {
+        this.location = res;
+      }
+    )
   }
 }
 
