@@ -45,4 +45,8 @@ export class TravelApprovalPlanService {
   fetchActiveTravelNotifications(): Observable<any[]> {
     return this._http.get<any[]>(PathConstant.API_ENDPOINT + 'travel-approval-plan/active-travel-notifications');
   }
+
+  fetchMyApprovedPlans(): Observable<TravelApprovalPlanDto[]> {
+    return this._http.get<TravelApprovalPlanDto[]>(PathConstant.API_ENDPOINT + 'travel-approval-plan/my-approved');
+  }
 }
