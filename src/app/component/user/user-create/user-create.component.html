@@ -69,7 +69,7 @@
 
     <mat-form-field>
       <mat-label>Manager</mat-label>
-      <mat-select formControlName="location">
+      <mat-select formControlName="manager">
         <mat-option *ngFor="let user of allUsers" [value]="user.fullName">
           {{ user.fullName }}
         </mat-option>

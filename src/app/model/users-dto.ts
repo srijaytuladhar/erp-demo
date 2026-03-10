@@ -14,6 +14,6 @@ export class UsersDto {
     userSignature: string
     department: string
     lineManager: string
+    manager: string
 
-
-}   
+}

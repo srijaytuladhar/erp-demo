@@ -80,6 +80,7 @@ export class UserCreateComponent implements OnInit {
       role: ['', Validators.required],
       location: ['', Validators.required],
       lineManager: [''],
+      manager: [''],
     });
   }
 
