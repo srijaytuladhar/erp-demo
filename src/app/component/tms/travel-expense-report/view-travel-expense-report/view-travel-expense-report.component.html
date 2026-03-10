@@ -1,92 +1,91 @@
 <h2>View Travel Expense</h2>
 
 <button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
-<form [formGroup]="assigneeForm" style="display: flex; align-items: center; gap: 12px;" *ngIf="travelExpense.status === 'PENDING'">
+<form [formGroup]="assigneeForm" style="display: flex; align-items: center; gap: 12px;"
+    *ngIf="travelExpense.status === 'PENDING'">
     <div style="width: 250px;">
-      <app-assign-member
-        controlName="assignedTo"
-        label="Assign member"
-        [multiple]="false">
-      </app-assign-member>
+        <app-assign-member controlName="assignedTo" label="Assign member" [multiple]="false">
+        </app-assign-member>
     </div>
 
     <div style="margin-top: -20px">
-      <button type="button" class="btn btn-primary" (click)="change()" [disabled]="isSame()">
-        Update Assignee
-      </button>
+        <button type="button" class="btn btn-primary" (click)="change()" [disabled]="isSame()">
+            Update Assignee
+        </button>
     </div>
-  </form>
+</form>
 <div *ngIf="travelExpense" class="mb-5 border view" id="download">
     <app-logo-view></app-logo-view>
     <h4 class="mb-5 text-center text"><u>TRAVEL EXPENSE DETAILS</u></h4>
     <div class="container">
-         <table class="table table-bordered">
-                <thead>
-                    <tr>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
                     <th>Name</th>
                     <th>Designation</th>
                     <th>Travel Dates</th>
                     <th>Purpose</th>
                     <th>Remarks</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>{{travelExpense.name}}</td>
-                        <td>{{travelExpense.designation}}</td>
-                        <td>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</td>
-                        <td class="">{{travelExpense.purpose}}</td>
-                        <td>{{travelExpense.remarks ? travelExpense.remarks : 'N/A'}}</td>
-                    </tr>
-                </tbody>
-                </table>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{travelExpense.name}}</td>
+                    <td>{{travelExpense.designation}}</td>
+                    <td>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</td>
+                    <td class="">{{travelExpense.purpose}}</td>
+                    <td>{{travelExpense.remarks ? travelExpense.remarks : 'N/A'}}</td>
+                </tr>
+            </tbody>
+        </table>
         <!-- <p>Name: <b>{{travelExpense.name}}</b></p>
         <p class="mt-2">Designation: <b>{{travelExpense.designation}}</b></p>
         <p class="mt-2">Travel Dates: <b>{{travelExpense.travelStartDate}} - {{travelExpense.travelEndDate}}</b></p>
         <p class="mt-2">Purpose: <b>{{travelExpense.purpose}}</b></p>
         <p class="mt-2">Remarks: <b>{{travelExpense.remarks ? travelExpense.remarks : 'N/A'}}</b></p> -->
         <p class="mt-2">GrandTotal: <b>{{ travelExpenseGrandtotal | number:'1.2-2' }}</b></p>
-        <p class="mt-2">Advance: <b>{{ travelExpense.advance ? (travelExpense.advance | number:'1.2-2') : 'N/A'}}</b></p>
+        <p class="mt-2">Advance: <b>{{ travelExpense.advance ? (travelExpense.advance | number:'1.2-2') : 'N/A'}}</b>
+        </p>
         <p class="mt-2">Surplus/Deficit: <b>{{ surplusDeficit | number:'1.2-2' }}</b></p>
         <div *ngIf="travelExpense.accommodations.length > 0">
             <h3>Accommodation</h3>
             <div class="table-responsive">
                 <table class="table table-bordered">
-                <thead>
-                    <tr>
-                    <th>Project Name</th>
-                    <th>Budget Line</th>
-                    <th>From</th>
-                    <th>To</th>
-                    <th>No. of Nights</th>
-                    <th>Rate per Night</th>
-                    <th>Total</th>
-                    <th>Vat(13%)</th>
-                    <th>Grand Total</th>
-                    <th>Remarks</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let accommodation of travelExpense.accommodations">
-                        <td>{{accommodation.projectName}}</td>
-                        <td>{{accommodation.budgetLine}}</td>
-                        <td>{{ accommodation.accomodationStartDate }}</td>
-                        <td>{{ accommodation.accomodationEndDate }}</td>
-                        <td class="rhs">{{ accommodation.noOfNights }}</td>
-                        <td class="rhs">{{ accommodation.ratePerNight | number:'1.2-2'}}</td>
-                        <td class="rhs">{{ accommodation.total | number:'1.2-2'}}</td>
-                        <td class="rhs">{{ accommodation.vat | number:'1.2-2'}}</td>
-                        <td class="rhs">{{ accommodation.grandTotal | number:'1.2-2' }}</td>
-                        <td>{{ accommodation.remarks }}</td>
-                    </tr>
-                    <tr style="font-weight: bold;">
-                        <td colspan="6" class="text-right">Accomodation Total:</td>
-                        <td class="rhs">{{ accommodationTotal | number:'1.2-2' }}</td>
-                        <td></td>
-                        <td class="rhs">{{ accommodationGrandTotal | number:'1.2-2' }}</td>
-                        <td></td>
-                    </tr>
-                </tbody>
+                    <thead>
+                        <tr>
+                            <th>Project Name</th>
+                            <th>Budget Line</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>No. of Nights</th>
+                            <th>Rate per Night</th>
+                            <th>Total</th>
+                            <th>Vat(13%)</th>
+                            <th>Grand Total</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let accommodation of travelExpense.accommodations">
+                            <td>{{accommodation.projectName}}</td>
+                            <td>{{accommodation.budgetLine}}</td>
+                            <td>{{ accommodation.accomodationStartDate }}</td>
+                            <td>{{ accommodation.accomodationEndDate }}</td>
+                            <td class="rhs">{{ accommodation.noOfNights }}</td>
+                            <td class="rhs">{{ accommodation.ratePerNight | number:'1.2-2'}}</td>
+                            <td class="rhs">{{ accommodation.total | number:'1.2-2'}}</td>
+                            <td class="rhs">{{ accommodation.vat | number:'1.2-2'}}</td>
+                            <td class="rhs">{{ accommodation.grandTotal | number:'1.2-2' }}</td>
+                            <td>{{ accommodation.remarks }}</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td colspan="6" class="text-right">Accomodation Total:</td>
+                            <td class="rhs">{{ accommodationTotal | number:'1.2-2' }}</td>
+                            <td></td>
+                            <td class="rhs">{{ accommodationGrandTotal | number:'1.2-2' }}</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
         </div>
@@ -94,40 +93,40 @@
             <h3>Per Diem</h3>
             <div class="table-responsive">
                 <table class="table table-bordered">
-                <thead>
-                    <tr>
-                    <th>Project Name</th>
-                    <th>Budget Line</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
-                    <th>From</th>
-                    <th>To</th>
-                    <th>Half Day</th>
-                    <th>Rate</th>
-                    <th>Total Per Diem</th>
-                    <th>Total Amount</th>
-                    <th>Remarks</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let perDiem of travelExpense.perDiems">
-                        <td>{{ perDiem.projectName }}</td>
-                        <td>{{ perDiem.budgetLine }}</td>
-                        <td>{{ perDiem.perDiemStartDate }}</td>
-                        <td>{{ perDiem.perDiemEndDate }}</td>
-                        <td>{{ perDiem.fromLocation }}</td>
-                        <td>{{ perDiem.toLocation }}</td>
-                        <td>{{ perDiem.halfDay ? 'YES' : 'NO' }}</td>
-                        <td class="rhs">{{ perDiem.perDiemRate | number:'1.2-2' }}</td>
-                        <td class="rhs">{{ perDiem.totalPerDiem | number:'1.2-2' }}</td>
-                        <td class="rhs">{{ perDiem.totalPerDiemAmount | number:'1.2-2' }}</td>
-                        <td class="rhs">{{ perDiem.remarks }}</td>
-                    </tr>
-                    <tr style="font-weight: bold;">
-                        <td colspan="9" class="text-right">Per Diem Total:</td>
-                        <td class="rhs">{{ perDiemTotal | number:'1.2-2' }}</td>
-                    </tr>
-                </tbody>
+                    <thead>
+                        <tr>
+                            <th>Project Name</th>
+                            <th>Budget Line</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Half Day</th>
+                            <th>Rate</th>
+                            <th>Total Per Diem</th>
+                            <th>Total Amount</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let perDiem of travelExpense.perDiems">
+                            <td>{{ perDiem.projectName }}</td>
+                            <td>{{ perDiem.budgetLine }}</td>
+                            <td>{{ perDiem.perDiemStartDate }}</td>
+                            <td>{{ perDiem.perDiemEndDate }}</td>
+                            <td>{{ perDiem.fromLocation }}</td>
+                            <td>{{ perDiem.toLocation }}</td>
+                            <td>{{ perDiem.halfDay ? 'YES' : 'NO' }}</td>
+                            <td class="rhs">{{ perDiem.perDiemRate | number:'1.2-2' }}</td>
+                            <td class="rhs">{{ perDiem.totalPerDiem | number:'1.2-2' }}</td>
+                            <td class="rhs">{{ perDiem.totalPerDiemAmount | number:'1.2-2' }}</td>
+                            <td class="rhs">{{ perDiem.remarks }}</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td colspan="9" class="text-right">Per Diem Total:</td>
+                            <td class="rhs">{{ perDiemTotal | number:'1.2-2' }}</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
         </div>
@@ -135,34 +134,34 @@
             <h3>Transportation</h3>
             <div class="table-responsive">
                 <table class="table table-bordered">
-                <thead>
-                    <tr>
-                    <th>Project Name</th>
-                    <th>Budget Line</th>
-                    <th>Date</th>
-                    <th>From</th>
-                    <th>To</th>
-                    <th>Rate</th>
-                    <th>Total</th>
-                    <th>Remarks</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let transportation of travelExpense.transportations">
-                        <td>{{ transportation.projectName }}</td>
-                        <td>{{ transportation.budgetLine }}</td>
-                        <td>{{ transportation.date }}</td>
-                        <td>{{ transportation.fromLocation }}</td>
-                        <td>{{ transportation.toLocation }}</td>
-                        <td class="rhs">{{ transportation.rate | number:'1.2-2'}}</td>
-                        <td class="rhs">{{ transportation.total | number:'1.2-2'}}</td>
-                        <td>{{ transportation.remarks }}</td>
-                    </tr>
-                    <tr style="font-weight: bold;">
-                        <td colspan="6" class="text-right">Transportation Total:</td>
-                        <td class="rhs">{{ transportationTotal | number:'1.2-2' }}</td>
-                    </tr>
-                </tbody>
+                    <thead>
+                        <tr>
+                            <th>Project Name</th>
+                            <th>Budget Line</th>
+                            <th>Date</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Rate</th>
+                            <th>Total</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let transportation of travelExpense.transportations">
+                            <td>{{ transportation.projectName }}</td>
+                            <td>{{ transportation.budgetLine }}</td>
+                            <td>{{ transportation.date }}</td>
+                            <td>{{ transportation.fromLocation }}</td>
+                            <td>{{ transportation.toLocation }}</td>
+                            <td class="rhs">{{ transportation.rate | number:'1.2-2'}}</td>
+                            <td class="rhs">{{ transportation.total | number:'1.2-2'}}</td>
+                            <td>{{ transportation.remarks }}</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td colspan="6" class="text-right">Transportation Total:</td>
+                            <td class="rhs">{{ transportationTotal | number:'1.2-2' }}</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
         </div>
@@ -170,110 +169,171 @@
             <h3>Other Expenses</h3>
             <div class="table-responsive">
                 <table class="table table-bordered">
-                <thead>
-                    <tr>
-                    <th>Project Name</th>
-                    <th>Budget Line</th>
-                    <th>Date</th>
-                    <th>Purpose</th>
-                    <th>Quantity</th>
-                    <th>Rate</th>
-                    <th>Total</th>
-                    <th>Remarks</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let expense of travelExpense.otherExpenses">
-                        <td>{{ expense.projectName }}</td>
-                        <td>{{ expense.budgetLine }}</td>
-                        <td>{{ expense.date }}</td>
-                        <td>{{ expense.purpose }}</td>
-                        <td class="rhs">{{ expense.quantity | number:'1.2-2' }}</td>
-                        <td class="rhs">{{ expense.rate | number:'1.2-2'}}</td>
-                        <td class="rhs">{{ expense.total | number:'1.2-2'}}</td>
-                        <td>{{ expense.remarks }}</td>
-                    </tr>
-                    <tr style="font-weight: bold;">
-                        <td colspan="6" class="text-right">Other Expenses Total:</td>
-                        <td class="rhs">{{ otherExpenseTotal | number:'1.2-2' }}</td>
-                    </tr>
-                </tbody>
+                    <thead>
+                        <tr>
+                            <th>Project Name</th>
+                            <th>Budget Line</th>
+                            <th>Date</th>
+                            <th>Purpose</th>
+                            <th>Quantity</th>
+                            <th>Rate</th>
+                            <th>Total</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let expense of travelExpense.otherExpenses">
+                            <td>{{ expense.projectName }}</td>
+                            <td>{{ expense.budgetLine }}</td>
+                            <td>{{ expense.date }}</td>
+                            <td>{{ expense.purpose }}</td>
+                            <td class="rhs">{{ expense.quantity | number:'1.2-2' }}</td>
+                            <td class="rhs">{{ expense.rate | number:'1.2-2'}}</td>
+                            <td class="rhs">{{ expense.total | number:'1.2-2'}}</td>
+                            <td>{{ expense.remarks }}</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td colspan="6" class="text-right">Other Expenses Total:</td>
+                            <td class="rhs">{{ otherExpenseTotal | number:'1.2-2' }}</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
         </div>
+        <div class="mt-4">
+            <h3>Document Checklist</h3>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Document</th>
+                        <th>Attached</th>
+                        <th>File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Boarding Pass</td>
+                        <td>{{ travelExpense.docBoardingPass ? '✔ Yes' : '✘ No' }}</td>
+                        <td>
+                            <span *ngFor="let att of getAttachmentsForType('BOARDING_PASS')" class="attachment-link"
+                                (click)="downloadAttachment(att)">
+                                📎 {{ att.fileName }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Hotel Bill</td>
+                        <td>{{ travelExpense.docHotelBill ? '✔ Yes' : '✘ No' }}</td>
+                        <td>
+                            <span *ngFor="let att of getAttachmentsForType('HOTEL_BILL')" class="attachment-link"
+                                (click)="downloadAttachment(att)">
+                                📎 {{ att.fileName }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Invoices</td>
+                        <td>{{ travelExpense.docInvoices ? '✔ Yes' : '✘ No' }}</td>
+                        <td>
+                            <span *ngFor="let att of getAttachmentsForType('INVOICES')" class="attachment-link"
+                                (click)="downloadAttachment(att)">
+                                📎 {{ att.fileName }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Other Documents</td>
+                        <td>{{ travelExpense.docOther ? '✔ Yes' : '✘ No' }}</td>
+                        <td>
+                            <span *ngFor="let att of getAttachmentsForType('OTHER')" class="attachment-link"
+                                (click)="downloadAttachment(att)">
+                                📎 {{ att.fileName }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
     <div class="container mt-5">
-      <div class="row gy-4">
-        <div class="col-md-6">
-          <h5>Submitted By:</h5>
-          <div *ngIf="travelExpense.submittedBy !== 'N/A'">
-            <p><strong>Name:</strong> {{travelExpense.submittedBy}}</p>
-            <p><strong>Signature:</strong>
-              <img [src]="'data:image/png;base64,' + travelExpense.submittedBySignature" class="user-signature" /><br />
-            </p>
-            <p><strong>Date:</strong>  {{travelExpense.submittedDate}}</p>
-          </div>
-        </div>
-        <div class="col-md-6" *ngIf="showStageDiv(1)">
-            <div *ngIf="!isRejected(1)">
-                <h5>Reviewed By (Line Manager):</h5>
-                <div *ngIf="travelExpense.verifiedBy !== 'N/A'; else checkAssigned">
-                    <p><strong>Name:</strong> {{travelExpense.verifiedBy}}</p>
+        <div class="row gy-4">
+            <div class="col-md-6">
+                <h5>Submitted By:</h5>
+                <div *ngIf="travelExpense.submittedBy !== 'N/A'">
+                    <p><strong>Name:</strong> {{travelExpense.submittedBy}}</p>
                     <p><strong>Signature:</strong>
-                    <img [src]="'data:image/png;base64,' + travelExpense.verifiedBySignature" class="user-signature" /><br />
+                        <img [src]="'data:image/png;base64,' + travelExpense.submittedBySignature"
+                            class="user-signature" /><br />
                     </p>
-                    <p><strong>Date:</strong>  {{travelExpense.verifiedDate}}</p>
+                    <p><strong>Date:</strong> {{travelExpense.submittedDate}}</p>
                 </div>
             </div>
-            <div *ngIf="isRejected(1)">
-                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelExpense.verifiedBy}}</strong>
-                <p><strong>Remarks: </strong>{{travelExpense.rejectedRemarks}}</p>
-            </div>
-        </div>
-        <div class="col-md-6" *ngIf="showStageDiv(2)">
-            <div *ngIf="!isRejected(2)">
-                <h5>Checked By (Finance Department):</h5>
-                <div *ngIf="travelExpense.checkedBy !== 'N/A'; else checkAssigned">
-                    <p><strong>Name:</strong> {{travelExpense.checkedBy}}</p>
-                    <p><strong>Signature:</strong>
-                    <img [src]="'data:image/png;base64,' + travelExpense.checkedBySignature" class="user-signature" /><br />
-                    </p>
-                    <p><strong>Date:</strong>  {{travelExpense.checkedDate}}</p>
+            <div class="col-md-6" *ngIf="showStageDiv(1)">
+                <div *ngIf="!isRejected(1)">
+                    <h5>Reviewed By (Line Manager):</h5>
+                    <div *ngIf="travelExpense.verifiedBy !== 'N/A'; else checkAssigned">
+                        <p><strong>Name:</strong> {{travelExpense.verifiedBy}}</p>
+                        <p><strong>Signature:</strong>
+                            <img [src]="'data:image/png;base64,' + travelExpense.verifiedBySignature"
+                                class="user-signature" /><br />
+                        </p>
+                        <p><strong>Date:</strong> {{travelExpense.verifiedDate}}</p>
+                    </div>
+                </div>
+                <div *ngIf="isRejected(1)">
+                    <ng-container
+                        *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelExpense.verifiedBy}}</strong>
+                    <p><strong>Remarks: </strong>{{travelExpense.rejectedRemarks}}</p>
                 </div>
             </div>
-            <div *ngIf="isRejected(2)">
-                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelExpense.checkedBy}}</strong>
-                <p><strong>Remarks: </strong>{{travelExpense.rejectedRemarks}}</p>
-            </div>
-        </div>
-        <div class="col-md-6" *ngIf="showStageDiv(3)">
-            <div *ngIf="!isRejected(3)">
-                <h5>Approved By (Executive Director/Manager):</h5>
-                <div *ngIf="travelExpense.approvedBy !== 'N/A'; else checkAssigned">
-                    <p><strong>Name:</strong> {{travelExpense.approvedBy}}</p>
-                    <p><strong>Signature:</strong>
-                    <img [src]="'data:image/png;base64,' + travelExpense.approvedBySignature" class="user-signature" /><br />
-                    </p>
-                    <p><strong>Date:</strong>  {{travelExpense.approvedDate}}</p>
+            <div class="col-md-6" *ngIf="showStageDiv(2)">
+                <div *ngIf="!isRejected(2)">
+                    <h5>Checked By (Finance Department):</h5>
+                    <div *ngIf="travelExpense.checkedBy !== 'N/A'; else checkAssigned">
+                        <p><strong>Name:</strong> {{travelExpense.checkedBy}}</p>
+                        <p><strong>Signature:</strong>
+                            <img [src]="'data:image/png;base64,' + travelExpense.checkedBySignature"
+                                class="user-signature" /><br />
+                        </p>
+                        <p><strong>Date:</strong> {{travelExpense.checkedDate}}</p>
+                    </div>
+                </div>
+                <div *ngIf="isRejected(2)">
+                    <ng-container
+                        *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelExpense.checkedBy}}</strong>
+                    <p><strong>Remarks: </strong>{{travelExpense.rejectedRemarks}}</p>
                 </div>
             </div>
-            <div *ngIf="isRejected(3)">
-                <ng-container *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelExpense.approvedBy}}</strong>
-                <p><strong>Remarks: </strong>{{travelExpense.rejectedRemarks}}</p>
+            <div class="col-md-6" *ngIf="showStageDiv(3)">
+                <div *ngIf="!isRejected(3)">
+                    <h5>Approved By (Executive Director/Manager):</h5>
+                    <div *ngIf="travelExpense.approvedBy !== 'N/A'; else checkAssigned">
+                        <p><strong>Name:</strong> {{travelExpense.approvedBy}}</p>
+                        <p><strong>Signature:</strong>
+                            <img [src]="'data:image/png;base64,' + travelExpense.approvedBySignature"
+                                class="user-signature" /><br />
+                        </p>
+                        <p><strong>Date:</strong> {{travelExpense.approvedDate}}</p>
+                    </div>
+                </div>
+                <div *ngIf="isRejected(3)">
+                    <ng-container
+                        *ngTemplateOutlet="rejectedApproval"></ng-container><strong>{{travelExpense.approvedBy}}</strong>
+                    <p><strong>Remarks: </strong>{{travelExpense.rejectedRemarks}}</p>
+                </div>
             </div>
         </div>
-      </div>
     </div>
 </div>
 <app-pdf-download></app-pdf-download>
 
 <ng-template #checkAssigned>
-  <ng-container *ngIf="isAssignedUser(travelExpense); else pendingApproval">
-    <p><strong>Assigned To:</strong> {{travelExpense.assignedTeamMemberName}}</p>
-    <button mat-flat-button (click)="approveRejectAction(travelExpense)">
-      Approve / Reject
-    </button>
-  </ng-container>
+    <ng-container *ngIf="isAssignedUser(travelExpense); else pendingApproval">
+        <p><strong>Assigned To:</strong> {{travelExpense.assignedTeamMemberName}}</p>
+        <button mat-flat-button (click)="approveRejectAction(travelExpense)">
+            Approve / Reject
+        </button>
+    </ng-container>
 </ng-template>
 
 <ng-template #pendingApproval>

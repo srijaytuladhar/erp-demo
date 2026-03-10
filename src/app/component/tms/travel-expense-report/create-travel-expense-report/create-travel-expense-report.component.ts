@@ -79,8 +79,25 @@ export class CreateTravelExpenseReportComponent implements OnInit {
       perDiems: this.fb.array([]),
       transportations: this.fb.array([]),
       otherExpenses: this.fb.array([]),
-      assignedTeamMember: [null]
+      assignedTeamMember: [null],
+      docBoardingPass: [false],
+      docHotelBill: [false],
+      docInvoices: [false],
+      docOther: [false]
     });
+  }
+
+  selectedFiles: { [key: string]: File } = {};
+
+  onFileSelected(event: any, documentType: string): void {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFiles[documentType] = file;
+    }
+  }
+
+  removeFile(documentType: string): void {
+    delete this.selectedFiles[documentType];
   }
 
   onPlanSelected(plan: TravelApprovalPlanDto): void {
@@ -229,9 +246,37 @@ export class CreateTravelExpenseReportComponent implements OnInit {
           this.travelExpenseReportService.createTravelExpense(localTransportFareClaim).subscribe(
             res => {
               this.util.toastr(res.message, false);
-              this.travelExpenseForm.reset();
-              this.buildForm();
-              this.goBack();
+              const createdId = res.id;
+
+              // Upload any selected files
+              const fileKeys = Object.keys(this.selectedFiles);
+              if (fileKeys.length > 0 && createdId) {
+                let uploaded = 0;
+                fileKeys.forEach(docType => {
+                  this.travelExpenseReportService.uploadAttachment(createdId, this.selectedFiles[docType], docType).subscribe(
+                    () => {
+                      uploaded++;
+                      if (uploaded === fileKeys.length) {
+                        this.travelExpenseForm.reset();
+                        this.buildForm();
+                        this.selectedFiles = {};
+                        this.goBack();
+                      }
+                    },
+                    err => {
+                      this.util.toastr('Error uploading attachment: ' + err.error?.message, true);
+                      uploaded++;
+                      if (uploaded === fileKeys.length) {
+                        this.goBack();
+                      }
+                    }
+                  );
+                });
+              } else {
+                this.travelExpenseForm.reset();
+                this.buildForm();
+                this.goBack();
+              }
             }, err => {
               this.util.toastr(err.error.message, true);
             }

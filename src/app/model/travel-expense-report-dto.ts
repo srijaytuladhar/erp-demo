@@ -37,10 +37,23 @@ export interface TravelExpenseDto {
   stage: string;
   status: string;
   rejectedRemarks: string;
+
+  docBoardingPass: boolean;
+  docHotelBill: boolean;
+  docInvoices: boolean;
+  docOther: boolean;
+  attachments: AttachmentDto[];
+}
+
+export interface AttachmentDto {
+  id: number;
+  documentType: string;
+  fileName: string;
+  contentType: string;
 }
 
 export interface AccommodationDto {
-  id:number;
+  id: number;
   projectName: string;
   budgetLine: string;
   accomodationStartDate: Date;
@@ -91,3 +104,4 @@ export interface OtherExpenseDto {
   total: number;
   remarks: string;
 }
+

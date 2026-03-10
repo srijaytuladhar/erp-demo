@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TravelExpenseDto } from '../../../../model/travel-expense-report-dto';
+import { TravelExpenseDto, AttachmentDto } from '../../../../model/travel-expense-report-dto';
 import { TravelExpenseReportService } from '../../../../service/travel-expense-report.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UtilService } from '../../../../service/util.service';
@@ -138,6 +138,21 @@ export class ViewTravelExpenseReportComponent {
 
   get surplusDeficit(): number {
     return this.travelExpenseGrandtotal - this.travelExpense.advance;
+  }
+
+  downloadAttachment(attachment: AttachmentDto): void {
+    this.travelExpenseReportService.downloadAttachment(attachment.id).subscribe(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = attachment.fileName;
+      a.click();
+      window.URL.revokeObjectURL(url);
+    });
+  }
+
+  getAttachmentsForType(documentType: string): AttachmentDto[] {
+    return (this.travelExpense.attachments || []).filter(a => a.documentType === documentType);
   }
 
 }

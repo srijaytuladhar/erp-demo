@@ -1,4 +1,6 @@
-tr, td, th {
+tr,
+td,
+th {
     border: 2px solid;
 }
 
@@ -10,7 +12,18 @@ thead {
     margin-top: 20px;
 }
 
-.user-signature{
+.user-signature {
     height: 100px;
     margin-left: 20px;
+}
+
+.attachment-link {
+    cursor: pointer;
+    color: #1976d2;
+    text-decoration: underline;
+    margin-right: 12px;
+}
+
+.attachment-link:hover {
+    color: #1565c0;
 }
