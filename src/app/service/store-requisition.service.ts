@@ -8,7 +8,7 @@ import { ServerResponse } from '../model/server-response-dto';
   providedIn: 'root',
 })
 export class StoreRequisitionService {
-  constructor(private _http: HttpClient) {}
+  constructor(private _http: HttpClient) { }
 
   fetchAllStore() {
     return this._http.get<StoreRequisitionDto[]>(
@@ -36,6 +36,13 @@ export class StoreRequisitionService {
     return this._http.post<ServerResponse>(
       PathConstant.API_ENDPOINT + 'store-requisition/edit/' + id,
       storeRequistion
+    );
+  }
+
+  returnBorrowedItems(id: number) {
+    return this._http.post<ServerResponse>(
+      PathConstant.API_ENDPOINT + 'store-requisition/' + id + '/return',
+      {}
     );
   }
 }

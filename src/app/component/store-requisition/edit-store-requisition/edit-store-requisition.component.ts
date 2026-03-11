@@ -98,13 +98,25 @@ export class EditStoreRequisitionComponent implements OnInit {
     if (this.requisitionId) {
       this.loadRequisitionData(this.requisitionId);
     }
+
+    this.storeForm.get('projectorAction')?.valueChanges.subscribe(value => {
+      const borrowDaysControl = this.storeForm.get('borrowDays');
+      if (value === 'Borrow') {
+        borrowDaysControl?.setValidators([Validators.required, Validators.min(1)]);
+      } else {
+        borrowDaysControl?.clearValidators();
+        borrowDaysControl?.setValue(null);
+      }
+      borrowDaysControl?.updateValueAndValidity();
+    });
   }
 
   initForm() {
     this.storeForm = this.fb.group({
       usedProject: [{ value: '', disabled: false }, Validators.required],
       purpose: ['', Validators.required],
-      projectorAction: [''],
+      projectorAction: ['', Validators.required],
+      borrowDays: [null],
       items: this.fb.array([]),
     });
   }
@@ -173,6 +185,7 @@ export class EditStoreRequisitionComponent implements OnInit {
         usedProject: data.usedProject,
         purpose: data.purpose,
         projectorAction: data.projectorAction || '',
+        borrowDays: data.borrowDays || null,
       });
 
       this.items.clear();

@@ -18,14 +18,23 @@
       </textarea>
     </mat-form-field>
 
-    <!-- Lend/Borrow -->
+    <!-- Type of Request -->
     <div class="mb-3">
-      <label class="form-label d-block"><strong>Lend/Borrow</strong></label>
+      <label class="form-label d-block"><strong>Type of Request</strong></label>
       <mat-radio-group formControlName="projectorAction">
-        <mat-radio-button value="Lend" class="me-3">Lend</mat-radio-button>
-        <mat-radio-button value="Borrow">Borrow</mat-radio-button>
+        <mat-radio-button value="Consumables" class="me-3">Consumables (Permanent Issue)</mat-radio-button>
+        <mat-radio-button value="Borrow">Borrow (Returnable)</mat-radio-button>
       </mat-radio-group>
     </div>
+
+    <!-- Borrow Days -->
+    <mat-form-field appearance="outline" class="w-100" *ngIf="storeForm.get('projectorAction')?.value === 'Borrow'">
+      <mat-label>Return in (Days)</mat-label>
+      <input matInput type="number" placeholder="Enter number of days" formControlName="borrowDays">
+      <mat-error *ngIf="storeForm.get('borrowDays')?.invalid && storeForm.get('borrowDays')?.touched">
+        Please enter a valid number of days.
+      </mat-error>
+    </mat-form-field>
 
     <!-- Items -->
     <div formArrayName="items" class="section mt-4">

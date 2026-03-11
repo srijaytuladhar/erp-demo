@@ -7,6 +7,8 @@ export class StoreRequisitionDto {
     usedProject: string;
     purpose: string;
     projectorAction: string;
+    borrowDays: number;
+    isReturned: boolean;
     item: string;
     stage: string;
     status: string;

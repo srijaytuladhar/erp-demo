@@ -64,7 +64,8 @@ export class CreateStoreRequisitionComponent implements OnInit {
     this.storeForm = this.fb.group({
       usedProject: ['', Validators.required],
       purpose: ['', Validators.required],
-      projectorAction: [''],
+      projectorAction: ['', Validators.required],
+      borrowDays: [null],
 
       items: this.fb.array([]),
       // for assign member
@@ -93,6 +94,17 @@ export class CreateStoreRequisitionComponent implements OnInit {
         this.util.toastr('Unable to fetch user', true);
       }
     );
+
+    this.storeForm.get('projectorAction')?.valueChanges.subscribe(value => {
+      const borrowDaysControl = this.storeForm.get('borrowDays');
+      if (value === 'Borrow') {
+        borrowDaysControl?.setValidators([Validators.required, Validators.min(1)]);
+      } else {
+        borrowDaysControl?.clearValidators();
+        borrowDaysControl?.setValue(null);
+      }
+      borrowDaysControl?.updateValueAndValidity();
+    });
   }
 
   goBack() {

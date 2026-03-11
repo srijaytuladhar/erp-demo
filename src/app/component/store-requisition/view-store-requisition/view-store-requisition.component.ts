@@ -126,4 +126,45 @@ export class ViewStoreRequisitionComponent implements OnInit {
     console.log("viewDto", viewDto.submittedBy);
     return localStorage.getItem('name') !== viewDto.submittedBy;
   }
+
+  getReturnDate(approvalDate: string, days: number): string {
+    if (!approvalDate || !days) return 'N/A';
+    const date = new Date(approvalDate);
+    if (isNaN(date.getTime())) return 'N/A';
+    date.setDate(date.getDate() + days);
+    return date.toLocaleDateString();
+  }
+
+  isOverdue(): boolean {
+    if (this.viewDto?.projectorAction !== 'Borrow' || this.viewDto?.status !== 'APPROVED' || this.viewDto?.isReturned) {
+      return false;
+    }
+    const approvedDate = new Date(this.viewDto.approvedDate);
+    const returnDate = new Date(approvedDate);
+    returnDate.setDate(approvedDate.getDate() + this.viewDto.borrowDays);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    returnDate.setHours(0, 0, 0, 0);
+
+    return today > returnDate;
+  }
+
+  hasReturnAction(): boolean {
+    return this.viewDto?.projectorAction === 'Borrow'
+      && this.viewDto?.status === 'APPROVED'
+      && !this.viewDto?.isReturned
+      && this.isLoggedInUser() === this.viewDto?.submittedById;
+  }
+
+  returnAction() {
+    this.storeRequisitionServices.returnBorrowedItems(this.viewDto.id).subscribe(
+      res => {
+        this.util.toastr(res.message, false);
+        this.fetchAll();
+      }, err => {
+        this.util.toastr(err.error.message, true);
+      }
+    );
+  }
 }

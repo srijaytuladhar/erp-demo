@@ -128,4 +128,30 @@ export class StoreRequisitionComponent implements OnInit {
       state: { resendMode: true }
     });
   }
+
+  returnAction(id: number) {
+    this.storeRequisitionServices.returnBorrowedItems(id).subscribe(
+      res => {
+        this.util.toastr(res.message, false);
+        this.fetchAll();
+      }, err => {
+        this.util.toastr(err.error.message, true);
+      }
+    );
+  }
+
+  isOverdue(storeRequisition: StoreRequisitionDto): boolean {
+    if (storeRequisition.projectorAction !== 'Borrow' || storeRequisition.status !== 'APPROVED' || storeRequisition.isReturned) {
+      return false;
+    }
+    const approvedDate = new Date(storeRequisition.approvedDate);
+    const returnDate = new Date(approvedDate);
+    returnDate.setDate(approvedDate.getDate() + storeRequisition.borrowDays);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    returnDate.setHours(0, 0, 0, 0);
+
+    return today > returnDate;
+  }
 }
