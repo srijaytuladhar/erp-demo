@@ -15,5 +15,5 @@ export class UsersDto {
     department: string
     lineManager: string
     manager: string
-
+    isDepartmentHead: boolean;
 }

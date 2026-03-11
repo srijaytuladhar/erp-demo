@@ -19,6 +19,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { MatNativeDateModule } from '@angular/material/core';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { UtilService } from '../../../service/util.service';
 
 @Component({
@@ -36,6 +37,7 @@ import { UtilService } from '../../../service/util.service';
     MatButtonModule,
     MatDatepickerModule,
     MatIconModule,
+    MatCheckboxModule,
   ],
   templateUrl: './user-create.component.html',
   styleUrl: './user-create.component.css',
@@ -81,6 +83,7 @@ export class UserCreateComponent implements OnInit {
       location: ['', Validators.required],
       lineManager: [''],
       manager: [''],
+      isDepartmentHead: [false],
     });
   }
 
