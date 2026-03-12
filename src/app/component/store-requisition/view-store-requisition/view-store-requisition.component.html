@@ -1,6 +1,12 @@
 <h2>View Store Requisition</h2>
 
-<button class="btn btn-secondary mb-5" (click)="goBack()">Go Back</button>
+<div class="d-flex justify-content-between mb-5">
+  <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+  <button class="btn btn-danger" *ngIf="hasReturnAction()" (click)="returnAction()">
+    <mat-icon style="vertical-align: middle; font-size: 20px; width: 20px; height: 20px;">keyboard_return</mat-icon>
+    Return Items
+  </button>
+</div>
 <div class="mb-5 border view" id="download">
   <img src="">
   <app-logo-view></app-logo-view>
@@ -9,7 +15,18 @@
     <p>Requested By: <b>{{viewDto?.requestedBy || '-----' }}</b></p>
     <p> Name of the Project: <b>{{viewDto?.usedProject}}</b></p>
     <p>Purpose: <b>{{viewDto?.purpose}}</b></p>
-    <p>Lend/Borrow: <b>{{viewDto?.projectorAction || '-----'}}</b></p>
+    <p>Type of Request: <b>{{viewDto?.projectorAction || '-----'}}</b></p>
+    <ng-container *ngIf="viewDto?.projectorAction === 'Borrow'">
+      <p>Borrow Days: <b>{{viewDto?.borrowDays}} Days</b></p>
+      <p *ngIf="viewDto?.status === 'APPROVED'">Return Date: <b>{{getReturnDate(viewDto?.approvedDate,
+          viewDto?.borrowDays)}}</b></p>
+      <p>Return Status: <b
+          [ngClass]="{'text-success': viewDto?.isReturned, 'text-danger': !viewDto?.isReturned}">{{viewDto?.isReturned ?
+          'Returned' : 'Not Returned'}}</b>
+        <span *ngIf="isOverdue()" class="ms-2 badge bg-danger text-wrap"
+          style="animation: blinker 1.5s linear infinite;">OVERDUE</span>
+      </p>
+    </ng-container>
 
     <table class="table mt-4" style="border: 2px solid ;">
       <thead>

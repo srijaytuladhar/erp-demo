@@ -1,6 +1,7 @@
 export class NotificationBadgeDto {
     //  ims
     storeRequisition: number;
+    overdueStoreRequisitions: number;
     purchaseRequest: number;
     purchaseOrder: number;
 

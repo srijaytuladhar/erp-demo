@@ -34,13 +34,33 @@
   </div>
 </div>
 
+<!-- Overdue Store Requisition Banner -->
+<div class="alert alert-danger d-flex align-items-start gap-2 mx-3 mb-2" *ngIf="badge.overdueStoreRequisitions > 0"
+  style="cursor: pointer; border-left: 4px solid #d32f2f;" (click)="redirect('store-requisition')">
+  <mat-icon style="color: #d32f2f; margin-top: 2px;">error_outline</mat-icon>
+  <div>
+    <strong>ACTION REQUIRED: You have {{ badge.overdueStoreRequisitions }} overdue borrowed Store Requisition
+      item(s).</strong>
+    <br><small>Please return them immediately to the inventory staff. Click here to view your requisitions.</small>
+  </div>
+</div>
+
 <div class="">
-  <!-- Search Bar -->
-  <div class="alert alert-info alert-div mx-auto text-center" *ngIf="userList.length > 0">
-    <p class="main">The following employees are travelling:</p>
-    <p *ngFor="let u of userList">
-      - {{ u.fullName }}
+  <!-- Traveling Employees List -->
+  <div class="alert alert-info alert-div mx-auto text-center shadow-sm" *ngIf="userList.length > 0"
+    style="border-radius: 8px;">
+    <p class="main mb-2" style="font-weight: 600; font-size: 1.1em; color: #0c5460;">
+      <mat-icon
+        style="vertical-align: middle; margin-right: 4px; font-size: 20px; width: 20px; height: 20px;">emoji_transportation</mat-icon>
+      The following employees are travelling:
     </p>
+    <div class="traveling-list px-2"
+      [ngStyle]="{'max-height': userList.length > 3 ? '100px' : 'auto', 'overflow-y': userList.length > 3 ? 'auto' : 'visible'}">
+      <p class="mb-1 text-muted" *ngFor="let u of userList"
+        style="font-size: 0.95em; border-bottom: 1px solid #dee2e6; padding-bottom: 4px;">
+        {{ u.fullName }}
+      </p>
+    </div>
   </div>
   <!-- <div class="alert alert-danger" style="width: 100%;">Success alert</div> -->
   <!-- <div class="alert alert-secondary" style="width: 100%;">Success alert</div> -->

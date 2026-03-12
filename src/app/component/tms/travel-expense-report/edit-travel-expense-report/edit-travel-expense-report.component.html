@@ -35,7 +35,8 @@
 
       <mat-form-field>
         <mat-label>Advance</mat-label>
-        <input matInput type="number" placeholder="Enter advance" formControlName="advance" (focus)="clearZeroOnFocus('advance')">
+        <input matInput type="number" placeholder="Enter advance" formControlName="advance"
+          (focus)="clearZeroOnFocus('advance')">
       </mat-form-field><br>
 
       <mat-form-field>
@@ -78,10 +79,8 @@
 
           <mat-form-field>
             <mat-label>Rate per night</mat-label>
-            <input matInput type="number"
-                   formControlName="ratePerNight"
-                   placeholder="Enter rate per night"
-                   (focus)="clearZeroOnFocus(acc.get('ratePerNight'))">
+            <input matInput type="number" formControlName="ratePerNight" placeholder="Enter rate per night"
+              (focus)="clearZeroOnFocus(acc.get('ratePerNight'))">
           </mat-form-field>
 
           <mat-checkbox formControlName="vatApplicable">VAT</mat-checkbox>
@@ -98,7 +97,8 @@
 
           <hr *ngIf="i !== accommodations.controls.length - 1" />
         </div>
-        <button mat-stroked-button color="primary" type="button" (click)="addAccommodation()">+ Add Accommodation</button>
+        <button mat-stroked-button color="primary" type="button" (click)="addAccommodation()">+ Add
+          Accommodation</button>
       </div>
     </div>
 
@@ -143,7 +143,8 @@
           <mat-checkbox formControlName="halfDay" class="p-0">HALF DAY</mat-checkbox>
           <mat-form-field>
             <mat-label>Rate Per Diem</mat-label>
-            <input matInput type="number" placeholder="Enter rate per diem" formControlName="perDiemRate" (focus)="clearZeroOnFocus(pd.get('perDiemRate'))">
+            <input matInput type="number" placeholder="Enter rate per diem" formControlName="perDiemRate"
+              (focus)="clearZeroOnFocus(pd.get('perDiemRate'))">
           </mat-form-field>
           <!-- <mat-form-field>
               <mat-label>Total Per Diem</mat-label>
@@ -200,17 +201,13 @@
           </mat-form-field>
           <mat-form-field>
             <mat-label>Rate</mat-label>
-            <input matInput type="number"
-                   formControlName="rate"
-                   placeholder="Enter rate"
-                   (focus)="clearZeroOnFocus(trans.get('rate'))">
+            <input matInput type="number" formControlName="rate" placeholder="Enter rate"
+              (focus)="clearZeroOnFocus(trans.get('rate'))">
           </mat-form-field>
           <mat-form-field>
             <mat-label>Total</mat-label>
-            <input matInput type="number"
-                   placeholder="Enter total"
-                   formControlName="total"
-                   (focus)="clearZeroOnFocus(trans.get('total'))">
+            <input matInput type="number" placeholder="Enter total" formControlName="total"
+              (focus)="clearZeroOnFocus(trans.get('total'))">
           </mat-form-field>
           <mat-form-field>
             <mat-label>Remarks</mat-label>
@@ -259,17 +256,13 @@
           </mat-form-field>
           <mat-form-field>
             <mat-label>Quantity</mat-label>
-            <input matInput type="number"
-                   placeholder="Enter quantity"
-                   formControlName="quantity"
-                   (focus)="clearZeroOnFocus(others.get('quantity'))">
+            <input matInput type="number" placeholder="Enter quantity" formControlName="quantity"
+              (focus)="clearZeroOnFocus(others.get('quantity'))">
           </mat-form-field>
           <mat-form-field>
             <mat-label>Rate</mat-label>
-            <input matInput type="number"
-                   formControlName="rate"
-                   placeholder="Enter rate"
-                   (focus)="clearZeroOnFocus(others.get('rate'))">
+            <input matInput type="number" formControlName="rate" placeholder="Enter rate"
+              (focus)="clearZeroOnFocus(others.get('rate'))">
           </mat-form-field>
           <mat-form-field>
             <mat-label>Remarks</mat-label>
@@ -283,7 +276,67 @@
 
           <hr *ngIf="i !== otherExpenses.controls.length - 1" />
         </div>
-        <button mat-stroked-button color="primary" type="button" (click)="addOtherExpense()">+ Add Other Expenses</button>
+        <button mat-stroked-button color="primary" type="button" (click)="addOtherExpense()">+ Add Other
+          Expenses</button>
+      </div>
+    </div>
+    <hr>
+    <div class="section">
+      <h3>Document Checklist</h3>
+      <p>Select the supporting documents attached with this expense report:</p>
+      <div class="checklist-group">
+        <div class="checklist-item">
+          <mat-checkbox formControlName="docBoardingPass">Boarding Pass</mat-checkbox>
+          <div *ngIf="travelExpenseForm.get('docBoardingPass')?.value">
+            <div *ngFor="let att of getAttachmentsForType('BOARDING_PASS')" class="existing-attachment">
+              <span class="attachment-link" (click)="downloadAttachment(att)">📎 {{ att.fileName }}</span>
+              <button mat-icon-button type="button"
+                (click)="deleteExistingAttachment(att)"><mat-icon>delete</mat-icon></button>
+            </div>
+            <div class="file-upload">
+              <input type="file" (change)="onFileSelected($event, 'BOARDING_PASS')" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <mat-checkbox formControlName="docHotelBill">Hotel Bill</mat-checkbox>
+          <div *ngIf="travelExpenseForm.get('docHotelBill')?.value">
+            <div *ngFor="let att of getAttachmentsForType('HOTEL_BILL')" class="existing-attachment">
+              <span class="attachment-link" (click)="downloadAttachment(att)">📎 {{ att.fileName }}</span>
+              <button mat-icon-button type="button"
+                (click)="deleteExistingAttachment(att)"><mat-icon>delete</mat-icon></button>
+            </div>
+            <div class="file-upload">
+              <input type="file" (change)="onFileSelected($event, 'HOTEL_BILL')" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <mat-checkbox formControlName="docInvoices">Invoices</mat-checkbox>
+          <div *ngIf="travelExpenseForm.get('docInvoices')?.value">
+            <div *ngFor="let att of getAttachmentsForType('INVOICES')" class="existing-attachment">
+              <span class="attachment-link" (click)="downloadAttachment(att)">📎 {{ att.fileName }}</span>
+              <button mat-icon-button type="button"
+                (click)="deleteExistingAttachment(att)"><mat-icon>delete</mat-icon></button>
+            </div>
+            <div class="file-upload">
+              <input type="file" (change)="onFileSelected($event, 'INVOICES')" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <mat-checkbox formControlName="docOther">Other Documents</mat-checkbox>
+          <div *ngIf="travelExpenseForm.get('docOther')?.value">
+            <div *ngFor="let att of getAttachmentsForType('OTHER')" class="existing-attachment">
+              <span class="attachment-link" (click)="downloadAttachment(att)">📎 {{ att.fileName }}</span>
+              <button mat-icon-button type="button"
+                (click)="deleteExistingAttachment(att)"><mat-icon>delete</mat-icon></button>
+            </div>
+            <div class="file-upload">
+              <input type="file" (change)="onFileSelected($event, 'OTHER')" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

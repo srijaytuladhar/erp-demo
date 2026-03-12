@@ -9,4 +9,5 @@ export class ItemsDto {
     unit: string;
     category: number;
     expiryDate: string;
+    location?: string;
 }

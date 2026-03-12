@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TravelExpenseReportService } from '../../../../service/travel-expense-report.service';
+import { AttachmentDto } from '../../../../model/travel-expense-report-dto';
 import { Router, ActivatedRoute } from '@angular/router';
 import { UtilService } from '../../../../service/util.service';
 import { CommonModule } from '@angular/common';
@@ -46,7 +47,7 @@ export class EditTravelExpenseReportComponent implements OnInit {
     private dialogUtilService: DialogUtilService,
     private travelExpenseReportService: TravelExpenseReportService,
     private projectService: ProjectService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.resendMode = history.state.resendMode ?? false;
@@ -83,8 +84,51 @@ export class EditTravelExpenseReportComponent implements OnInit {
       perDiems: this.fb.array([]),
       transportations: this.fb.array([]),
       otherExpenses: this.fb.array([]),
-      assignedTeamMember: [null]
+      assignedTeamMember: [null],
+      docBoardingPass: [false],
+      docHotelBill: [false],
+      docInvoices: [false],
+      docOther: [false]
     });
+  }
+
+  selectedFiles: { [key: string]: File } = {};
+  existingAttachments: AttachmentDto[] = [];
+
+  onFileSelected(event: any, documentType: string): void {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFiles[documentType] = file;
+    }
+  }
+
+  removeFile(documentType: string): void {
+    delete this.selectedFiles[documentType];
+  }
+
+  downloadAttachment(attachment: AttachmentDto): void {
+    this.travelExpenseReportService.downloadAttachment(attachment.id).subscribe(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = attachment.fileName;
+      a.click();
+      window.URL.revokeObjectURL(url);
+    });
+  }
+
+  deleteExistingAttachment(attachment: AttachmentDto): void {
+    this.travelExpenseReportService.deleteAttachment(attachment.id).subscribe(
+      () => {
+        this.existingAttachments = this.existingAttachments.filter(a => a.id !== attachment.id);
+        this.util.toastr('Attachment deleted', false);
+      },
+      err => this.util.toastr('Error deleting attachment', true)
+    );
+  }
+
+  getAttachmentsForType(documentType: string): AttachmentDto[] {
+    return this.existingAttachments.filter(a => a.documentType === documentType);
   }
 
   get accommodations() { return this.travelExpenseForm.get('accommodations') as FormArray; }
@@ -161,7 +205,7 @@ export class EditTravelExpenseReportComponent implements OnInit {
         res.otherExpenses?.forEach((o: any) => this.otherExpenses.push(this.createOtherExpense(o)));
 
         this.travelExpenseForm.patchValue({
-          id:res.id,
+          id: res.id,
           name: res.name,
           remarks: res.remarks,
           designation: res.designation,
@@ -170,8 +214,14 @@ export class EditTravelExpenseReportComponent implements OnInit {
           purpose: res.purpose,
           advance: res.advance,
           surplusDeficit: res.surplusDeficit,
-          assignedTeamMember: res.assignedTeamMember
+          assignedTeamMember: res.assignedTeamMember,
+          docBoardingPass: res.docBoardingPass ?? false,
+          docHotelBill: res.docHotelBill ?? false,
+          docInvoices: res.docInvoices ?? false,
+          docOther: res.docOther ?? false
         });
+
+        this.existingAttachments = res.attachments ?? [];
       },
       error: () => this.util.toastr('Error fetching travel expense', true)
     });
@@ -207,8 +257,32 @@ export class EditTravelExpenseReportComponent implements OnInit {
 
     this.travelExpenseReportService.updateTravelExpense(payload).subscribe(
       () => {
-        this.util.toastr('Travel expense updated successfully', false);
-        this.router.navigate(['/home/travel-expense']);
+        // Upload any new files
+        const fileKeys = Object.keys(this.selectedFiles);
+        if (fileKeys.length > 0) {
+          let uploaded = 0;
+          fileKeys.forEach(docType => {
+            this.travelExpenseReportService.uploadAttachment(this.Id, this.selectedFiles[docType], docType).subscribe(
+              () => {
+                uploaded++;
+                if (uploaded === fileKeys.length) {
+                  this.util.toastr('Travel expense updated successfully', false);
+                  this.router.navigate(['/home/travel-expense']);
+                }
+              },
+              () => {
+                uploaded++;
+                if (uploaded === fileKeys.length) {
+                  this.util.toastr('Travel expense updated, but some attachments failed', true);
+                  this.router.navigate(['/home/travel-expense']);
+                }
+              }
+            );
+          });
+        } else {
+          this.util.toastr('Travel expense updated successfully', false);
+          this.router.navigate(['/home/travel-expense']);
+        }
       },
       () => this.util.toastr('Error updating travel expense', true)
     );
@@ -281,7 +355,7 @@ export class EditTravelExpenseReportComponent implements OnInit {
       fromLocation: ['', Validators.required],
       toLocation: ['', Validators.required],
       perDiemRate: [0, Validators.required],
-      halfDay:[false],
+      halfDay: [false],
       remarks: ['', null]
     }));
   }

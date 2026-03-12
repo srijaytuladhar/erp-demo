@@ -138,6 +138,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   get totalBadge(): number {
     return (this.badge.storeRequisition || 0)
+      + (this.badge.overdueStoreRequisitions || 0)
       + (this.badge.purchaseRequest || 0)
       + (this.badge.purchaseOrder || 0)
       + (this.badge.travelApprovalPlan || 0)
@@ -154,6 +155,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   get imsBadge(): number {
     return (this.badge.storeRequisition || 0)
+      + (this.badge.overdueStoreRequisitions || 0)
       + (this.badge.purchaseRequest || 0)
       + (this.badge.purchaseOrder || 0);
   }

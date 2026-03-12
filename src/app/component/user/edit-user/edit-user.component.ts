@@ -14,10 +14,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { UtilService } from '../../../service/util.service';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-edit-user',
-  imports: [CommonModule, FormsModule, MatNativeDateModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatNativeDateModule, HttpClientModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule, MatCheckboxModule],
   templateUrl: './edit-user.component.html',
   styleUrl: './edit-user.component.css',
   providers: [UsersService, UtilService]
@@ -68,6 +69,7 @@ export class EditUserComponent implements OnInit {
         role: ['', Validators.required],
         location: ['', Validators.required],
         lineManager: [''],
+        isDepartmentHead: [false],
       });
 
     this.route.paramMap.subscribe(params => {

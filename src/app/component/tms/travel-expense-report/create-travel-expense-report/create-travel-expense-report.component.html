@@ -280,6 +280,37 @@
           Expenses</button>
       </div>
     </div>
+    <hr>
+    <div class="section">
+      <h3>Document Checklist</h3>
+      <p>Select the supporting documents attached with this expense report:</p>
+      <div class="checklist-group">
+        <div class="checklist-item">
+          <mat-checkbox formControlName="docBoardingPass">Boarding Pass</mat-checkbox>
+          <div *ngIf="travelExpenseForm.get('docBoardingPass')?.value" class="file-upload">
+            <input type="file" (change)="onFileSelected($event, 'BOARDING_PASS')" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+        </div>
+        <div class="checklist-item">
+          <mat-checkbox formControlName="docHotelBill">Hotel Bill</mat-checkbox>
+          <div *ngIf="travelExpenseForm.get('docHotelBill')?.value" class="file-upload">
+            <input type="file" (change)="onFileSelected($event, 'HOTEL_BILL')" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+        </div>
+        <div class="checklist-item">
+          <mat-checkbox formControlName="docInvoices">Invoices</mat-checkbox>
+          <div *ngIf="travelExpenseForm.get('docInvoices')?.value" class="file-upload">
+            <input type="file" (change)="onFileSelected($event, 'INVOICES')" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+        </div>
+        <div class="checklist-item">
+          <mat-checkbox formControlName="docOther">Other Documents</mat-checkbox>
+          <div *ngIf="travelExpenseForm.get('docOther')?.value" class="file-upload">
+            <input type="file" (change)="onFileSelected($event, 'OTHER')" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+        </div>
+      </div>
+    </div>
 
     <button class="btn btn-success mt-4" type="submit" [disabled]="travelExpenseForm.invalid">Create</button>
   </form>

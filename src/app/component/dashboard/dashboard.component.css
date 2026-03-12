@@ -100,3 +100,18 @@ mat-form-field {
   color: #6b5900;
   border-radius: 4px;
 }
+
+.traveling-list::-webkit-scrollbar {
+  width: 6px;
+}
+.traveling-list::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+  border-radius: 4px;
+}
+.traveling-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1; 
+  border-radius: 4px;
+}
+.traveling-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8; 
+}

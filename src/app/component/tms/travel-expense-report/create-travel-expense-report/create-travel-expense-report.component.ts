@@ -18,18 +18,21 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { DialogUtilService } from '../../../utils/dialog-util.service';
 import { ProjectService } from '../../../../service/project.service';
 import { ProjectDto } from '../../../../model/project-dto';
+import { TravelApprovalPlanService } from '../../../../service/travel-approval-plan.service';
+import { TravelApprovalPlanDto } from '../../../../model/travel-approval-plan-dto';
 
 @Component({
   selector: 'app-create-travel-expense-report',
   imports: [CommonModule, FormsModule, HttpClientModule, ReactiveFormsModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatSelectModule, MatButtonModule, MatDatepickerModule, MatIconModule],
   templateUrl: './create-travel-expense-report.component.html',
   styleUrl: './create-travel-expense-report.component.css',
-  providers: [provideNativeDateAdapter(), ProjectService, TravelExpenseReportService, UtilService, DialogUtilService]
+  providers: [provideNativeDateAdapter(), ProjectService, TravelExpenseReportService, TravelApprovalPlanService, UtilService, DialogUtilService]
 })
 export class CreateTravelExpenseReportComponent implements OnInit {
   travelExpenseForm: FormGroup;
   teamMembers: any[] = [];
   projectList: ProjectDto[] = [];
+
 
   constructor(
     private fb: FormBuilder,
@@ -37,7 +40,8 @@ export class CreateTravelExpenseReportComponent implements OnInit {
     private router: Router,
     private dialogUtilService: DialogUtilService,
     private travelExpenseReportService: TravelExpenseReportService,
-    private projectService: ProjectService
+    private projectService: ProjectService,
+    private travelApprovalPlanService: TravelApprovalPlanService
   ) { }
 
   ngOnInit(): void {
@@ -47,6 +51,16 @@ export class CreateTravelExpenseReportComponent implements OnInit {
         this.projectList = res;
       }, err => {
         this.util.toastr(err.error.message, true);
+      }
+    );
+
+    this.travelApprovalPlanService.fetchMyApprovedPlans().subscribe(
+      res => {
+        if (res && res.length > 0) {
+          this.onPlanSelected(res[0]);
+        }
+      }, err => {
+        console.error('Error fetching approved plans:', err);
       }
     );
   }
@@ -65,8 +79,90 @@ export class CreateTravelExpenseReportComponent implements OnInit {
       perDiems: this.fb.array([]),
       transportations: this.fb.array([]),
       otherExpenses: this.fb.array([]),
-      assignedTeamMember: [null]
+      assignedTeamMember: [null],
+      docBoardingPass: [false],
+      docHotelBill: [false],
+      docInvoices: [false],
+      docOther: [false]
     });
+  }
+
+  selectedFiles: { [key: string]: File } = {};
+
+  onFileSelected(event: any, documentType: string): void {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFiles[documentType] = file;
+    }
+  }
+
+  removeFile(documentType: string): void {
+    delete this.selectedFiles[documentType];
+  }
+
+  onPlanSelected(plan: TravelApprovalPlanDto): void {
+    if (!plan) return;
+
+    // Clear existing form arrays
+    this.accommodations.clear();
+    this.transportations.clear();
+
+    // Map travel date range: use earliest start and latest end across all travel entries
+    if (plan.travel && plan.travel.length > 0) {
+      const startDates = plan.travel.map(t => new Date(t.travelStartDate)).sort((a, b) => a.getTime() - b.getTime());
+      const endDates = plan.travel.map(t => new Date(t.travelEndDate)).sort((a, b) => b.getTime() - a.getTime());
+      this.travelExpenseForm.patchValue({
+        travelStartDate: startDates[0],
+        travelEndDate: endDates[0]
+      });
+    }
+
+    // Map purpose (combine purpose + workPlan)
+    let purpose = plan.purpose || '';
+    if (plan.workPlan) {
+      purpose = purpose ? purpose + ' - ' + plan.workPlan : plan.workPlan;
+    }
+    this.travelExpenseForm.patchValue({ purpose });
+
+    // Map remarks
+    if (plan.remarks) {
+      this.travelExpenseForm.patchValue({ remarks: plan.remarks });
+    }
+
+    // Map lodgin → accommodations
+    if (plan.lodgin && plan.lodgin.length > 0) {
+      plan.lodgin.forEach(lodgin => {
+        this.accommodations.push(this.fb.group({
+          projectName: [lodgin.projectName || '', Validators.required],
+          budgetLine: [lodgin.budget || '', null],
+          accomodationStartDate: [lodgin.checkInDate ? new Date(lodgin.checkInDate) : null, Validators.required],
+          accomodationEndDate: [lodgin.checkOutDate ? new Date(lodgin.checkOutDate) : null, Validators.required],
+          ratePerNight: [0, Validators.required],
+          vatApplicable: [false],
+          remarks: [lodgin.details || '', null]
+        }));
+      });
+    }
+
+
+
+    // Map vehicleSection → transportations
+    if (plan.vehicleSection && plan.vehicleSection.length > 0) {
+      plan.vehicleSection.forEach(vehicle => {
+        this.transportations.push(this.fb.group({
+          projectName: [vehicle.projectName || '', Validators.required],
+          budgetLine: [vehicle.budget || '', null],
+          date: [vehicle.vehicleStartDate ? new Date(vehicle.vehicleStartDate) : null, Validators.required],
+          fromLocation: [vehicle.fromLocation || '', Validators.required],
+          toLocation: [vehicle.toLocation || '', Validators.required],
+          rate: [0, Validators.required],
+          total: [0, Validators.required],
+          remarks: [vehicle.details || '', null]
+        }));
+      });
+    }
+
+    this.util.toastr('Form auto-filled from Travel Approval Plan', false);
   }
 
   get accommodations() { return this.travelExpenseForm.get('accommodations') as FormArray; }
@@ -150,9 +246,37 @@ export class CreateTravelExpenseReportComponent implements OnInit {
           this.travelExpenseReportService.createTravelExpense(localTransportFareClaim).subscribe(
             res => {
               this.util.toastr(res.message, false);
-              this.travelExpenseForm.reset();
-              this.buildForm();
-              this.goBack();
+              const createdId = res.id;
+
+              // Upload any selected files
+              const fileKeys = Object.keys(this.selectedFiles);
+              if (fileKeys.length > 0 && createdId) {
+                let uploaded = 0;
+                fileKeys.forEach(docType => {
+                  this.travelExpenseReportService.uploadAttachment(createdId, this.selectedFiles[docType], docType).subscribe(
+                    () => {
+                      uploaded++;
+                      if (uploaded === fileKeys.length) {
+                        this.travelExpenseForm.reset();
+                        this.buildForm();
+                        this.selectedFiles = {};
+                        this.goBack();
+                      }
+                    },
+                    err => {
+                      this.util.toastr('Error uploading attachment: ' + err.error?.message, true);
+                      uploaded++;
+                      if (uploaded === fileKeys.length) {
+                        this.goBack();
+                      }
+                    }
+                  );
+                });
+              } else {
+                this.travelExpenseForm.reset();
+                this.buildForm();
+                this.goBack();
+              }
             }, err => {
               this.util.toastr(err.error.message, true);
             }

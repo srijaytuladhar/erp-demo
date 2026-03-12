@@ -52,7 +52,9 @@
               </mat-panel-title>
             </mat-expansion-panel-header>
             <a mat-list-item routerLink="/home/store-requisition"><label class="label-badge">Store Requisition
-                <span class="circle-badge" *ngIf="badge.storeRequisition">{{badge.storeRequisition}}</span></label></a>
+                <span class="circle-badge"
+                  *ngIf="badge.storeRequisition || badge.overdueStoreRequisitions">{{(badge.storeRequisition || 0) +
+                  (badge.overdueStoreRequisitions || 0)}}</span></label></a>
             <a mat-list-item routerLink="/home/pr-form"><label class="label-badge">Purchase Request <span
                   class="circle-badge" *ngIf="badge.purchaseRequest">{{badge.purchaseRequest}}</span></label></a>
             <a mat-list-item *ngIf="isOperationDepartment()" routerLink="/home/po-form"><label
@@ -221,10 +223,11 @@
 
 <mat-menu #notifMenu="matMenu">
   <div class="notif-header">Pending Notifications</div>
-  <button mat-menu-item *ngIf="badge.storeRequisition" routerLink="/home/store-requisition">
+  <button mat-menu-item *ngIf="badge.storeRequisition || badge.overdueStoreRequisitions"
+    routerLink="/home/store-requisition">
     <mat-icon>inventory_2</mat-icon>
     <span>Store Requisition</span>
-    <span class="notif-count">{{badge.storeRequisition}}</span>
+    <span class="notif-count">{{(badge.storeRequisition || 0) + (badge.overdueStoreRequisitions || 0)}}</span>
   </button>
   <button mat-menu-item *ngIf="badge.purchaseRequest" routerLink="/home/pr-form">
     <mat-icon>request_quote</mat-icon>
