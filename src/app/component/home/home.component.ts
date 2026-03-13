@@ -42,7 +42,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   status = 'success';
 
   // Idle auto-logout (5 minutes)
-  private readonly IDLE_TIMEOUT_MS = 5 * 60 * 1000;
+  private readonly IDLE_TIMEOUT_MS = 10 * 60 * 1000;
   private idleTimer: any;
   private readonly idleEvents = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
   private idleEventHandler = () => this.resetIdleTimer();
@@ -248,6 +248,18 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.stopIdleTimer();
     localStorage.clear();
     this.router.navigate(['/login']);
+  }
+
+
+  getGreeting(): string {
+    const hour = new Date().getHours();
+    if (hour < 12) {
+      return 'Good Morning';
+    } else if (hour < 17) {
+      return 'Good Afternoon';
+    } else {
+      return 'Good Evening';
+    }
   }
 
 }

@@ -136,7 +136,7 @@
             <mat-icon>notifications</mat-icon>
             <span class="notification-count" *ngIf="totalBadge"></span>
           </span>
-          <span class="welcome-text" *ngIf="!isHandset">Welcome,</span>
+          <span class="welcome-text" *ngIf="!isHandset">{{ getGreeting() }},</span>
           <div [matMenuTriggerFor]="menu2" class="hover rounded-circle bg-{{status}} status-indicator">
           </div>
           <b [matMenuTriggerFor]="menu" class="profile">{{ getUserName() }}</b>

@@ -76,28 +76,92 @@ export class DashboardComponent implements OnInit {
     });
   }
 
+  // loadTravelNotifications() {
+  //   this.travelApprovalPlanService.fetchActiveTravelNotifications().pipe(
+  //     catchError(() => of([]))
+  //   ).subscribe((plans: any[]) => {
+  //     const currentUserName = localStorage.getItem('name') || '';
+  //     this.travelNotifications = (plans || []).map(plan => {
+  //       const memberNames: string[] = plan.selectedMemberNames || [];
+  //       const otherNames = memberNames.filter(n => n !== currentUserName);
+  //       const nameList = ['You', ...otherNames];
+  //       let namesText: string;
+  //       if (nameList.length === 1) {
+  //         namesText = 'You are';
+  //       } else if (nameList.length === 2) {
+  //         namesText = nameList.join(' and ') + ' are';
+  //       } else {
+  //         namesText = nameList.slice(0, -1).join(', ') + ', and ' + nameList[nameList.length - 1] + ' are';
+  //       }
+  //
+  //       const travelDates = (plan.travel || []).map((t: any) => ({
+  //         start: new Date(t.travelStartDate),
+  //         end: new Date(t.travelEndDate)
+  //       }));
+  //       const startDate = travelDates.length > 0
+  //         ? new Date(Math.min(...travelDates.map((d: any) => d.start.getTime())))
+  //         : null;
+  //       const endDate = travelDates.length > 0
+  //         ? new Date(Math.max(...travelDates.map((d: any) => d.end.getTime())))
+  //         : null;
+  //
+  //       const formatDate = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  //
+  //       return {
+  //         message: `${namesText} traveling to ${plan.researchSite || 'a research site'}.`,
+  //         startDate: startDate ? formatDate(startDate) : 'N/A',
+  //         endDate: endDate ? formatDate(endDate) : 'N/A'
+  //       };
+  //     });
+  //   });
+  // }
   loadTravelNotifications() {
     this.travelApprovalPlanService.fetchActiveTravelNotifications().pipe(
       catchError(() => of([]))
     ).subscribe((plans: any[]) => {
-      const currentUserName = localStorage.getItem('name') || '';
+      const currentUserName = (localStorage.getItem('name') || '').trim();
+      const currentUserId = (localStorage.getItem('userId') || '').trim();
+
       this.travelNotifications = (plans || []).map(plan => {
-        const memberNames: string[] = plan.selectedMemberNames || [];
-        const otherNames = memberNames.filter(n => n !== currentUserName);
-        const nameList = ['You', ...otherNames];
+        const participantSet = new Set<string>();
+
+        if (plan.submittedBy) {
+          participantSet.add(plan.submittedBy.trim());
+        }
+
+        if (Array.isArray(plan.selectedMemberNames)) {
+          plan.selectedMemberNames.forEach(name => {
+            if (name) participantSet.add(name.trim());
+          });
+        }
+
+        let nameList = Array.from(participantSet);
+        const isCurrentUserSubmitter = String(currentUserId) === String(plan.submittedById);
+
+        if (isCurrentUserSubmitter) {
+          nameList = nameList.filter(name =>
+            name.toLowerCase() !== currentUserName.toLowerCase()
+          );
+          nameList.unshift('You');
+        }
+
         let namesText: string;
-        if (nameList.length === 1) {
-          namesText = 'You are';
+        if (nameList.length === 0) {
+          namesText = 'Someone is';
+        } else if (nameList.length === 1) {
+          namesText = nameList[0] === 'You' ? 'You are' : `${nameList[0]} is`;
         } else if (nameList.length === 2) {
-          namesText = nameList.join(' and ') + ' are';
+          namesText = `${nameList[0]} and ${nameList[1]} are`;
         } else {
-          namesText = nameList.slice(0, -1).join(', ') + ', and ' + nameList[nameList.length - 1] + ' are';
+          const last = nameList.pop();
+          namesText = `${nameList.join(', ')}, and ${last} are`;
         }
 
         const travelDates = (plan.travel || []).map((t: any) => ({
           start: new Date(t.travelStartDate),
           end: new Date(t.travelEndDate)
         }));
+
         const startDate = travelDates.length > 0
           ? new Date(Math.min(...travelDates.map((d: any) => d.start.getTime())))
           : null;
@@ -105,7 +169,9 @@ export class DashboardComponent implements OnInit {
           ? new Date(Math.max(...travelDates.map((d: any) => d.end.getTime())))
           : null;
 
-        const formatDate = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        const formatDate = (d: Date) => d.toLocaleDateString('en-US', {
+          year: 'numeric', month: 'short', day: 'numeric'
+        });
 
         return {
           message: `${namesText} traveling to ${plan.researchSite || 'a research site'}.`,
