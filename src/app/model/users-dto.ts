@@ -16,4 +16,5 @@ export class UsersDto {
     lineManager: string
     manager: string
     isDepartmentHead: boolean;
+    canApproveStoreRequisition: boolean;
 }

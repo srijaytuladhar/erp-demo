@@ -36,6 +36,7 @@ export class LoginComponent {
         localStorage.setItem('profileImage', res.profileImage)
         localStorage.setItem('signatureImage', res.signatureImage)
         localStorage.setItem('officeStatus', res.officeStatus)
+        localStorage.setItem('canApproveStoreRequisition', String(res.canApproveStoreRequisition));
         if (localStorage.getItem('currentUrl') && localStorage.getItem('currentUrl') !== '/login') {
           this.router.navigate([localStorage.getItem('currentUrl')]);
         } else {

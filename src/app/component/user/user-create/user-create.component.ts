@@ -84,6 +84,7 @@ export class UserCreateComponent implements OnInit {
       lineManager: [''],
       manager: [''],
       isDepartmentHead: [false],
+      canApproveStoreRequisition: [false],
     });
   }
 

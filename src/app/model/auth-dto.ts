@@ -8,4 +8,5 @@ export class AuthDto {
     profileImage: string;
     signatureImage: string;
     officeStatus: string;
+    canApproveStoreRequisition: boolean;
 }

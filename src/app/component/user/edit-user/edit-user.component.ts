@@ -70,6 +70,7 @@ export class EditUserComponent implements OnInit {
         location: ['', Validators.required],
         lineManager: [''],
         isDepartmentHead: [false],
+        canApproveStoreRequisition: [false],
       });
 
     this.route.paramMap.subscribe(params => {
