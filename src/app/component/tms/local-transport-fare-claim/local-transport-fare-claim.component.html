@@ -35,6 +35,7 @@
           <!--          <th scope="col">Date</th>-->
           <th scope="col">Project Name</th>
           <th scope="col">Personal Vehicle</th>
+          <th scope="col">Date</th>
           <!--          <th scope="col">From Location</th>-->
           <!--          <th scope="col">To Location</th>-->
           <!-- <th scope="col">Total Amount</th> -->
@@ -96,6 +97,18 @@
               {{localTransportFareClaim.personalVehicle ? 'Yes' : 'No'}}
             </span>
           </td>
+          <td>
+          <span *ngIf="localTransportFareClaim.perTransfers.length > 0">
+            <span *ngFor="let per of localTransportFareClaim.perTransfers">
+              {{per.date}}
+            </span>
+          </span>
+          <span *ngIf="localTransportFareClaim.personalVehicleTrips.length > 0">
+            <span *ngFor="let per of localTransportFareClaim.personalVehicleTrips">
+              {{per.pvDate}}
+            </span>
+          </span>
+            <td>
           <!--          <td>{{localTransportFareClaim.fromLocation}}</td>-->
           <!--          <td>{{localTransportFareClaim.toLocation}}</td>-->
           <!-- <td>{{localTransportFareClaim.totalAmount}}</td> -->
