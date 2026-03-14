@@ -125,7 +125,7 @@ export class SignDocusignComponent {
       const page = this.pdfDocLib.getPage(tag.page);
       const replacementText = replacementMap[tag.tag] || '';
       if (tag.tag === `[[SIGNATURE${this.docusignDto.position}]]` && signatureImage) {
-        const imgWidth = 60;
+        const imgWidth = 40;
         const imgHeight = (signatureImage.height / signatureImage.width) * imgWidth;
 
         page.drawImage(signatureImage, {
@@ -203,7 +203,7 @@ export class SignDocusignComponent {
 
     try {
       const finalPdfBytes = await this.pdfDocLib.save();
-      const blob = new Blob([finalPdfBytes], { type: 'application/pdf' });
+      const blob = new Blob([finalPdfBytes as any], { type: 'application/pdf' });
 
       const formData = new FormData();
       formData.append('file', blob, 'SignedDocument.pdf');
