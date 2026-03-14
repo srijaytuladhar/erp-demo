@@ -103,7 +103,7 @@ export class UserCreateComponent implements OnInit {
         this.location = res;
       }
     )
-    this.userServices.fetchAllUsers().subscribe(
+    this.userServices.fetchAllUsers('ACTIVE').subscribe(
       res => {
         this.allUsers = res;
       }

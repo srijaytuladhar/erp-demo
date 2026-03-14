@@ -27,13 +27,13 @@ export class AssignMemberComponent implements OnInit{
   filteredTeamMembers: any[] = [];
   searchControl = new FormControl('');
 
-  constructor( 
+  constructor(
     private userService: UsersService,
   ) {}
-  
+
   ngOnInit(): void {
-    this.userService.fetchAllUsers().subscribe(
-      res => { 
+    this.userService.fetchAllUsers('ACTIVE').subscribe(
+      res => {
           this.teamMembers = res;
           this.filteredTeamMembers = this.teamMembers;
       }, err => {

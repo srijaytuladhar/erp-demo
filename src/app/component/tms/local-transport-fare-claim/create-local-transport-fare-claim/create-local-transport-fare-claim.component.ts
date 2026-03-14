@@ -64,7 +64,7 @@ export class CreateLocalTransportFareClaimComponent implements OnInit {
       assignedTeamMember:[null]
     });
 
-    this.userService.fetchAllUsers().subscribe(res => this.teamMembers = res);
+    this.userService.fetchAllUsers('ACTIVE').subscribe(res => this.teamMembers = res);
 
     if (this.localTransportFareClaimForm.get('personalVehicle')?.value) {
       this.addPvTrip();

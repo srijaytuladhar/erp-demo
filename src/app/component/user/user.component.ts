@@ -153,7 +153,7 @@ export class UserComponent implements OnInit {
     this.router.navigate(['/home/users/edit', id]);
   }
   loadUser() {
-    this.userService.fetchAllUsers().subscribe(
+    this.userService.fetchAllUsers('ACTIVE').subscribe(
       (data) => {
         this.userList = data;
       },

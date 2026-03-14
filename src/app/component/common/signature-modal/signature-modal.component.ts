@@ -51,7 +51,7 @@ export class SignatureModalComponent{
   ngOnInit(): void {
     console.log(this.data)
     this.loadUserProfile();
-    this.userService.fetchAllUsers().subscribe(
+    this.userService.fetchAllUsers('ACTIVE').subscribe(
       res => {
           this.teamMembers = res;
           console.log(this.teamMembers)
@@ -88,7 +88,7 @@ export class SignatureModalComponent{
       return 'Be right back';
     } else if (status === 'secondary') {
       return 'Away';
-    } 
+    }
     return 'Online';
   }
 

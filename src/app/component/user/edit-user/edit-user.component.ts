@@ -86,7 +86,7 @@ export class EditUserComponent implements OnInit {
         this.location = res;
       }
     )
-    this.userService.fetchAllUsers().subscribe(
+    this.userService.fetchAllUsers('ACTIVE').subscribe(
       res => {
         this.allUsers = res;
       }
