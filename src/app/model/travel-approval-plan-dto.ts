@@ -33,6 +33,7 @@ export class TravelApprovalPlanDto {
   approvedBy: string;
   approvedBySignature: string;
   approvedDate: string;
+  createdDate: string;
 
   stage: string;
   status: string;
