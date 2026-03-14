@@ -15,6 +15,7 @@ import { ProjectService } from '../../../../service/project.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UsersService } from '../../../../service/users.service';
 import { MatCheckbox } from '@angular/material/checkbox';
+import { ItemsService } from '../../../../service/items.service';
 
 @Component({
     selector: 'app-edit-fixed-asset-register-form',
@@ -37,6 +38,7 @@ import { MatCheckbox } from '@angular/material/checkbox';
         UserProfileService,
         ProjectService,
         UsersService,
+        ItemsService,
     ],
     templateUrl: './edit-fixed-asset-register-form.component.html',
     styleUrl: './edit-fixed-asset-register-form.component.css'
@@ -45,6 +47,7 @@ export class EditFixedAssetRegisterFormComponent implements OnInit {
     fixedAssetForm: FormGroup;
     fixedAssetId!: number;
     vendorList: any[] = [];
+    itemList: any[] = [];
 
     categories: any[] = [
         { id: 1, value: 'Office Supplies' },
@@ -77,6 +80,7 @@ export class EditFixedAssetRegisterFormComponent implements OnInit {
         private util: UtilService,
         private service: UserProfileService,
         private userServices: UsersService,
+        private itemService: ItemsService,
     ) { }
 
     ngOnInit(): void {
@@ -93,9 +97,10 @@ export class EditFixedAssetRegisterFormComponent implements OnInit {
             vendorName: ['', Validators.required],
             project: ['', Validators.required],
             warranty: ['', null],
-            condition: ['', Validators.required],
+            status: ['', null],
             isSpares: [false, null],
-            officeLocation: ['', null]
+            officeLocation: ['', null],
+            itemName: ['', Validators.required]
         });
 
         this.route.paramMap.subscribe(params => {
@@ -109,6 +114,7 @@ export class EditFixedAssetRegisterFormComponent implements OnInit {
         this.fetchAllVendor();
         this.userServices.fetchFixedAssetLocationDropdown().subscribe(res => this.location = res);
         this.userServices.fetchDropdown().subscribe(res => this.officeLocation = res);
+        this.fetchAllItems();
     }
 
     loadData(id: number) {
@@ -123,6 +129,14 @@ export class EditFixedAssetRegisterFormComponent implements OnInit {
             res => this.vendorList = res,
             err => this.util.toastr(err.error.message, true)
         );
+    }
+
+    fetchAllItems() {
+        this.itemService.fetchAllItems().subscribe(
+            res => {
+                this.itemList = res;
+            }
+        )
     }
 
     toggleOfficeLocation(event: any) {

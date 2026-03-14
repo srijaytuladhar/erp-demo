@@ -4,7 +4,7 @@
   Create
 </button>
 
-<div class="d-flex align-items-center gap-3 mb-2 mt-4">
+<div class="d-flex align-items-center mb-2 mt-4 userheader">
   <form [formGroup]="form">
   <mat-form-field appearance="outline" style="width: 500px;">
     <mat-label>Filter By Department</mat-label>
@@ -13,12 +13,19 @@
         {{ role }}
       </mat-option>
     </mat-select>
-  </mat-form-field>
-   <mat-form-field  style="width: 500px; margin-left: 20px">
-      <mat-label>User Name</mat-label>
-      <input matInput type="text" placeholder="Enter User Name" formControlName="user">
-    </mat-form-field><br>
+    </mat-form-field>
   </form>
+
+  <div class="btn-group" role="group" aria-label="Status Toggle" style="margin-left: 20px; height: 50px; margin-top: -20px;">
+    <button type="button" class="btn btn-outline-success" [class.active]="selectedStatus === 'ACTIVE'"
+      (click)="filterByStatus('ACTIVE')">
+      Active
+    </button>
+    <button type="button" class="btn btn-outline-danger" [class.active]="selectedStatus === 'DEACTIVE'"
+      (click)="filterByStatus('DEACTIVE')">
+      Deactive
+    </button>
+  </div>
 </div>
 
 <div class="mb-3">

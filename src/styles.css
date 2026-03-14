@@ -143,3 +143,32 @@ thead {
 tfoot {
   display: table-footer-group;
 }
+
+@media print {
+  mat-sidenav, 
+  mat-toolbar, 
+  .mobile-bottom-nav,
+  .no-print,
+  .menu-btn,
+  .toolbar-left,
+  .user-section {
+    display: none !important;
+  }
+
+  mat-sidenav-content {
+    margin-left: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  .content {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body, html {
+    background: white !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}

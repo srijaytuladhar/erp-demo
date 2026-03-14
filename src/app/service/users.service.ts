@@ -21,9 +21,21 @@ export class UsersService {
     return this._http.get<any[]>(PathConstant.API_ENDPOINT + 'dropdown/asset-location');
   }
 
-  fetchAllUsers() {
-      return this._http.get<UsersDto[]>(PathConstant.API_ENDPOINT + 'users');
+  fetchAllUsers(status?: string) {
+    let url = PathConstant.API_ENDPOINT + 'users';
+    if (status) {
+      let mappedStatus = status;
+
+      if (status === 'ACTIVE') {
+        mappedStatus = 'APPROVED';
+      } else if (status === 'DEACTIVE') {
+        mappedStatus = 'DELETED';
+      }
+
+      url += `?status=${mappedStatus}`;
     }
+    return this._http.get<UsersDto[]>(url);
+  }
 
   createUser(user:UsersDto){
     return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'users/create-users',user);

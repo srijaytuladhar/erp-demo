@@ -2,8 +2,11 @@
   <!-- Left Side: Ticket Form -->
   <div style="flex: 1 1 50%; max-width: 800px">
     <h2 class="mb-4">TIC-{{ ticketDto.id }} | {{ ticketDto.subject }}</h2>
-    <button (click)="goBack()" class="mt-2 btn btn-secondary mb-4">
+    <button (click)="goBack()" class="mt-2 btn btn-secondary mb-4 no-print">
       Go Back
+    </button>
+    <button (click)="printTicket()" class="mt-2 btn btn-primary mb-4 ms-2 no-print">
+      Print Ticket
     </button>
 
     <form
