@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { CategoryService } from '../../../service/category.service';
 import { CategoryDto } from '../../../model/category-dto';
+import {UsersService} from '../../../service/users.service';
 
 @Component({
   selector: 'app-edit-item',
@@ -18,20 +19,22 @@ import { CategoryDto } from '../../../model/category-dto';
     MatSelectModule, MatButtonModule, MatFormFieldModule],
   templateUrl: './edit-item.component.html',
   styleUrl: './edit-item.component.css',
-  providers: [ItemsService, CategoryService]
+  providers: [ItemsService, CategoryService, UsersService]
 })
 export class EditItemComponent implements OnInit {
   editForm!: FormGroup;
   Id!: number;
   categories: CategoryDto[] = [];
 
+  location: any[] = [];
   constructor(
     private fb: FormBuilder,
     private itemService: ItemsService,
     private route: ActivatedRoute,
     private router: Router,
     private util: UtilService,
-    private categoryService: CategoryService
+    private categoryService: CategoryService,
+    private userService: UsersService
   ) { }
 
   ngOnInit(): void {
@@ -43,6 +46,7 @@ export class EditItemComponent implements OnInit {
       name: ['', Validators.required],
       stock: [0, [Validators.required, Validators.min(1)]],
       unit: ['', [Validators.required]],
+      location:['', null],
       category: [null],
       expiryDate: ['']
     });
@@ -56,6 +60,12 @@ export class EditItemComponent implements OnInit {
         this.loadItemData(this.Id);
       }
     });
+
+    this.userService.fetchDropdown().subscribe(
+      res => {
+        this.location = res;
+      }
+    )
   }
 
   loadCategories() {

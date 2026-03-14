@@ -98,7 +98,7 @@ export class CreateFixedAssetRegisterFormComponent implements OnInit{
       purchaseCostInUSD: ['', null],
       vendorName: ['', Validators.required],
       project: ['', Validators.required],
-      warranty: ['', Validators.required],
+      warranty: ['', null],
       condition: ['', Validators.required],
       assignedTeamMember:['', null],
       isSpares:['', null],
