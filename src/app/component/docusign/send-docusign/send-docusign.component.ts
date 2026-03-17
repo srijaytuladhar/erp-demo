@@ -188,8 +188,8 @@ export class SendDocusignComponent {
               img.set({
                 left: this.currentPointer.x,
                 top: this.currentPointer.y,
-                scaleX: 0.5,
-                scaleY: 0.5,
+                scaleX: 0.3,
+                scaleY: 0.3,
               });
               this.currentCanvas!.add(img);
               this.currentCanvas!.requestRenderAll();
@@ -237,7 +237,7 @@ export class SendDocusignComponent {
 
       const modifiedPdfBytes = await pdfDoc.save();
 
-      const blob = new Blob([modifiedPdfBytes], { type: 'application/pdf' });
+      const blob = new Blob([modifiedPdfBytes as any], { type: 'application/pdf' });
       const formData = new FormData();
       formData.append('file', blob, 'annotated.pdf');
       formData.append('email', this.userEmail);

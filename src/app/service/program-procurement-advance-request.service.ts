@@ -1,44 +1,39 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { ServerResponse } from '../model/server-response-dto';
-import { PathConstant } from '../config/path-constant';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { ProgramProcurementAdvanceRequestDto } from '../model/program-procurement-advance-request-dto';
-
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProgramProcurementAdvanceRequestService {
 
-  constructor(private _http: HttpClient) { }
+  private readonly KEY = 'procurement_requests';
 
-  fetchAllProgramProcurementAdvanceRequest(status?: string) {
-    let url = PathConstant.API_ENDPOINT + 'program-procurement-advance-request';
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchAllProgramProcurementAdvanceRequest(status?: string): Observable<ProgramProcurementAdvanceRequestDto[]> {
+    let requests = this.localStorageService.getAll<ProgramProcurementAdvanceRequestDto>(this.KEY);
     if (status) {
-      url += `?status=${status}`;
+      requests = requests.filter(r => r.status === status);
     }
-    return this._http.get<ProgramProcurementAdvanceRequestDto[]>(url);
+    return of(requests).pipe(delay(600));
   }
 
-
-  createProgramProcurementAdvanceRequest(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'program-procurement-advance-request/create', programProcurementAdvanceRequest, { headers: headers });
+  createProgramProcurementAdvanceRequest(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto): Observable<any> {
+    const newItem = this.localStorageService.create<ProgramProcurementAdvanceRequestDto>(this.KEY, programProcurementAdvanceRequest);
+    return of({ message: 'Request created successfully', data: newItem }).pipe(delay(500));
   }
 
   fetchById(id: number): Observable<ProgramProcurementAdvanceRequestDto> {
-    return this._http.get<ProgramProcurementAdvanceRequestDto>(PathConstant.API_ENDPOINT + `program-procurement-advance-request/${id}`);
+    const item = this.localStorageService.getById<ProgramProcurementAdvanceRequestDto>(this.KEY, id);
+    if (item) return of(item).pipe(delay(400));
+    return throwError(() => new Error('Request not found'));
   }
 
-  updateProgramProcurementAdvanceRequest(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto) {
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'program-procurement-advance-request/edit', programProcurementAdvanceRequest, { headers: headers });
+  updateProgramProcurementAdvanceRequest(programProcurementAdvanceRequest: ProgramProcurementAdvanceRequestDto): Observable<any> {
+    this.localStorageService.update(this.KEY, programProcurementAdvanceRequest.id, programProcurementAdvanceRequest);
+    return of({ message: 'Request updated successfully' }).pipe(delay(500));
   }
 }

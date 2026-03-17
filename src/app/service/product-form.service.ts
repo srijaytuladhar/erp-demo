@@ -1,34 +1,42 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { ProductRequestFormDto } from '../model/productRequestForm-dto';
 import { adminActionDto } from '../model/adminAction-dto';
-import { ServerResponse } from '../model/server-response-dto';
-import { PathConstant } from '../config/path-constant';
-import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductFormService {
 
-  constructor(private _http:HttpClient) { }
-  fetchProductList(): Observable<ProductRequestFormDto[]>{
-    return this._http.get<ProductRequestFormDto[]>(PathConstant.API_ENDPOINT + 'product-request/fetch-pr-form')
+  private readonly KEY = 'product_requests';
+
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchProductList(): Observable<ProductRequestFormDto[]> {
+    const data = this.localStorageService.getAll<ProductRequestFormDto>(this.KEY);
+    return of(data).pipe(delay(600));
   }
 
-  createproductRequest(productRequestForm:ProductRequestFormDto){
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'product-request/request',productRequestForm)
+  createproductRequest(productRequestForm: ProductRequestFormDto): Observable<any> {
+    const newItem = this.localStorageService.create<ProductRequestFormDto>(this.KEY, productRequestForm);
+    return of({ message: 'Request created successfully', data: newItem }).pipe(delay(500));
   }
 
-  adminAction(adminAction:adminActionDto){
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'product-request/action',adminAction)
+  adminAction(adminAction: adminActionDto): Observable<any> {
+    // Mock admin action
+    return of({ message: 'Action processed' }).pipe(delay(500));
   }
 
   fetchById(id: number): Observable<ProductRequestFormDto> {
-      return this._http.get<ProductRequestFormDto>(PathConstant.API_ENDPOINT + `product-request/${id}`);
-    }
+    const item = this.localStorageService.getById<ProductRequestFormDto>(this.KEY, id);
+    if (item) return of(item).pipe(delay(400));
+    return throwError(() => new Error('Request not found'));
+  }
 
   update(payload: ProductRequestFormDto): Observable<any> {
-    return this._http.put<String>(PathConstant.API_ENDPOINT + 'product-request/edit', payload);
+    this.localStorageService.update(this.KEY, payload.id, payload);
+    return of('Request updated successfully').pipe(delay(500));
   }
 }

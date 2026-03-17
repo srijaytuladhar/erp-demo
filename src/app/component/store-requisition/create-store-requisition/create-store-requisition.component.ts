@@ -86,7 +86,7 @@ export class CreateStoreRequisitionComponent implements OnInit {
         this.util.toastr('Unable to fetch items', true);
       }
     );
-    this.userService.fetchAllUsers().subscribe(
+    this.userService.fetchAllUsers('ACTIVE').subscribe(
       res => {
         this.userList = res;
 

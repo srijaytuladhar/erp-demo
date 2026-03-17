@@ -84,6 +84,7 @@ export class UserCreateComponent implements OnInit {
       lineManager: [''],
       manager: [''],
       isDepartmentHead: [false],
+      canApproveStoreRequisition: [false],
     });
   }
 
@@ -102,7 +103,7 @@ export class UserCreateComponent implements OnInit {
         this.location = res;
       }
     )
-    this.userServices.fetchAllUsers().subscribe(
+    this.userServices.fetchAllUsers('ACTIVE').subscribe(
       res => {
         this.allUsers = res;
       }

@@ -1,36 +1,30 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { ServerResponse } from '../model/server-response-dto';
-import { PathConstant } from '../config/path-constant';
-import { TravelApprovalPlanDto } from '../model/travel-approval-plan-dto';
+import { Observable, of } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { PaymentAutomationDto } from '../model/payment-automation-dto';
-
 
 @Injectable({
   providedIn: 'root'
 })
 export class PaymentAutomationService {
 
-  constructor(private _http: HttpClient) { }
+  private readonly KEY = 'payments';
 
-  fetchAllPayments() {
-    return this._http.get<PaymentAutomationDto[]>(PathConstant.API_ENDPOINT + 'payment-automation');
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchAllPayments(): Observable<PaymentAutomationDto[]> {
+    const data = this.localStorageService.getAll<PaymentAutomationDto>(this.KEY);
+    return of(data).pipe(delay(600));
   }
 
-  verifyPayment(id: number){
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'payment-automation/verify/' + id, {headers: headers});
+  verifyPayment(id: number): Observable<any> {
+    this.localStorageService.update(this.KEY, id, { status: 'VERIFIED' });
+    return of({ message: 'Payment verified successfully' }).pipe(delay(500));
   }
 
-  confirmPayment(id: number, payload: PaymentAutomationDto){
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'payment-automation/check/' + id, payload, {headers: headers});
+  confirmPayment(id: number, payload: PaymentAutomationDto): Observable<any> {
+    this.localStorageService.update(this.KEY, id, { ...payload, status: 'CONFIRMED' });
+    return of({ message: 'Payment confirmed successfully' }).pipe(delay(500));
   }
 }

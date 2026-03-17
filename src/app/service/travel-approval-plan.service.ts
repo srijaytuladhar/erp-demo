@@ -1,52 +1,52 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { ServerResponse } from '../model/server-response-dto';
-import { PathConstant } from '../config/path-constant';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { TravelApprovalPlanDto } from '../model/travel-approval-plan-dto';
-
 
 @Injectable({
   providedIn: 'root'
 })
 export class TravelApprovalPlanService {
 
-  constructor(private _http: HttpClient) { }
+  private readonly KEY = 'travel_plans';
 
-  fetchAllTravelApprovalPlan(status?: string) {
-    let url = PathConstant.API_ENDPOINT + 'travel-approval-plan';
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchAllTravelApprovalPlan(status?: string): Observable<TravelApprovalPlanDto[]> {
+    let plans = this.localStorageService.getAll<TravelApprovalPlanDto>(this.KEY);
     if (status) {
-      url += `?status=${status}`;
+      plans = plans.filter(p => p.status === status);
     }
-    return this._http.get<TravelApprovalPlanDto[]>(url);
+    return of(plans).pipe(delay(600));
   }
 
-
-  createTravelPlan(travelApprovalPlan: TravelApprovalPlanDto) {
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-approval-plan/create', travelApprovalPlan, { headers: headers });
+  createTravelPlan(travelApprovalPlan: TravelApprovalPlanDto): Observable<any> {
+    const newItem = this.localStorageService.create<TravelApprovalPlanDto>(this.KEY, travelApprovalPlan);
+    return of({ message: 'Travel plan created successfully', data: newItem }).pipe(delay(500));
   }
 
   fetchById(id: number): Observable<TravelApprovalPlanDto> {
-    return this._http.get<TravelApprovalPlanDto>(PathConstant.API_ENDPOINT + `travel-approval-plan/${id}`);
+    const item = this.localStorageService.getById<TravelApprovalPlanDto>(this.KEY, id);
+    if (item) return of(item).pipe(delay(400));
+    return throwError(() => new Error('Travel plan not found'));
   }
 
-  updateTravelPlan(travelApprovalPlan: TravelApprovalPlanDto) {
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'travel-approval-plan/edit', travelApprovalPlan, { headers: headers });
+  updateTravelPlan(travelApprovalPlan: TravelApprovalPlanDto): Observable<any> {
+    this.localStorageService.update(this.KEY, travelApprovalPlan.id, travelApprovalPlan);
+    return of({ message: 'Travel plan updated successfully' }).pipe(delay(500));
   }
 
   fetchActiveTravelNotifications(): Observable<any[]> {
-    return this._http.get<any[]>(PathConstant.API_ENDPOINT + 'travel-approval-plan/active-travel-notifications');
+    // Mock notifications related to travel
+    return of([
+      { id: 1, message: 'Upcoming trip to Kathmandu in 2 days' }
+    ]).pipe(delay(300));
   }
 
   fetchMyApprovedPlans(): Observable<TravelApprovalPlanDto[]> {
-    return this._http.get<TravelApprovalPlanDto[]>(PathConstant.API_ENDPOINT + 'travel-approval-plan/my-approved');
+    const plans = this.localStorageService.getAll<TravelApprovalPlanDto>(this.KEY)
+      .filter(p => p.status === 'APPROVED');
+    return of(plans).pipe(delay(500));
   }
 }

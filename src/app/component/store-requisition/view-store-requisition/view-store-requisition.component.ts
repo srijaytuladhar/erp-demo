@@ -87,13 +87,10 @@ export class ViewStoreRequisitionComponent implements OnInit {
     if (storeRequisition.status !== 'PENDING') return false;
     if (localStorage.getItem('officeStatus') === 'secondary') return false;
 
-    const myDept = localStorage.getItem('department');
+    const myRole = localStorage.getItem('role');
+    const canApprove = localStorage.getItem('canApproveStoreRequisition') === 'true';
 
-    if (storeRequisition.submittedByDepartment === 'Operations') {
-      return myDept === 'Finance' || myDept === 'Finance and Ops';
-    }
-
-    return myDept === 'Operations' || myDept === 'Finance' || myDept === 'Finance and Ops';
+    return myRole === 'SUPER_ADMIN' || canApprove;
   }
 
   isAbsentAssigned(storeRequisition: StoreRequisitionDto): boolean {
@@ -102,13 +99,10 @@ export class ViewStoreRequisitionComponent implements OnInit {
     if (storeRequisition.status !== 'PENDING') return false;
     if (localStorage.getItem('officeStatus') === 'secondary') return false;
 
-    const myDept = localStorage.getItem('department');
+    const myRole = localStorage.getItem('role');
+    const canApprove = localStorage.getItem('canApproveStoreRequisition') === 'true';
 
-    if (storeRequisition.submittedByDepartment === 'Operations') {
-      return myDept === 'Finance' || myDept === 'Finance and Ops';
-    }
-
-    return myDept === 'Operations' || myDept === 'Finance' || myDept === 'Finance and Ops';
+    return myRole === 'SUPER_ADMIN' || canApprove;
   }
 
   approveRejectAction(storeRequisition: StoreRequisitionDto) {

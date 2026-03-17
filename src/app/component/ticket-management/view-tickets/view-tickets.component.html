@@ -1,9 +1,12 @@
-<div style="display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap">
+<div *ngIf="ticketDto; else loading" style="display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap">
   <!-- Left Side: Ticket Form -->
   <div style="flex: 1 1 50%; max-width: 800px">
     <h2 class="mb-4">TIC-{{ ticketDto.id }} | {{ ticketDto.subject }}</h2>
-    <button (click)="goBack()" class="mt-2 btn btn-secondary mb-4">
+    <button (click)="goBack()" class="mt-2 btn btn-secondary mb-4 no-print">
       Go Back
+    </button>
+    <button (click)="printTicket()" class="mt-2 btn btn-primary mb-4 ms-2 no-print">
+      Print Ticket
     </button>
 
     <form
@@ -125,16 +128,6 @@
           <mat-card-content class="mt-2">
             <p style="margin-left: 30px">{{ comment.message }}</p>
           </mat-card-content>
-<!--          <mat-icon-->
-<!--            class="edit-icon"-->
-<!--            [ngClass]="{-->
-<!--              'disabled-icon': comment.userId !== +localStorage.getItem('userId')-->
-<!--            }"-->
-<!--            [style.cursor]="comment.userId === +localStorage.getItem('userId') ? 'pointer' : 'not-allowed'"-->
-<!--            (click)="comment.userId === +localStorage.getItem('userId') && showEditComment(comment)"-->
-<!--          >-->
-<!--            edit-->
-<!--          </mat-icon>-->
           <mat-icon
             *ngIf="comment.userId === +localStorage.getItem('userId')"
             class="edit-icon"
@@ -145,7 +138,14 @@
         </mat-card>
       </div>
     </div>
-      
   </div>
 </div>
 
+<ng-template #loading>
+    <div class="d-flex justify-content-center align-items-center" style="height: 400px;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <h4 class="ms-3 mb-0">Loading Ticket Details...</h4>
+    </div>
+</ng-template>

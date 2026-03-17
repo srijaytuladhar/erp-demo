@@ -102,7 +102,7 @@ export class EditLocalTransportFareClaimComponent implements OnInit {
   }
 
   private loadTeamMembers(): void {
-    this.usersService.fetchAllUsers().subscribe({
+    this.usersService.fetchAllUsers('ACTIVE').subscribe({
       next: (res) => {
         this.teamMembers = res || [];
         this.mapSelectedMembers();

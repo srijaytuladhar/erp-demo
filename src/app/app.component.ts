@@ -19,27 +19,19 @@ export class AppComponent implements OnInit {
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
-        let currentUrl = event.urlAfterRedirects;
-        if (currentUrl !== '/login') {
-          localStorage.setItem('currentUrl', currentUrl);
-        }
-        let token = localStorage.getItem('token');
+        const currentUrl = event.urlAfterRedirects || event.url;
+        const token = localStorage.getItem('token');
 
-        if (token === null || token === undefined) {
-          if (currentUrl.includes('docusign/view/tp')) {
-            this.router.navigate([currentUrl]);
-            localStorage.setItem('tp-docusign', 'true')
-          } else {
+        if (!token) {
+          // If no token and not on login/docusign, go to login
+          if (currentUrl !== '/login' && !currentUrl.includes('docusign/view/tp')) {
             this.router.navigate(['/login']);
-            localStorage.setItem('tp-docusign', '')
           }
         } else {
-          console.log('routing....')
-          console.log(currentUrl)
-          if (currentUrl === '/login') {
-            currentUrl = '/home/dashboard';
+          // If has token and on login, go to dashboard
+          if (currentUrl === '/login' || currentUrl === '/') {
+            this.router.navigate(['/home/dashboard']);
           }
-          this.router.navigate([currentUrl]);
         }
       });
   }

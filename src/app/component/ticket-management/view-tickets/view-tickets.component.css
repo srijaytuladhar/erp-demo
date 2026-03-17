@@ -1,42 +1,30 @@
-.ticket-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
+@media print {
+  .no-print {
+    display: none !important;
+  }
 
-.full-width {
-  width: 100%;
-}
+  /* Hide the right side comments section during print */
+  div[style*="flex: 1 1 40%"] {
+    display: none !important;
+  }
 
-.half-width {
-  width: calc(50% - 8px);
-}
+  /* Make the left side full width during print */
+  div[style*="flex: 1 1 50%"] {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+  }
 
-.attachment-link {
-  margin-top: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-}
+  /* Hide Mat icons and attachment links during basic print if needed */
+  mat-icon {
+    display: none !important;
+  }
 
-.example-card {
-}
+  /* Adjust margins for printing */
+  .ticket-form {
+    margin-top: 0 !important;
+  }
 
-.example-header-image {
-  background-image: url('https://material.angular.dev/assets/img/examples/shiba1.jpg');
-  background-size: cover;
-}
-
-.edit-icon{
-  position: absolute;
-  right: 5%;
-  top: 18%;
-  font-size: 1.25rem;
-  align-items: center;
-  cursor: pointer;
-}
-
-.edit-icon:hover{
-  color: deeppink;
+  h2 {
+    margin-bottom: 20px !important;
+  }
 }

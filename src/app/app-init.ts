@@ -1,12 +1,15 @@
-export function appInitializer(): () => Promise<void> {
+import { LocalStorageService } from './service/local-storage.service';
+import { seedLocalStorage } from './service/mock-data';
+
+export function appInitializer(storageService: LocalStorageService): () => Promise<void> {
   return () => {
     return new Promise((resolve) => {
       console.log('🔥 App initializer running before everything...');
       // Simulate some async task
       setTimeout(() => {
-        // Do any pre-initialization logic here
+        seedLocalStorage(storageService);
         resolve();
-      }, 1000);
+      }, 500);
     });
   };
 }

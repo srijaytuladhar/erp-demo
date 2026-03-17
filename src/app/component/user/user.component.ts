@@ -60,9 +60,12 @@ export class UserComponent implements OnInit {
     'Finance and Ops'
   ];
   selectedDepartment: string = 'All';
+  selectedStatus: string = 'ACTIVE';
   faPen = faPen;
   faDelete = faTrash;
   form: FormGroup;
+  pageSize = 10;
+  pageIndex = 0;
 
   constructor(
     private util: UtilService,
@@ -84,7 +87,7 @@ export class UserComponent implements OnInit {
       return 'Be right back';
     } else if (status === 'secondary') {
       return 'Away';
-    } 
+    }
     return 'Online';
   }
 
@@ -97,15 +100,12 @@ export class UserComponent implements OnInit {
     this.form.get('user')?.valueChanges
       .pipe(debounceTime(200)) // optional: avoid excessive filtering
       .subscribe(searchText => {
-        const lowerSearch = searchText.toLowerCase();
-        this.filteredUserList = this.userList.filter(user =>
-          user.username.toLowerCase().includes(lowerSearch)
-        );
+        this.filterUsersByDepartment();
       });
   }
 
   fetchAll() {
-    this.userService.fetchAllUsers().subscribe(
+    this.userService.fetchAllUsers(this.selectedStatus).subscribe(
       (res) => {
         this.userList = res;
         this.filterUsersByDepartment();
@@ -117,16 +117,22 @@ export class UserComponent implements OnInit {
 
   filterUsersByDepartment() {
     const dept = this.form.get('department')?.value;
+    const searchText = this.form.get('user')?.value?.toLowerCase() || '';
     this.selectedDepartment = dept;
-    console.log('toggling');
-    console.log(this.selectedDepartment);
-    if (this.selectedDepartment === 'All') {
-      this.filteredUserList = this.userList;
-    } else {
-      this.filteredUserList = this.userList.filter(
-        (user) => user.department === this.selectedDepartment
-      );
-    }
+
+    this.filteredUserList = this.userList.filter((user) => {
+      const matchesDept = this.selectedDepartment === 'All' || user.department === this.selectedDepartment;
+      const matchesSearch = user.username.toLowerCase().includes(searchText);
+      const matchesStatus = this.selectedStatus === 'ALL' || (this.selectedStatus === 'ACTIVE' && user.status === 2) || (this.selectedStatus === 'DEACTIVE' && user.status !== 2);
+
+      return matchesDept && matchesSearch && matchesStatus;
+    });
+  }
+
+  filterByStatus(status: string) {
+    this.selectedStatus = status;
+    this.pageIndex = 0;
+    this.fetchAll();
   }
 
   countUsersByDepartment() {
@@ -147,7 +153,7 @@ export class UserComponent implements OnInit {
     this.router.navigate(['/home/users/edit', id]);
   }
   loadUser() {
-    this.userService.fetchAllUsers().subscribe(
+    this.userService.fetchAllUsers('ACTIVE').subscribe(
       (data) => {
         this.userList = data;
       },

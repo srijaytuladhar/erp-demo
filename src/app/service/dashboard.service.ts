@@ -1,8 +1,8 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { NotificationBadgeDto } from '../model/notification-badge-dto';
-import { PathConstant } from '../config/path-constant';
-import { ServerResponse } from '../model/server-response-dto';
+import { Observable, of } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { UsersDto } from '../model/users-dto';
 
 @Injectable({
@@ -10,18 +10,25 @@ import { UsersDto } from '../model/users-dto';
 })
 export class DashboardService {
 
-  constructor(private _http:HttpClient) { }
+  constructor(private localStorageService: LocalStorageService) { }
 
-    fetchNotificationBadge() {
-      return this._http.get<NotificationBadgeDto>(PathConstant.API_ENDPOINT + 'dashboard/badge');
-    }
+  fetchNotificationBadge(): Observable<NotificationBadgeDto> {
+    const badge = localStorage.getItem('dashboard_badge');
+    return of(badge ? JSON.parse(badge) : {}).pipe(delay(300));
+  }
 
-    updateStatus(status: string) {
-      return this._http.get<ServerResponse>(PathConstant.API_ENDPOINT + `users/updateOfficeStatus/${status}`);
+  updateStatus(status: string): Observable<any> {
+    const badgeStr = localStorage.getItem('dashboard_badge');
+    if (badgeStr) {
+      const badge = JSON.parse(badgeStr);
+      badge.officeStatus = status;
+      localStorage.setItem('dashboard_badge', JSON.stringify(badge));
     }
-  
-    fetchAllUsers() {
-        return this._http.get<UsersDto[]>(PathConstant.API_ENDPOINT + 'users');
-      }
-  
+    return of({ message: 'Status updated successfully' }).pipe(delay(300));
+  }
+
+  fetchAllUsers(): Observable<UsersDto[]> {
+    const users = this.localStorageService.getAll<UsersDto>('users');
+    return of(users).pipe(delay(400));
+  }
 }

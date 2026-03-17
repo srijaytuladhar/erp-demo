@@ -27,17 +27,20 @@ export class LoginComponent {
   login(username: string, password: string) {
     this.authService.login(username, password).subscribe(
       (res) => {
-        localStorage.setItem('token', res.token);
-        localStorage.setItem('email', res.email);
-        localStorage.setItem('role', res.role);
-        localStorage.setItem('name', res.name);
-        localStorage.setItem('userId', res.userId);
-        localStorage.setItem('department', res.department);
-        localStorage.setItem('profileImage', res.profileImage)
-        localStorage.setItem('signatureImage', res.signatureImage)
-        localStorage.setItem('officeStatus', res.officeStatus)
-        if (localStorage.getItem('currentUrl') && localStorage.getItem('currentUrl') !== '/login') {
-          this.router.navigate([localStorage.getItem('currentUrl')]);
+        localStorage.setItem('token', res.token!);
+        localStorage.setItem('email', res.email!);
+        localStorage.setItem('role', res.role!);
+        localStorage.setItem('name', res.name!);
+        localStorage.setItem('userId', String(res.userId));
+        localStorage.setItem('department', res.department!);
+        localStorage.setItem('profileImage', res.profileImage || '');
+        localStorage.setItem('signatureImage', res.signatureImage || '');
+        localStorage.setItem('officeStatus', res.officeStatus || 'AVAILABLE');
+        localStorage.setItem('canApproveStoreRequisition', String(res.canApproveStoreRequisition));
+        
+        const redirectUrl = localStorage.getItem('currentUrl');
+        if (redirectUrl && redirectUrl !== '/login') {
+          this.router.navigate([redirectUrl]);
         } else {
           this.router.navigate(['/home/dashboard']);
         }

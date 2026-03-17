@@ -1,46 +1,36 @@
-import { Injectable, NgModule } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { ItemsDto } from '../model/item-dto';
-import { HttpClient, HttpClientModule, HttpHeaders } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
-import { Observable } from 'rxjs';
-import { ServerResponse } from '../model/server-response-dto';
-import { PathConstant } from '../config/path-constant';
-
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ItemsService {
 
-  constructor(private _http: HttpClient) { }
+  private readonly KEY = 'items';
 
-  fetchAllItems() {
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
+  constructor(private localStorageService: LocalStorageService) { }
 
-    return this._http.get<ItemsDto[]>(PathConstant.API_ENDPOINT + 'items', { headers: headers });
-  }
-  s
-
-  createItem(item: ItemsDto) {
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'items/creat-items', item, { headers: headers });
+  fetchAllItems(): Observable<ItemsDto[]> {
+    const items = this.localStorageService.getAll<ItemsDto>(this.KEY);
+    return of(items).pipe(delay(500));
   }
 
-  // editIteam(id:number){
-  //   return this._http.patch<String>('http://localhost:8090/items/edit-item',idl)
-  // }
-
-  updateItem(item: ItemsDto): Observable<String> {
-    return this._http.put<String>(PathConstant.API_ENDPOINT + 'items/update-item', item)
-
+  createItem(item: ItemsDto): Observable<any> {
+    const newItem = this.localStorageService.create<ItemsDto>(this.KEY, item);
+    return of({ message: 'Item created successfully', data: newItem }).pipe(delay(500));
   }
+
+  updateItem(item: ItemsDto): Observable<any> {
+    const updatedItem = this.localStorageService.update<ItemsDto>(this.KEY, item.id, item);
+    return of('Item updated successfully').pipe(delay(500));
+  }
+
   getItemById(id: number): Observable<ItemsDto> {
-    return this._http.get<ItemsDto>(PathConstant.API_ENDPOINT + `items/get-item/${id}`);
+    const item = this.localStorageService.getById<ItemsDto>(this.KEY, id);
+    if (item) return of(item).pipe(delay(300));
+    return throwError(() => new Error('Item not found'));
   }
 }

@@ -1,25 +1,19 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ServerResponse } from '../model/server-response-dto';
-import { PathConstant } from '../config/path-constant';
+import { Observable, of } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UtilService {
-  showLoder() {
-    throw new Error('Method not implemented.');
-  }
-  hideLoder() {
-    throw new Error('Method not implemented.');
-  }
-  hideLoader() {
-    throw new Error('Method not implemented.');
-  }
+  showLoder() { }
+  hideLoder() { }
+  hideLoader() { }
   getUsers: any;
 
-  constructor(private _http: HttpClient) { }
+  constructor(private localStorageService: LocalStorageService) { }
 
   private _snackBar = inject(MatSnackBar);
 
@@ -37,13 +31,19 @@ export class UtilService {
     });
   }
 
-  updateAssignee(id: any, assigneeId: any, feature: any){
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'feature':feature,
-      'assigneeId':assigneeId,
-      'id':id,
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'action/updateAssignee', null, {headers: headers});
+  updateAssignee(id: any, assigneeId: any, feature: any): Observable<any> {
+    // Map features to localStorage keys
+    const featureMap: any = {
+      'store-requisition': 'store_requisitions',
+      'product-order': 'product_orders',
+      'travel-approval-plan': 'travel_plans'
+    };
+
+    const key = featureMap[feature];
+    if (key) {
+      this.localStorageService.update(key, id, { assignedTeamMember: assigneeId });
+    }
+
+    return of({ message: 'Assignee updated successfully' }).pipe(delay(500));
   }
 }

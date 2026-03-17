@@ -8,8 +8,13 @@ label[for="departmentFilter"] {
 }
 
 
-
-
+.userheader{
+  display: flex;
+  justify-content: space-between;
+}
+.btn{
+  width: 120px;
+}
 mat-form-field {
   width: 100%;
 }

@@ -18,15 +18,12 @@ import {MatDialog} from '@angular/material/dialog';
 import {EditCommentComponent} from '../../../edit-comment/edit-comment.component';
 import {PaymentAutomationDto} from '../../../model/payment-automation-dto';
 import {UtilService} from '../../../service/util.service';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-view-tickets',
   imports: [HttpClientModule, FormsModule, MatCardModule, MatButtonModule, MatGridListModule, MatIconModule, CommonModule, MatFormFieldModule, MatInputModule,
-   MatFormFieldModule,
-    MatInputModule,
-    MatIconModule,
-    MatButtonModule,
-    MatDatepickerModule
+    MatDatepickerModule, MatTooltipModule
   ],
   templateUrl: './view-tickets.component.html',
   styleUrl: './view-tickets.component.css',
@@ -54,6 +51,10 @@ export class ViewTicketsComponent implements OnInit {
 
   goBack() {
     this.router.navigate(['/home/ticket-management/']);
+  }
+
+  printTicket() {
+    window.print();
   }
 
   addComment() {

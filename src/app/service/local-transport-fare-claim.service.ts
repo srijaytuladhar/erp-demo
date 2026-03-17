@@ -1,40 +1,39 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { ServerResponse } from '../model/server-response-dto';
-import { PathConstant } from '../config/path-constant';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { LocalTransportFareClaimDto } from '../model/local-transport-fare-claim-dto';
-
 
 @Injectable({
   providedIn: 'root'
 })
 export class LocalTransportFareClaimService {
 
-  constructor(private _http: HttpClient) { }
+  private readonly KEY = 'local_transport_claims';
 
-  fetchAllLocalTransportFareClaim(status?: string) {
-    let url = PathConstant.API_ENDPOINT + 'local-transport-fare-claim';
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchAllLocalTransportFareClaim(status?: string): Observable<LocalTransportFareClaimDto[]> {
+    let claims = this.localStorageService.getAll<LocalTransportFareClaimDto>(this.KEY);
     if (status) {
-      url += `?status=${status}`;
+      claims = claims.filter(c => c.status === status);
     }
-    return this._http.get<LocalTransportFareClaimDto[]>(url);
+    return of(claims).pipe(delay(600));
   }
 
-
-  createLocalTransportFareClaim(localTransportFareClaim: LocalTransportFareClaimDto) {
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'local-transport-fare-claim/create', localTransportFareClaim, { headers: headers });
+  createLocalTransportFareClaim(localTransportFareClaim: LocalTransportFareClaimDto): Observable<any> {
+    const newItem = this.localStorageService.create<LocalTransportFareClaimDto>(this.KEY, localTransportFareClaim);
+    return of({ message: 'Claim created successfully', data: newItem }).pipe(delay(500));
   }
 
   fetchById(id: number): Observable<LocalTransportFareClaimDto> {
-    return this._http.get<LocalTransportFareClaimDto>(PathConstant.API_ENDPOINT + `local-transport-fare-claim/${id}`);
+    const item = this.localStorageService.getById<LocalTransportFareClaimDto>(this.KEY, id);
+    if (item) return of(item).pipe(delay(400));
+    return throwError(() => new Error('Claim not found'));
   }
 
-  update(payload: any) {
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'local-transport-fare-claim/edit', payload);
+  update(payload: any): Observable<any> {
+    this.localStorageService.update(this.KEY, payload.id, payload);
+    return of({ message: 'Claim updated successfully' }).pipe(delay(500));
   }
 }

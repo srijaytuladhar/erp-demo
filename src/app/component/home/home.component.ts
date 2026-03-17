@@ -42,7 +42,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   status = 'success';
 
   // Idle auto-logout (5 minutes)
-  private readonly IDLE_TIMEOUT_MS = 5 * 60 * 1000;
+  private readonly IDLE_TIMEOUT_MS = 10 * 60 * 1000;
   private idleTimer: any;
   private readonly idleEvents = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
   private idleEventHandler = () => this.resetIdleTimer();
@@ -57,13 +57,10 @@ export class HomeComponent implements OnInit, OnDestroy {
       .subscribe(result => {
         this.isHandset = result.matches;
       });
-    let officeStatus = localStorage.getItem('officeStatus');
-    console.log('status: ' + officeStatus)
-    if (officeStatus !== '' || officeStatus !== undefined || officeStatus !== null) {
-      console.log('inside here')
+    const officeStatus = localStorage.getItem('officeStatus');
+    if (officeStatus && officeStatus !== 'null' && officeStatus !== 'undefined') {
       this.status = officeStatus;
     } else {
-      console.log('inside there')
       this.status = 'success';
     }
   }
@@ -248,6 +245,18 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.stopIdleTimer();
     localStorage.clear();
     this.router.navigate(['/login']);
+  }
+
+
+  getGreeting(): string {
+    const hour = new Date().getHours();
+    if (hour < 12) {
+      return 'Good Morning';
+    } else if (hour < 17) {
+      return 'Good Afternoon';
+    } else {
+      return 'Good Evening';
+    }
   }
 
 }

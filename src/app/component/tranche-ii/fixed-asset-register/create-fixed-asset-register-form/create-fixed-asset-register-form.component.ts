@@ -17,6 +17,7 @@ import {ProjectService} from '../../../../service/project.service';
 import {Router} from '@angular/router';
 import {UsersService} from '../../../../service/users.service';
 import {MatCheckbox} from '@angular/material/checkbox';
+import {ItemsService} from '../../../../service/items.service';
 
 @Component({
   selector: 'app-create-fixed-asset-register-form',
@@ -42,6 +43,7 @@ import {MatCheckbox} from '@angular/material/checkbox';
     DialogUtilService,
     ProjectService,
     UsersService,
+    ItemsService,
   ],
   templateUrl: './create-fixed-asset-register-form.component.html',
   styleUrl: './create-fixed-asset-register-form.component.css'
@@ -50,6 +52,7 @@ export class CreateFixedAssetRegisterFormComponent implements OnInit{
   fixedAssetForm: FormGroup;
   //vendor
   vendorList: any[] = [];
+  itemList: any[] = [];
 
   categories: any[] = [
     { id: 1, value: 'Office Supplies' },
@@ -82,6 +85,7 @@ export class CreateFixedAssetRegisterFormComponent implements OnInit{
     private dialogUtilService: DialogUtilService,
     private service: UserProfileService,
     private userServices: UsersService,
+    private itemService: ItemsService,
   ) {}
 
 
@@ -98,11 +102,12 @@ export class CreateFixedAssetRegisterFormComponent implements OnInit{
       purchaseCostInUSD: ['', null],
       vendorName: ['', Validators.required],
       project: ['', Validators.required],
-      warranty: ['', Validators.required],
+      warranty: ['', null],
       condition: ['', Validators.required],
       assignedTeamMember:['', null],
       isSpares:['', null],
-      officeLocation: ['', null]
+      officeLocation: ['', null],
+      itemName: ['', Validators.required]
     });
     this.fetchAllVendor();
     this.userServices.fetchFixedAssetLocationDropdown().subscribe(
@@ -115,6 +120,7 @@ export class CreateFixedAssetRegisterFormComponent implements OnInit{
         this.officeLocation = res;
       }
     )
+    this.fetchAllItems();
   }
 
   saveFixedAssetForm(): void {
@@ -145,6 +151,14 @@ export class CreateFixedAssetRegisterFormComponent implements OnInit{
         this.util.toastr(err.error.message, true);
       }
     );
+  }
+
+  fetchAllItems(){
+    this.itemService.fetchAllItems().subscribe(
+      res => {
+        this.itemList = res;
+      }
+    )
   }
 
   goBack() {

@@ -1,48 +1,41 @@
 import { Injectable } from '@angular/core';
 import { StoreRequisitionDto } from '../model/store-requistion-dto';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { PathConstant } from '../config/path-constant';
-import { ServerResponse } from '../model/server-response-dto';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class StoreRequisitionService {
-  constructor(private _http: HttpClient) { }
+  
+  private readonly KEY = 'store_requisitions';
 
-  fetchAllStore() {
-    return this._http.get<StoreRequisitionDto[]>(
-      PathConstant.API_ENDPOINT + 'store-requisition'
-    );
-  }
-  fetchById(id: number) {
-    return this._http.get<StoreRequisitionDto>(
-      PathConstant.API_ENDPOINT + 'store-requisition/' + id
-    );
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchAllStore(): Observable<StoreRequisitionDto[]> {
+    const data = this.localStorageService.getAll<StoreRequisitionDto>(this.KEY);
+    return of(data).pipe(delay(600));
   }
 
-  saveStoreRequisition(storeRequistion: StoreRequisitionDto) {
-    // const headers = new HttpHeaders({
-    //   'Authorization': 'Bearer ' + localStorage.getItem('token'),
-    //   'Content-Type': 'application/json'
-    // });
-    return this._http.post<String[]>(
-      PathConstant.API_ENDPOINT + 'store-requisition/create',
-      storeRequistion
-    );
+  fetchById(id: number): Observable<StoreRequisitionDto> {
+    const item = this.localStorageService.getById<StoreRequisitionDto>(this.KEY, id);
+    if (item) return of(item).pipe(delay(400));
+    return throwError(() => new Error('Requisition not found'));
   }
 
-  editStoreRequisition(storeRequistion: StoreRequisitionDto, id: number) {
-    return this._http.post<ServerResponse>(
-      PathConstant.API_ENDPOINT + 'store-requisition/edit/' + id,
-      storeRequistion
-    );
+  saveStoreRequisition(storeRequistion: StoreRequisitionDto): Observable<any> {
+    const newItem = this.localStorageService.create<StoreRequisitionDto>(this.KEY, storeRequistion);
+    return of(['Requisition saved successfully']).pipe(delay(500));
   }
 
-  returnBorrowedItems(id: number) {
-    return this._http.post<ServerResponse>(
-      PathConstant.API_ENDPOINT + 'store-requisition/' + id + '/return',
-      {}
-    );
+  editStoreRequisition(storeRequistion: StoreRequisitionDto, id: number): Observable<any> {
+    const updated = this.localStorageService.update<StoreRequisitionDto>(this.KEY, id, storeRequistion);
+    return of({ message: 'Requisition updated successfully' }).pipe(delay(500));
+  }
+
+  returnBorrowedItems(id: number): Observable<any> {
+    this.localStorageService.update(this.KEY, id, { isReturned: true, status: 'RETURNED' });
+    return of({ message: 'Items returned successfully' }).pipe(delay(500));
   }
 }

@@ -1,29 +1,30 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { ServerResponse } from '../model/server-response-dto';
-import { PathConstant } from '../config/path-constant';
 import { ProjectDto } from '../model/project-dto';
-
+import { Observable, of } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProjectService {
 
-  constructor(private _http: HttpClient) { }
+  private readonly KEY = 'projects';
 
-  fetchAllActiveProject() {
-    return this._http.get<ProjectDto[]>(PathConstant.API_ENDPOINT + 'project');
-  }
-  createProject(projectDto: ProjectDto){
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'project/create', projectDto, {headers: headers});
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchAllActiveProject(): Observable<ProjectDto[]> {
+    const projects = this.localStorageService.getAll<ProjectDto>(this.KEY);
+    return of(projects).pipe(delay(400));
   }
 
-  deleteProject(id: number) {
-    return this._http.delete(PathConstant.API_ENDPOINT + 'project/delete/' + id);
+  createProject(projectDto: ProjectDto): Observable<any> {
+    const newProject = this.localStorageService.create<ProjectDto>(this.KEY, projectDto);
+    return of({ message: 'Project created successfully', data: newProject }).pipe(delay(500));
+  }
+
+  deleteProject(id: number): Observable<any> {
+    this.localStorageService.delete(this.KEY, id);
+    return of({ message: 'Project deleted successfully' }).pipe(delay(500));
   }
 }

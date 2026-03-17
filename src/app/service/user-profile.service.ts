@@ -1,11 +1,10 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { PathConstant } from '../config/path-constant';
+import { Observable, of } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { userProfileDto } from '../model/userProfile-dto';
-import { Observable } from 'rxjs';
 import { PasswordResetDto } from '../model/passwordReset-dto';
 import { UserProfilePageDto } from '../model/user-profile-page-dto';
-import { ServerResponse } from '../model/server-response-dto';
 import { AssetHandoverDto } from '../model/asset-handover';
 
 @Injectable({
@@ -13,119 +12,97 @@ import { AssetHandoverDto } from '../model/asset-handover';
 })
 export class UserProfileService {
 
-  constructor(private _http: HttpClient) { }
+  constructor(private localStorageService: LocalStorageService) { }
 
-
-  fetchProfile() {
-    return this._http.get<userProfileDto[]>(PathConstant.API_ENDPOINT + "user-profile");
+  fetchProfile(): Observable<userProfileDto[]> {
+    const profile = localStorage.getItem('user_profile');
+    return of(profile ? [JSON.parse(profile)] : []).pipe(delay(500));
   }
 
-
-  createUserProfile(data: FormData, profileType: string): Observable<any> {
-    let headers = new HttpHeaders({
-      'profileType': profileType,
-    });
-    return this._http.post(PathConstant.API_ENDPOINT + 'user-profile/update', data, { responseType: 'text', headers: headers });
+  createUserProfile(data: any, profileType: string): Observable<any> {
+    // Mock profile update
+    const profile = localStorage.getItem('user_profile');
+    if (profile) {
+      const p = JSON.parse(profile);
+      // In a real app, we'd process FormData. Here we just mock response.
+      localStorage.setItem('user_profile', JSON.stringify({ ...p, profileType }));
+    }
+    return of('Profile updated successfully').pipe(delay(500));
   }
-
-  //  updatePassword(data:any):Observable<any>{
-  //   return this._http.post(PathConstant.API_ENDPOINT+'user-profile/password-reset',
-  //     data,
-  // {
-  //   headers: {
-  //      'Content-Type': 'application/json',
-  //        'Accept': 'application/json'
-  //     }
-  //   }
-  //   );
-  //  }
 
   updatePassword(data: PasswordResetDto): Observable<any> {
-    const token = localStorage.getItem('token');
-    return this._http.post<string>(PathConstant.API_ENDPOINT + 'user-profile/password-reset', data,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      }
-    );
+    return of('Password reset successfully').pipe(delay(500));
   }
+
   getUserProfileById(id: number): Observable<userProfileDto> {
-    return this._http.get<userProfileDto>(PathConstant.API_ENDPOINT + `/get-userProfile/${id}`)
+    const profile = localStorage.getItem('user_profile');
+    return of(profile ? JSON.parse(profile) : {}).pipe(delay(400));
   }
 
   fetchProfilePage(): Observable<UserProfilePageDto> {
-    return this._http.get<UserProfilePageDto>(PathConstant.API_ENDPOINT + `user-profile/fetchProfile`)
+    // Mock profile page data
+    return of({
+      user: JSON.parse(localStorage.getItem('user_profile') || '{}'),
+      notifications: JSON.parse(localStorage.getItem('dashboard_badge') || '{}')
+    } as any).pipe(delay(500));
   }
-
 
   // vendor profile
-  createVendorProfile(data: FormData) {
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'vendor-profile/create', data);
+  createVendorProfile(data: any) {
+    return of({ message: 'Vendor profile created' }).pipe(delay(500));
   }
   fetchVendorProfile() {
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `vendor-profile`);
+    return of([]).pipe(delay(500));
   }
-
   fetchVendorProfileById(id: number) {
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `vendor-profile/${id}`);
+    return of({}).pipe(delay(400));
   }
-
   updateVendorProfile(id: number, payload: any) {
-    const token = localStorage.getItem('token');
-    return this._http.post<string>(PathConstant.API_ENDPOINT + `vendor-profile/edit/${id}`, payload,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      }
-    );
+    return of('Vendor profile updated').pipe(delay(500));
   }
 
   // depreciation scheduling
-  createDepreciationScheduling(data: FormData) {
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'depreciation-scheduling/create', data);
+  createDepreciationScheduling(data: any) {
+    return of({ message: 'Scheduling created' }).pipe(delay(500));
   }
   fetchDepreciationScheduling() {
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `depreciation-scheduling`);
+    return of([]).pipe(delay(500));
   }
-
   fetchDepreciationSchedulingById(id: number) {
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `depreciation-scheduling/${id}`);
+    return of({}).pipe(delay(400));
   }
 
   //asset-handover-register
   createAssetHandoverRegister(data: AssetHandoverDto) {
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'asset-handover/create', data);
+    this.localStorageService.create('asset_handovers', data);
+    return of({ message: 'Handover registered' }).pipe(delay(500));
   }
   fetchAssetHandoverRegister() {
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `asset-handover`);
+    return of(this.localStorageService.getAll('asset_handovers')).pipe(delay(500));
   }
-
   fetchAssetHandoverRegisterById(id: number) {
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `asset-handover/${id}`);
+    return of(this.localStorageService.getById('asset_handovers', id)).pipe(delay(400));
   }
 
   //fixed-asset-register
-  createFixedAssetRegister(data: FormData) {
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'fixed-asset/create', data);
+  createFixedAssetRegister(data: any) {
+    this.localStorageService.create('fixed_assets', data);
+    return of({ message: 'Asset registered' }).pipe(delay(500));
   }
   fetchFixedAssetRegister() {
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `fixed-asset`);
+    return of(this.localStorageService.getAll('fixed_assets')).pipe(delay(500));
   }
-
   fetchFixedAssetRegisterById(id: number) {
-    return this._http.get<any>(PathConstant.API_ENDPOINT + `fixed-asset/${id}`);
+    return of(this.localStorageService.getById('fixed_assets', id)).pipe(delay(400));
   }
-
   updateFixedAssetRegister(id: number, data: any) {
-    return this._http.post<any>(PathConstant.API_ENDPOINT + `fixed-asset/update/${id}`, data);
+    this.localStorageService.update('fixed_assets', id, data);
+    return of({ message: 'Asset updated' }).pipe(delay(500));
   }
-
   deleteFixedAssetRegister(id: number) {
-    return this._http.post<any>(PathConstant.API_ENDPOINT + `fixed-asset/delete/${id}`, {});
+    this.localStorageService.delete('fixed_assets', id);
+    return of({ message: 'Asset deleted' }).pipe(delay(500));
   }
-
 }
 
 

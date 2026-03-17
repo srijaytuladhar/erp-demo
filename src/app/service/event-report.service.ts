@@ -1,41 +1,39 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { ServerResponse } from '../model/server-response-dto';
-import { PathConstant } from '../config/path-constant';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { EventReportDto } from '../model/event-report-dto';
-
 
 @Injectable({
   providedIn: 'root'
 })
 export class EventReportService {
 
-  constructor(private _http: HttpClient) { }
+  private readonly KEY = 'event_reports';
 
-  fetchAllEventReport(status?: string) {
-    let url = PathConstant.API_ENDPOINT + 'event-report';
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchAllEventReport(status?: string): Observable<EventReportDto[]> {
+    let reports = this.localStorageService.getAll<EventReportDto>(this.KEY);
     if (status) {
-      url += `?status=${status}`;
+      reports = reports.filter(r => r.status === status);
     }
-    return this._http.get<EventReportDto[]>(url);
+    return of(reports).pipe(delay(600));
   }
 
-
-  createEventReport(travelApprovalPlan: EventReportDto) {
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + localStorage.getItem('token')
-    });
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'event-report/create', travelApprovalPlan, { headers: headers });
+  createEventReport(report: EventReportDto): Observable<any> {
+    const newItem = this.localStorageService.create<EventReportDto>(this.KEY, report);
+    return of({ message: 'Event report created successfully', data: newItem }).pipe(delay(500));
   }
 
   fetchById(id: number): Observable<EventReportDto> {
-    return this._http.get<EventReportDto>(PathConstant.API_ENDPOINT + `event-report/${id}`);
+    const item = this.localStorageService.getById<EventReportDto>(this.KEY, id);
+    if (item) return of(item).pipe(delay(400));
+    return throwError(() => new Error('Event report not found'));
   }
 
-  updateEventReport(report: EventReportDto) {
-    let id = report.id;
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + `event-report/edit/${id}`, report);
+  updateEventReport(report: EventReportDto): Observable<any> {
+    this.localStorageService.update(this.KEY, report.id, report);
+    return of({ message: 'Event report updated successfully' }).pipe(delay(500));
   }
 }

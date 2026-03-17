@@ -1,25 +1,34 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { PathConstant } from '../config/path-constant';
+import { Observable, of } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class BroadcastService {
 
-    constructor(private _http: HttpClient) { }
+    private readonly KEY = 'broadcasts';
 
-    getActiveMessages() {
-        return this._http.get<any[]>(PathConstant.API_ENDPOINT + 'api/broadcast/active');
+    constructor(private localStorageService: LocalStorageService) { }
+
+    getActiveMessages(): Observable<any[]> {
+        const messages = this.localStorageService.getAll<any>(this.KEY).filter(m => m.active);
+        return of(messages).pipe(delay(300));
     }
 
-    getAllMessages() {
-        return this._http.get<any[]>(PathConstant.API_ENDPOINT + 'api/broadcast');
+    getAllMessages(): Observable<any[]> {
+        const messages = this.localStorageService.getAll(this.KEY);
+        return of(messages).pipe(delay(400));
     }
 
-    createMessage(payload: { message: string, durationDays: number }) {
-        return this._http.post<any>(PathConstant.API_ENDPOINT + 'api/broadcast', payload);
+    createMessage(payload: { message: string, durationDays: number }): Observable<any> {
+        const newItem = this.localStorageService.create(this.KEY, { ...payload, active: true });
+        return of(newItem).pipe(delay(500));
     }
 
-    deleteMessage(id: number) {
-        return this._http.delete<any>(PathConstant.API_ENDPOINT + 'api/broadcast/' + id);
+    deleteMessage(id: number): Observable<any> {
+        this.localStorageService.delete(this.KEY, id);
+        return of({ message: 'Deleted' }).pipe(delay(400));
     }
 }

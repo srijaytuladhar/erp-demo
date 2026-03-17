@@ -2,7 +2,7 @@
 
   <mat-sidenav #drawer class="sidenav" [mode]="isHandset ? 'over' : 'side'" [opened]="!isHandset && !isTempDocusign()">
     <div *ngIf="!isTempDocusign()">
-      <div class="menu"><b class="text-white px-4" style="font-size: 1.2rem; letter-spacing: 0.5px;">Possible ERP</b>
+      <div class="menu"><b class="text-white px-4" style="font-size: 1.1rem; letter-spacing: 0.5px;">CloudSicle ERP</b>
       </div>
       <mat-nav-list>
         <a mat-list-item routerLink="/home/dashboard" routerLinkActive="active-link" class="nav-link">
@@ -122,7 +122,7 @@
         <button mat-icon-button (click)="drawer.toggle()" *ngIf="!isTempDocusign()" class="menu-btn">
           <mat-icon>menu</mat-icon>
         </button>
-        <img [src]="'data:image/png;base64,' + logo" class="header-logo" />
+        <span class="header-brand-text" *ngIf="isHandset || isTempDocusign()">CloudSicle ERP</span>
       </div>
 
       <span class="flex-spacer"></span>
@@ -136,7 +136,7 @@
             <mat-icon>notifications</mat-icon>
             <span class="notification-count" *ngIf="totalBadge"></span>
           </span>
-          <span class="welcome-text" *ngIf="!isHandset">Welcome,</span>
+          <span class="welcome-text" *ngIf="!isHandset">{{ getGreeting() }},</span>
           <div [matMenuTriggerFor]="menu2" class="hover rounded-circle bg-{{status}} status-indicator">
           </div>
           <b [matMenuTriggerFor]="menu" class="profile">{{ getUserName() }}</b>

@@ -1,38 +1,45 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { PathConstant } from '../config/path-constant';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TicketManagementService {
 
-  private baseUrl = PathConstant.API_ENDPOINT;
+  private readonly KEY = 'tickets';
 
-  constructor(private http: HttpClient) {}
+  constructor(private localStorageService: LocalStorageService) {}
 
-  createTicket(ticket: any) {
-    return this.http.post(`${this.baseUrl}api/ticket`, ticket);
+  createTicket(ticket: any): Observable<any> {
+    const newItem = this.localStorageService.create(this.KEY, ticket);
+    return of({ message: 'Ticket created successfully', data: newItem }).pipe(delay(500));
   }
 
   getTickets(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}api/ticket`);
+    const tickets = this.localStorageService.getAll(this.KEY);
+    return of(tickets).pipe(delay(600));
   }
 
   getTicket(id: number): Observable<any> {
-    return this.http.get(`${this.baseUrl}api/ticket/${id}`);
+    const ticket = this.localStorageService.getById(this.KEY, id);
+    if (ticket) return of(ticket).pipe(delay(400));
+    return throwError(() => new Error('Ticket not found'));
   }
 
   updateStatus(id: number, status: string): Observable<any> {
-    return this.http.post(`${this.baseUrl}api/ticket/${id}/status`, { status });
+    this.localStorageService.update(this.KEY, id, { status });
+    return of({ message: 'Status updated successfully' }).pipe(delay(500));
   }
 
   addComment(comment: { message: string; ticketId: number }): Observable<any> {
-  return this.http.post(`${this.baseUrl}comment/create`, comment);
-}
+    // Mock adding comment
+    return of({ message: 'Comment added successfully' }).pipe(delay(300));
+  }
 
   updateComment(comment: {id: number, message: string}): Observable<any> {
-    return this.http.post(`${this.baseUrl}comment/update`, comment);
+    // Mock updating comment
+    return of({ message: 'Comment updated successfully' }).pipe(delay(300));
   }
 }

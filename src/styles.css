@@ -1,7 +1,7 @@
 :root {
-  --primary: #ED2E84;
-  --primary-soft: rgba(237, 46, 132, 0.08);
-  --primary-dark: #d61c6b;
+  --primary: #4a4a4a;
+  --primary-soft: rgba(74, 74, 74, 0.08);
+  --primary-dark: #333333;
   --surface: #ffffff;
   --background: #fcfcfd;
   --text-main: #1a1a1a;
@@ -142,4 +142,33 @@ thead {
 
 tfoot {
   display: table-footer-group;
+}
+
+@media print {
+  mat-sidenav, 
+  mat-toolbar, 
+  .mobile-bottom-nav,
+  .no-print,
+  .menu-btn,
+  .toolbar-left,
+  .user-section {
+    display: none !important;
+  }
+
+  mat-sidenav-content {
+    margin-left: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  .content {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body, html {
+    background: white !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
 }

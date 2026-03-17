@@ -1,30 +1,41 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { CategoryDto } from '../model/category-dto';
-import { PathConstant } from '../config/path-constant';
-import { ServerResponse } from '../model/server-response-dto';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CategoryService {
 
-  constructor(private _http:HttpClient) { }
+  private readonly KEY = 'category';
 
-  fetchAllActiveCategory(){
-    return this._http.get<CategoryDto[]>(PathConstant.API_ENDPOINT+ 'category');
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchAllActiveCategory(): Observable<CategoryDto[]> {
+    const categories = this.localStorageService.getAll<CategoryDto>(this.KEY);
+    return of(categories).pipe(delay(400));
   }
 
-  createCategory(categotyDto:CategoryDto){
-    return this._http.post<ServerResponse>(PathConstant.API_ENDPOINT + 'category/create' ,categotyDto)
+  createCategory(categoryDto: CategoryDto): Observable<any> {
+    const newCategory = this.localStorageService.create<CategoryDto>(this.KEY, categoryDto);
+    return of({ message: 'Category created successfully', data: newCategory }).pipe(delay(500));
   }
-  deleteCategory(id:number){
-    return this._http.delete(PathConstant.API_ENDPOINT + 'category/delete/'+id);
+
+  deleteCategory(id: number): Observable<any> {
+    this.localStorageService.delete(this.KEY, id);
+    return of({ message: 'Category deleted successfully' }).pipe(delay(500));
   }
-  getCategoryById(id:number){
-    return this._http.get<CategoryDto>(PathConstant.API_ENDPOINT + `category/get-category/${id}`);
+
+  getCategoryById(id: number): Observable<CategoryDto> {
+    const category = this.localStorageService.getById<CategoryDto>(this.KEY, id);
+    if (category) return of(category).pipe(delay(300));
+    return throwError(() => new Error('Category not found'));
   }
-  updateCategory(categoryDto:CategoryDto){
-    return this._http.put<ServerResponse>(PathConstant.API_ENDPOINT + 'category/update', categoryDto);
+
+  updateCategory(categoryDto: CategoryDto): Observable<any> {
+    const updatedCategory = this.localStorageService.update<CategoryDto>(this.KEY, (categoryDto as any).id, categoryDto);
+    return of({ message: 'Category updated successfully', data: updatedCategory }).pipe(delay(500));
   }
 }

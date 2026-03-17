@@ -1,21 +1,26 @@
-import { HttpClientModule, HttpHeaders,HttpClient } from '@angular/common/http';
-import { Injectable, NgModule } from '@angular/core';
-import { PathConstant } from '../config/path-constant';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { GoodsReciveNoteDto } from '../model/goodsReceive-dto';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GoodsReceiveNoteService {  
-
-  constructor( private _http:HttpClient) { }
-
   
-   fetchProductOrderList():Observable<GoodsReciveNoteDto[]>{
-      return this._http.get<GoodsReciveNoteDto[]>(PathConstant.API_ENDPOINT+'goods-receive')
-    }
-  fetchById(id:number):Observable<GoodsReciveNoteDto>{
-      return this._http.get<GoodsReciveNoteDto>(PathConstant.API_ENDPOINT+`goods-receive/${id}`)
-    }
+  private readonly KEY = 'grns';
+
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchProductOrderList(): Observable<GoodsReciveNoteDto[]> {
+    const data = this.localStorageService.getAll<GoodsReciveNoteDto>(this.KEY);
+    return of(data).pipe(delay(600));
+  }
+
+  fetchById(id: number): Observable<GoodsReciveNoteDto> {
+    const item = this.localStorageService.getById<GoodsReciveNoteDto>(this.KEY, id);
+    if (item) return of(item).pipe(delay(400));
+    return throwError(() => new Error('GRN not found'));
+  }
 }

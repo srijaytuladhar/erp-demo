@@ -200,6 +200,7 @@ mat-panel-title {
   /* shift upward */
 }
 
+
 .label-badge {
   display: flex;
   align-items: center;
@@ -247,10 +248,15 @@ mat-panel-title {
   background-color: rgba(0, 0, 0, 0.05);
 }
 
+.header-brand-text {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
 .header-logo {
-  height: 48px;
-  transition: height 0.3s ease;
-  object-fit: contain;
+  display: none;
 }
 
 @media (max-width: 599.98px) {

@@ -83,17 +83,16 @@ export class StoreRequisitionComponent implements OnInit {
     if (storeRequisition.status !== 'PENDING') return false;
     if (localStorage.getItem('officeStatus') === 'secondary') return false;
 
-    const myDept = localStorage.getItem('department');
+    const myRole = localStorage.getItem('role');
+    const canApprove = localStorage.getItem('canApproveStoreRequisition') === 'true';
 
-    if (storeRequisition.submittedByDepartment === 'Operations') {
-      return myDept === 'Finance' || myDept === 'Finance and Ops';
-    }
-
-    return myDept === 'Operations' || myDept === 'Finance' || myDept === 'Finance and Ops';
+    return myRole === 'SUPER_ADMIN' || canApprove;
   }
 
   isOperations(): boolean {
-    return localStorage.getItem('department') === 'Operations' || localStorage.getItem('department') === 'Finance' || localStorage.getItem('department') === 'Finance and Ops';
+    const canApprove = localStorage.getItem('canApproveStoreRequisition') === 'true';
+    const myRole = localStorage.getItem('role');
+    return myRole === 'SUPER_ADMIN' || canApprove;
   }
 
   isAbsentAssigned(storeRequisition: StoreRequisitionDto): boolean {
@@ -102,13 +101,10 @@ export class StoreRequisitionComponent implements OnInit {
     if (storeRequisition.status !== 'PENDING') return false;
     if (localStorage.getItem('officeStatus') === 'secondary') return false;
 
-    const myDept = localStorage.getItem('department');
+    const myRole = localStorage.getItem('role');
+    const canApprove = localStorage.getItem('canApproveStoreRequisition') === 'true';
 
-    if (storeRequisition.submittedByDepartment === 'Operations') {
-      return myDept === 'Finance' || myDept === 'Finance and Ops';
-    }
-
-    return myDept === 'Operations' || myDept === 'Finance' || myDept === 'Finance and Ops';
+    return myRole === 'SUPER_ADMIN' || canApprove;
   }
   deleteAction(id: number) {
     this.dialogUtilService.openDeleteDialog(id, 'STORE_REQUISITION').subscribe(

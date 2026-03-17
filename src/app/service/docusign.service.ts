@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { PathConstant } from '../config/path-constant';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
+import { delay } from 'rxjs/operators';
+import { LocalStorageService } from './local-storage.service';
 import { DocusignDto } from '../model/docusign-dto';
 
 @Injectable({
@@ -9,25 +9,32 @@ import { DocusignDto } from '../model/docusign-dto';
 })
 export class DocusignService {
 
-  constructor(private _http: HttpClient) { }
+  private readonly KEY = 'docusign';
 
-  fetchAllDocusign() {
-    return this._http.get<DocusignDto[]>(PathConstant.API_ENDPOINT + 'docusign');
+  constructor(private localStorageService: LocalStorageService) { }
+
+  fetchAllDocusign(): Observable<DocusignDto[]> {
+    const data = this.localStorageService.getAll<DocusignDto>(this.KEY);
+    return of(data).pipe(delay(600));
   }
 
-  sendDocument(formData): Observable<any> {
-    return this._http.post(PathConstant.API_ENDPOINT +'docusign/upload', formData);
+  sendDocument(formData: any): Observable<any> {
+    // Mock upload
+    return of({ message: 'Document uploaded to Docusign' }).pipe(delay(500));
   }
 
   getDocusignById(id: number): Observable<DocusignDto> {
-    return this._http.get<DocusignDto>(`${PathConstant.API_ENDPOINT}docusign/${id}`);
+    const item = this.localStorageService.getById<DocusignDto>(this.KEY, id);
+    if (item) return of(item).pipe(delay(400));
+    return throwError(() => new Error('Document not found'));
   }
 
-  submitDocument(formData): Observable<any> {
-    return this._http.post(PathConstant.API_ENDPOINT +'docusign/submit', formData);
+  submitDocument(formData: any): Observable<any> {
+    return of({ message: 'Document submitted' }).pipe(delay(500));
   }
 
-  deleteDocusign(id: number) {
-    return this._http.delete(PathConstant.API_ENDPOINT + 'docusign/delete-docusign/' + id);
+  deleteDocusign(id: number): Observable<any> {
+    this.localStorageService.delete(this.KEY, id);
+    return of({ message: 'Document removed' }).pipe(delay(400));
   }
 }
